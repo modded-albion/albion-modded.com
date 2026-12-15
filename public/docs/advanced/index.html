@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Unofficial / Advanced modding – Modded Albion docs</title>
+  <meta name="description" content="Unofficial and advanced modding of Masters of Albion with the Modded Albion mod loader: DLL mods, mod zips with new 3D models, map overrides and tools. Not made or supported by 22cans.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <p class="docs-nav-part">Official modding</p>
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Mods in the game</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <p class="docs-nav-part unofficial">Unofficial / Advanced modding</p>
+      <details open>
+        <summary>Mod loader and DLL mods</summary>
+        <ul>
+          <li><a href="/docs/advanced/" aria-current="page">Overview</a></li>
+          <li><a href="/docs/advanced/install/">Install DLL mods</a></li>
+          <li><a href="/docs/advanced/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/advanced/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Unofficial / Advanced modding</p>
+        <h1>Unofficial / Advanced modding</h1>
+        <p class="lead">Go further than the official system: a better camera, a real night sky, new 3D models and changed maps. These tools are made by players and run next to the game.</p>
+      </header>
+      <div class="prose">
+        <div class="callout warning unofficial"><strong>Unofficial</strong>This is not part of the official modding system of Masters of Albion. Modded Albion (players) makes these tools. 22cans does not make or support them, and a game update can stop them until we release a fix.</div>
+        <p>The official mod system of the game changes flow scripts and data tables. It cannot add code or new 3D models. The tools of Modded Albion can:</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>You want</th><th>Official modding</th><th>Unofficial / Advanced</th></tr></thead>
+  <tbody>
+    <tr><td>New days, quests and dialogue</td><td>Yes</td><td>Yes (with a map override)</td></tr>
+    <tr><td>Change items, characters, prices and balance</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>New 3D models (items, throwables, sword blades)</td><td>No</td><td>Yes, in a mod zip</td></tr>
+    <tr><td>New spell levels</td><td>No</td><td>Yes, in a mod zip</td></tr>
+    <tr><td>A changed start map (land, objects, regions)</td><td>No</td><td>Yes, with the Albion Editor</td></tr>
+    <tr><td>New game behaviour: camera, sky, interface</td><td>No</td><td>Yes, in a DLL mod</td></tr>
+    <tr><td>Supported by 22cans</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Share on the Steam Workshop</td><td>Yes</td><td>No: share the files</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout"><strong>Start with the official system</strong>If the official system can make your change, use it. It is supported, and players get your mod from the Steam Workshop. Use these tools only for what the official system cannot do.</div>
+
+        <h2 id="the-parts">The parts<a class="heading-anchor" href="#the-parts" aria-label="Link to this section">#</a></h2>
+        <dl>
+          <dt>Mod loader</dt>
+          <dd>The file <code>version.dll</code> in the game folder, next to <code>moa.exe</code>. Windows loads it when the game starts. It then loads the mods.</dd>
+          <dt>DLL mod</dt>
+          <dd>A file such as <code>improved_camera.dll</code> in the folder <code>mods</code> of the game. The loader loads each DLL in that folder.</dd>
+          <dt>Mod zip</dt>
+          <dd>A <code>.zip</code> file in the folder <code>mods</code>. It holds new content: new 3D models, new table rows, or a changed map. The <a href="/mods/">Albion Editor</a> makes mod zips.</dd>
+          <dt>Settings file</dt>
+          <dd><code>mods.json</code>, in your local application data. The loader and each mod read their settings from it.</dd>
+          <dt>Menu bar</dt>
+          <dd>A bar at the top of the game, with a menu for each mod. It shows when the game menu is open (press <kbd>Esc</kbd>).</dd>
+        </dl>
+
+        <h2 id="where-the-files-are">Where the files are<a class="heading-anchor" href="#where-the-files-are" aria-label="Link to this section">#</a></h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>File</th><th>Windows</th><th>Linux (Proton)</th></tr></thead>
+          <tbody>
+            <tr><td>Mod loader</td><td><code>&lt;game&gt;\version.dll</code></td><td><code>&lt;game&gt;/version.dll</code></td></tr>
+            <tr><td>DLL mods and mod zips</td><td><code>&lt;game&gt;\mods\</code></td><td><code>&lt;game&gt;/mods/</code></td></tr>
+            <tr><td>Settings</td><td><code>%LOCALAPPDATA%\MastersOfAlbionReforged\mods.json</code></td><td><code>&lt;library&gt;/steamapps/compatdata/3165650/pfx/drive_c/users/steamuser/AppData/Local/MastersOfAlbionReforged/mods.json</code></td></tr>
+            <tr><td>Logs</td><td><code>%LOCALAPPDATA%\MastersOfAlbionReforged\logs\</code></td><td>the folder <code>logs</code> next to <code>mods.json</code></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><code>&lt;game&gt;</code> is the game folder. To find it, open Steam, right-click Masters of Albion, and select <strong>Manage &gt; Browse local files</strong>. <code>&lt;library&gt;</code> is the Steam library that holds the game, and <code>3165650</code> is the Steam number of the game.</p>
+
+        <h2 id="what-the-loader-does-when-the-game-starts">What the loader does when the game starts<a class="heading-anchor" href="#what-the-loader-does-when-the-game-starts" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Windows loads <code>version.dll</code> from the game folder. The loader sends each call of the real <code>version.dll</code> to the Windows copy, so the game works as before.</li>
+          <li>The loader reads <code>mods.json</code> and opens a new log file.</li>
+          <li>It reads the mod zips in <code>mods</code>. It refuses a zip that is for another build of the game, and writes the reason in the log.</li>
+          <li>It loads each DLL in <code>mods</code>, except the DLLs that you turned off.</li>
+          <li>When the game code is ready, it gives each mod its settings. Each mod then finds the parts of the game that it changes. If a part is not there (for example after a game update), the mod turns that part off and writes the reason in the log.</li>
+          <li>After the game runs for some seconds with no problem, the loader writes that the start is stable.</li>
+        </ol>
+
+        <h2 id="safety">Safety<a class="heading-anchor" href="#safety" aria-label="Link to this section">#</a></h2>
+        <ul>
+          <li>The loader and the mods never change the files of the game. A mod changes the game only in memory, while it runs.</li>
+          <li>If a start of the game does not complete, the loader turns off, at the next start, the menu bar and each DLL mod that the failed start used. It saves this in <code>mods.json</code> and writes it in the log. Turn them on again in the menu bar (<strong>Mod list</strong>) when the problem is fixed.</li>
+          <li>To remove all mods, delete <code>version.dll</code>. The game then starts with no mods.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Official mods and DLL mods</strong>
+          The official mod system of the game and the mod loader are separate. The official system loads one mod at a time from the Modding Menu. The mod loader loads its DLL mods and mod zips next to it.
+        </div>
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/official/publish/"><span>Previous</span>Publish a mod</a>
+        <a class="next" href="/docs/advanced/install/"><span>Next</span>Install DLL mods</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

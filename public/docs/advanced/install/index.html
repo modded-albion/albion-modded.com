@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>When a DLL mod does not work – Modded Albion docs</title>
-  <meta name="description" content="Find and fix the problems of the mod loader and DLL mods of Masters of Albion: logs, game updates, Proton and start-up problems.">
+  <title>Install DLL mods – Modded Albion docs</title>
+  <meta name="description" content="Install the mod loader and DLL mods for Masters of Albion on Windows, and on Linux with Steam Proton.">
 </head>
 <body>
   <!-- part:header -->
@@ -40,6 +40,7 @@
   <main id="main" class="docs-layout">
     <nav class="docs-nav" aria-label="Docs">
       <!-- part:docs-nav -->
+      <p class="docs-nav-part">Official modding</p>
       <details open>
         <summary>Start</summary>
         <ul>
@@ -82,7 +83,7 @@
         </ul>
       </details>
       <details open>
-        <summary>Official modding</summary>
+        <summary>Mods in the game</summary>
         <ul>
           <li><a href="/docs/official/play-mods/">Play mods</a></li>
           <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
@@ -92,70 +93,86 @@
           <li><a href="/docs/official/publish/">Publish a mod</a></li>
         </ul>
       </details>
+      <p class="docs-nav-part unofficial">Unofficial / Advanced modding</p>
       <details open>
-        <summary>DLL mods</summary>
+        <summary>Mod loader and DLL mods</summary>
         <ul>
-          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
-          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
-          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
-          <li><a href="/docs/dll-mods/troubleshooting/" aria-current="page">When a DLL mod does not work</a></li>
+          <li><a href="/docs/advanced/">Overview</a></li>
+          <li><a href="/docs/advanced/install/" aria-current="page">Install DLL mods</a></li>
+          <li><a href="/docs/advanced/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/advanced/troubleshooting/">When a DLL mod does not work</a></li>
         </ul>
       </details>
       <!-- /part:docs-nav -->
     </nav>
     <article class="docs-article" id="doc">
       <header>
-        <p class="breadcrumbs"><a href="/docs/">Docs</a> / DLL mods</p>
-        <h1>When a DLL mod does not work</h1>
-        <p class="lead">Start with the log. It tells what each mod did, and why a mod turned off.</p>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / <a href="/docs/advanced/">Unofficial / Advanced modding</a></p>
+        <h1>Install DLL mods</h1>
+        <p class="lead">Copy two kinds of file into the game folder. On Linux, also tell Proton to use the mod loader.</p>
       </header>
       <div class="prose">
-        <h2 id="read-the-log">Read the log<a class="heading-anchor" href="#read-the-log" aria-label="Link to this section">#</a></h2>
-        <p>Each start of the game makes a new log, for example <code>mod-loader-20261215-185732-312.log</code>, in the folder <code>logs</code> next to <code>mods.json</code> (see <a href="/docs/dll-mods/#where-the-files-are">Where the files are</a>). Open the newest file in a text editor. Each line starts with the time and a level: <code>[info]</code>, <code>[warning]</code> or <code>[error]</code>. Look for <code>[error]</code> first.</p>
-        <p>A normal start has these lines, in this order:</p>
-        <am-code label="mod-loader log (shortened)"><pre><code>[info] start-up: the late start is complete
-[info] menu bar: the first Present came through the hook ...
-[info] start-up: the game ran 720 frames and is stable ...</code></pre></am-code>
-
-        <h2 id="there-is-no-log-and-no-menu-bar">There is no log, and no menu bar<a class="heading-anchor" href="#there-is-no-log-and-no-menu-bar" aria-label="Link to this section">#</a></h2>
-        <p>The game did not load the mod loader.</p>
-        <ol class="steps">
-          <li>Check that <code>version.dll</code> is in the game folder, next to <code>moa.exe</code>, and not in <code>mods</code>.</li>
-          <li>On Linux, check the launch option <code>WINEDLLOVERRIDES="version=n,b" %command%</code> (<a href="/docs/dll-mods/install/#install-on-linux-steam-with-proton">Install on Linux</a>). With no launch option, Proton uses its own <code>version.dll</code>, and the mods do not load.</li>
-          <li>Check that you started the game after the copy. Steam can verify the files of the game and remove files that are not from Steam. If <code>version.dll</code> is gone, copy it again.</li>
-        </ol>
-
-        <h2 id="the-log-has-a-new-line-the-last-start-of-the-game-did-not-complete">The log has a new line "THE LAST START OF THE GAME DID NOT COMPLETE"<a class="heading-anchor" href="#the-log-has-a-new-line-the-last-start-of-the-game-did-not-complete" aria-label="Link to this section">#</a></h2>
-        <p>The game stopped (or you stopped it) before the last start was stable. To keep the game safe, the loader turned off the menu bar and each DLL mod that the failed start used.</p>
-        <ol class="steps">
-          <li>Read the lines after it: they name the parts that the loader turned off.</li>
-          <li>Start the game again. If it starts correctly, turn the parts on again one at a time in the menu bar (<strong>Mod list</strong>), or remove their names from <code>modDlls.disabled</code> in <code>mods.json</code>.</li>
-          <li>If the game stops again with one part on, that part is the problem. Keep it off and report it (see below).</li>
-        </ol>
-        <div class="callout">
-          <strong>Do not stop the game while it loads</strong>
-          If you stop the game during a load, the game itself starts in Safe Mode the next time, with low graphics settings. Change the settings back in <strong>Settings &gt; Visuals</strong>.
+        <div class="callout warning unofficial"><strong>Unofficial</strong>This is not part of the official modding system of Masters of Albion. Modded Albion (players) makes these tools. 22cans does not make or support them, and a game update can stop them until we release a fix.</div>
+        <div class="callout tip">
+          <strong>Before you start</strong>
+          Get the files from <a href="/downloads/">Downloads</a>: <code>version.dll</code> (the mod loader) and the DLL of each mod that you want.
         </div>
 
-        <h2 id="a-mod-worked-and-after-a-game-update-it-does-not">A mod worked, and after a game update it does not<a class="heading-anchor" href="#a-mod-worked-and-after-a-game-update-it-does-not" aria-label="Link to this section">#</a></h2>
-        <p>A DLL mod finds parts of the game by name. A game update can change these names. The mod then turns off the part that it cannot find, and writes an <code>[error]</code> line that names it. Wait for a new release of the mod, and check <a href="/downloads/">Downloads</a>.</p>
-        <p>A mod zip names the game builds that it is for. After a game update the loader refuses it, and the log tells why:</p>
-        <am-code label="mod-loader log"><pre><code>[error] mods:   my-mod 1.0.0 (my-mod.zip) is refused: the mod is for the game build 8a91370f..., and the game is the build 240cb493...</code></pre></am-code>
-        <p>The maker of the mod must export it again for the new build.</p>
+        <h2 id="install-on-windows">Install on Windows<a class="heading-anchor" href="#install-on-windows" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Quit the game.</li>
+          <li>Open the game folder: in Steam, right-click <strong>Masters of Albion</strong>, then select <strong>Manage &gt; Browse local files</strong>.</li>
+          <li>Copy <code>version.dll</code> into the game folder, next to <code>moa.exe</code>.</li>
+          <li>Open the folder <code>mods</code> in the game folder. If there is no folder <code>mods</code>, make it.</li>
+          <li>Copy the DLL of each mod into <code>mods</code>, for example <code>improved_camera.dll</code> and <code>better_skybox.dll</code>.</li>
+          <li>Start the game from Steam.</li>
+          <li><a href="#check">Check that the mods work</a>.</li>
+        </ol>
 
-        <h2 id="the-menu-bar-does-not-show">The menu bar does not show<a class="heading-anchor" href="#the-menu-bar-does-not-show" aria-label="Link to this section">#</a></h2>
-        <ul>
-          <li>The menu bar shows only while the game menu is open. Press <kbd>Esc</kbd>, or pin it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>.</li>
-          <li>Check that <code>overlay.enabled</code> is <code>true</code> in <code>mods.json</code>. The start-up guard can set it to <code>false</code> (see above).</li>
-          <li>Look for lines that start with <code>menu bar:</code> in the log.</li>
-        </ul>
+        <h2 id="install-on-linux-steam-with-proton">Install on Linux (Steam with Proton)<a class="heading-anchor" href="#install-on-linux-steam-with-proton" aria-label="Link to this section">#</a></h2>
+        <p>The game is a Windows program. On Linux, Steam runs it with Proton. Proton has its own <code>version.dll</code>, and uses it before the file in the game folder. Thus you must tell Proton to use the mod loader.</p>
+        <ol class="steps">
+          <li>Start the game one time with Steam, then quit it. This makes the Proton folder of the game.</li>
+          <li>Copy <code>version.dll</code> into the game folder, and the mod DLLs into the folder <code>mods</code>, as on Windows. To open the game folder, use <strong>Manage &gt; Browse local files</strong> in Steam.</li>
+          <li>In Steam, right-click <strong>Masters of Albion</strong> and select <strong>Properties</strong>.</li>
+          <li>In <strong>General &gt; Launch options</strong>, write this text:
+            <am-code label="Launch options"><pre><code>WINEDLLOVERRIDES="version=n,b" %command%</code></pre></am-code>
+            <code>version=n,b</code> means: for <code>version.dll</code>, use the native file (the file in the game folder) first, then the builtin file of Proton.
+          </li>
+          <li>Close the window and start the game.</li>
+          <li><a href="#check">Check that the mods work</a>.</li>
+        </ol>
+        <div class="callout">
+          <strong>Already have launch options?</strong>
+          Put <code>WINEDLLOVERRIDES="version=n,b"</code> before the other text, and keep <code>%command%</code> one time, for example <code>WINEDLLOVERRIDES="version=n,b" gamemoderun %command%</code>.
+        </div>
+        <p>If you build the mods from the source, the script <code>tools/install.py</code> of the mod loader does all of this. On Linux it writes the same setting into the Proton folder of the game, so you do not need the launch option. Run <code>python3 tools/install.py install</code>, then <code>python3 tools/install.py mods add &lt;file&gt;</code> for each mod.</p>
 
-        <h2 id="report-a-problem">Report a problem<a class="heading-anchor" href="#report-a-problem" aria-label="Link to this section">#</a></h2>
-        <p>Open an issue in the GitHub repository of the mod (links on <a href="/mods/">Mods</a>). Attach the newest log, and tell us your system (Windows, or Linux with the Proton version) and what you did before the problem.</p>
+        <h2 id="check">Check that the mods work<a class="heading-anchor" href="#check" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Start the game and load a game.</li>
+          <li>Press <kbd>Esc</kbd> to open the game menu. A menu bar shows at the top of the screen, with a menu for each mod.</li>
+          <li>If there is no menu bar, open the newest file in the folder <code>logs</code> next to <code>mods.json</code> (see <a href="/docs/advanced/#where-the-files-are">Where the files are</a>). If there is no new log, the game did not load the mod loader: see <a href="/docs/advanced/troubleshooting/">When a DLL mod does not work</a>.</li>
+        </ol>
+
+        <h2 id="update-a-mod">Update a mod<a class="heading-anchor" href="#update-a-mod" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Quit the game. Windows locks a DLL while the game uses it.</li>
+          <li>Copy the new DLL over the old DLL.</li>
+        </ol>
+
+        <h2 id="remove-the-mods">Remove the mods<a class="heading-anchor" href="#remove-the-mods" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Quit the game.</li>
+          <li>To remove one mod, delete its DLL from <code>mods</code>. To remove all mods, also delete <code>version.dll</code> from the game folder.</li>
+          <li>On Linux, remove <code>WINEDLLOVERRIDES="version=n,b"</code> from the launch options.</li>
+        </ol>
+        <p>Your settings stay in <code>mods.json</code>. Delete its folder to remove them too.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/dll-mods/settings/"><span>Previous</span>Settings and hotkeys</a>
+        <a class="previous" href="/docs/advanced/"><span>Previous</span>Overview</a>
+        <a class="next" href="/docs/advanced/settings/"><span>Next</span>Settings and hotkeys</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

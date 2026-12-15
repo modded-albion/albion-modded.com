@@ -63,6 +63,25 @@
   }
 }
 
+.docs-nav .docs-nav-part {
+  margin: var(--space-l) 0 var(--space-xs);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 2px solid var(--aurora);
+  color: var(--aurora);
+  font-weight: 700;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  &.unofficial {
+    border-bottom-color: var(--gold);
+    color: var(--gold);
+  }
+}
+
 .docs-article {
   min-width: 0;
   padding-bottom: var(--space-2xl);
