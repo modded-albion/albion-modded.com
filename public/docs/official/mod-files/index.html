@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Mod files and folders – Modded Albion docs</title>
+  <meta name="description" content="Reference for the files of a Masters of Albion mod: the folders, mod.json, how mod files replace the files of the game, and the allowed file types.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/" aria-current="page">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Official modding</p>
+        <h1>Mod files and folders</h1>
+        <p class="lead">Where the game keeps a mod, what each file does, and how the game uses your files in place of its own.</p>
+      </header>
+      <div class="prose">
+        <h2 id="where-the-game-keeps-mods">Where the game keeps mods<a class="heading-anchor" href="#where-the-game-keeps-mods" aria-label="Link to this section">#</a></h2>
+        <p>All the mod files are in the data folder of the game:</p>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>System</th><th>Data folder (<code>MOA</code>)</th></tr></thead>
+          <tbody>
+            <tr><td>Windows</td><td><code>%USERPROFILE%\AppData\LocalLow\22cans\MOA\</code></td></tr>
+            <tr><td>Linux (Proton)</td><td><code>&lt;library&gt;/steamapps/compatdata/3165650/pfx/drive_c/users/steamuser/AppData/LocalLow/22cans/MOA/</code></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <am-code label="MOA folder"><pre><code>MOA/
+          save.dat, Day1.dat, ...                 the saves of the base game (profile Default)
+          prefs.txt                               settings; the line ActiveProfile= names the active profile
+          LocalMods/
+            &lt;ModName&gt;/
+              .modinfo                            the Workshop title, description and item number
+              VerificationResults/
+                Script verification.txt           the result of Verify Scripts
+              Content/                            "Open content folder" opens this folder
+                mod.json                          information about the mod
+                thumbnail.png                     the picture of the mod (794 × 794)
+                Flows/Chapter1V2/*.MOA            the day scripts
+                Flows/Quests/*.MOA                the quest scripts
+                REACTXLS/NGBalance/NGKnack/*.json the data tables
+                VO/*.wav                          voice over
+          Profiles/
+            [Local] &lt;ModName&gt;/
+              .profile                            the profile of the mod
+              save.dat, Day1.dat, ...             the saves of the mod
+              ParserErrors.log                    the script errors of the last session</code></pre></am-code>
+        <p>The text files of the game use Windows line ends (CRLF) and no byte order mark. Most editors keep this when you save.</p>
+
+        <h2 id="how-the-game-uses-your-files">How the game uses your files<a class="heading-anchor" href="#how-the-game-uses-your-files" aria-label="Link to this section">#</a></h2>
+        <p>When a mod is active, the game looks in <code>Content</code> each time it loads a script or a table. It looks for the same folder and the same file name as the file of the game.</p>
+        <ul>
+          <li><strong>Replace:</strong> a file with the same name and the extension <code>.MOA</code>, <code>.json</code>, <code>.txt</code> or <code>.bytes</code> replaces the whole file of the game. The game does not merge the two files.</li>
+          <li><strong>Patch:</strong> a file <code>&lt;name&gt;.override</code> changes some lines or cells of the file. See <a href="/docs/official/override-patches/">Change part of a file with .override</a>.</li>
+          <li><strong>Fall back:</strong> if your mod does not have a file, the game uses its own file. Thus a mod needs only the files that it changes.</li>
+        </ul>
+        <div class="callout warning">
+          <strong>Names must match exactly</strong>
+          The compare is case-sensitive: <code>day01_awakening.MOA</code> does not replace <code>Day01_Awakening</code>. Keep the folder too: a table must be in <code>REACTXLS/NGBalance/NGKnack/</code>.
+        </div>
+        <div class="callout warning">
+          <strong>A table file replaces the whole table</strong>
+          The game reads a <code>.json</code> file of your mod as the full table. If the file has only some rows, the table has only those rows. To change some values, keep the full file and change the values, or use a <code>.override</code> patch.
+        </div>
+        <p>Rules:</p>
+        <ul>
+          <li>One replacement and one patch for each file. Two files with the same name and different extensions (for example <code>Day01_Awakening.MOA</code> and <code>Day01_Awakening.txt</code>) are an error.</li>
+          <li>A patch for a file that does not exist is an error.</li>
+          <li>Files that end with <code>.meta</code> are ignored.</li>
+        </ul>
+
+        <h2 id="mod-json">mod.json<a class="heading-anchor" href="#mod-json" aria-label="Link to this section">#</a></h2>
+        <p>The game makes this file when it creates the mod. Change it only for the advanced options below.</p>
+        <am-code label="mod.json"><pre><code>{
+            "schemaVersion": 1,
+            "id": "371d8fa63d01441a882ef61be613222b",
+            "version": "1.0",
+            "runtimeId": "base",
+            "minimumRuntimeVersion": "1.0",
+            "gameVersion": "",
+            "overrideFlowEntryPoint": false,
+            "flowEntryPoint": "ModFlow",
+            "overrideSeedSave": false,
+            "seedSave": "seedmoa",
+            "overrideSpawnPoints": false,
+            "spawnPoints": "SpawnPoints",
+            "overrideDaySpawnPositions": false,
+            "daySpawnPositions": "DaySpawnPositions"
+        }</code></pre></am-code>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>schemaVersion</code></td><td>Must be <code>1</code>. Another value gives "Unsupported mod schema".</td></tr>
+            <tr><td><code>id</code></td><td>A random number that the game makes. The profile keeps a copy. Do not change it: if it changes, the game says "The mod identity changed. Recreate this profile."</td></tr>
+            <tr><td><code>version</code></td><td>The version of your mod, as numbers with dots, for example <code>1.0</code> or <code>1.2.3</code>.</td></tr>
+            <tr><td><code>runtimeId</code></td><td><code>base</code> for a normal mod.</td></tr>
+            <tr><td><code>minimumRuntimeVersion</code></td><td>A version, for example <code>1.0</code>.</td></tr>
+            <tr><td><code>gameVersion</code></td><td>Empty: the mod works with all game versions. A value (for example <code>0.3785</code>): the game refuses the mod with another version, with the message "This mod requires game version …".</td></tr>
+            <tr><td><code>overrideFlowEntryPoint</code>, <code>flowEntryPoint</code></td><td>Set <code>true</code> to start your own script in place of the campaign. The value is a path in <code>Content/Flows</code>, with no <code>.MOA</code>, for example <code>Tutorial/Main</code>. If the file does not exist, the game starts the usual campaign.</td></tr>
+            <tr><td><code>overrideSeedSave</code>, <code>seedSave</code></td><td>Set <code>true</code> to start from your own start save, a file in <code>Content</code>.</td></tr>
+            <tr><td><code>overrideSpawnPoints</code>, <code>spawnPoints</code></td><td>Set <code>true</code> to use your own spawn-point data.</td></tr>
+            <tr><td><code>overrideDaySpawnPositions</code>, <code>daySpawnPositions</code></td><td>Set <code>true</code> to use your own spawn positions for each day.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>If an override is <code>true</code> and its file is not in <code>Content</code>, the game uses its own data and writes a line in its log. Publish refuses the mod with "Missing seed override". We have not yet documented the formats of the start save and the spawn data.</p>
+
+        <h2 id="modinfo-and-profile">.modinfo and .profile<a class="heading-anchor" href="#modinfo-and-profile" aria-label="Link to this section">#</a></h2>
+        <p>The game writes these files. Do not change them by hand.</p>
+        <ul>
+          <li><code>.modinfo</code> keeps the Workshop title (<code>m_title</code>), the description (<code>m_description</code>) and the Workshop item number (<code>m_publishedID</code>, 0 before the first publish).</li>
+          <li><code>.profile</code> keeps the mod <code>id</code> (<code>ContentId</code>), the versions, and the name of the local mod (<code>LocalModID</code>) or the Workshop item (<code>ModID</code>).</li>
+        </ul>
+        <p>The game goes back to the profile <strong>Default</strong> if the mod was deleted, if the folder <code>Content</code> is missing, or if the <code>id</code> in <code>mod.json</code> changed. The title screen also goes back to <strong>Default</strong> if Steam is not running or you are not logged in: this is true for local mods too. You can make and check a local mod with no Steam, but to play it, Steam must be logged in.</p>
+
+        <h2 id="files-that-a-mod-can-have">Files that a mod can have<a class="heading-anchor" href="#files-that-a-mod-can-have" aria-label="Link to this section">#</a></h2>
+        <ul>
+          <li><code>.MOA</code>, <code>.json</code>, <code>.txt</code>, <code>.bytes</code>, <code>.override</code> and <code>.wav</code> files.</li>
+          <li><code>mod.json</code> and <code>thumbnail.png</code> (a PNG).</li>
+        </ul>
+        <p>Other files make the publish fail with "Unsupported mod file". Symbolic links are not allowed. The game also limits the number of files, the depth of folders and the size of the mod.</p>
+
+        <h2 id="names-to-keep">Names to keep<a class="heading-anchor" href="#names-to-keep" aria-label="Link to this section">#</a></h2>
+        <p>Some day scripts have a version in their name, for example <code>Day03_Defence__v2.4.1.MOA</code>. The script <code>Chapter1Flow.MOA</code> starts each day by its exact name, for example:</p>
+        <am-code label="Chapter1Flow.MOA"><pre><code>StartNewDay(Chapter1V2/Day03_Defence__v2.4.1, 3)</code></pre></am-code>
+        <p>If you rename a day script, change this line too.</p>
+
+        <div class="callout">
+          <strong>How we know</strong>
+          The folders, files and messages on this page come from a mod that the game made, and from the code of the game (build of December 2026). We have checked the replace, patch and fall-back rules with Verify Scripts. We will add more tests in a running game.
+        </div>
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/official/errors/"><span>Previous</span>Find and fix errors</a>
+        <a class="next" href="/docs/official/override-patches/"><span>Next</span>Change part of a file with .override</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

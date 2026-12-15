@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Find and fix errors – Modded Albion docs</title>
+  <meta name="description" content="Every message of Verify Scripts in the Masters of Albion Modding Menu, what it means and how to fix it, and the error log of the game while it plays.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/" aria-current="page">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Official modding</p>
+        <h1>Find and fix errors</h1>
+        <p class="lead">Check your scripts before you play, read the errors that the game finds while it plays, and fix them.</p>
+      </header>
+      <div class="prose">
+        <h2 id="check-before-you-play-verify-scripts">Check before you play: Verify Scripts<a class="heading-anchor" href="#check-before-you-play-verify-scripts" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Open the Modding Menu, then <strong>Mod Creation</strong>.</li>
+          <li>Select your mod in <strong>Select a local mod</strong>.</li>
+          <li>Click <strong>Verify scripts</strong>.</li>
+          <li>Read the first finding in the window. Click <strong>Open full results</strong> to read all of them.</li>
+        </ol>
+        <p>Verify Scripts starts at the first script of the campaign (<code>Flows/Chapter1V2/SetupChapter1</code>), or at your own start script if <code>mod.json</code> sets one. It follows each script that a script starts, and checks each section that it finds. It reads your files, applies your <code>.override</code> patches, and uses the files of the game where your mod has none. A mod with no errors gives:</p>
+        <am-code label="Script verification.txt"><pre><code>Script verification of MyFirstMod
+        Entry script: Flows/Chapter1V2/SetupChapter1
+        Analysed 197 sections sections
+
+        No errors or warnings</code></pre></am-code>
+        <p>The full result is in <code>LocalMods/&lt;ModName&gt;/VerificationResults/Script verification.txt</code>.</p>
+
+        <h3 id="read-a-finding">Read a finding<a class="heading-anchor" href="#read-a-finding" aria-label="Link to this section">#</a></h3>
+        <am-code label="Script verification.txt"><pre><code>Warning: Flows/Chapter1V2/SetupChapter1:5:5 [SetupChapter1] — 'DisableSaves' doesn't take 3 arguments
+          Source: ...\Content\Flows\Chapter1V2\SetupChapter1.MOA
+              DisableSaves(1, 2, 3)</code></pre></am-code>
+        <dl>
+          <dt><code>Warning</code> or <code>Error</code></dt>
+          <dd>How bad the problem is. Fix both.</dd>
+          <dt><code>Flows/Chapter1V2/SetupChapter1</code></dt>
+          <dd>The script, with no <code>.MOA</code>.</dd>
+          <dt><code>5:5</code></dt>
+          <dd>The line and the column. Lines and columns count from 1.</dd>
+          <dt><code>[SetupChapter1]</code></dt>
+          <dd>The section that holds the line.</dd>
+          <dt><code>Source</code></dt>
+          <dd>The file (and the patch) that gave the line.</dd>
+          <dt>The last line</dt>
+          <dd>The text of the line.</dd>
+        </dl>
+
+        <h2 id="the-messages-and-how-to-fix-them">The messages and how to fix them<a class="heading-anchor" href="#the-messages-and-how-to-fix-them" aria-label="Link to this section">#</a></h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Message</th><th>What is wrong</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>There's no flow script command called 'X'</td><td>The game has no command with this name.</td><td>Check the spelling and the capital letters. Find the correct name in the command list of the game: in the Modding Menu, click <strong>Open Tutorial</strong>, then open <code>Flow Script Command List.pdf</code>.</td></tr>
+            <tr><td>'X' doesn't take N arguments</td><td>The command has a different number of values between its brackets.</td><td>Count the commas. A comma inside quote marks does not count.</td></tr>
+            <tr><td>This '(' never closes</td><td>A bracket has no closing bracket.</td><td>Add <code>)</code> at the end of the command.</td></tr>
+            <tr><td>This quote needs a closing quote</td><td>A text has no closing quote mark.</td><td>Add <code>"</code> at the end of the text.</td></tr>
+            <tr><td>Couldn't find the flow script file 'Flows/…'</td><td>A command starts a script that does not exist in your mod or in the game.</td><td>Check the name, the folder and the capital letters. Keep the version in names such as <code>Day03_Defence__v2.4.1</code>.</td></tr>
+            <tr><td>Couldn't find section '…'</td><td>A command names a section that does not exist.</td><td>Check the name after the word <code>section</code> in the script.</td></tr>
+            <tr><td>This section needs an opening brace</td><td>There is no <code>{</code> after <code>section Name</code>.</td><td>Put <code>{</code> on the next line.</td></tr>
+            <tr><td>This block needs a closing brace</td><td>A <code>{</code> has no <code>}</code>.</td><td>Add <code>}</code> at the end of the block.</td></tr>
+            <tr><td>This closing brace has no matching opening brace</td><td>There is one <code>}</code> too many.</td><td>Remove it, or add the missing <code>{</code>.</td></tr>
+            <tr><td>Content after the closing section brace.</td><td>There is text after the <code>}</code> of a section.</td><td>Move it into a section, or make it a comment with <code>//</code>.</td></tr>
+            <tr><td>This section is empty</td><td>The section has no commands.</td><td>Add a command, for example <code>Nop()</code> (it does nothing).</td></tr>
+            <tr><td>Duplicate section 'X' (first declared on line N).</td><td>Two sections have the same name.</td><td>Give one of them a new name.</td></tr>
+            <tr><td>Expected a flow script command here</td><td>The line is not a command.</td><td>Check for a missing bracket on the line before.</td></tr>
+            <tr><td>There's more than one replacement/patch for '…'</td><td>Your mod has two files for one file of the game.</td><td>Keep one <code>.MOA</code> (or <code>.json</code>) and one <code>.override</code> at most.</td></tr>
+            <tr><td>Couldn't apply the override patch.</td><td>The patch is not correct JSON, or a row or a column does not exist.</td><td>See <a href="/docs/official/override-patches/">Change part of a file with .override</a>.</td></tr>
+            <tr><td>Verification limit reached (…)</td><td>The scripts are too large for the check.</td><td>The check stops early. Split very long scripts.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The game shows warnings for most problems. A warning can still stop a day: fix all of them.</p>
+
+        <h2 id="errors-while-you-play">Errors while you play<a class="heading-anchor" href="#errors-while-you-play" aria-label="Link to this section">#</a></h2>
+        <p>Verify Scripts reads your scripts, but does not run them. Some errors show only when the game runs a line: for example, a character name that does not exist, or a building that is not in the town.</p>
+        <ul>
+          <li>When a modded profile is active, a window at the top right of the screen shows these errors. Click it to pause the game and read the errors. To open it again, use the tab <strong>Misc</strong> of the pause menu (on a controller, use the radial menu).</li>
+          <li>The game also writes the errors to <code>ParserErrors.log</code> in the folder of the profile, for example <code>MOA/Profiles/[Local] MyFirstMod/ParserErrors.log</code>. At each start the old log becomes <code>ParserErrors.prev.log</code>.</li>
+        </ul>
+        <p>Each line of the log has this form:</p>
+        <am-code label="ParserErrors.log"><pre><code>[2026-12-15 21:55:32 UTC] [Error] &lt;file&gt;:&lt;line&gt; [&lt;section&gt;] &lt;message&gt;</code></pre></am-code>
+        <p>Two messages about sections:</p>
+        <ul>
+          <li>"Section 'X' was not found in 'file'. Add 'section X' on its own line, followed by its braced body."</li>
+          <li>"Section was not started because its opening brace is missing."</li>
+        </ul>
+
+        <h2 id="after-a-fix">After a fix<a class="heading-anchor" href="#after-a-fix" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Save the file.</li>
+          <li>Click <strong>Verify scripts</strong> again.</li>
+          <li>A save from the middle of a day can keep the old state of the script. Load the start of the day again (<a href="/docs/official/profiles-and-saves/#start-a-mod-from-the-start-of-a-day">Start a mod from the start of a day</a>).</li>
+        </ol>
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/official/profiles-and-saves/"><span>Previous</span>Profiles and saves</a>
+        <a class="next" href="/docs/official/mod-files/"><span>Next</span>Mod files and folders</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

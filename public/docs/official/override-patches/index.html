@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Change part of a file with .override – Modded Albion docs</title>
+  <meta name="description" content="Use a .override patch file to change some lines or cells of a Masters of Albion flow script or data table without a copy of the whole file.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/" aria-current="page">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Official modding</p>
+        <h1>Change part of a file with .override</h1>
+        <p class="lead">Change one line of a script, or one cell of a table, and leave the rest of the file to the base game.</p>
+      </header>
+      <div class="prose">
+        <p>A <code>.MOA</code> or <code>.json</code> file in your mod replaces the whole file of the game. A <strong>patch</strong> is different: it changes only the lines or cells that it names. The rest comes from the file of the game. Thus a patch is small, and it keeps the other changes of a game update.</p>
+
+        <h2 id="change-one-line-of-a-script">Change one line of a script<a class="heading-anchor" href="#change-one-line-of-a-script" aria-label="Link to this section">#</a></h2>
+        <p>Example: in <code>SetupChapter1.MOA</code>, replace line 3.</p>
+        <ol class="steps">
+          <li>Open the original file and find the number of the line. Most editors show line numbers. In the patch, the first line is row <code>0</code>, so line 3 is row <code>2</code>.</li>
+          <li>In the same folder as the file (<code>Content/Flows/Chapter1V2/</code>), make a text file with the name <code>SetupChapter1.override</code>. Use the name of the file with no <code>.MOA</code>: not <code>SetupChapter1.MOA.override</code>.</li>
+          <li>Write the patch:
+            <am-code label="SetupChapter1.override"><pre><code>{
+          "m_rowSep": "\r\n",
+          "m_overrides": [
+            { "row": 2, "col": -1, "replace": "    ShowGenderChoice()" }
+          ]
+        }</code></pre></am-code>
+          </li>
+          <li>If your mod also has <code>SetupChapter1.MOA</code>, the patch changes your file. If not, it changes the file of the game. You do not need a copy of the file.</li>
+          <li>Click <strong>Verify scripts</strong>. The result shows the source of each line as <code>SetupChapter1.MOA + SetupChapter1.override</code>, and finds the errors in your new line.</li>
+        </ol>
+        <div class="callout">
+          <strong>Line numbers in messages</strong>
+          Verify Scripts counts lines from 1. A patch counts rows from 0. A message about "line 3" is row 2 of your patch.
+        </div>
+
+        <h2 id="the-format">The format<a class="heading-anchor" href="#the-format" aria-label="Link to this section">#</a></h2>
+        <p>A patch is a JSON object:</p>
+        <dl>
+          <dt><code>m_rowSep</code></dt>
+          <dd>The text between rows. Use <code>"\r\n"</code>: the files of the game use Windows line ends. With <code>"\n"</code> each row keeps a hidden <code>\r</code> at its end. With no value, the whole file is one row.</dd>
+          <dt><code>m_colSep</code></dt>
+          <dd>The text between cells in a row, for example <code>"\t"</code> (a tab). With no value, each row is one cell.</dd>
+          <dt><code>m_overrides</code></dt>
+          <dd>A list of changes. Each change has <code>row</code>, <code>col</code> and <code>replace</code>.</dd>
+        </dl>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th><code>row</code></th><th><code>col</code></th><th>What changes</th></tr></thead>
+          <tbody>
+            <tr><td>0 or more</td><td>0 or more</td><td>One cell. <code>replace</code> is its new text.</td></tr>
+            <tr><td>0 or more</td><td><code>-1</code></td><td>The whole row. The game splits <code>replace</code> into cells at each <code>m_colSep</code>.</td></tr>
+            <tr><td><code>-1</code></td><td>0 or more</td><td>The whole column. The game splits <code>replace</code> at each <code>m_rowSep</code>, and puts piece 1 in row 0, piece 2 in row 1, and so on.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Rows and cells that no change names keep their text. The game then joins the rows and cells again with the same separators.</p>
+
+        <h2 id="change-many-lines">Change many lines<a class="heading-anchor" href="#change-many-lines" aria-label="Link to this section">#</a></h2>
+        <p>Add one object for each line:</p>
+        <am-code label="Day01_Awakening.override"><pre><code>{
+          "m_rowSep": "\r\n",
+          "m_overrides": [
+            { "row": 30, "col": -1, "replace": "    MessageHold(Keeper, Popup:TopLeft, Alwen_Neutral, \"I am Alwen.\", Awakening_me_alwen)" },
+            { "row": 31, "col": -1, "replace": "    // the next line is off" }
+          ]
+        }</code></pre></am-code>
+        <p>In JSON text, write a quote mark as <code>\"</code> and a backslash as <code>\\</code>.</p>
+
+        <h2 id="rules-and-errors">Rules and errors<a class="heading-anchor" href="#rules-and-errors" aria-label="Link to this section">#</a></h2>
+        <ul>
+          <li>One patch for each file. Two patches for one file give "There's more than one replacement/patch".</li>
+          <li>A patch for a file that does not exist gives "Couldn't find the original text for '…' to patch".</li>
+          <li>A patch that the game cannot read or use gives "Couldn't apply the override patch."</li>
+          <li>After a game update, the lines of a file can move. Check the row numbers of your patches after each update.</li>
+        </ul>
+        <div class="callout">
+          <strong>How we know</strong>
+          We tested patches with Verify Scripts: it uses them and reports the patched lines. The format comes from the code of the game. We will add a test in a running game.
+        </div>
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/official/mod-files/"><span>Previous</span>Mod files and folders</a>
+        <a class="next" href="/docs/official/publish/"><span>Next</span>Publish a mod</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>
