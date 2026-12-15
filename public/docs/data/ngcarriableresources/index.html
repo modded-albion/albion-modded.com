@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -117,30 +117,30 @@
         <dl class="facts">
         <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/NGCarriableResources.json</code></dd>
         <dt>Rows</dt><dd>33 in the base game</dd>
-        <dt>Key</dt><dd><code>m_name</code> (the name that other tables and scripts use)</dd>
+        <dt>Key</dt><dd><code>m_name</code> (the name other tables and scripts use)</dd>
         </dl>
         <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
-        <p>NGCarriableResource.LoadInfo -&gt; NGKnack.ImportKnackInto -&gt; PostImport for each row. Rows go into a dictionary by m_name and a list.</p>
+        <p>NGCarriableResource.LoadInfo -&gt; NGKnack.ImportKnackInto -&gt; PostImport for each row. Rows go into a list and a dictionary by m_name.</p>
         <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
         <ul>
-        <li>An empty m_name or a second row with the same m_name is dropped, with an error in Player.log.</li>
-        <li>Setup gives special flags only to built-in names (Wood, Timber, Ore, Metal, Wheat, Flour, Cotton, Fabric, Water, the Refined* names, Product, and names that contain &quot;Favour&quot; or &quot;Favor&quot;). A new name gets no special flag.</li>
-        <li>Do not use &quot;:&quot; in a name: GetInfo reads &quot;Name:uid&quot; as a product copy.</li>
-        <li>GetInfo with an unknown name logs &quot;Cannot find CarriableResource &#x27;&lt;name&gt;&#x27;&quot; and returns the &quot;None&quot; row. Keep the &quot;None&quot; row.</li>
-        <li>The id column is not read by the game.</li>
+        <li>A row with an empty m_name, or a second row with the same m_name, is dropped with an error in Player.log (&quot;Duplicate entry in the NGCarriableResource table&quot;, &quot;NGCarriableResource entry has no name&quot;).</li>
+        <li>Setup only gives special flags to built-in names (Wood, Timber, Ore, Metal, Wheat, Flour, Cotton, Fabric, Water, the Refined* names, Product, and names that contain &quot;Favour&quot; or &quot;Favor&quot;), so a new name gets no special flag.</li>
+        <li>Don&#x27;t use &quot;:&quot; in a name: GetInfo reads &quot;Name:uid&quot; as a product copy.</li>
+        <li>GetInfo with an unknown name logs &quot;Cannot find CarriableResource &#x27;&lt;name&gt;&#x27;&quot; and returns the &quot;None&quot; row, so keep the &quot;None&quot; row.</li>
+        <li>The game doesn&#x27;t read the id column (earlier research on build 8a91370f; the code looks the same here).</li>
         </ul>
         <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
-        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <p>The <strong>Source</strong> column says how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (plus the base game's values).</p>
         <am-filter for="fields-ngcarriableresources" placeholder="Find a field"></am-filter>
         <div class="table-scroll"><table class="fields" id="fields-ngcarriableresources"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
-        <tr><td><code>id</code></td><td>text</td><td><code>614c60231897000dd47e1ec4, 67bd9f05fc0ab902fe097067</code></td><td>Record id from the developer database. Not read by the game.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_name</code></td><td>text</td><td><code>Build, Cotton</code></td><td>Key. The name that saves, stock lists, flows and other tables use. Refers to: used by NGBlockInfo.m_buildingMaterials/m_productMaterials, NGProductInfo.m_materialsUsed, MAComponentInfo m_field m_input/m_output, MARewardOrderInfo.m_currencyReward, MATournamentInfo fees/rewards, NGBusinessGift.m_power, MAWorkerInfo/MACreatureInfo.m_deathDropFavour, NGSettings m_chickenKillSpawnsCarriableResource.</td><td>with care</td><td>tested</td></tr>
+        <tr><td><code>id</code></td><td>text</td><td><code>614c60231897000dd47e1ec4, 67bd9f05fc0ab902fe097067</code></td><td>Record id from the developers&#x27; database. The game doesn&#x27;t read it.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_name</code></td><td>text</td><td><code>Build, Cotton</code></td><td>Key: the name that saves, stock lists, flows and other tables use. Refers to: used by NGBlockInfo.m_buildingMaterials/m_productMaterials, NGProductInfo.m_materialsUsed, MAComponentInfo m_field m_input/m_output, MARewardOrderInfo.m_currencyReward, MATournamentInfo fees/rewards, NGBusinessGift.m_power, MAWorkerInfo/MACreatureInfo.m_deathDropFavour, NGSettings m_chickenKillSpawnsCarriableResource.</td><td>with care</td><td>tested</td></tr>
         <tr><td><code>m_title</code></td><td>text</td><td><code>Build, Raw Cotton</code></td><td>Display name in panels.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_prefab</code></td><td>text</td><td><code>?, PickupCotton</code></td><td>Pickup model. The game loads Resources &quot;_Prefabs/RawMaterials/&quot; + m_prefab each time it spawns the pickup. Empty or &quot;?&quot; means no model (currencies). Refers to: prefab _Prefabs/RawMaterials/&lt;m_prefab&gt; (PickupCotton, PickupWood, ...).</td><td>with care</td><td>game code</td></tr>
-        <tr><td><code>m_description</code></td><td>text</td><td><code>Raw cotton, fresh from the field., Earned through Quest Rewa</code></td><td>Text of the info panel.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_description</code></td><td>text</td><td><code>Raw cotton, fresh from the field., Earned through Quest Rewa</code></td><td>The info panel&#x27;s text.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_textSprite</code></td><td>text</td><td><code>Cotton, DarkFavour</code></td><td>Name of the inline text icon (a TextMeshPro sprite asset). An unknown name gives no icon and no error. Refers to: TMP sprite asset.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_sprite</code></td><td>text</td><td><code>?, Cotton</code></td><td>Icon. The game loads &quot;_Art/Sprites/CarriableResources/&quot; + m_sprite. Missing gives no icon, no error. Refers to: sprite _Art/Sprites/CarriableResources/&lt;m_sprite&gt;.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_spriteColour</code></td><td>text</td><td><code>#B76711FF, #378A3FFF</code></td><td>Colour as #RRGGBBAA. Parsed with ColorUtility.TryParseHtmlString; a bad value is ignored.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_sprite</code></td><td>text</td><td><code>?, Cotton</code></td><td>Icon. The game loads &quot;_Art/Sprites/CarriableResources/&quot; + m_sprite; if it&#x27;s missing there&#x27;s no icon and no error. Refers to: sprite _Art/Sprites/CarriableResources/&lt;m_sprite&gt;.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_spriteColour</code></td><td>text</td><td><code>#B76711FF, #378A3FFF</code></td><td>Colour as #RRGGBBAA, parsed with ColorUtility.TryParseHtmlString; a bad value is ignored.</td><td>yes</td><td>game code</td></tr>
         </tbody></table></div>
         <!-- /generated:body -->
       </div>

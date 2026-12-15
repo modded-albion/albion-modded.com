@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Change the starting money and other settings – Modded Albion docs</title>
-  <meta name="description" content="Change the starting money, the pay interval and the other global settings of Masters of Albion in NGSettings.">
+  <title>How to change the starting money and other settings – Modded Albion docs</title>
+  <meta name="description" content="Change the starting money, the pay interval and Masters of Albion's other global settings in NGSettings.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/" aria-current="page">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/" aria-current="page">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,42 +109,42 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Change the starting money and other settings</h1>
-        <p class="lead">Change the starting money, the pay interval and the other global settings of Masters of Albion in NGSettings.</p>
+        <h1>How to change the starting money and other settings</h1>
+        <p class="lead">Change the starting money, the pay interval and Masters of Albion's other global settings in NGSettings.</p>
       </header>
       <div class="prose">
-        <div class="callout tip"><strong>Tested</strong>We tested this guide in the game (build of December 2026).</div>
-        <p>Global settings are in <code>NGSettings.json</code>. Each row sets one value of the game manager (the C# class <code>NGManager</code>): <code>m_variableName</code> is the name of the value, and <code>m_value</code> is the new value as text.</p>
-        <ol><li>Open <code>NGSettings.json</code>.</li><li>Find the row with <code>"m_variableName": "SetStartingMoney"</code>.</li><li>Change <code>"m_value": "2500"</code> to the money that you want, for example <code>"m_value": "7777"</code>.</li><li>Save the file.</li></ol>
-        <p>Useful settings (the full list of 86 is in <a href="/docs/data/">the table reference</a>):</p>
+        <div class="callout tip"><strong>Tested</strong>We've tested this guide in the game (December 2026 build).</div>
+        <p>Global settings live in <code>NGSettings.json</code>. Each row sets one value on the game manager (the C# class <code>NGManager</code>); <code>m_variableName</code> is the value's name and <code>m_value</code> is the new value as text.</p>
+        <ol><li>Open <code>NGSettings.json</code>.</li><li>Find the row with <code>"m_variableName": "SetStartingMoney"</code>.</li><li>Change <code>"m_value": "2500"</code> to the amount you want, e.g. <code>"m_value": "7777"</code>.</li><li>Save the file.</li></ol>
+        <p>Some useful settings (all 86 are listed in <a href="/docs/data/">the table reference</a>):</p>
         <div class="table-scroll">
         <table>
-          <thead><tr><th>m_variableName</th><th>Vanilla</th><th>What it does (not tested from the name unless marked)</th></tr></thead>
+          <thead><tr><th>m_variableName</th><th>Vanilla</th><th>What it does (guessed from the name and not tested, unless marked)</th></tr></thead>
           <tbody>
             <tr><td><code>SetStartingMoney</code></td><td>2500</td><td>Money at the start of a new game</td></tr>
             <tr><td><code>PayInterval</code></td><td>1200</td><td>Seconds between pay days</td></tr>
-            <tr><td><code>m_defaultPowerManaMax</code></td><td>500</td><td>Maximum mana of the hand</td></tr>
-            <tr><td><code>m_manaRegeneratePerSecondDay</code></td><td>1.50</td><td>Mana back each second in the day</td></tr>
-            <tr><td><code>m_manaRegeneratePerSecondNight</code></td><td>0</td><td>Mana back each second at night</td></tr>
+            <tr><td><code>m_defaultPowerManaMax</code></td><td>500</td><td>The hand's maximum mana</td></tr>
+            <tr><td><code>m_manaRegeneratePerSecondDay</code></td><td>1.50</td><td>Mana regained per second during the day</td></tr>
+            <tr><td><code>m_manaRegeneratePerSecondNight</code></td><td>0</td><td>Mana regained per second at night</td></tr>
             <tr><td><code>m_treeRegrowSeconds</code></td><td>7200</td><td>Seconds before a cut tree grows back</td></tr>
-            <tr><td><code>m_hardcoreMultiplier</code></td><td>1.25</td><td>Difficulty multiplier of hardcore mode</td></tr>
-            <tr><td><code>m_vanSpeedModifier</code></td><td>20</td><td>Speed of delivery carts</td></tr>
-            <tr><td><code>m_defaultVanCapacity</code></td><td>2</td><td>Load of a delivery cart</td></tr>
-            <tr><td><code>m_throwVelocityScaler</code></td><td>10</td><td>Speed of hand throws</td></tr>
-            <tr><td><code>m_chickenKillSpawnsCarriableResource</code></td><td>Flour</td><td>Item that a killed chicken drops (an <code>NGCarriableResources</code> name)</td></tr>
+            <tr><td><code>m_hardcoreMultiplier</code></td><td>1.25</td><td>Hardcore mode's difficulty multiplier</td></tr>
+            <tr><td><code>m_vanSpeedModifier</code></td><td>20</td><td>Delivery cart speed</td></tr>
+            <tr><td><code>m_defaultVanCapacity</code></td><td>2</td><td>How much a delivery cart carries</td></tr>
+            <tr><td><code>m_throwVelocityScaler</code></td><td>10</td><td>How fast the hand throws</td></tr>
+            <tr><td><code>m_chickenKillSpawnsCarriableResource</code></td><td>Flour</td><td>The item a killed chicken drops (an <code>NGCarriableResources</code> name)</td></tr>
           </tbody>
         </table>
         </div>
-        <p>Rules:</p>
-        <ul><li><code>m_variableName</code> must be the exact name of a value of the game manager. Use only the names in the vanilla file.</li><li>The game removes spaces at the start and end of the name and the value.</li><li>The value must fit the type of the setting: a whole number, a decimal number, <code>true</code>/<code>false</code>, or a text.</li><li>The starting money applies to a <strong>new</strong> game. A save keeps its own money.</li></ul>
+        <p>Things to know:</p>
+        <ul><li><code>m_variableName</code> needs to be the exact name of a value on the game manager, so only use the names in the vanilla file.</li><li>The game trims spaces from the start and end of the name and the value.</li><li>The value needs to match the setting's type: a whole number, a decimal number, <code>true</code>/<code>false</code> or text.</li><li>The starting money only applies to a <strong>new</strong> game; a save keeps its own money.</li></ul>
         <h2 id="check">Check<a class="heading-anchor" href="#check" aria-label="Link to this section">#</a></h2>
-        <ol><li>Start a game with your mod profile.</li><li>The game reads the setting. (Test: the inspector reads <code>NGManager.SetStartingMoney</code>.)</li><li>Start a new game. Look at the money at the top of the screen.</li></ol>
-        <p><strong>Test result:</strong> that the game reads the values: with the mod, <code>NGManager.SetStartingMoney</code> = 7777 and <code>PayInterval</code> = 1234 (vanilla: 2500 and 1200). The test continued a save, and the save kept its own money (2392), as expected. A new game with 7777 money was not tested.</p>
+        <ol><li>Start a game with your mod's profile.</li><li>The game reads the setting. (Our test read <code>NGManager.SetStartingMoney</code> with the inspector.)</li><li>Start a new game and look at the money at the top of the screen.</li></ol>
+        <p><strong>Test result:</strong> the game reads the values. With the mod, <code>NGManager.SetStartingMoney</code> = 7777 and <code>PayInterval</code> = 1234 (vanilla: 2500 and 1200). The test continued a save, which kept its own money (2392) as expected. We haven't tested a new game with 7777 money yet.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/change-an-item-value/"><span>Previous</span>Change the price or a value of an item</a>
-        <a class="next" href="/docs/how-to/add-a-character/"><span>Next</span>Add a character and spawn it</a>
+        <a class="previous" href="/docs/how-to/change-an-item-value/"><span>Previous</span>How to change an item&#x27;s price or values</a>
+        <a class="next" href="/docs/how-to/add-a-character/"><span>Next</span>How to add a character and spawn it</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

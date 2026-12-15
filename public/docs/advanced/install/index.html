@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,13 +110,13 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / <a href="/docs/advanced/">Unofficial / Advanced modding</a></p>
         <h1>Install DLL mods</h1>
-        <p class="lead">Copy two kinds of file into the game folder. On Linux, also tell Proton to use the mod loader.</p>
+        <p class="lead">Copy two kinds of file into the game folder. On Linux you also need to tell Proton to use the mod loader.</p>
       </header>
       <div class="prose">
-        <div class="callout warning unofficial"><strong>Unofficial</strong>This is not part of the official modding system of Masters of Albion. Modded Albion (players) makes these tools. 22cans does not make or support them, and a game update can stop them until we release a fix.</div>
+        <div class="callout warning unofficial"><strong>Unofficial</strong>This isn't part of Masters of Albion's official mod system. These tools are made by players (Modded Albion), not by 22cans, and 22cans doesn't support them. A game update can break them until we release a fix.</div>
         <div class="callout tip">
           <strong>Before you start</strong>
-          Get the files from <a href="/downloads/">Downloads</a>: <code>version.dll</code> (the mod loader) and the DLL of each mod that you want.
+          Get the files from <a href="/downloads/">Downloads</a>: <code>version.dll</code> (the mod loader) and the DLL for each mod you want.
         </div>
 
         <h2 id="install-on-windows">Install on Windows<a class="heading-anchor" href="#install-on-windows" aria-label="Link to this section">#</a></h2>
@@ -124,51 +124,51 @@
           <li>Quit the game.</li>
           <li>Open the game folder: in Steam, right-click <strong>Masters of Albion</strong>, then select <strong>Manage &gt; Browse local files</strong>.</li>
           <li>Copy <code>version.dll</code> into the game folder, next to <code>moa.exe</code>.</li>
-          <li>Open the folder <code>mods</code> in the game folder. If there is no folder <code>mods</code>, make it.</li>
-          <li>Copy the DLL of each mod into <code>mods</code>, for example <code>improved_camera.dll</code> and <code>better_skybox.dll</code>.</li>
+          <li>Open the <code>mods</code> folder in the game folder. If there's no <code>mods</code> folder, make one.</li>
+          <li>Copy each mod's DLL into <code>mods</code>, e.g. <code>improved_camera.dll</code> and <code>better_skybox.dll</code>.</li>
           <li>Start the game from Steam.</li>
           <li><a href="#check">Check that the mods work</a>.</li>
         </ol>
 
         <h2 id="install-on-linux-steam-with-proton">Install on Linux (Steam with Proton)<a class="heading-anchor" href="#install-on-linux-steam-with-proton" aria-label="Link to this section">#</a></h2>
-        <p>The game is a Windows program. On Linux, Steam runs it with Proton. Proton has its own <code>version.dll</code>, and uses it before the file in the game folder. Thus you must tell Proton to use the mod loader.</p>
+        <p>The game is a Windows program, so on Linux Steam runs it with Proton. Proton has its own <code>version.dll</code> and uses it before the one in the game folder, so you need to tell Proton to use the mod loader.</p>
         <ol class="steps">
-          <li>Start the game one time with Steam, then quit it. This makes the Proton folder of the game.</li>
-          <li>Copy <code>version.dll</code> into the game folder, and the mod DLLs into the folder <code>mods</code>, as on Windows. To open the game folder, use <strong>Manage &gt; Browse local files</strong> in Steam.</li>
+          <li>Start the game once through Steam, then quit. This creates the game's Proton folder.</li>
+          <li>Copy <code>version.dll</code> into the game folder and the mod DLLs into the <code>mods</code> folder, the same as on Windows. To open the game folder, use <strong>Manage &gt; Browse local files</strong> in Steam.</li>
           <li>In Steam, right-click <strong>Masters of Albion</strong> and select <strong>Properties</strong>.</li>
-          <li>In <strong>General &gt; Launch options</strong>, write this text:
+          <li>In <strong>General &gt; Launch options</strong>, enter this:
             <am-code label="Launch options"><pre><code>WINEDLLOVERRIDES="version=n,b" %command%</code></pre></am-code>
-            <code>version=n,b</code> means: for <code>version.dll</code>, use the native file (the file in the game folder) first, then the builtin file of Proton.
+            <code>version=n,b</code> means: for <code>version.dll</code>, use the native file (the one in the game folder) first, then Proton's builtin one.
           </li>
           <li>Close the window and start the game.</li>
           <li><a href="#check">Check that the mods work</a>.</li>
         </ol>
         <div class="callout">
           <strong>Already have launch options?</strong>
-          Put <code>WINEDLLOVERRIDES="version=n,b"</code> before the other text, and keep <code>%command%</code> one time, for example <code>WINEDLLOVERRIDES="version=n,b" gamemoderun %command%</code>.
+          Put <code>WINEDLLOVERRIDES="version=n,b"</code> before your other options and only keep one <code>%command%</code>, e.g. <code>WINEDLLOVERRIDES="version=n,b" gamemoderun %command%</code>.
         </div>
-        <p>If you build the mods from the source, the script <code>tools/install.py</code> of the mod loader does all of this. On Linux it writes the same setting into the Proton folder of the game, so you do not need the launch option. Run <code>python3 tools/install.py install</code>, then <code>python3 tools/install.py mods add &lt;file&gt;</code> for each mod.</p>
+        <p>If you build the mods from source, the mod loader's <code>tools/install.py</code> script does all of this. On Linux it writes the same setting into the game's Proton folder, so you don't need the launch option. Run <code>python3 tools/install.py install</code>, then <code>python3 tools/install.py mods add &lt;file&gt;</code> for each mod.</p>
 
         <h2 id="check">Check that the mods work<a class="heading-anchor" href="#check" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
           <li>Start the game and load a game.</li>
-          <li>Press <kbd>Esc</kbd> to open the game menu. A menu bar shows at the top of the screen, with a menu for each mod.</li>
-          <li>If there is no menu bar, open the newest file in the folder <code>logs</code> next to <code>mods.json</code> (see <a href="/docs/advanced/#where-the-files-are">Where the files are</a>). If there is no new log, the game did not load the mod loader: see <a href="/docs/advanced/troubleshooting/">When a DLL mod does not work</a>.</li>
+          <li>Press <kbd>Esc</kbd> to open the game menu. A menu bar shows at the top of the screen with a menu for each mod.</li>
+          <li>If there's no menu bar, open the newest file in the <code>logs</code> folder next to <code>mods.json</code> (see <a href="/docs/advanced/#where-the-files-are">Where the files are</a>). If there's no new log, the game didn't load the mod loader: see <a href="/docs/advanced/troubleshooting/">When a DLL mod does not work</a>.</li>
         </ol>
 
         <h2 id="update-a-mod">Update a mod<a class="heading-anchor" href="#update-a-mod" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
-          <li>Quit the game. Windows locks a DLL while the game uses it.</li>
-          <li>Copy the new DLL over the old DLL.</li>
+          <li>Quit the game, since Windows locks a DLL while the game is using it.</li>
+          <li>Copy the new DLL over the old one.</li>
         </ol>
 
         <h2 id="remove-the-mods">Remove the mods<a class="heading-anchor" href="#remove-the-mods" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
           <li>Quit the game.</li>
-          <li>To remove one mod, delete its DLL from <code>mods</code>. To remove all mods, also delete <code>version.dll</code> from the game folder.</li>
+          <li>To remove one mod, delete its DLL from <code>mods</code>. To remove all mods, delete <code>version.dll</code> from the game folder as well.</li>
           <li>On Linux, remove <code>WINEDLLOVERRIDES="version=n,b"</code> from the launch options.</li>
         </ol>
-        <p>Your settings stay in <code>mods.json</code>. Delete its folder to remove them too.</p>
+        <p>Your settings stay in <code>mods.json</code>; delete its folder to remove them too.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

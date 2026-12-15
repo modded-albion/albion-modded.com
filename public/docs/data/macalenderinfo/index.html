@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -117,28 +117,28 @@
         <dl class="facts">
         <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/MACalenderInfo.json</code></dd>
         <dt>Rows</dt><dd>28 in the base game</dd>
-        <dt>Key</dt><dd><code>m_dayNumber</code> (the name that other tables and scripts use)</dd>
+        <dt>Key</dt><dd><code>m_dayNumber</code> (the name other tables and scripts use)</dd>
         </dl>
         <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
         <p>MACalenderInfo.LoadInfo -&gt; ImportKnackInto. GetInfo(day) finds the row by m_dayNumber.</p>
         <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
         <ul>
         <li>m_nightType is one of the NightTypes: Endless, TimedWaves, Count, Escort, BeaconAttack, BeaconAttackCrypt, ResourceAttack, Waves, HeroKills (enum from the dump; the file uses Endless, Count, HeroKills, Waves, Escort).</li>
-        <li>m_nightCardsString: MANightCardInfo names, &quot;|&quot; between.</li>
-        <li>m_nightChallengeMultiplier: lines &quot;Name=float&quot;; a bad line logs &quot;Bad m_nightChallengeMultiplier&quot;.</li>
+        <li>m_nightCardsString: MANightCardInfo names with &quot;|&quot; between (GetNightCards splits it and calls MANightCardInfo.GetInfo).</li>
+        <li>m_nightChallengeMultiplier: &quot;Name=float&quot; lines; a bad line logs &quot;Bad m_nightChallengeMultiplier&quot;.</li>
         </ul>
         <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
-        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <p>The <strong>Source</strong> column says how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (plus the base game's values).</p>
         <am-filter for="fields-macalenderinfo" placeholder="Find a field"></am-filter>
         <div class="table-scroll"><table class="fields" id="fields-macalenderinfo"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
-        <tr><td><code>id</code></td><td>text</td><td><code>6788ee9eaf807d02e4ff3417, 6788ef9580fb9f02bf87d9f0</code></td><td>Record id from the developer database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>id</code></td><td>text</td><td><code>6788ee9eaf807d02e4ff3417, 6788ef9580fb9f02bf87d9f0</code></td><td>Record id from the developers&#x27; database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_dayNumber</code></td><td>whole number</td><td><code>0, 1</code></td><td>Key: the day. Refers to: MASpawnByDayInfo.m_dayNumString.</td><td>no</td><td>game code</td></tr>
-        <tr><td><code>m_dawnHeading</code></td><td>text</td><td><code>Hero&#x27;s Journey, Awakening</code></td><td>Title of the day at dawn.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_dayLength</code></td><td>decimal number</td><td><code>700.00, 130.00</code></td><td>Length of the day in seconds (SetDayLength).</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_nightLength</code></td><td>decimal number</td><td><code>80.00, 60.00</code></td><td>Length of the night in seconds (SetNightLength).</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_dawnHeading</code></td><td>text</td><td><code>Hero&#x27;s Journey, Awakening</code></td><td>The day&#x27;s title at dawn.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_dayLength</code></td><td>decimal number</td><td><code>700.00, 130.00</code></td><td>The day&#x27;s length in seconds (SetDayLength).</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_nightLength</code></td><td>decimal number</td><td><code>80.00, 60.00</code></td><td>The night&#x27;s length in seconds (SetNightLength).</td><td>yes</td><td>game code</td></tr>
         <tr><td><code>m_nightType</code></td><td>text</td><td><code>Endless, Count</code></td><td>Night challenge type (see rules).</td><td>with care</td><td>game code</td></tr>
         <tr><td><code>m_nightCardsString</code></td><td>text</td><td><code>God Powers_LightingGodsStrength|God Powers_LightningHeroesSt</code></td><td>Night cards offered after this night. Refers to: MANightCardInfo.m_name.</td><td>with care</td><td>game code</td></tr>
-        <tr><td><code>m_nightTypeData</code></td><td>text</td><td><code>10, 20</code></td><td>Number for the challenge (how many kills, escortees, ...); [Value] in the texts.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_nightTypeData</code></td><td>text</td><td><code>10, 20</code></td><td>Number for the challenge (how many kills, escortees, ...); it&#x27;s [Value] in the texts.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_nightShortText</code></td><td>text</td><td><code>Survive the Night, Kill the Night Beasts [Tally]</code></td><td>Short goal text; [Tally] shows the count.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_nightTitle</code></td><td>text</td><td><code>Rise of the Undead, Creeping Death</code></td><td>Night title.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_nightDescription</code></td><td>text</td><td><code>Waves of enemies will crash against your defences. Survive t</code></td><td>Night description.</td><td>yes</td><td>name only</td></tr>
@@ -147,18 +147,18 @@
         <tr><td><code>m_nightHint</code></td><td>text</td><td><code>kill!</code></td><td>Hint text.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_nightChallengeText</code></td><td>text</td><td><code>Survive for [Value]., Kill [Value] Creatures.</code></td><td>Challenge text with [Value].</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_nightMapSprite</code></td><td>text</td><td><code>OakridgeMap, Night11EscorteeMap</code></td><td>Map picture of the night panel.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_dayOrders</code></td><td>text</td><td><code></code></td><td>Order pack names for the day (&quot;|&quot; between) (get_DayOrderPacks -&gt; MAOrderPack.GetPack). Refers to: MAOrderPack.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_dayOrders</code></td><td>text</td><td><code></code></td><td>The day&#x27;s order pack names (&quot;|&quot; between) (get_DayOrderPacks -&gt; MAOrderPack.GetPack). Refers to: MAOrderPack.</td><td>with care</td><td>game code</td></tr>
         <tr><td><code>m_nightReward</code></td><td>text</td><td><code>TrackNightReward(Survive, &quot;Survive the Night&quot;, 0, Cash=25)
         T</code></td><td>Reward calls, e.g. TrackNightReward(Survive, &quot;text&quot;, ...).</td><td>with care</td><td>name only</td></tr>
         <tr><td><code>m_waveControl</code></td><td>text</td><td><code>WaveEndFlow(0, Execute(MiscDialogue/WaveEndDialogues, Dialog</code></td><td>Wave calls, e.g. WaveEndFlow(0, Execute(...)). Refers to: flow files.</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_numWorshipers</code></td><td>whole number</td><td><code>0, 2</code></td><td>Worshippers that come on this day.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_numTourists</code></td><td>whole number</td><td><code>2, 3</code></td><td>Tourists that come on this day.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_numWorshipers</code></td><td>whole number</td><td><code>0, 2</code></td><td>Worshippers that arrive on this day.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_numTourists</code></td><td>whole number</td><td><code>2, 3</code></td><td>Tourists that arrive on this day.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_idealCash</code></td><td>text</td><td><code>Income=100, Expense=50</code></td><td>Debug/balance note.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_orkenStonePower</code></td><td>decimal number</td><td><code>0.00, 0.07</code></td><td>Power of the Orken stone on this day.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_orkenStonePower</code></td><td>decimal number</td><td><code>0.00, 0.07</code></td><td>The Orken stone&#x27;s power on this day.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_nightChallengeMultiplier</code></td><td>text</td><td><code>CreatureKillsLightning=1.5, CreatureKillsPossessedHero=1.5
         N</code></td><td>Bonus multipliers for night rewards, &quot;Name=1.5&quot; lines.</td><td>with care</td><td>game code</td></tr>
         <tr><td><code>m_cardsToShow</code></td><td>whole number</td><td><code>3, 5</code></td><td>How many cards to show.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_corruptedLandIncrease</code></td><td>decimal number</td><td><code>0.00, 5.00</code></td><td>Growth of corrupted land this night.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_corruptedLandIncrease</code></td><td>decimal number</td><td><code>0.00, 5.00</code></td><td>How much the corrupted land grows this night.</td><td>yes</td><td>name only</td></tr>
         <tr><td><code>m_showOrkenstonePower</code></td><td>true/false</td><td><code>False, True</code></td><td>Show the Orken stone power.</td><td>yes</td><td>name only</td></tr>
         </tbody></table></div>
         <!-- /generated:body -->

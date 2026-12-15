@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Change what spawns at night – Modded Albion docs</title>
-  <meta name="description" content="Change the creatures that spawn at night, and the night difficulty, in a Masters of Albion mod.">
+  <title>How to change what spawns at night – Modded Albion docs</title>
+  <meta name="description" content="Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/" aria-current="page">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/" aria-current="page">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,15 +109,15 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Change what spawns at night</h1>
-        <p class="lead">Change the creatures that spawn at night, and the night difficulty, in a Masters of Albion mod.</p>
+        <h1>How to change what spawns at night</h1>
+        <p class="lead">Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not tested yet</strong>The steps come from the code and the data of the game. We have not tested them in the game yet. Some field meanings are from their names only. Make a copy of the table before you change it, and tell us what you find.</div>
+        <div class="callout warning"><strong>Not tested yet</strong>These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.</div>
         <p>Two tables control the nights:</p>
-        <ul><li><code>MACalenderInfo.json</code>: one row for each day. It sets the length of the day and the night, the type of night challenge and its target number, and the night cards that you can choose after the night.</li><li><code>MASpawnByDayInfo.json</code>: the spawn list. Each row spawns one kind of creature on one day.</li></ul>
-        <h2 id="change-the-spawns-of-a-day">Change the spawns of a day<a class="heading-anchor" href="#change-the-spawns-of-a-day" aria-label="Link to this section">#</a></h2>
-        <ol><li>Open <code>MASpawnByDayInfo.json</code>.</li><li>Find the rows of the day. <code>m_dayNumString</code> has the form <code>Day:NN</code>, for example <code>"Day:03"</code>.</li><li>To spawn more creatures, raise <code>m_count</code> (how many spawn each time) and <code>m_cap</code> (most alive at once).</li><li>To spawn them more often, lower <code>m_repeatDelaySeconds</code> (rows with <code>"m_type": "Respawn"</code>).</li><li>To spawn a stronger creature, change <code>m_creature</code> to another <code>MACreatureInfo</code> name, for example from <code>Zombie</code> to <code>ZombieLevel2</code>.</li><li>To spawn them later, raise <code>m_spawnTimeSeconds</code>.</li><li>Save the file.</li></ol>
+        <ul><li><code>MACalenderInfo.json</code>: one row per day, setting how long the day and night are, the night challenge type and its target number, and the night cards you can pick after the night.</li><li><code>MASpawnByDayInfo.json</code>: the spawn list, where each row spawns one kind of creature on one day.</li></ul>
+        <h2 id="change-the-spawns-of-a-day">Change a day's spawns<a class="heading-anchor" href="#change-the-spawns-of-a-day" aria-label="Link to this section">#</a></h2>
+        <ol><li>Open <code>MASpawnByDayInfo.json</code>.</li><li>Find the day's rows. <code>m_dayNumString</code> looks like <code>Day:NN</code>, e.g. <code>"Day:03"</code>.</li><li>To spawn more creatures, raise <code>m_count</code> (how many spawn each time) and <code>m_cap</code> (the most alive at once).</li><li>To spawn them more often, lower <code>m_repeatDelaySeconds</code> (rows with <code>"m_type": "Respawn"</code>).</li><li>To spawn a stronger creature, change <code>m_creature</code> to another <code>MACreatureInfo</code> name, e.g. from <code>Zombie</code> to <code>ZombieLevel2</code>.</li><li>To spawn them later, raise <code>m_spawnTimeSeconds</code>.</li><li>Save the file.</li></ol>
         <p>Example (vanilla day 3 row, with more zombies):</p>
         <am-code><pre><code>	{
 		"id": "692715d8b76f9bd6eb5b9d16",
@@ -132,32 +132,32 @@
 		"m_destination": "Building[TardisCrypt]",
 		"m_repeatDelaySeconds": 60
 	}</code></pre></am-code>
-        <p>(Keep the <code>id</code> of the row that you change. Use the real id from your file.)</p>
+        <p>(Keep the <code>id</code> of the row you change; use the real id from your file.)</p>
         <h2 id="add-a-spawn">Add a spawn<a class="heading-anchor" href="#add-a-spawn" aria-label="Link to this section">#</a></h2>
-        <ol><li>Copy a row of the same day.</li><li>Give it a new <code>id</code>.</li><li>Set <code>m_creature</code>, <code>m_count</code>, <code>m_type</code>, <code>m_spawnLocation</code> and <code>m_destination</code>.</li><li>Save the file.</li></ol>
-        <p>Values:</p>
+        <ol><li>Copy a row from the same day.</li><li>Give it a new <code>id</code>.</li><li>Set <code>m_creature</code>, <code>m_count</code>, <code>m_type</code>, <code>m_spawnLocation</code> and <code>m_destination</code>.</li><li>Save the file.</li></ol>
+        <p>The values you can use:</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Field</th><th>Values</th></tr></thead>
           <tbody>
-            <tr><td><code>m_type</code></td><td><code>OneShot</code> (one time), <code>Respawn</code> (again after <code>m_repeatDelaySeconds</code>), <code>DailyOneShot</code> (one time each day), <code>Nest</code> (from a nest building)</td></tr>
-            <tr><td><code>m_spawnLocation</code>, <code>m_destination</code></td><td><code>NamedPoint[name]</code> (a named place of the map), <code>Building[name]</code>, <code>Decoration[name]</code>, <code>Pos[x,z]</code> or <code>Pos[x,y,z]</code></td></tr>
+            <tr><td><code>m_type</code></td><td><code>OneShot</code> (once), <code>Respawn</code> (again after <code>m_repeatDelaySeconds</code>), <code>DailyOneShot</code> (once a day), <code>Nest</code> (from a nest building)</td></tr>
+            <tr><td><code>m_spawnLocation</code>, <code>m_destination</code></td><td><code>NamedPoint[name]</code> (a named place on the map), <code>Building[name]</code>, <code>Decoration[name]</code>, <code>Pos[x,z]</code> or <code>Pos[x,y,z]</code></td></tr>
             <tr><td><code>m_waveNum</code></td><td>The wave (0, 1, 2) on nights of type <code>Waves</code></td></tr>
-            <tr><td><code>m_spawnKey</code></td><td>Spawn only after this key is unlocked (caves, gates)</td></tr>
+            <tr><td><code>m_spawnKey</code></td><td>Only spawn once this key is unlocked (caves, gates)</td></tr>
             <tr><td><code>m_unlockOnDeath</code></td><td>Unlock this key when the group dies</td></tr>
           </tbody>
         </table>
         </div>
         <h2 id="change-the-night-itself">Change the night itself<a class="heading-anchor" href="#change-the-night-itself" aria-label="Link to this section">#</a></h2>
-        <ol><li>Open <code>MACalenderInfo.json</code>.</li><li>Find the row with <code>"m_dayNumber": 3</code>.</li><li>Change <code>m_nightLength</code> (seconds) or <code>m_dayLength</code> (seconds).</li><li>Change <code>m_nightType</code> and <code>m_nightTypeData</code>. Example: <code>"m_nightType": "Count"</code> and <code>"m_nightTypeData": "20"</code> means "kill 20 creatures". Types in the files: <code>Endless</code> (survive), <code>Count</code> (kill N), <code>HeroKills</code>, <code>Waves</code>, <code>Escort</code>.</li><li>Save the file.</li></ol>
-        <p>Rules:</p>
-        <ul><li>A wrong <code>m_dayNumString</code> logs <code>Invalid dayNumString</code> and the row does not spawn.</li><li><code>m_creature</code> must be an <code>MACreatureInfo</code> name.</li></ul>
-        <p><strong>Test result:</strong> Not tested in the game: a night needs several minutes of play and input. The format rules are </p>
+        <ol><li>Open <code>MACalenderInfo.json</code>.</li><li>Find the row with <code>"m_dayNumber": 3</code>.</li><li>Change <code>m_nightLength</code> (seconds) or <code>m_dayLength</code> (seconds).</li><li>Change <code>m_nightType</code> and <code>m_nightTypeData</code>, e.g. <code>"m_nightType": "Count"</code> and <code>"m_nightTypeData": "20"</code> means "kill 20 creatures". The types used in the files are <code>Endless</code> (survive), <code>Count</code> (kill N), <code>HeroKills</code>, <code>Waves</code>, <code>Escort</code>.</li><li>Save the file.</li></ol>
+        <p>Things to know:</p>
+        <ul><li>A wrong <code>m_dayNumString</code> logs <code>Invalid dayNumString</code> and the row doesn't spawn.</li><li><code>m_creature</code> needs to be an <code>MACreatureInfo</code> name.</li></ul>
+        <p><strong>Test result:</strong> Not tested in the game yet, as a night takes several minutes of play and input. The format rules come from the game's code.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/change-a-creature/"><span>Previous</span>Change a creature</a>
-        <a class="next" href="/docs/how-to/change-a-building/"><span>Next</span>Change a building</a>
+        <a class="previous" href="/docs/how-to/change-a-creature/"><span>Previous</span>How to change a creature</a>
+        <a class="next" href="/docs/how-to/change-a-building/"><span>Next</span>How to change a building</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

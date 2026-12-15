@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Make a character speak – Modded Albion docs</title>
+  <title>How to make a character speak – Modded Albion docs</title>
   <meta name="description" content="Write dialogue in a Masters of Albion flow script with Message, MessageHold and MessageInterrupted: speakers, portraits, screen positions, voice-over IDs and the table of built-in speakers.">
 </head>
 <body>
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/" aria-current="page">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/" aria-current="page">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,23 +109,23 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Make a character speak</h1>
+        <h1>How to make a character speak</h1>
         <p class="lead">Show a line of dialogue with a portrait, in the right place on the screen, with or without a voice.</p>
       </header>
       <div class="prose">
-        <p>Three commands show dialogue. They take the same arguments:</p>
+        <p>There are three commands for showing dialogue and they all take the same arguments:</p>
         <dl>
-          <dt><code>Message</code></dt><dd>Shows the line, plays the voice, and waits until it is done.</dd>
+          <dt><code>Message</code></dt><dd>Shows the line, plays the voice and waits until it's done.</dd>
           <dt><code>MessageHold</code></dt><dd>Keeps the speech box on the screen for the next message.</dd>
-          <dt><code>MessageInterrupted</code></dt><dd>Shows the line and goes on at once.</dd>
+          <dt><code>MessageInterrupted</code></dt><dd>Shows the line and carries on straight away.</dd>
         </dl>
         <h2 id="examples">Examples<a class="heading-anchor" href="#examples" aria-label="Link to this section">#</a></h2>
         <am-code label="flow script"><pre><code>Message(Keeper, "We must find the echo of the old ways.", Revelation_finding_echo)
 MessageHold(Cricket, OswaldCricket_Thoughtful, "Step onto the pedestal.", Revelation_step_pedestal)
 Message(Keeper, Popup:TopLeft, Alwen_Neutral, "When you are ready, click the Gold Scroll.", Awakening_click_gold)</code></pre></am-code>
-        <ul><li>The first argument is the speaker. The quoted text is what the player reads. The last text is the audio ID of the voice line. A mod can add its own voice files in <code>VO/</code>.</li><li>The short forms (speaker, text, audio, and optional numbers) look the speaker up in a fixed table in the code. The game makes the name lower case and trims it, then needs an exact match. An unknown name gives <code>Default Message - Could not find advisor '&lt;name&gt;'</code>, shows nothing, and the line is done.</li><li>The form with a pose (speaker, pose, text, audio) uses the table for the screen position and your pose for the portrait.</li><li>The long form (speaker, type, pose, text, audio) does <strong>not</strong> use the table. Use it for a new speaker: <code>Message(Stanley, Popup:BottomLeft, Pirate_Captains_Husband_Neutral, "Hello!", StanleyMod_hello)</code> (an example).</li><li>The type is <code>Name:Type</code> from <code>MAMessageType.json</code>: <code>Popup:BottomLeft</code>, <code>Popup:BottomRight</code>, <code>Popup:TopLeft</code>, <code>Popup:TopRight</code>, <code>Popup:TopRightTextOnly</code>, <code>Audio:JustAudio</code> (voice only), <code>Special:Banner</code>, <code>Special:ChoiceBalloon</code>, <code>Special:QuestDialog</code>.</li><li>The pose is a portrait sprite under <code>_Art/Characters/Advisors/</code> (for example <code>Valmey_Stern</code>, <code>OswaldCricket_Thoughtful</code>).</li><li>A <code>&lt;Name&gt;</code> token in the text, such as <code>&lt;LMB&gt;</code> or <code>&lt;MOVE&gt;</code>, becomes an input icon.</li><li><code>Message</code> waits until the message is done: the voice has ended, or with no voice the box has stayed <code>_waitTime</code> seconds (or a time from the word count, at least 3 seconds). <code>MessageHold</code> keeps the box for the next message. <code>MessageInterrupted</code> is done at once. See the command reference.</li></ul>
+        <ul><li>The first argument is the speaker, the quoted text is what the player reads and the last text is the voice line's audio ID. A mod can add its own voice files in <code>VO/</code>.</li><li>The short forms (speaker, text, audio and optional numbers) look the speaker up in a fixed table in the game's code. The game lower-cases and trims the name, then needs an exact match. An unknown name gives <code>Default Message - Could not find advisor '&lt;name&gt;'</code>, shows nothing and the line counts as done.</li><li>The form with a pose (speaker, pose, text, audio) uses the table for the screen position and your pose for the portrait.</li><li>The long form (speaker, type, pose, text, audio) does <strong>not</strong> use the table, so use it for a new speaker: <code>Message(Stanley, Popup:BottomLeft, Pirate_Captains_Husband_Neutral, "Hello!", StanleyMod_hello)</code> (an example).</li><li>The type is <code>Name:Type</code> from <code>MAMessageType.json</code>: <code>Popup:BottomLeft</code>, <code>Popup:BottomRight</code>, <code>Popup:TopLeft</code>, <code>Popup:TopRight</code>, <code>Popup:TopRightTextOnly</code>, <code>Audio:JustAudio</code> (voice only), <code>Special:Banner</code>, <code>Special:ChoiceBalloon</code>, <code>Special:QuestDialog</code>.</li><li>The pose is a portrait sprite under <code>_Art/Characters/Advisors/</code> (e.g. <code>Valmey_Stern</code>, <code>OswaldCricket_Thoughtful</code>).</li><li>A <code>&lt;Name&gt;</code> token in the text, such as <code>&lt;LMB&gt;</code> or <code>&lt;MOVE&gt;</code>, becomes an input icon.</li><li><code>Message</code> waits until the message is done, meaning the voice has ended or, with no voice, the box has been up for <code>_waitTime</code> seconds (or a time based on the word count, at least 3 seconds). <code>MessageHold</code> keeps the box up for the next message and <code>MessageInterrupted</code> is done straight away. See the command reference.</li></ul>
         <h2 id="the-built-in-speakers">The built-in speakers<a class="heading-anchor" href="#the-built-in-speakers" aria-label="Link to this section">#</a></h2>
-        <p>The short forms of the commands use this table. The key is not case-sensitive, but spaces count.</p>
+        <p>The commands' short forms use this table. The key isn't case-sensitive but spaces count.</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Key</th><th>Portrait</th><th>Position</th></tr></thead>
@@ -165,12 +165,12 @@ Message(Keeper, Popup:TopLeft, Alwen_Neutral, "When you are ready, click the Gol
         </table>
         </div>
 
-        <div class="callout"><strong>How we know</strong>The rules on this page come from the scripts of the game and from its code (build of December 2026). Where a rule is not tested, the page says so.</div>
+        <div class="callout"><strong>How we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where a rule hasn't been tested, the page says so.</div>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
         <a class="previous" href="/docs/how-to/"><span>Previous</span>All guides and rules</a>
-        <a class="next" href="/docs/how-to/add-an-item/"><span>Next</span>Add a new item</a>
+        <a class="next" href="/docs/how-to/add-an-item/"><span>Next</span>How to add a new item</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

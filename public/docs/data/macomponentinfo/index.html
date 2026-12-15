@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -117,45 +117,45 @@
         <dl class="facts">
         <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/MAComponentInfo.json</code></dd>
         <dt>Rows</dt><dd>77 in the base game</dd>
-        <dt>Key</dt><dd><code>m_name</code> (the name that other tables and scripts use)</dd>
+        <dt>Key</dt><dd><code>m_name</code> (the name other tables and scripts use)</dd>
         </dl>
         <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
-        <p>LoadInfo -&gt; PostImport; SetupField splits m_field into lines &quot;member=value&quot; and sets members of the class named in m_class.</p>
+        <p>LoadInfo -&gt; PostImport; SetupField splits m_field into &quot;member=value&quot; lines and sets members of the class named in m_class.</p>
         <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
         <ul>
-        <li>m_class must name a component class that exists, else &quot;Component &#x27;X&#x27; has a m_class of &#x27;Y&#x27; which is not implemented&quot;.</li>
+        <li>m_class must name a component class that exists, else you get &quot;Component &#x27;X&#x27; has a m_class of &#x27;Y&#x27; which is not implemented&quot;.</li>
         <li>A line in m_field with no &quot;=&quot; or an unknown member logs &quot;Field[...] has no equivalent in m_value or &#x27;=&#x27;&quot;.</li>
         <li>m_required: other component names the block needs, &quot;|&quot; between.</li>
         </ul>
         <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
-        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <p>The <strong>Source</strong> column says how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (plus the base game's values).</p>
         <am-filter for="fields-macomponentinfo" placeholder="Find a field"></am-filter>
         <div class="table-scroll"><table class="fields" id="fields-macomponentinfo"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
-        <tr><td><code>id</code></td><td>text</td><td><code>67d02a7189c8e00314b6a788, 68135c3057e65602cf1077bd</code></td><td>Record id from the developer database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_name</code></td><td>text</td><td><code>ActionAnimalHouse, ActionAnimation</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_title</code></td><td>text</td><td><code>Animal Shelter, Animate Working</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_buildingTitle</code></td><td>text</td><td><code>The Arena, Cloth Farm</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_jobTitle</code></td><td>text</td><td><code>Miner, Cotton Farmer</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>id</code></td><td>text</td><td><code>67d02a7189c8e00314b6a788, 68135c3057e65602cf1077bd</code></td><td>Record id from the developers&#x27; database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_name</code></td><td>text</td><td><code>ActionAnimalHouse, ActionAnimation</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_title</code></td><td>text</td><td><code>Animal Shelter, Animate Working</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_buildingTitle</code></td><td>text</td><td><code>The Arena, Cloth Farm</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_jobTitle</code></td><td>text</td><td><code>Miner, Cotton Farmer</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         <tr><td><code>m_class</code></td><td>text</td><td><code>BCActionAnimalHouse, BCAnimateWorking</code></td><td>Component class (BCActionProducer, BCStockIn, ...). Refers to: code.</td><td>no</td><td>game code</td></tr>
         <tr><td><code>m_field</code></td><td>text</td><td><code>m_workerSellSpeed=10
         m_orderType=armourer, m_input =None
-        m_o</code></td><td>Member values of the component class, one &quot;m_member=value&quot; per line. Example ActionFlourMill: m_input = RefinedWheat, m_output = Flour, m_energyRequiedToMake=1.25, m_maxWorkers=1. Refers to: component classes BC*; NGCarriableResources names in m_input/m_output.</td><td>with care</td><td>game code</td></tr>
-        <tr><td><code>m_tap</code></td><td>true/false</td><td><code>False, True</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_drag</code></td><td>true/false</td><td><code>False, True</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_speedup</code></td><td>true/false</td><td><code>False, True</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_blockSprite</code></td><td>text</td><td><code>ComponentAnimalHouse, ComponentShop</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_showInInfo</code></td><td>true/false</td><td><code>True, False</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_useRequiredClassName</code></td><td>true/false</td><td><code>False, True</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_required</code></td><td>text</td><td><code>Entrance, Entrance|StockIn</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_recommended</code></td><td>none (ignored)</td><td><code>&lt;span class=&quot;661a59317d60fc00264dd013&quot; data-kn=&quot;connection-v</code></td><td>Not a field of the class: JsonUtility ignores this column.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_defaultDrawerSet</code></td><td>text</td><td><code>Arena:Arena Structure, Monsters:New Blocks</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_description</code></td><td>text</td><td><code>A cozy haven for feathered friends, The place where dreams c</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_flattenedUseCount</code></td><td>whole number</td><td><code>1, 10</code></td><td>Uses before the cost stops rising.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_finalCostMultiplier</code></td><td>decimal number</td><td><code>1.00, 6.00</code></td><td>Multiplier on the final block cost.</td><td>yes</td><td>game code</td></tr>
+        m_o</code></td><td>The component class&#x27;s member values, one &quot;m_member=value&quot; per line. Example ActionFlourMill: m_input = RefinedWheat, m_output = Flour, m_energyRequiedToMake=1.25, m_maxWorkers=1. Refers to: component classes BC*; NGCarriableResources names in m_input/m_output.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_tap</code></td><td>true/false</td><td><code>False, True</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_drag</code></td><td>true/false</td><td><code>False, True</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_speedup</code></td><td>true/false</td><td><code>False, True</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_blockSprite</code></td><td>text</td><td><code>ComponentAnimalHouse, ComponentShop</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_showInInfo</code></td><td>true/false</td><td><code>True, False</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_useRequiredClassName</code></td><td>true/false</td><td><code>False, True</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_required</code></td><td>text</td><td><code>Entrance, Entrance|StockIn</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_recommended</code></td><td>none (ignored)</td><td><code>&lt;span class=&quot;661a59317d60fc00264dd013&quot; data-kn=&quot;connection-v</code></td><td>Not a field of the class, so JsonUtility ignores this column.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_defaultDrawerSet</code></td><td>text</td><td><code>Arena:Arena Structure, Monsters:New Blocks</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_description</code></td><td>text</td><td><code>A cozy haven for feathered friends, The place where dreams c</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_flattenedUseCount</code></td><td>whole number</td><td><code>1, 10</code></td><td>Uses before the cost stops going up.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_finalCostMultiplier</code></td><td>decimal number</td><td><code>1.00, 6.00</code></td><td>Multiplier on the block&#x27;s final cost.</td><td>yes</td><td>game code</td></tr>
         <tr><td><code>m_usageMultiplier</code></td><td>decimal number</td><td><code>1.00, 1.20</code></td><td>Multiplier for each extra use.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_basePrice</code></td><td>decimal number</td><td><code>1.00, 40.00</code></td><td>Base price of the component in a block cost.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_maleWorkerClothing</code></td><td>text</td><td><code></code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_femaleWorkerClothing</code></td><td>text</td><td><code></code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_basePrice</code></td><td>decimal number</td><td><code>1.00, 40.00</code></td><td>The component&#x27;s base price in a block&#x27;s cost.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_maleWorkerClothing</code></td><td>text</td><td><code></code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_femaleWorkerClothing</code></td><td>text</td><td><code></code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         </tbody></table></div>
         <!-- /generated:body -->
       </div>

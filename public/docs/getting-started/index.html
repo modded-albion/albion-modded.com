@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>Make your first mod – Modded Albion docs</title>
-  <meta name="description" content="Make your first Masters of Albion mod: create a local mod in the Modding Menu, change a line of dialogue in a flow script, check it, and see it in the game.">
+  <meta name="description" content="Make your first Masters of Albion mod: create a local mod in the Modding Menu, change a line of dialogue in a flow script, check it and see it in the game.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,37 +110,37 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / Start</p>
         <h1>Make your first mod</h1>
-        <p class="lead">Make a mod in the game, change one line that Alwen says on Day 1, check the script, and see your line in the game.</p>
+        <p class="lead">Make a mod in the game, change one of Alwen's lines on Day 1, check the script and see your line in the game.</p>
       </header>
       <div class="prose">
         <div class="callout tip">
           <strong>What you need</strong>
-          Masters of Albion, Steam (running, and logged in), and a text editor. Any editor that can save plain text works, for example Notepad on Windows or gedit on Linux.
+          Masters of Albion, Steam (running and logged in) and a text editor. Any editor that saves plain text will do, e.g. Notepad on Windows or gedit on Linux.
         </div>
 
         <h2 id="1-create-the-mod">1. Create the mod<a class="heading-anchor" href="#1-create-the-mod" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
           <li>Start the game and wait for the title screen.</li>
-          <li>Click <strong>Modding Settings</strong>, at the bottom right.</li>
-          <li>Read the warning, then click <strong>Proceed</strong>. If Steam is not available, the game tells you that the Steam Workshop is not available. Close that message: you can still make local mods.</li>
-          <li>Click the tab <strong>Mod Creation</strong>.</li>
-          <li>Make sure that <strong>New Mod</strong> is selected.</li>
+          <li>Click <strong>Modding Settings</strong> at the bottom right.</li>
+          <li>Read the warning, then click <strong>Proceed</strong>. If Steam isn't available, the game tells you the Steam Workshop isn't available; close that message, you can still make local mods.</li>
+          <li>Click the <strong>Mod Creation</strong> tab.</li>
+          <li>Make sure <strong>New Mod</strong> is selected.</li>
           <li>In <strong>Enter Name</strong>, type <code>MyFirstMod</code>.</li>
-          <li>Set <strong>Create and switch to new profile</strong>. The game then plays your mod when you go back to the title screen.</li>
+          <li>Tick <strong>Create and switch to new profile</strong> so the game plays your mod when you go back to the title screen.</li>
           <li>Click <strong>Create Mod</strong>. The game shows "Created MyFirstMod".</li>
         </ol>
         <figure>
-          <img src="/img/mod-creation-tab.webp" alt="The Mod Creation tab of the Modding Menu, with the buttons Import Folder, Clone Mod and New Mod, a name field, the Create and switch to new profile option, and the buttons Open content folder, Verify scripts, Publish and Delete" width="1280" height="720" loading="lazy">
-          <figcaption>The tab Mod Creation.</figcaption>
+          <img src="/img/mod-creation-tab.webp" alt="The Modding Menu's Mod Creation tab, with the Import Folder, Clone Mod and New Mod buttons, a name field, the Create and switch to new profile option and the Open content folder, Verify scripts, Publish and Delete buttons" width="1280" height="720" loading="lazy">
+          <figcaption>The Mod Creation tab.</figcaption>
         </figure>
-        <p>A <strong>local mod</strong> is a mod on your computer only. The game fills a new mod with a copy of the scripts and tables of the base game, so you can start from them.</p>
+        <p>A <strong>local mod</strong> is one that's only on your computer. The game fills a new mod with a copy of the base game's scripts and tables so you can start from them.</p>
 
         <h2 id="2-open-the-content-folder">2. Open the content folder<a class="heading-anchor" href="#2-open-the-content-folder" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
           <li>In <strong>Select a local mod</strong>, select <code>MyFirstMod</code>.</li>
-          <li>Click <strong>Open content folder</strong>. Your file browser opens the folder <code>Content</code> of the mod.</li>
+          <li>Click <strong>Open content folder</strong>. Your file browser opens the mod's <code>Content</code> folder.</li>
         </ol>
-        <p>The folder is here:</p>
+        <p>You'll find it here:</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>System</th><th>Folder</th></tr></thead>
@@ -150,89 +150,89 @@
           </tbody>
         </table>
         </div>
-        <p>It holds:</p>
+        <p>It contains:</p>
         <dl>
           <dt><code>Flows/Chapter1V2/</code></dt>
-          <dd>The flow scripts of the days of the campaign (<code>Day01_Awakening.MOA</code> to <code>Day27_BonusDay.MOA</code>) and the scripts that they use. 37 files.</dd>
+          <dd>The flow scripts for the campaign's days (<code>Day01_Awakening.MOA</code> to <code>Day27_BonusDay.MOA</code>) and the scripts they use; 37 files.</dd>
           <dt><code>Flows/Quests/</code></dt>
-          <dd>The flow scripts of the quests. 18 files.</dd>
+          <dd>The quests' flow scripts; 18 files.</dd>
           <dt><code>REACTXLS/NGBalance/NGKnack/</code></dt>
-          <dd>The data tables (<code>.json</code>): items, characters, buildings, prices and more. 49 files.</dd>
+          <dd>The data tables (<code>.json</code>) for items, characters, buildings, prices and more; 49 files.</dd>
           <dt><code>VO/</code></dt>
-          <dd>Your voice-over files (<code>.wav</code>). Empty at the start.</dd>
+          <dd>Your voice-over files (<code>.wav</code>). It starts empty.</dd>
           <dt><code>mod.json</code></dt>
-          <dd>Information about the mod. Do not change it now.</dd>
+          <dd>Information about the mod. Don't change it for now.</dd>
           <dt><code>thumbnail.png</code></dt>
-          <dd>The picture of the mod in the Mod Library.</dd>
+          <dd>The mod's picture in the Mod Library.</dd>
         </dl>
 
         <h2 id="3-change-a-line-of-dialogue">3. Change a line of dialogue<a class="heading-anchor" href="#3-change-a-line-of-dialogue" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
-          <li>Open <code>Flows/Chapter1V2/Day01_Awakening.MOA</code> in your text editor. This is the script of Day 1.</li>
-          <li>Find this line. Use the search of your editor, and search for <code>I am Alwen</code>:
+          <li>Open <code>Flows/Chapter1V2/Day01_Awakening.MOA</code> in your text editor. This is Day 1's script.</li>
+          <li>Find this line by searching for <code>I am Alwen</code> in your editor:
             <am-code label="Day01_Awakening.MOA"><pre><code>MessageHold(Keeper, Popup:TopLeft, Alwen_Neutral, "I am Alwen, Keeper of the Crypt. I am your guide and servant. Through me you shall learn of your destiny.", Awakening_me_alwen)</code></pre></am-code>
           </li>
-          <li>Change only the text between the two quote marks. Keep the quote marks, the commas and the brackets. For example:
+          <li>Change only the text between the quote marks, keeping the quote marks, commas and brackets. For example:
             <am-code label="Day01_Awakening.MOA"><pre><code>MessageHold(Keeper, Popup:TopLeft, Alwen_Neutral, "I am Alwen. Welcome to your first mod!", Awakening_me_alwen)</code></pre></am-code>
           </li>
-          <li>Save the file. Keep its name and its folder.</li>
+          <li>Save the file, keeping its name and folder.</li>
         </ol>
-        <p>What the parts of the line mean:</p>
+        <p>What each part of the line means:</p>
         <dl>
           <dt><code>MessageHold</code></dt>
-          <dd>The command: a character speaks, and the speech stays on the screen until the player continues.</dd>
+          <dd>The command: a character speaks and the speech stays on screen until the player continues.</dd>
           <dt><code>Keeper</code></dt>
           <dd>The character who speaks.</dd>
           <dt><code>Popup:TopLeft</code></dt>
-          <dd>Where the speech box shows.</dd>
+          <dd>Where the speech box appears.</dd>
           <dt><code>Alwen_Neutral</code></dt>
-          <dd>The portrait of the character in the speech box.</dd>
+          <dd>The character's portrait in the speech box.</dd>
           <dt><code>"..."</code></dt>
-          <dd>The text on the screen.</dd>
+          <dd>The text that shows on screen.</dd>
           <dt><code>Awakening_me_alwen</code></dt>
-          <dd>The name of the voice-over sound. The game still plays the original voice. The game can play voice files from the folder <code>VO</code> of your mod, but we have not yet found which file name each line of dialogue uses.</dd>
+          <dd>The voice-over sound's name. The game still plays the original voice; it can play voice files from your mod's <code>VO</code> folder, but we haven't found out yet which file name each line of dialogue uses.</dd>
         </dl>
         <div class="callout">
           <strong>Lines that start with //</strong>
-          A line that starts with <code>//</code> is a comment. The game does not run it. Day 1 has some old dialogue in comments. To try one, remove the <code>//</code>.
+          A line that starts with <code>//</code> is a comment and the game doesn't run it. Day 1 has some old dialogue in comments; to try one, remove the <code>//</code>.
         </div>
 
         <h2 id="test-the-mod">4. Check the script<a class="heading-anchor" href="#test-the-mod" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
           <li>Go back to the game. In <strong>Mod Creation</strong>, select <code>MyFirstMod</code>.</li>
-          <li>Click <strong>Verify scripts</strong>. The game reads all the scripts that the campaign can reach, and looks for errors.</li>
-          <li>Read the result. If all is correct, it says: <code>No errors or warnings</code>.</li>
+          <li>Click <strong>Verify scripts</strong>. The game reads every script the campaign can reach and looks for errors.</li>
+          <li>Read the result. If everything's fine, it says <code>No errors or warnings</code>.</li>
         </ol>
-        <p>The game also writes the result to a file: <code>LocalMods/MyFirstMod/VerificationResults/Script verification.txt</code>. Each problem names the file, the line and the column, for example:</p>
+        <p>The game also writes the result to <code>LocalMods/MyFirstMod/VerificationResults/Script verification.txt</code>. Each problem gives the file, line and column, for example:</p>
         <am-code label="Script verification.txt"><pre><code>Warning: Flows/Chapter1V2/SetupChapter1:5:5 [SetupChapter1] — 'DisableSaves' doesn't take 3 arguments
       DisableSaves(1, 2, 3)</code></pre></am-code>
-        <p>Here, <code>5:5</code> means line 5, column 5. The check finds errors such as a command that does not exist, the wrong number of arguments, a bracket that does not close, and a script file that does not exist. Some errors show only when the game runs the line.</p>
+        <p>Here, <code>5:5</code> means line 5, column 5. The check finds errors like a command that doesn't exist, the wrong number of arguments, a bracket that isn't closed or a script file that doesn't exist. Some errors only show up when the game runs the line.</p>
 
         <h2 id="5-see-it-in-the-game">5. See it in the game<a class="heading-anchor" href="#5-see-it-in-the-game" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
-          <li>Click the tab <strong>Advanced Management</strong>. Make sure that <code>[Local] MyFirstMod</code> is the active profile.</li>
+          <li>Click the <strong>Advanced Management</strong> tab and make sure <code>[Local] MyFirstMod</code> is the active profile.</li>
           <li>Click <strong>Back to game</strong>.</li>
-          <li>Make sure that Steam runs and that you are logged in. The game plays a mod profile, also a local one, only when Steam is logged in. Without Steam, the title screen switches back to the profile <strong>Default</strong>.</li>
-          <li>Start a new game. A new profile has no saves, so the game starts at Day 1.</li>
-          <li>Play the start of Day 1. Alwen speaks to you near the start of the day. Your text shows in her speech box.</li>
+          <li>Make sure Steam is running and you're logged in. The game only plays a mod profile, even a local one, when Steam is logged in; without it, the title screen switches back to the <strong>Default</strong> profile.</li>
+          <li>Start a new game. A new profile has no saves, so it starts at Day 1.</li>
+          <li>Play the start of Day 1. Alwen speaks to you early in the day and your text shows in her speech box.</li>
         </ol>
         <div class="callout warning">
           <strong>If an error shows in the game</strong>
-          Errors that the game finds while it plays show in a window at the top right of the screen. Click the window to pause the game and read the error. The game also writes these errors to <code>ParserErrors.log</code> in the folder of the profile (<code>MOA/Profiles/[Local] MyFirstMod/</code>). Fix the line, save, and load the day again.
+          Errors the game finds while it plays show in a window at the top right of the screen; click it to pause the game and read the error. The game also writes them to <code>ParserErrors.log</code> in the profile's folder (<code>MOA/Profiles/[Local] MyFirstMod/</code>). Fix the line, save and load the day again.
         </div>
 
         <h2 id="good-to-know">Good to know<a class="heading-anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
         <ul>
-          <li><strong>Keep only the files that you change.</strong> For each file that your mod does not have, the game uses the file of the base game. A small mod is easier to update after a game update.</li>
-          <li><strong>A file replaces the whole file.</strong> If your mod has <code>Day01_Awakening.MOA</code>, the game uses all of your file and none of the original file. Thus copy the full original, then change it.</li>
-          <li><strong>Keep the file names.</strong> Some names have a version, for example <code>Day03_Defence__v2.4.1.MOA</code>. Other scripts use the exact name.</li>
-          <li><strong>Test a later day.</strong> To test a change on Day 6, load the start of Day 6 into your profile: see <a href="/docs/official/profiles-and-saves/#start-a-mod-from-the-start-of-a-day">Start a mod from the start of a day</a>.</li>
+          <li><strong>Only keep the files you change.</strong> For any file your mod doesn't have, the game uses the base game's file, and a small mod is easier to update after a game update.</li>
+          <li><strong>A file replaces the whole file.</strong> If your mod has <code>Day01_Awakening.MOA</code>, the game uses all of your file and none of the original, so copy the full original and then change it.</li>
+          <li><strong>Keep the file names.</strong> Some names have a version in them, e.g. <code>Day03_Defence__v2.4.1.MOA</code>, and other scripts use the exact name.</li>
+          <li><strong>Testing a later day.</strong> To test a change on Day 6, load the start of Day 6 into your profile; see <a href="/docs/official/profiles-and-saves/#start-a-mod-from-the-start-of-a-day">Start a mod from the start of a day</a>.</li>
         </ul>
 
         <h2 id="next-steps">Next steps<a class="heading-anchor" href="#next-steps" aria-label="Link to this section">#</a></h2>
         <ul>
           <li><a href="/docs/how-to/">How-to guides</a>: add items and characters, change prices, settings and night spawns.</li>
-          <li><a href="/docs/flow-script/">How flow scripts work</a>, and the <a href="/docs/flow-script/commands/">command reference</a>.</li>
+          <li><a href="/docs/flow-script/">How flow scripts work</a> and the <a href="/docs/flow-script/commands/">command reference</a>.</li>
           <li><a href="/docs/official/publish/">Publish your mod</a> on the Steam Workshop.</li>
           <li><a href="/docs/official/play-mods/">Play mods</a>: activate and turn off mods.</li>
         </ul>

@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -117,45 +117,45 @@
         <dl class="facts">
         <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/MAOrderGiver.json</code></dd>
         <dt>Rows</dt><dd>53 in the base game</dd>
-        <dt>Key</dt><dd><code>m_name</code> (the name that other tables and scripts use)</dd>
+        <dt>Key</dt><dd><code>m_name</code> (the name other tables and scripts use)</dd>
         </dl>
         <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
-        <p>LoadInfo -&gt; PostImport checks the faction (&quot;does not have a valid faction&quot;) and m_lockedBy; LateLoadInfo extracts bonuses.</p>
+        <p>LoadInfo -&gt; PostImport checks the faction (&quot;does not have a valid faction&quot;) and m_lockedBy; LateLoadInfo extracts the bonuses.</p>
         <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
         <ul>
-        <li>m_reputationNBonus: &quot;key=value&quot;, keys price, quantity, favour, gift, nightcard, money and the favour names.</li>
+        <li>m_reputationNBonus: &quot;key=value&quot;, where the keys are price, quantity, favour, gift, nightcard, money and the favour names (read by BonusGift.Process).</li>
         <li>m_lockedBy lines: Flow() and Card(&lt;night card&gt;).</li>
-        <li>m_orderRewardCards: Card(position, &lt;night card&gt;) with position a number or End.</li>
+        <li>m_orderRewardCards: Card(position, &lt;night card&gt;), where position is a number or End.</li>
         </ul>
         <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
-        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <p>The <strong>Source</strong> column says how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (plus the base game's values).</p>
         <am-filter for="fields-maordergiver" placeholder="Find a field"></am-filter>
         <div class="table-scroll"><table class="fields" id="fields-maordergiver"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
-        <tr><td><code>id</code></td><td>text</td><td><code>68b98551909ac702b001294f, 68b98551909ac702b0012953</code></td><td>Record id from the developer database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_name</code></td><td>text</td><td><code>armourer, bandit_king</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_displayName</code></td><td>text</td><td><code>Armourer, Bandit King</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_orderType</code></td><td>text</td><td><code>Armour, Clothes</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_orderScreenGroup</code></td><td>text</td><td><code>Special, Clothes</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_orderRewardCards</code></td><td>text</td><td><code>Card(End, Products_Condiments_Rare), Card(End, Products_Cake</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>id</code></td><td>text</td><td><code>68b98551909ac702b001294f, 68b98551909ac702b0012953</code></td><td>Record id from the developers&#x27; database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_name</code></td><td>text</td><td><code>armourer, bandit_king</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_displayName</code></td><td>text</td><td><code>Armourer, Bandit King</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_orderType</code></td><td>text</td><td><code>Armour, Clothes</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_orderScreenGroup</code></td><td>text</td><td><code>Special, Clothes</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_orderRewardCards</code></td><td>text</td><td><code>Card(End, Products_Condiments_Rare), Card(End, Products_Cake</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         <tr><td><code>m_lockedBy</code></td><td>text</td><td><code>Flow()
-        , Flow()</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_lockedByText</code></td><td>text</td><td><code>&lt;b&gt;Need: &lt;/b&gt;Large Cakes Pack &amp;&lt;br&gt;Farmhouse Pack (Orders), </code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_ordersRepeat</code></td><td>true/false</td><td><code>True, False</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_ownerBuildingOverride</code></td><td>text</td><td><code>BCActionArmourer, BCActionClothesShop</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_reputationTitle</code></td><td>text</td><td><code>Cadwaller&#x27;s Concerns, Garrick&#x27;s Review</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_mAFactionInfo</code></td><td>text</td><td><code>Peoples, Lords</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_portraitSprite</code></td><td>text</td><td><code>_Art/Characters/Advisors/Armourer, _Art/Characters/Advisors/</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_description</code></td><td>text</td><td><code>Caldicot Cadwaller  makes clothes for killers and cowards. W</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_reputation1</code></td><td>decimal number</td><td><code>1.00, 2.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_reputation2</code></td><td>decimal number</td><td><code>2.00, 4.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_reputation3</code></td><td>decimal number</td><td><code>5.00, 3.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_reputation4</code></td><td>decimal number</td><td><code>6.00, 4.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_reputation5</code></td><td>decimal number</td><td><code>8.00, 5.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_reputation1Bonus</code></td><td>text</td><td><code>mysticfavour=3, mysticfavour=5</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_reputation2Bonus</code></td><td>text</td><td><code>price=1.4, price=1.6</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_reputation3Bonus</code></td><td>text</td><td><code>quantity=1.07, quantity=1.09</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_reputation4Bonus</code></td><td>text</td><td><code>lordsfavour=3, lordsfavour=5</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_reputation5Bonus</code></td><td>text</td><td><code>mysticfavour=3, mysticfavour=5</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        , Flow()</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_lockedByText</code></td><td>text</td><td><code>&lt;b&gt;Need: &lt;/b&gt;Large Cakes Pack &amp;&lt;br&gt;Farmhouse Pack (Orders), </code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_ordersRepeat</code></td><td>true/false</td><td><code>True, False</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_ownerBuildingOverride</code></td><td>text</td><td><code>BCActionArmourer, BCActionClothesShop</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_reputationTitle</code></td><td>text</td><td><code>Cadwaller&#x27;s Concerns, Garrick&#x27;s Review</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_mAFactionInfo</code></td><td>text</td><td><code>Peoples, Lords</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_portraitSprite</code></td><td>text</td><td><code>_Art/Characters/Advisors/Armourer, _Art/Characters/Advisors/</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_description</code></td><td>text</td><td><code>Caldicot Cadwaller  makes clothes for killers and cowards. W</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_reputation1</code></td><td>decimal number</td><td><code>1.00, 2.00</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_reputation2</code></td><td>decimal number</td><td><code>2.00, 4.00</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_reputation3</code></td><td>decimal number</td><td><code>5.00, 3.00</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_reputation4</code></td><td>decimal number</td><td><code>6.00, 4.00</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_reputation5</code></td><td>decimal number</td><td><code>8.00, 5.00</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_reputation1Bonus</code></td><td>text</td><td><code>mysticfavour=3, mysticfavour=5</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_reputation2Bonus</code></td><td>text</td><td><code>price=1.4, price=1.6</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_reputation3Bonus</code></td><td>text</td><td><code>quantity=1.07, quantity=1.09</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_reputation4Bonus</code></td><td>text</td><td><code>lordsfavour=3, lordsfavour=5</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_reputation5Bonus</code></td><td>text</td><td><code>mysticfavour=3, mysticfavour=5</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         </tbody></table></div>
         <!-- /generated:body -->
       </div>

@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -116,67 +116,67 @@
         <!-- generated:body -->
         <h2 id="how-the-game-reads-a-table">How the game reads a table<a class="heading-anchor" href="#how-the-game-reads-a-table" aria-label="Link to this section">#</a></h2>
         <dl>
-        <dt>Format</dt><dd>Each file is a JSON array of objects (one object per row). The official template writes it with tabs and line ends; the game reads both pretty and minified text.</dd>
-        <dt>Reading</dt><dd>NGKnack.ImportKnackInto&lt;T&gt; loads the TextAsset, wraps the text as { &quot;records&quot;: &lt;text&gt; } and calls UnityEngine.JsonUtility.FromJson. So: a key that is not a serialized field of the class is ignored; a missing key keeps the default (0, false, empty); numbers may be JSON numbers or strings such as &quot;25.00&quot;; true/false may be &quot;True&quot;/&quot;False&quot; strings (the vanilla files use all these forms).</dd>
-        <dt>After reading</dt><dd>After the parse the game calls PostImport (or PostImportARecord) on each row. Returning false drops the row. Most of these log an error in Player.log for a bad row.</dd>
-        <dt>In a mod</dt><dd>In a mod, Content/REACTXLS/NGBalance/NGKnack/&lt;Table&gt;.json replaces the whole vanilla table (TextModAssetProvider: a file with the same name, not .meta, read as bytes into a TextAsset). A file &lt;Table&gt;.override is applied as a patch to the vanilla text instead (TextOverrides: JSON with m_overrides [{row, col, replace}], m_rowSep, m_colSep).</dd>
+        <dt>Format</dt><dd>Each file is a JSON array of objects, one per row. The official template writes it with tabs and line ends, but the game reads both pretty and minified text.</dd>
+        <dt>Reading</dt><dd>NGKnack.ImportKnackInto&lt;T&gt; loads the TextAsset, wraps the text as { &quot;records&quot;: &lt;text&gt; } and calls UnityEngine.JsonUtility.FromJson. That means a key that isn&#x27;t a serialized field of the class is ignored, a missing key keeps the default (0, false, empty), numbers can be JSON numbers or strings such as &quot;25.00&quot;, and true/false can be &quot;True&quot;/&quot;False&quot; strings (the vanilla files use all these forms).</dd>
+        <dt>After reading</dt><dd>After parsing, the game calls PostImport (or PostImportARecord) on each row, and a row that returns false is dropped. Most of these log an error in Player.log for a bad row.</dd>
+        <dt>In a mod</dt><dd>In a mod, Content/REACTXLS/NGBalance/NGKnack/&lt;Table&gt;.json replaces the whole vanilla table (TextModAssetProvider: a file with the same name, not .meta, read as bytes into a TextAsset). A &lt;Table&gt;.override file is applied as a patch to the vanilla text instead (TextOverrides: JSON with m_overrides [{row, col, replace}], m_rowSep, m_colSep).</dd>
         <dt>notCopiedIntoTemplate</dt><dd>[&#x27;NGDeviceID&#x27;, &#x27;NGIdiom&#x27;, &#x27;NGPowerLevel&#x27;, &#x27;NGLanguages&#x27;, &#x27;NGToTranslateHC&#x27;, &#x27;NGTranslatable&#x27;, &#x27;ServerConfiguration&#x27;, &#x27;MADecorationInfo&#x27;, &#x27;MASpawnByDayInfoNew&#x27;]</dd>
         </dl>
         <h2 id="all-tables-2">All tables<a class="heading-anchor" href="#all-tables-2" aria-label="Link to this section">#</a></h2>
         <am-filter for="all-tables" placeholder="Find a table"></am-filter>
         <div class="table-scroll"><table id="all-tables"><thead><tr><th>Table</th><th>Rows</th><th>What it holds</th></tr></thead><tbody>
         <tr><td><a href="/docs/data/bccharacterstatsinfo/"><code>BCCharacterStatsInfo</code></a></td><td>1</td><td>Base stats of the non-player character prefab (one row).</td></tr>
-        <tr><td><a href="/docs/data/droptable/"><code>DropTable</code></a></td><td>4</td><td>Research lab reward drops: chance by rarity, pity timer, fitness bonus.</td></tr>
+        <tr><td><a href="/docs/data/droptable/"><code>DropTable</code></a></td><td>4</td><td>Research lab reward drops: chance by rarity, pity timer and fitness bonus.</td></tr>
         <tr><td><a href="/docs/data/maalignmentaction/"><code>MAAlignmentAction</code></a></td><td>27</td><td>How much each kind of act moves your good/evil alignment.</td></tr>
         <tr><td><a href="/docs/data/maattackcombo/"><code>MAAttackCombo</code></a></td><td>43</td><td>Attack combos: an ordered list of MAAttackSkill ids and a cooldown.</td></tr>
         <tr><td><a href="/docs/data/maattackskill/"><code>MAAttackSkill</code></a></td><td>81</td><td>Single attacks: damage to characters, buildings and walls, knock-back, area, animation, projectile and hit chance.</td></tr>
-        <tr><td><a href="/docs/data/macalenderinfo/"><code>MACalenderInfo</code></a></td><td>28</td><td>One row for each day of the campaign: day and night length, the type of night challenge, its texts, rewards and the night cards on offer.</td></tr>
+        <tr><td><a href="/docs/data/macalenderinfo/"><code>MACalenderInfo</code></a></td><td>28</td><td>One row for each day of the campaign: day and night length, the night challenge type, its texts, rewards and the night cards on offer.</td></tr>
         <tr><td><a href="/docs/data/macameracontrol/"><code>MACameraControl</code></a></td><td>5</td><td>Camera zoom stages: height, tilt, steps.</td></tr>
         <tr><td><a href="/docs/data/machestanddiginfo/"><code>MAChestAndDigInfo</code></a></td><td>60</td><td>Chests, treasure pits and dark veins in caves: contents and prefab.</td></tr>
-        <tr><td><a href="/docs/data/macomponentinfo/"><code>MAComponentInfo</code></a></td><td>77</td><td>Building components (behaviours): the job of a block. m_field sets the numbers of the component class: what a building takes in, what it makes, how fast, how many workers, stock size.</td></tr>
-        <tr><td><a href="/docs/data/macreatureinfo/"><code>MACreatureInfo</code></a></td><td>79</td><td>Every creature, hero and animal: bandits, zombies, undead, trolls, heroes, chickens, escortees. Night spawns, tournaments and quests name these rows.</td></tr>
+        <tr><td><a href="/docs/data/macomponentinfo/"><code>MAComponentInfo</code></a></td><td>77</td><td>Building components (behaviours): a block&#x27;s job. m_field sets the component class&#x27;s numbers: what a building takes in, what it makes, how fast, how many workers and the stock size.</td></tr>
+        <tr><td><a href="/docs/data/macreatureinfo/"><code>MACreatureInfo</code></a></td><td>79</td><td>Every creature, hero and animal: bandits, zombies, undead, trolls, heroes, chickens, escortees. Night spawns, tournaments and quests refer to these rows.</td></tr>
         <tr><td><a href="/docs/data/macreaturespawninfo/"><code>MACreatureSpawnInfo</code></a></td><td>10</td><td>Named spawn recipes (test and proximity spawns): which creature, the spawn point type and the destination.</td></tr>
-        <tr><td><a href="/docs/data/madrawerinfo/"><code>MADrawerInfo</code></a></td><td>187</td><td>Drawers of the design table and the build menu: which group of blocks, in which district, unlocked at start or not.</td></tr>
+        <tr><td><a href="/docs/data/madrawerinfo/"><code>MADrawerInfo</code></a></td><td>187</td><td>The design table&#x27;s and build menu&#x27;s drawers: which group of blocks, in which district, and whether it&#x27;s unlocked at the start.</td></tr>
         <tr><td><a href="/docs/data/mafactioninfo/"><code>MAFactionInfo</code></a></td><td>6</td><td>The favour factions (Peoples, Lords, Royal, Mystic, Dark, Ammo): names, icon and colour.</td></tr>
         <tr><td><a href="/docs/data/magameinfo/"><code>MAGameInfo</code></a></td><td>71</td><td>Game info texts (FAQ, design notes, tips of the day).</td></tr>
-        <tr><td><a href="/docs/data/mahandpowerinfo/"><code>MAHandPowerInfo</code></a></td><td>30</td><td>Hand powers (spells): Dig, Fireball, Flamethrower, Lightning, WaterBlob, WaterSpout, levels 1 to 5: damage, area, mana cost, cooldown.</td></tr>
+        <tr><td><a href="/docs/data/mahandpowerinfo/"><code>MAHandPowerInfo</code></a></td><td>30</td><td>Hand powers (spells): Dig, Fireball, Flamethrower, Lightning, WaterBlob, WaterSpout, levels 1 to 5, with damage, area, mana cost and cooldown.</td></tr>
         <tr><td><a href="/docs/data/maharvest/"><code>MAHarvest</code></a></td><td>65</td><td>Harvest amounts of crops, trees and ore by upgrade level.</td></tr>
-        <tr><td><a href="/docs/data/maherolevelinfo/"><code>MAHeroLevelInfo</code></a></td><td>186</td><td>Hero levels: experience needed for each level and the three rewards of the level.</td></tr>
+        <tr><td><a href="/docs/data/maherolevelinfo/"><code>MAHeroLevelInfo</code></a></td><td>186</td><td>Hero levels: the experience needed for each level and the level&#x27;s three rewards.</td></tr>
         <tr><td><a href="/docs/data/mamarketforce/"><code>MAMarketForce</code></a></td><td>16</td><td>Market forces: how block costs and sales prices move with use.</td></tr>
         <tr><td><a href="/docs/data/mamessagetype/"><code>MAMessageType</code></a></td><td>9</td><td>Message box types: prefab and screen position.</td></tr>
-        <tr><td><a href="/docs/data/manightcardinfo/"><code>MANightCardInfo</code></a></td><td>212</td><td>Night cards (Arcadium cards): base cards that unlock buildings and buff cards that improve things. Price, favour cost, effects.</td></tr>
+        <tr><td><a href="/docs/data/manightcardinfo/"><code>MANightCardInfo</code></a></td><td>212</td><td>Night cards (Arcadium cards): base cards that unlock buildings and buff cards that improve things, with price, favour cost and effects.</td></tr>
         <tr><td><a href="/docs/data/maordergiver/"><code>MAOrderGiver</code></a></td><td>53</td><td>Customers who give orders: faction, portrait, lock conditions, reputation levels and their bonuses.</td></tr>
         <tr><td><a href="/docs/data/maorderinfo/"><code>MAOrderInfo</code></a></td><td>214</td><td>Orders: what a customer wants (product line, tags, quantity, design score), the cash value and the rewards.</td></tr>
         <tr><td><a href="/docs/data/maorderpack/"><code>MAOrderPack</code></a></td><td>1</td><td>Packs of orders for a dispatch type.</td></tr>
-        <tr><td><a href="/docs/data/mapopuphelperinfo/"><code>MAPopupHelperInfo</code></a></td><td>57</td><td>Tooltip texts of the user interface.</td></tr>
-        <tr><td><a href="/docs/data/maquestcharacterinfo/"><code>MAQuestCharacterInfo</code></a></td><td>20</td><td>Quest characters: links a worker row, an advisor row and a district, plus flavour texts.</td></tr>
+        <tr><td><a href="/docs/data/mapopuphelperinfo/"><code>MAPopupHelperInfo</code></a></td><td>57</td><td>The user interface&#x27;s tooltip texts.</td></tr>
+        <tr><td><a href="/docs/data/maquestcharacterinfo/"><code>MAQuestCharacterInfo</code></a></td><td>20</td><td>Quest characters: they link a worker row, an advisor row and a district, plus flavour texts.</td></tr>
         <tr><td><a href="/docs/data/maquestspawninfo/"><code>MAQuestSpawnInfo</code></a></td><td>3</td><td>Side quests that spawn by district.</td></tr>
-        <tr><td><a href="/docs/data/maresearchinfo/"><code>MAResearchInfo</code></a></td><td>178</td><td>The research tree of the Arcadium: cost, faction, what each node unlocks, and the links between nodes.</td></tr>
+        <tr><td><a href="/docs/data/maresearchinfo/"><code>MAResearchInfo</code></a></td><td>178</td><td>The Arcadium&#x27;s research tree: cost, faction, what each node unlocks and the links between nodes.</td></tr>
         <tr><td><a href="/docs/data/marewardorderinfo/"><code>MARewardOrderInfo</code></a></td><td>36</td><td>Rewards for completed orders: a currency and an amount, or a gift.</td></tr>
-        <tr><td><a href="/docs/data/maspawnbydayinfo/"><code>MASpawnByDayInfo</code></a></td><td>186</td><td>What spawns on each day and night: the creature, how many, where, when and how often. This is the main table for night difficulty.</td></tr>
+        <tr><td><a href="/docs/data/maspawnbydayinfo/"><code>MASpawnByDayInfo</code></a></td><td>186</td><td>What spawns on each day and night: the creature, how many, where, when and how often. It&#x27;s the main table for night difficulty.</td></tr>
         <tr><td><a href="/docs/data/matargetgroupsinfo/"><code>MATargetGroupsInfo</code></a></td><td>10</td><td>Named groups of creatures (Bandits, Heroes, Undead, ...) used by MACreatureInfo.m_mATargetGroup.</td></tr>
         <tr><td><a href="/docs/data/matournamentinfo/"><code>MATournamentInfo</code></a></td><td>15</td><td>Arena tournaments: level, type, entry fee and rewards.</td></tr>
-        <tr><td><a href="/docs/data/matournamentwaveinfo/"><code>MATournamentWaveInfo</code></a></td><td>45</td><td>Tournament waves: creatures from the gates or arena and the decorations to place.</td></tr>
+        <tr><td><a href="/docs/data/matournamentwaveinfo/"><code>MATournamentWaveInfo</code></a></td><td>45</td><td>Tournament waves: creatures from the gates or arena, and the decorations to place.</td></tr>
         <tr><td><a href="/docs/data/maworkerinfo/"><code>MAWorkerInfo</code></a></td><td>61</td><td>Every person: workers, tourists, worshippers, quest givers and story characters. Flow scripts get a row with WorkerInfo[&lt;m_name&gt;].</td></tr>
-        <tr><td><a href="/docs/data/ngblockinfo/"><code>NGBlockInfo</code></a></td><td>771</td><td>Every block: building parts (walls, roofs, doors, action blocks) and product parts (food, clothes, armour, weapons). Prices, scores, materials and the components that give a building its job.</td></tr>
+        <tr><td><a href="/docs/data/ngblockinfo/"><code>NGBlockInfo</code></a></td><td>771</td><td>Every block: building parts (walls, roofs, doors, action blocks) and product parts (food, clothes, armour, weapons), with prices, scores, materials and the components that give a building its job.</td></tr>
         <tr><td><a href="/docs/data/ngbusinessadvisor/"><code>NGBusinessAdvisor</code></a></td><td>36</td><td>Characters that speak in messages: names, titles and portraits.</td></tr>
-        <tr><td><a href="/docs/data/ngbusinessdecision/"><code>NGBusinessDecision</code></a></td><td>269</td><td>Tasks (decisions) that flows show to the player: type, target value, texts.</td></tr>
+        <tr><td><a href="/docs/data/ngbusinessdecision/"><code>NGBusinessDecision</code></a></td><td>269</td><td>Tasks (decisions) that flows show to the player: type, target value and texts.</td></tr>
         <tr><td><a href="/docs/data/ngbusinessgift/"><code>NGBusinessGift</code></a></td><td>240</td><td>Gifts and reward cards: building plots, block packs, currency bags, unlocks, workers, heroes, parser calls.</td></tr>
         <tr><td><a href="/docs/data/ngcarriableresources/"><code>NGCarriableResources</code></a></td><td>33</td><td>Every resource that workers, carts and the hand can carry, and every currency (Money, the five Favours). A row gives the name, the pickup model and the icons.</td></tr>
         <tr><td><a href="/docs/data/ngdecorationinfo/"><code>NGDecorationInfo</code></a></td><td>84</td><td>Decorations: the objects you place from the decoration strip, and the throwable rocks, logs and barrels. Note: the vanilla row MA_Buoy points at the MA_Anchor prefab and logs a name warning in every game.</td></tr>
         <tr><td><a href="/docs/data/ngproductinfo/"><code>NGProductInfo</code></a></td><td>8</td><td>Product lines (Food, Clothing, Armour, Weapons, Ammo...) and the materials each line uses.</td></tr>
-        <tr><td><a href="/docs/data/ngsettings/"><code>NGSettings</code></a></td><td>86</td><td>Global game settings. Each row sets one member of NGManager: m_variableName is the member, m_value its value. SetStartingMoney and PayInterval are here.</td></tr>
+        <tr><td><a href="/docs/data/ngsettings/"><code>NGSettings</code></a></td><td>86</td><td>Global game settings. Each row sets one NGManager member: m_variableName is the member and m_value its value. SetStartingMoney and PayInterval are here.</td></tr>
         <tr><td><a href="/docs/data/paintpotdata/"><code>PaintPotData</code></a></td><td>72</td><td>Paint colours for product designs.</td></tr>
         <tr><td><a href="/docs/data/patterndata/"><code>PatternData</code></a></td><td>10</td><td>Patterns for product designs.</td></tr>
         <tr><td><a href="/docs/data/productpacks/"><code>ProductPacks</code></a></td><td>64</td><td>Packs of paints, stickers, patterns and blocks for product lines.</td></tr>
         <tr><td><a href="/docs/data/rarityinfo/"><code>RarityInfo</code></a></td><td>6</td><td>Rarity levels (Common, Rare, Epic, Legendary, Premium): score multipliers and key counts.</td></tr>
         <tr><td><a href="/docs/data/reactdistricttable/"><code>ReactDistrictTable</code></a></td><td>20</td><td>Districts: names, what they manufacture, lock state, unlock script and deed picture.</td></tr>
-        <tr><td><a href="/docs/data/roaddetails/"><code>RoadDetails</code></a></td><td>27</td><td>Road, wall and bridge types: cost per tile, taps per tile, clay per tile, defence.</td></tr>
+        <tr><td><a href="/docs/data/roaddetails/"><code>RoadDetails</code></a></td><td>27</td><td>Road, wall and bridge types: cost, taps and clay per tile, and defence.</td></tr>
         <tr><td><a href="/docs/data/roadnames/"><code>RoadNames</code></a></td><td>93</td><td>Random street names and suffixes.</td></tr>
         <tr><td><a href="/docs/data/stickerdata/"><code>StickerData</code></a></td><td>2</td><td>Stickers and runes (Lightning Rune, Fire Rune) for weapons.</td></tr>
         </tbody></table></div>
         <h2 id="how-the-tables-refer-to-each-other">How the tables refer to each other<a class="heading-anchor" href="#how-the-tables-refer-to-each-other" aria-label="Link to this section">#</a></h2>
-        <p>A field of one table often holds the key of a row of another table. When you add a row, add the rows that it refers to as well.</p>
+        <p>A field in one table often holds the key of a row in another table. When you add a row, you need to add the rows it refers to as well.</p>
         <am-filter for="table-links" placeholder="Find a table or a field"></am-filter>
         <ul id="table-links">
         <li>NGBlockInfo.m_buildingMaterials -&gt; NGCarriableResources.m_name : resource used to build the block</li>

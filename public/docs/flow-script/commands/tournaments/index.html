@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,26 +114,26 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>12 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>12 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#cladtournamentarena"><code>CladTournamentArena</code></a></li><li><a href="#istournamentinprogress"><code>IsTournamentInProgress</code></a></li><li><a href="#lasttournamentresultwas-int"><code>LastTournamentResultWas</code></a></li><li><a href="#resumetournament"><code>ResumeTournament</code></a></li><li><a href="#setnexttournamentlevel-int"><code>SetNextTournamentLevel</code></a></li><li><a href="#settournamentstockpileenabled-bool"><code>SetTournamentStockpileEnabled</code></a></li><li><a href="#shownexttournamententerdialog"><code>ShowNextTournamentEnterDialog</code></a></li><li><a href="#tournamentlevelis-int"><code>TournamentLevelIs</code></a></li><li><a href="#waitfortournamentarenacladding"><code>WaitForTournamentArenaCladding</code></a></li><li><a href="#waitfortournamentdialoguechoice"><code>WaitForTournamentDialogueChoice</code></a></li><li><a href="#waitfortournamentend"><code>WaitForTournamentEnd</code></a></li><li><a href="#waitfortournamentlatestresult"><code>WaitForTournamentLatestResult</code></a></li></ul>
         <section class="command">
         <h3 id="cladtournamentarena"><code>CladTournamentArena()</code><a class="heading-anchor" href="#cladtournamentarena" aria-label="Link to this section">#</a></h3>
-        <p>Starts the cladding of the tournament arena. Cladding covers the arena building with the material in its stock.</p>
+        <p>Starts cladding the tournament arena. Cladding covers the arena building with the material in its stock.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game calls MATournamentManager.CladArena. It works only when the arena (BCActionArena) exists and its cladding has not started. It reads the total stock of the arena and starts the cladding (BCActionArena.Clad).</p>
+        <p>The game calls MATournamentManager.CladArena. It only works when the arena (BCActionArena) exists and its cladding hasn&#x27;t started. It reads the arena&#x27;s total stock and starts the cladding (BCActionArena.Clad).</p>
         <am-code label="From Flows/Chapter1V2/Day19_CladArena__v2.4.MOA:87"><pre><code>CladTournamentArena()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="istournamentinprogress"><code>IsTournamentInProgress()</code><a class="heading-anchor" href="#istournamentinprogress" aria-label="Link to this section">#</a></h3>
-        <p>Checks if an arena tournament is running now.</p>
+        <p>Checks if an arena tournament is running right now.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until a tournament runs</dd>
         <dt>Result</dt><dd>true when a tournament is in progress (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The command reads MATournamentManager.IsTournamentInProgress.</p>
         <am-code label="From Flows/Chapter1V2/Day20_Tournament1To3__v2.4.MOA:128"><pre><code>Where(IsTournamentInProgress())</code></pre></am-code>
@@ -147,10 +147,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the last result is that value</dd>
-        <dt>Result</dt><dd>true when the result of the latest tournament is the value (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the latest tournament&#x27;s result is the value (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command gets the latest tournament record (MATournamentManager.GetLatest). It turns the state into a number: no record = -2, Incomplete = -1, Won = 1, Failed = 0. It returns true when that number is the argument. Use it inside Where() after the tournament ends.</p>
+        <p>The command gets the latest tournament record (MATournamentManager.GetLatest) and turns its state into a number: no record = -2, Incomplete = -1, Won = 1, Failed = 0. It returns true when that number is the argument. Use it inside Where() after the tournament ends.</p>
         <am-code label="From Flows/Chapter1V2/Day20_Tournament1To3__v2.4.MOA:152"><pre><code>Where(LastTournamentResultWas(1))</code></pre></am-code>
         </section>
         <section class="command">
@@ -158,40 +158,40 @@
         <p>Lets a paused tournament continue to its win results.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The code sets MATournamentManager.m_pauseBeforeWinResults to false. Vanilla uses it after a cutscene in the royal tournament.</p>
         <am-code label="From Flows/Chapter1V2/Day23_RoyalTournament__v2.4.MOA:135"><pre><code>ResumeTournament()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setnexttournamentlevel-int"><code>SetNextTournamentLevel(Int)</code><a class="heading-anchor" href="#setnexttournamentlevel-int" aria-label="Link to this section">#</a></h3>
-        <p>Sets the level of the next tournament.</p>
+        <p>Sets the next tournament&#x27;s level.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>level</code></td><td>Int</td><td>The tournament level number (a row of MATournamentInfo.json).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command writes the value to the m_currentLevel field of the tournament state (GameState_Tournament). ShowNextTournamentEnterDialog uses this value to find the tournament. The value is saved with the game.</p>
+        <p>The command writes the value to the tournament state&#x27;s m_currentLevel field (GameState_Tournament), which ShowNextTournamentEnterDialog uses to find the tournament. The value is saved with the game.</p>
         <am-code label="From Flows/Chapter1V2/Day21_Tournament4To6__v2.4.MOA:44"><pre><code>SetNextTournamentLevel(4)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="settournamentstockpileenabled-bool"><code>SetTournamentStockpileEnabled(Bool)</code><a class="heading-anchor" href="#settournamentstockpileenabled-bool" aria-label="Link to this section">#</a></h3>
-        <p>Turns the stockpile of the tournament arena on or off.</p>
+        <p>Turns the tournament arena&#x27;s stockpile on or off.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>enable</code></td><td>Bool</td><td>true = turn on the tournament stockpile. false = turn it off.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls MATournamentManager.SetStockpileEnabled. That method stores the flag in the tournament state (m_isStockpileEnabled) and changes the stock of the stockpile: it removes empty stock and adds Timber stock.</p>
+        <p>The command calls MATournamentManager.SetStockpileEnabled, which stores the flag in the tournament state (m_isStockpileEnabled) and changes the stockpile&#x27;s stock: it removes empty stock and adds Timber stock (we haven&#x27;t fully read the exact rule).</p>
         <am-code label="From Flows/Chapter1V2/Day19_CladArena__v2.4.MOA:61"><pre><code>SetTournamentStockpileEnabled(true)</code></pre></am-code>
         </section>
         <section class="command">
@@ -199,8 +199,8 @@
         <p>Opens the dialog where the player enters the next tournament.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The command reads the current tournament level (set by SetNextTournamentLevel), finds that row with MATournamentInfo.GetInfo and calls MATournamentDialog.Create. If no tournament has that level, nothing happens. Use WaitForTournamentStart or IsTournamentEnterDialogShowing to follow the dialog.</p>
         <am-code label="From Flows/Chapter1V2/Day20_Tournament1To3__v2.4.MOA:125"><pre><code>ShowNextTournamentEnterDialog()</code></pre></am-code>
@@ -215,18 +215,18 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the current tournament level is equal to _level.</dd>
         <dt>Result</dt><dd>true when the current tournament level is equal to _level.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command compares GameState_Tournament.m_currentLevel with the number. A vanilla comment says that the level goes up as soon as the player wins a level. Used alone on a line, it waits until the level is equal.</p>
+        <p>The command compares GameState_Tournament.m_currentLevel with the number. A vanilla comment says the level goes up as soon as the player wins a level. On a line of its own it waits until the level is equal.</p>
         <am-code label="From Flows/Chapter1V2/Day20_Tournament1To3__v2.4.MOA:107"><pre><code>Where(TournamentLevelIs(2))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitfortournamentarenacladding"><code>WaitForTournamentArenaCladding()</code><a class="heading-anchor" href="#waitfortournamentarenacladding" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the tournament arena has its cladding (the walls and decoration of the arena) in place.</p>
+        <p>Waits until the tournament arena has its cladding (the arena&#x27;s walls and decoration) in place.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the arena cladding has finished</dd>
         <dt>Result</dt><dd>true when MATournamentManager.HasFinishedCladding() is true.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>Use it after CladTournamentArena().</p>
         <am-code label="From Flows/Chapter1V2/Day19_CladArena__v2.4.MOA:88"><pre><code>WaitForTournamentArenaCladding()</code></pre></am-code>
@@ -236,10 +236,10 @@
         <p>Waits until the player has made a choice in the tournament dialog.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: while a tournament runs and its dialog shows</dd>
-        <dt>Result</dt><dd>true when no tournament is in progress, or when the tournament dialog is not showing.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when no tournament is in progress, or the tournament dialog isn&#x27;t showing.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command returns false only while MATournamentManager.IsTournamentInProgress is true and MATournamentDialog.IsShowing is true.</p>
+        <p>The command only returns false while both MATournamentManager.IsTournamentInProgress and MATournamentDialog.IsShowing are true.</p>
         <am-code label="From Flows/Chapter1V2/Day20_Tournament1To3__v2.4.MOA:126"><pre><code>WaitForTournamentDialogueChoice()</code></pre></am-code>
         </section>
         <section class="command">
@@ -248,20 +248,20 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until no tournament is in progress</dd>
         <dt>Result</dt><dd>true when MATournamentManager.IsTournamentInProgress is false.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>If no tournament runs, the line is done at once.</p>
+        <p>If no tournament is running, the line is done straight away.</p>
         <am-code label="From Flows/Chapter1V2/Day20_Tournament1To3__v2.4.MOA:145"><pre><code>WaitForTournamentEnd()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitfortournamentlatestresult"><code>WaitForTournamentLatestResult()</code><a class="heading-anchor" href="#waitfortournamentlatestresult" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the latest tournament has a result. It also holds the win results so that the script can show something first.</p>
+        <p>Waits until the latest tournament has a result, and holds back the win results so the script can show something first.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the latest tournament result is Won or Failed, or no tournament runs</dd>
-        <dt>Result</dt><dd>true when the latest tournament result state is Won or Failed, or when no tournament is in progress.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the latest tournament result state is Won or Failed, or no tournament is in progress.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Each frame the command sets MATournamentManager.m_pauseBeforeWinResults to true ((not tested): the game then waits before it shows the win results). It reads MATournamentManager.GetLatest(); the result states are Incomplete, Won and Failed. Use LastTournamentResultWas to test the result after this line.</p>
+        <p>Each frame the command sets MATournamentManager.m_pauseBeforeWinResults to true (we think the game then waits before showing the win results; not tested). It reads MATournamentManager.GetLatest(); the result states are Incomplete, Won and Failed. Use LastTournamentResultWas to test the result after this line.</p>
         <am-code label="From Flows/Chapter1V2/Day23_RoyalTournament__v2.4.MOA:128"><pre><code>WaitForTournamentLatestResult()</code></pre></am-code>
         </section>
         <!-- /generated:body -->

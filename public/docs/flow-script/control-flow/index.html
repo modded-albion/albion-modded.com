@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,11 +110,11 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / Flow scripts</p>
         <h1>Conditions, waits and parallel sections</h1>
-        <p class="lead">Make a script decide, wait, jump, remember values and run more than one section at a time.</p>
+        <p class="lead">Get a script to decide, wait, jump, remember values and run more than one section at once.</p>
       </header>
       <div class="prose">
         <h2 id="control-flow">Control flow<a class="heading-anchor" href="#control-flow" aria-label="Link to this section">#</a></h2>
-        <p>There are no keywords. Control flow is made of commands.</p>
+        <p>There are no keywords; control flow is all done with commands.</p>
         <h3 id="where-and-else-if-else">Where and Else (if / else)<a class="heading-anchor" href="#where-and-else-if-else" aria-label="Link to this section">#</a></h3>
         <am-code label="flow script"><pre><code>Where(MemoryIs(FirstZombieKilled, false))
 {
@@ -124,61 +124,61 @@ Else()
 {
     Message(Valmey, "Well done.", Awakening_well_done)
 }</code></pre></am-code>
-        <ul><li><code>Where(condition)</code> runs the condition command once.<ul><li>If it is true, the next lines run (the block).</li><li>If it is false, the game skips to the line after the matching <code>}</code>. If that line holds the word <code>else</code>, the game also skips it, so the <code>Else</code> block runs.</li></ul></li><li><code>Else()</code> is reached only after a true <code>Where</code> block. It skips the <code>Else</code> block.</li><li>The <code>{</code> must be on <strong>the line right after</strong> <code>Where(...)</code>. Else the game stops the section with <code>Conditional block is missing its opening brace.</code></li><li>A missing <code>}</code> stops the section with <code>Conditional block is missing its closing brace.</code> or <code>Else block has unmatched braces.</code></li><li>Blocks can nest.</li><li>The game finds braces by searching each line for <code>{</code> and <code>}</code> <strong>anywhere in the line</strong>. A brace inside a message text in a skipped block changes the count. Do not put <code>{</code> or <code>}</code> in texts.</li><li>The game finds the <code>Else</code> line by searching for the word <code>else</code> (any case) in it. Do not start the line after a <code>}</code> with a call whose text holds "else" (for example a message "...or else...").</li><li><code>Where</code> does not wait. It tests the condition one time. To wait for a condition, call the wait command on its own line (<code>WaitForDawn()</code>), not in <code>Where</code>.</li><li>Special case: if the condition text holds the word <code>decision</code> (any case), <code>Where</code> <strong>reverses</strong> the test. It enters the block when the decision command returns false (the decision is not done), and skips it when it returns true. In both cases it clears the current decision and closes its dialog. Vanilla relies on this (comment "Decision returns 0 when complete" at <code>Day08_RebuildWyrmscar__v2.2.MOA:231</code>).</li><li>If the condition cannot run (unknown command, bad arguments), <code>Where</code> counts it as false and skips the block.</li></ul>
+        <ul><li><code>Where(condition)</code> runs the condition command once.<ul><li>If it's true, the next lines (the block) run.</li><li>If it's false, the game skips to the line after the matching <code>}</code>. If that line contains the word <code>else</code>, the game skips that too, so the <code>Else</code> block runs.</li></ul></li><li><code>Else()</code> is only reached after a true <code>Where</code> block, and it skips the <code>Else</code> block.</li><li>The <code>{</code> has to be on <strong>the line right after</strong> <code>Where(...)</code>. Otherwise the game stops the section with <code>Conditional block is missing its opening brace.</code></li><li>A missing <code>}</code> stops the section with <code>Conditional block is missing its closing brace.</code> or <code>Else block has unmatched braces.</code></li><li>Blocks can be nested.</li><li>The game finds braces by searching each line for <code>{</code> and <code>}</code> <strong>anywhere in the line</strong>, so a brace inside a message text in a skipped block throws the count off. Don't put <code>{</code> or <code>}</code> in texts.</li><li>The game finds the <code>Else</code> line by searching it for the word <code>else</code> (any case). Don't start the line after a <code>}</code> with a call whose text contains "else" (e.g. a message "...or else...").</li><li><code>Where</code> doesn't wait; it tests the condition once. To wait for a condition, call the wait command on its own line (<code>WaitForDawn()</code>), not in <code>Where</code>.</li><li>Special case: if the condition text contains the word <code>decision</code> (any case), <code>Where</code> <strong>reverses</strong> the test. It enters the block when the decision command returns false (the decision isn't done) and skips it when it returns true. Either way it clears the current decision and closes its dialog. Vanilla relies on this (see the comment "Decision returns 0 when complete" at <code>Day08_RebuildWyrmscar__v2.2.MOA:231</code>).</li><li>If the condition can't run (unknown command, bad arguments), <code>Where</code> treats it as false and skips the block.</li></ul>
         <h3 id="conditions">Conditions<a class="heading-anchor" href="#conditions" aria-label="Link to this section">#</a></h3>
-        <p>A condition is any command that returns true or false. You write it inside <code>Where(...)</code>, <code>Not(...)</code>, <code>Check(...)</code>. The outer command runs it as a statement.</p>
+        <p>A condition is any command that returns true or false. You write it inside <code>Where(...)</code>, <code>Not(...)</code> or <code>Check(...)</code>, and the outer command runs it as a statement.</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Command</th><th>True when</th></tr></thead>
           <tbody>
             <tr><td><code>Not(cond)</code></td><td><code>cond</code> is false. Vanilla: <code>Where(Not(WaitForNight()))</code>.</td></tr>
             <tr><td><code>And(a, b)</code>, <code>Or(a, b)</code></td><td>both / one of the conditions are true (not in the official list).</td></tr>
-            <tr><td><code>MemoryIs(key, value)</code></td><td>the memory value of <code>key</code> is <code>value</code> (see 6.4).</td></tr>
-            <tr><td><code>Greater(a, b)</code>, <code>Less(a, b)</code></td><td>the number <code>a</code> is greater / smaller than <code>b</code>. A side that holds <code>(</code> is run as a command that gives a value (<code>Memory(...)</code>, <code>DivideMemoryObjects(...)</code>).</td></tr>
+            <tr><td><code>MemoryIs(key, value)</code></td><td>the memory value of <code>key</code> is <code>value</code> (see Memory below).</td></tr>
+            <tr><td><code>Greater(a, b)</code>, <code>Less(a, b)</code></td><td>the number <code>a</code> is greater / smaller than <code>b</code>. A side that contains <code>(</code> runs as a command that gives a value (<code>Memory(...)</code>, <code>DivideMemoryObjects(...)</code>).</td></tr>
             <tr><td><code>Equals(a, b)</code>, <code>NotEquals(a, b)</code></td><td>the two values are the same / not the same (not in the official list).</td></tr>
-            <tr><td><code>True()</code>, <code>False()</code></td><td>always / never. Vanilla: <code>Where(False())</code> disables a block.</td></tr>
+            <tr><td><code>True()</code>, <code>False()</code></td><td>always / never. Vanilla uses <code>Where(False())</code> to disable a block.</td></tr>
             <tr><td>Any <code>Is...</code>, <code>Has...</code>, <code>WaitFor...</code>, <code>CharacterIsAlive</code>, <code>CheckBusinessDec</code> ...</td><td>See each command.</td></tr>
           </tbody>
         </table>
         </div>
-        <p>Put a nested call in quotes when it holds a comma, so that the outer command gets it as one argument:</p>
+        <p>Put a nested call in quotes if it contains a comma, so the outer command gets it as one argument:</p>
         <am-code label="flow script"><pre><code>Where("Greater(DivideMemoryObjects("GrimshawInspection", "GrimshawInspectionCount"), 0.7)")</code></pre></am-code>
-        <p>the commas inside the quoted parts stay in the argument.</p>
+        <p>The commas inside the quoted parts stay in the argument.</p>
         <h3 id="labels-and-jumps">Labels and jumps<a class="heading-anchor" href="#labels-and-jumps" aria-label="Link to this section">#</a></h3>
         <am-code label="flow script"><pre><code>Label(FarmTestBegin)
 ...
 GotoLabel(FarmTestBegin)</code></pre></am-code>
-        <ul><li><code>Label(name)</code> marks a place. It does nothing when it runs.</li><li><code>GotoLabel(name)</code> jumps to the label in the same section. The next line to run is the line after the label.</li><li><code>GotoLabel(Section, name)</code> jumps in another running section.</li><li>How the game finds the label: the first line that starts with <code>label</code> (any case), that <strong>contains</strong> the name, and that does not contain the word <code>check</code>.<ul><li>Caution: <code>Label(Wait)</code> also matches a search for <code>Wai</code>. Use names that are not part of other label names, or put the longer label first.</li></ul></li><li>A jump clears the open message, decision and timer of the section.</li><li>Error: <code>GotoLabel - Could not find label '&lt;name&gt;'</code>.</li></ul>
+        <ul><li><code>Label(name)</code> marks a place and does nothing when it runs.</li><li><code>GotoLabel(name)</code> jumps to the label in the same section; the next line to run is the one after the label.</li><li><code>GotoLabel(Section, name)</code> jumps within another running section.</li><li>How the game finds the label: the first line that starts with <code>label</code> (any case), <strong>contains</strong> the name and doesn't contain the word <code>check</code>.<ul><li>Watch out: <code>Label(Wait)</code> also matches a search for <code>Wai</code>. Use names that aren't part of other label names, or put the longer label first.</li></ul></li><li>A jump clears the section's open message, decision and timer.</li><li>Error: <code>GotoLabel - Could not find label '&lt;name&gt;'</code>.</li></ul>
         <h3 id="memory-variables">Memory (variables)<a class="heading-anchor" href="#memory-variables" aria-label="Link to this section">#</a></h3>
         <am-code label="flow script"><pre><code>Remember(FirstZombieKilled, false)
 Where(MemoryIs(FirstZombieKilled, false))
 RememberAdd("GrimshawInspection", 0.5)
 Where("Greater(Memory("GrimshawInspection"), 998)")</code></pre></am-code>
-        <ul><li>Memory is a list of text keys and text values. It is global (all sections share it), and the game saves it with the game.</li><li><code>Remember(key, value)</code> sets a value. <code>Forget(key)</code> removes it (not in the official list).</li><li><code>Memory(key)</code> gives the value, or an empty text if the key is not set.</li><li><code>MemoryIs(key, value)</code> compares the two texts. Keys and values are trimmed. The compare is exact (case matters: <code>true</code> is not <code>True</code>).</li><li><code>RememberAdd(key, number)</code> adds a number to the value.</li><li><code>DivideMemoryObjects(key1, key2)</code> gives value1 / value2 as a number.</li></ul>
+        <ul><li>Memory is a list of text keys and text values. It's global (shared by all sections) and saved with the game.</li><li><code>Remember(key, value)</code> sets a value and <code>Forget(key)</code> removes it (not in the official list).</li><li><code>Memory(key)</code> gives the value, or an empty text if the key isn't set.</li><li><code>MemoryIs(key, value)</code> compares the two texts. Keys and values are trimmed and the comparison is exact (case matters: <code>true</code> isn't <code>True</code>).</li><li><code>RememberAdd(key, number)</code> adds a number to the value.</li><li><code>DivideMemoryObjects(key1, key2)</code> gives value1 / value2 as a number.</li></ul>
         <h3 id="checks-watch-a-condition-in-the-background">Checks (watch a condition in the background)<a class="heading-anchor" href="#checks-watch-a-condition-in-the-background" aria-label="Link to this section">#</a></h3>
         <am-code label="flow script"><pre><code>Check(WaitForDawn(), Label(AfterDawn))
 Check(WaitForCreatureDeath(1), Execute(ValmeyFirstKill))
 WaitForChecksComplete()</code></pre></am-code>
-        <ul><li><code>Check(condition, action)</code> adds a check to the current section. The section continues at once.</li><li>Each frame, while the section runs a line, the game tests each check.<ul><li>If the condition is true and the action names a label of the section (<code>Label(X)</code>), the section jumps there.</li><li>Else the game runs the action as a statement. A waiting action runs again each frame until it is done.</li><li>Then the game removes the check.</li></ul></li><li><code>WaitForChecksComplete()</code> waits until the section has no checks left.</li><li><code>DestroyCheck(condition, action)</code> removes a check. Use the same texts.</li><li>A check belongs to its section. It stops when the section stops.</li></ul>
+        <ul><li><code>Check(condition, action)</code> adds a check to the current section, and the section carries on straight away.</li><li>Every frame, while the section is running a line, the game tests each check.<ul><li>If the condition is true and the action names a label in the section (<code>Label(X)</code>), the section jumps there.</li><li>Otherwise the game runs the action as a statement. An action that waits runs again each frame until it's done.</li><li>Then the game removes the check.</li></ul></li><li><code>WaitForChecksComplete()</code> waits until the section has no checks left.</li><li><code>DestroyCheck(condition, action)</code> removes a check; use the same texts.</li><li>A check belongs to its section and stops when the section stops.</li></ul>
         <h3 id="waits">Waits<a class="heading-anchor" href="#waits" aria-label="Link to this section">#</a></h3>
-        <ul><li>A command that returns true or false is a <strong>wait</strong> when it is on its own line. The section stays on that line, and the game runs the line again in each frame, until the command returns true.</li><li>A command that returns anything else (nothing, a text, an object) is done at once. Only a true/false result can make a line wait.</li><li>A wait that cannot succeed waits for ever. Example: <code>Not(X)</code> alone on a line, where <code>X</code> cannot run, logs <code>Parse: could not parse 'X'</code> in every frame and never ends.</li><li>Examples: <code>WaitForTime(9)</code> (9 seconds), <code>WaitForDawn()</code>, <code>MessageHold(...)</code> (waits for the player), <code>Decision(...)</code> (waits for the task), <code>BranchChoice(...)</code> (waits for a choice).</li><li><code>WaitForTime(seconds)</code> starts its timer the first time the line runs. Each section has its own timer.</li><li>The game stops all flows while it is paused for the scripts, and probably while a game loads (not tested).</li></ul>
+        <ul><li>A command that returns true or false is a <strong>wait</strong> when it's on its own line. The section stays on that line and the game runs it again every frame until the command returns true.</li><li>A command that returns anything else (nothing, a text, an object) is done straight away; only a true/false result can make a line wait.</li><li>A wait that can't succeed waits forever. For example, <code>Not(X)</code> alone on a line, where <code>X</code> can't run, logs <code>Parse: could not parse 'X'</code> every frame and never ends.</li><li>Examples: <code>WaitForTime(9)</code> (9 seconds), <code>WaitForDawn()</code>, <code>MessageHold(...)</code> (waits for the player), <code>Decision(...)</code> (waits for the task), <code>BranchChoice(...)</code> (waits for a choice).</li><li><code>WaitForTime(seconds)</code> starts its timer the first time the line runs, and each section has its own timer.</li><li>The game stops all flows while it's paused for the scripts, and probably while a game loads, but we haven't tested that.</li></ul>
         <h3 id="parallel-sections">Parallel sections<a class="heading-anchor" href="#parallel-sections" aria-label="Link to this section">#</a></h3>
-        <p>All running sections run <strong>at the same time</strong>. In each frame the game runs the current line of each section, in the order the sections started.</p>
+        <p>All running sections run <strong>at the same time</strong>. Every frame the game runs the current line of each section, in the order the sections started.</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Command</th><th>What the caller does</th></tr></thead>
           <tbody>
-            <tr><td><code>Execute(Section)</code></td><td>Starts the section and goes on at once. Both run in parallel.</td></tr>
-            <tr><td><code>Execute(File, Section)</code></td><td>The same, with the file and the section in separate arguments.</td></tr>
-            <tr><td><code>Call(Section)</code></td><td>Starts the section and <strong>waits until it ends</strong>. Use it like a subroutine. If that section runs already, <code>Call</code> waits for the running copy.</td></tr>
-            <tr><td><code>StartNewDay(Section, Day)</code></td><td>Makes a day save, starts the day section, waits until it ends.</td></tr>
-            <tr><td><code>Abort()</code></td><td>Ends the current section: the game moves it to its last line.</td></tr>
-            <tr><td><code>Abort(Section)</code></td><td>Removes another running section with exactly that name (case counts; spaces are trimmed). It does no cleanup.</td></tr>
-            <tr><td><code>ClearSection(Section)</code></td><td>Stops another section, closes its open dialog and message, and removes its <code>Save</code> statements. The name must match exactly (no trim).</td></tr>
+            <tr><td><code>Execute(Section)</code></td><td>Starts the section and carries on straight away; both run in parallel.</td></tr>
+            <tr><td><code>Execute(File, Section)</code></td><td>The same, but with the file and section as separate arguments.</td></tr>
+            <tr><td><code>Call(Section)</code></td><td>Starts the section and <strong>waits until it ends</strong>, like a subroutine. If that section's already running, <code>Call</code> waits for the running copy.</td></tr>
+            <tr><td><code>StartNewDay(Section, Day)</code></td><td>Makes a day save, starts the day section and waits until it ends.</td></tr>
+            <tr><td><code>Abort()</code></td><td>Ends the current section by moving it to its last line.</td></tr>
+            <tr><td><code>Abort(Section)</code></td><td>Removes another running section with exactly that name (case matters; spaces are trimmed). It doesn't clean anything up.</td></tr>
+            <tr><td><code>ClearSection(Section)</code></td><td>Stops another section, closes its open dialog and message, and removes its <code>Save</code> statements. The name has to match exactly (it isn't trimmed).</td></tr>
           </tbody>
         </table>
         </div>
-        <ul><li>A section ends after its last line is done.</li><li>If you <code>Execute</code> a section that runs already, the game does not start a second copy (<code>Section is already active.</code>).</li><li>A section can <code>Call</code> only one section at a time.</li></ul>
+        <ul><li>A section ends after its last line is done.</li><li>If you <code>Execute</code> a section that's already running, the game doesn't start a second copy (<code>Section is already active.</code>).</li><li>A section can only <code>Call</code> one section at a time.</li></ul>
         <h3 id="choices-branches">Choices (branches)<a class="heading-anchor" href="#choices-branches" aria-label="Link to this section">#</a></h3>
         <am-code label="flow script"><pre><code>BranchChoice(Choose Wisely, GateKeeperPay, GateKeeperInsult)
 
@@ -193,11 +193,11 @@ section GateKeeperPay
     Remember(Day24GateKeeper,"Paid")
 }</code></pre></am-code>
         <p>(<code>Day24_VisitGarrick__v2.4.MOA:52-62</code>, shortened.)</p>
-        <ul><li><code>BranchChoice</code> starts one section for each option, all at the same time. A name with no <code>/</code> is a section of the same file.</li><li>Each option section starts with <code>WaitForChoice(...)</code>. It adds the option to the choice dialog and waits for the pick.</li><li>When the player picks, all option sections continue. Each one that was not picked stops itself with <code>Where(WasChoiceNotMe()) { Abort() }</code>.</li><li><code>BranchChoice</code> and the <code>BranchChoiceDialog</code> forms wait until all option sections have ended. <code>BranchChoiceNoWait</code> is done when the player picks.</li></ul>
+        <ul><li><code>BranchChoice</code> starts one section per option, all at the same time. A name with no <code>/</code> is a section in the same file.</li><li>Each option section starts with <code>WaitForChoice(...)</code>, which adds the option to the choice dialog and waits for the player to pick.</li><li>When the player picks, all the option sections carry on, and each one that wasn't picked stops itself with <code>Where(WasChoiceNotMe()) { Abort() }</code>.</li><li><code>BranchChoice</code> and the <code>BranchChoiceDialog</code> forms wait until all option sections have ended; <code>BranchChoiceNoWait</code> is done as soon as the player picks.</li></ul>
         <h3 id="night-results">Night results<a class="heading-anchor" href="#night-results" aria-label="Link to this section">#</a></h3>
-        <ul><li><code>SetNightFailSpecial(AttackFailSection, TasksFailSection)</code> and <code>SetNightSuccessSpecial(Section)</code> name the sections that run when the night fails or succeeds.</li><li>End those sections with <code>ExitFailSection()</code> or <code>ExitSuccessSection()</code>.</li><li><code>SetNightFailScript(Chapter1V2/NightFail)</code> sets the general night-fail section.</li><li>When a night fails, the game picks the crypt section or the tasks section by the kind of fail, runs it, and adds one to a fail count (<code>HasFailedNightCryptCount</code>, <code>HasFailedNightTasksCount</code> test that count).</li></ul>
+        <ul><li><code>SetNightFailSpecial(AttackFailSection, TasksFailSection)</code> and <code>SetNightSuccessSpecial(Section)</code> name the sections that run when the night fails or succeeds.</li><li>End those sections with <code>ExitFailSection()</code> or <code>ExitSuccessSection()</code>.</li><li><code>SetNightFailScript(Chapter1V2/NightFail)</code> sets the general night-fail section.</li><li>When a night fails, the game picks the crypt section or the tasks section depending on the kind of fail, runs it and adds one to a fail count (<code>HasFailedNightCryptCount</code> and <code>HasFailedNightTasksCount</code> test that count).</li></ul>
 
-        <div class="callout"><strong>How we know</strong>The rules on this page come from the scripts of the game and from its code (build of December 2026). Where a rule is not tested, the page says so.</div>
+        <div class="callout"><strong>How we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.</div>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

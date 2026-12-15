@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,23 +114,23 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>20 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>20 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#branchchoice-string-string-string"><code>BranchChoice</code></a></li><li><a href="#branchchoicedialog-string-string-string-string-string-string"><code>BranchChoiceDialog</code></a></li><li><a href="#branchchoicedialog2-string-string-string-string-string-string"><code>BranchChoiceDialog2</code></a></li><li><a href="#branchchoicenowait-string-string-string"><code>BranchChoiceNoWait</code></a></li><li><a href="#checkbusinessdec-string"><code>CheckBusinessDec</code></a></li><li><a href="#decision-string-int"><code>Decision</code></a></li><li><a href="#decisionwaitforquestscroll-string-string"><code>DecisionWaitForQuestScroll</code></a></li><li><a href="#isnotcompleted-string"><code>IsNotCompleted</code></a></li><li><a href="#setdecisionclick-string-mabuilding-float"><code>SetDecisionClick</code></a></li><li><a href="#setdecisionhelper-string-float"><code>SetDecisionHelper</code></a></li><li><a href="#waitforchoice-string"><code>WaitForChoice</code></a></li><li><a href="#waitfordecisiontargetlessorequal-string-float"><code>WaitForDecisionTargetLessOrEqual</code></a></li><li><a href="#waschoicenotme"><code>WasChoiceNotMe</code></a></li></ul>
         <section class="command">
         <h3 id="branchchoice-string-string-string"><code>BranchChoice(String, String, String)</code><a class="heading-anchor" href="#branchchoice-string-string-string" aria-label="Link to this section">#</a></h3>
         <p>Shows a choice dialog with two choices and waits until the chosen branch is complete.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>title</code></td><td>String</td><td>The title of the choice dialog. Quotes are optional if it has no comma.</td></tr>
-        <tr><td>2. <code>section_1</code></td><td>String</td><td>The section of the first choice.</td></tr>
-        <tr><td>3. <code>section_2</code></td><td>String</td><td>The section of the second choice.</td></tr>
+        <tr><td>1. <code>title</code></td><td>String</td><td>The choice dialog&#x27;s title. Quotes are optional if it has no comma.</td></tr>
+        <tr><td>2. <code>section_1</code></td><td>String</td><td>The section for the first choice.</td></tr>
+        <tr><td>3. <code>section_2</code></td><td>String</td><td>The section for the second choice.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until all branch sections have ended</dd>
         <dt>Result</dt><dd>true when the chosen branch section (and all others) have ended; the line waits until then.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The first time the line runs, the game opens the choice dialog (prefab _Prefabs/Dialogs/MAChoiceGUIManager) with MAChoiceGUIManager.CreateChoice. Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section at once (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card was not picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()). The line ends when MAChoiceGUIManager reports that all branch sections have ended (static flag m_hasAllBanchSectionsEnded); then the dialog closes.</p>
+        <p>The first time the line runs, the game opens the choice dialog (prefab _Prefabs/Dialogs/MAChoiceGUIManager) with MAChoiceGUIManager.CreateChoice. Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section straight away (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card wasn&#x27;t picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()). The line ends when MAChoiceGUIManager reports that all branch sections have ended (static flag m_hasAllBanchSectionsEnded), and then the dialog closes.</p>
         <am-code label="From Flows/Chapter1V2/Day17_ANewPlan__v2.4.MOA:126"><pre><code>BranchChoice(Choose Wisely, DrunkBanditPay, DrunkBanditDontPay)</code></pre></am-code>
         </section>
         <section class="command">
@@ -138,89 +138,89 @@
         <p>Shows a choice dialog with three choices and waits until the chosen branch is complete.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>title</code></td><td>String</td><td>The title of the choice dialog.</td></tr>
-        <tr><td>2. <code>section_1</code></td><td>String</td><td>The section of the first choice.</td></tr>
-        <tr><td>3. <code>section_2</code></td><td>String</td><td>The section of the second choice.</td></tr>
-        <tr><td>4. <code>section_3</code></td><td>String</td><td>The section of the third choice.</td></tr>
+        <tr><td>1. <code>title</code></td><td>String</td><td>The choice dialog&#x27;s title.</td></tr>
+        <tr><td>2. <code>section_1</code></td><td>String</td><td>The section for the first choice.</td></tr>
+        <tr><td>3. <code>section_2</code></td><td>String</td><td>The section for the second choice.</td></tr>
+        <tr><td>4. <code>section_3</code></td><td>String</td><td>The section for the third choice.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until all branch sections have ended</dd>
         <dt>Result</dt><dd>true when all branch sections have ended; the line waits until then.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Same as BranchChoice with two sections, with a third choice. Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section at once (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card was not picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()).</p>
+        <p>Same as BranchChoice with two sections, plus a third choice. Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section straight away (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card wasn&#x27;t picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()).</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:241"><pre><code>BranchChoice(Choose Wisely, ChoiceValmeyTurret, ChoiceAlwenWall, ChoiceCricketMystic)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="branchchoicedialog-string-string-string-string-string-string"><code>BranchChoiceDialog(String, String, String, String, String, String)</code><a class="heading-anchor" href="#branchchoicedialog-string-string-string-string-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Shows a large choice dialog with a title, a description text and up to four choices. It waits until the chosen branch is complete.</p>
+        <p>Shows a large choice dialog with a title, a description text and up to four choices, and waits until the chosen branch is complete.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>title</code></td><td>String</td><td>The title of the dialog.</td></tr>
+        <tr><td>1. <code>title</code></td><td>String</td><td>The dialog&#x27;s title.</td></tr>
         <tr><td>2. <code>details</code></td><td>String</td><td>A longer text under the title. It can use rich text tags such as &lt;b&gt;, &lt;size=150%&gt; and \n for a new line. Use quotes.</td></tr>
-        <tr><td>3. <code>section_1</code></td><td>String</td><td>The section of the first choice.</td></tr>
-        <tr><td>4. <code>section_2</code></td><td>String</td><td>The section of the second choice.</td></tr>
-        <tr><td>5. <code>section_3</code></td><td>String</td><td>The section of the third choice. Use &quot;&quot; or leave it empty for no choice (not tested).</td></tr>
-        <tr><td>6. <code>section_4</code></td><td>String</td><td>The section of the fourth choice, or empty.</td></tr>
+        <tr><td>3. <code>section_1</code></td><td>String</td><td>The section for the first choice.</td></tr>
+        <tr><td>4. <code>section_2</code></td><td>String</td><td>The section for the second choice.</td></tr>
+        <tr><td>5. <code>section_3</code></td><td>String</td><td>The section for the third choice. Use &quot;&quot; or leave it empty for no choice (not tested).</td></tr>
+        <tr><td>6. <code>section_4</code></td><td>String</td><td>The section for the fourth choice, or empty.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until all branch sections have ended</dd>
         <dt>Result</dt><dd>true when all branch sections have ended; the line waits until then.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The first time the line runs, the game opens the prefab _Prefabs/Dialogs/MAChoiceGUIManagerDialog with MAChoiceGUIManager.CreateChoiceDialog (no fifth section, no picture). Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section at once (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card was not picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()). The wait is the same as BranchChoice.</p>
+        <p>The first time the line runs, the game opens the prefab _Prefabs/Dialogs/MAChoiceGUIManagerDialog with MAChoiceGUIManager.CreateChoiceDialog (no fifth section, no picture). Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section straight away (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card wasn&#x27;t picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()). The wait is the same as BranchChoice.</p>
         <am-code label="Example (written by us)"><pre><code>BranchChoiceDialog(&quot;Valmeys Choice&quot;, &quot;&lt;b&gt;The Starving Village&lt;/b&gt;\nWhat do you do?&quot;, ChoiceGiveGrain, ChoiceKeepGrain, , )</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="branchchoicedialog2-string-string-string-string-string-string"><code>BranchChoiceDialog2(String, String, String, String, String, String)</code><a class="heading-anchor" href="#branchchoicedialog2-string-string-string-string-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Shows the second style of choice dialog with a title and up to five choices. It waits until the chosen branch is complete.</p>
+        <p>Shows the second style of choice dialog with a title and up to five choices, and waits until the chosen branch is complete.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>title</code></td><td>String</td><td>The title of the dialog.</td></tr>
-        <tr><td>2. <code>section_1</code></td><td>String</td><td>The section of the first choice.</td></tr>
-        <tr><td>3. <code>section_2</code></td><td>String</td><td>The section of the second choice.</td></tr>
-        <tr><td>4. <code>section_3</code></td><td>String</td><td>The section of the third choice.</td></tr>
-        <tr><td>5. <code>section_4</code></td><td>String</td><td>The section of the fourth choice.</td></tr>
-        <tr><td>6. <code>section_5</code></td><td>String</td><td>The section of the fifth choice.</td></tr>
+        <tr><td>1. <code>title</code></td><td>String</td><td>The dialog&#x27;s title.</td></tr>
+        <tr><td>2. <code>section_1</code></td><td>String</td><td>The section for the first choice.</td></tr>
+        <tr><td>3. <code>section_2</code></td><td>String</td><td>The section for the second choice.</td></tr>
+        <tr><td>4. <code>section_3</code></td><td>String</td><td>The section for the third choice.</td></tr>
+        <tr><td>5. <code>section_4</code></td><td>String</td><td>The section for the fourth choice.</td></tr>
+        <tr><td>6. <code>section_5</code></td><td>String</td><td>The section for the fifth choice.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until all branch sections have ended</dd>
         <dt>Result</dt><dd>true when all branch sections have ended; the line waits until then.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The first time the line runs, the game opens the prefab _Prefabs/Dialogs/MAChoiceGUIManagerDialog2 with MAChoiceGUIManager.CreateChoiceDialog2. Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section at once (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card was not picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()). Vanilla uses it for Garrick&#x27;s five rewards.</p>
+        <p>The first time the line runs, the game opens the prefab _Prefabs/Dialogs/MAChoiceGUIManagerDialog2 with MAChoiceGUIManager.CreateChoiceDialog2. Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section straight away (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card wasn&#x27;t picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()). Vanilla uses it for Garrick&#x27;s five rewards.</p>
         <am-code label="From Flows/Quests/QuestGarricksHideout.MOA:116"><pre><code>BranchChoiceDialog2(&quot;Garrick&#x27;s Choice&quot;, GarricksChoiceCurrency, GarricksChoiceFollowers, GarricksChoiceRegions, GarricksChoiceArcadium, GarricksChoiceValmey)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="branchchoicenowait-string-string-string"><code>BranchChoiceNoWait(String, String, String)</code><a class="heading-anchor" href="#branchchoicenowait-string-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Shows a choice dialog with two choices. The line continues as soon as the player picks, and does not wait for the branch section to end.</p>
+        <p>Shows a choice dialog with two choices. The line carries on as soon as the player picks, without waiting for the branch section to end.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>title</code></td><td>String</td><td>The title of the choice dialog.</td></tr>
-        <tr><td>2. <code>section_1</code></td><td>String</td><td>The section of the first choice.</td></tr>
-        <tr><td>3. <code>section_2</code></td><td>String</td><td>The section of the second choice.</td></tr>
+        <tr><td>1. <code>title</code></td><td>String</td><td>The choice dialog&#x27;s title.</td></tr>
+        <tr><td>2. <code>section_1</code></td><td>String</td><td>The section for the first choice.</td></tr>
+        <tr><td>3. <code>section_2</code></td><td>String</td><td>The section for the second choice.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player picks a choice</dd>
         <dt>Result</dt><dd>true when the player has picked a choice (or all branch sections have ended).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The dialog opens the same way as BranchChoice (MAChoiceGUIManager.CreateChoice). Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section at once (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card was not picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()). The line ends when the static text m_lastChoice of MAChoiceGUIManager is not empty (a choice was made), or when all branch sections have ended. Then the dialog closes. The chosen branch section continues in parallel with the lines after this command.</p>
+        <p>The dialog opens the same way as BranchChoice (MAChoiceGUIManager.CreateChoice). Each section name is a section in the same file as the running section (a name with &#x27;/&#x27; gives a file path). The game starts every branch section straight away (MAChoiceGUIManager.Activate calls ExecuteSection). Each branch section starts with WaitForChoice(...), which adds one choice card to the dialog and waits for the player. When the player picks a card, the branch sections whose card wasn&#x27;t picked stop themselves (vanilla: Where(WasChoiceNotMe()) then Abort()). The line ends when MAChoiceGUIManager&#x27;s static text m_lastChoice isn&#x27;t empty (a choice was made), or when all branch sections have ended, and then the dialog closes. The chosen branch section runs in parallel with the lines after this command.</p>
         <am-code label="From Flows/Chapter1V2/Day24_VisitGarrick__v2.4.MOA:95"><pre><code>BranchChoiceNoWait(Choose Wisely, GateKeeperPay, KillGateKeeper)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="checkbusinessdec-string"><code>CheckBusinessDec(String)</code><a class="heading-anchor" href="#checkbusinessdec-string" aria-label="Link to this section">#</a></h3>
-        <p>Checks if the goal of a decision is met, without showing the decision to the player. A decision is a goal from NGBusinessDecision.json.</p>
+        <p>Checks if a decision&#x27;s goal is met, without showing the decision to the player. A decision is a goal from NGBusinessDecision.json.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>name</code></td><td>String</td><td>The decision name from NGBusinessDecision.json (field m_name), for example HeroWeaponEquip.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the decision value is 0 or less</dd>
-        <dt>Result</dt><dd>true when the value of the decision is 0 or less (its goal is met).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the decision&#x27;s value is 0 or less (its goal is met).</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game finds the decision with NGBusinessDecision.GetInfo and calls GetValue, which runs the value function of the decision type. The result is true when the value is 0 or less. The command does not activate the decision and shows no scroll; use Decision for that. If the name is not found, the game logs &#x27;CheckDecision - Could not find decision &#x27;&lt;name&gt;&#x27;&#x27; and the result is false.</p>
+        <p>The game finds the decision with NGBusinessDecision.GetInfo and calls GetValue, which runs the decision type&#x27;s value function. The result is true when the value is 0 or less. The command doesn&#x27;t activate the decision or show a scroll; use Decision for that. If the name isn&#x27;t found, the game logs &#x27;CheckDecision - Could not find decision &#x27;&lt;name&gt;&#x27;&#x27; and the result is false.</p>
         <am-code label="From Flows/Chapter1V2/Day08_RebuildWyrmscar__v2.2.MOA:170"><pre><code>Where(CheckBusinessDec(HeroWeaponEquip))</code></pre></am-code>
         </section>
         <section class="command">
@@ -229,19 +229,19 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>name</code></td><td>String</td><td>The decision name (m_name in NGBusinessDecision.json).</td></tr>
-        <tr><td>2. <code>reminderInternal</code></td><td>Int</td><td>The reminder interval. (not tested): seconds before the scroll reminds the player again.</td></tr>
+        <tr><td>2. <code>reminderInternal</code></td><td>Int</td><td>The reminder interval, probably the seconds before the scroll reminds the player again (not tested).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the goal of the decision is met</dd>
-        <dt>Result</dt><dd>true when the value of the decision is 0 or less and its dialog has closed.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the decision&#x27;s value is 0 or less and its dialog has closed.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>A decision is a goal from NGBusinessDecision.json (field m_name). The game shows it on a gold scroll dialog. The first time the line runs, the game finds the decision, shows the dialog, and activates the decision (it runs the m_execute statement, or the Activate method of the decision type). Each frame it reads the value of the decision (GetValue). When the value is 0 or less, the dialog plays its complete animation; when the dialog can close, it closes and the line ends. If the name is not found, the game logs &#x27;Decision - Could not find decision &#x27;&lt;name&gt;&#x27;&#x27; and the line waits. Where(...) with a statement that contains the word &#x27;decision&#x27; closes a decision that is open. This form gives no advisor name.</p>
+        <p>A decision is a goal from NGBusinessDecision.json (field m_name), shown on a gold scroll dialog. The first time the line runs, the game finds the decision, shows the dialog and activates the decision (it runs the m_execute statement, or the decision type&#x27;s Activate method). Each frame it reads the decision&#x27;s value (GetValue). When the value is 0 or less, the dialog plays its complete animation; once the dialog can close, it closes and the line ends. If the name isn&#x27;t found, the game logs &#x27;Decision - Could not find decision &#x27;&lt;name&gt;&#x27;&#x27; and the line waits. Where(...) with a statement that contains the word &#x27;decision&#x27; closes an open decision. This form gives no advisor name.</p>
         <am-code label="From Flows/Chapter1V2/Day08_RebuildWyrmscar__v2.2.MOA:91"><pre><code>Decision(MakeAHeroSword, 11)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="decision-string-string"><code>Decision(String, String)</code><a class="heading-anchor" href="#decision-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Shows a goal (decision) from an advisor and waits until the goal is met. No reminder is set.</p>
+        <p>Shows a goal (decision) from an advisor and waits until the goal is met, with no reminder.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>advisor</code></td><td>String</td><td>The character who gives the goal, for example Valmey. The dialog shows this advisor.</td></tr>
@@ -249,10 +249,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the goal of the decision is met</dd>
-        <dt>Result</dt><dd>true when the value of the decision is 0 or less and its dialog has closed.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the decision&#x27;s value is 0 or less and its dialog has closed.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>A decision is a goal from NGBusinessDecision.json (field m_name). The game shows it on a gold scroll dialog. The first time the line runs, the game finds the decision, shows the dialog, and activates the decision (it runs the m_execute statement, or the Activate method of the decision type). Each frame it reads the value of the decision (GetValue). When the value is 0 or less, the dialog plays its complete animation; when the dialog can close, it closes and the line ends. If the name is not found, the game logs &#x27;Decision - Could not find decision &#x27;&lt;name&gt;&#x27;&#x27; and the line waits. Where(...) with a statement that contains the word &#x27;decision&#x27; closes a decision that is open. This form uses the reminder interval -1 (no reminder).</p>
+        <p>A decision is a goal from NGBusinessDecision.json (field m_name), shown on a gold scroll dialog. The first time the line runs, the game finds the decision, shows the dialog and activates the decision (it runs the m_execute statement, or the decision type&#x27;s Activate method). Each frame it reads the decision&#x27;s value (GetValue). When the value is 0 or less, the dialog plays its complete animation; once the dialog can close, it closes and the line ends. If the name isn&#x27;t found, the game logs &#x27;Decision - Could not find decision &#x27;&lt;name&gt;&#x27;&#x27; and the line waits. Where(...) with a statement that contains the word &#x27;decision&#x27; closes an open decision. This form uses the reminder interval -1 (no reminder).</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:248"><pre><code>Decision(Valmey, TapHoldFarm)</code></pre></am-code>
         </section>
         <section class="command">
@@ -262,50 +262,50 @@
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>advisor</code></td><td>String</td><td>The character who gives the goal, for example Valmey or Keeper.</td></tr>
         <tr><td>2. <code>name</code></td><td>String</td><td>The decision name (m_name in NGBusinessDecision.json).</td></tr>
-        <tr><td>3. <code>reminderInternal</code></td><td>Int</td><td>The reminder interval (vanilla: 3 or 10). (not tested): seconds before the scroll reminds the player again.</td></tr>
+        <tr><td>3. <code>reminderInternal</code></td><td>Int</td><td>The reminder interval (vanilla: 3 or 10), probably the seconds before the scroll reminds the player again (not tested).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the goal of the decision is met</dd>
-        <dt>Result</dt><dd>true when the value of the decision is 0 or less and its dialog has closed.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the decision&#x27;s value is 0 or less and its dialog has closed.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>A decision is a goal from NGBusinessDecision.json (field m_name). The game shows it on a gold scroll dialog. The first time the line runs, the game finds the decision, shows the dialog, and activates the decision (it runs the m_execute statement, or the Activate method of the decision type). Each frame it reads the value of the decision (GetValue). When the value is 0 or less, the dialog plays its complete animation; when the dialog can close, it closes and the line ends. If the name is not found, the game logs &#x27;Decision - Could not find decision &#x27;&lt;name&gt;&#x27;&#x27; and the line waits. Where(...) with a statement that contains the word &#x27;decision&#x27; closes a decision that is open.</p>
+        <p>A decision is a goal from NGBusinessDecision.json (field m_name), shown on a gold scroll dialog. The first time the line runs, the game finds the decision, shows the dialog and activates the decision (it runs the m_execute statement, or the decision type&#x27;s Activate method). Each frame it reads the decision&#x27;s value (GetValue). When the value is 0 or less, the dialog plays its complete animation; once the dialog can close, it closes and the line ends. If the name isn&#x27;t found, the game logs &#x27;Decision - Could not find decision &#x27;&lt;name&gt;&#x27;&#x27; and the line waits. Where(...) with a statement that contains the word &#x27;decision&#x27; closes an open decision.</p>
         <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:18"><pre><code>Decision(Valmey, BuildDispatchOakridge, 10)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="decisionwaitforquestscroll-string-string"><code>DecisionWaitForQuestScroll(String, String)</code><a class="heading-anchor" href="#decisionwaitforquestscroll-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Shows a goal (decision) and waits until the goal is met or the player activates the quest scroll of a character.</p>
+        <p>Shows a goal (decision) and waits until the goal is met or the player activates a character&#x27;s quest scroll.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>advisor</code></td><td>String</td><td>The character who gives the goal, for example Valmey.</td></tr>
-        <tr><td>2. <code>name</code></td><td>String</td><td>The decision name (NGBusinessDecision.json). Its m_power field must hold the name of a flow character.</td></tr>
+        <tr><td>2. <code>name</code></td><td>String</td><td>The decision name (NGBusinessDecision.json). Its m_power field must hold a flow character&#x27;s name.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the goal is met or the player uses the quest scroll of the character</dd>
-        <dt>Result</dt><dd>true when the decision goal is met, or when the player activates the quest scroll of the flow character named in m_power.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the decision&#x27;s goal is met, or when the player activates the quest scroll of the flow character named in m_power.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game runs the decision as Decision(advisor, name) with no reminder. While the goal is not met, it reads m_power of the decision, finds the flow character with that name, and tests WaitForQuestActivate(character, 4, &quot;GodMode&quot;): the player activates the quest scroll (a gold scroll over a character) within 4 metres. If the character is not found, the game logs &#x27;No such flow character in ... of ...&#x27;.</p>
+        <p>The game runs the decision as Decision(advisor, name) with no reminder. While the goal isn&#x27;t met, it reads the decision&#x27;s m_power, finds the flow character with that name, and tests WaitForQuestActivate(character, 4, &quot;GodMode&quot;): the player activates the quest scroll (a gold scroll over a character) within 4 metres. If the character isn&#x27;t found, the game logs &#x27;No such flow character in ... of ...&#x27;.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:72"><pre><code>DecisionWaitForQuestScroll(Valmey, WaitForCotter1)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="isnotcompleted-string"><code>IsNotCompleted(String)</code><a class="heading-anchor" href="#isnotcompleted-string" aria-label="Link to this section">#</a></h3>
-        <p>Checks if a goal (a business decision) is not complete yet.</p>
+        <p>Checks if a goal (a business decision) isn&#x27;t complete yet.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>decision</code></td><td>String</td><td>The name of a business decision (a goal) from NGBusinessDecision.json, for example RebuildFarmV2.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the decision is not complete</dd>
-        <dt>Result</dt><dd>true when the decision still has work left: its value is more than 0 (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the decision still has work left, i.e. its value is more than 0 (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the decision with NGBusinessDecision.GetInfo, activates it (NGBusinessDecision.Activate) and reads its value (GetValue). It returns true when the value is more than 0. Note: it activates the decision as a side effect. If the decision does not exist, the flow log gets &quot;Decision - Could not find decision &#x27;&lt;name&gt;&#x27;&quot; and the result is false.</p>
+        <p>The command finds the decision with NGBusinessDecision.GetInfo, activates it (NGBusinessDecision.Activate) and reads its value (GetValue), returning true when the value is more than 0. Note that activating the decision is a side effect. If the decision doesn&#x27;t exist, the flow log gets &quot;Decision - Could not find decision &#x27;&lt;name&gt;&#x27;&quot; and the result is false.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:68"><pre><code>Where(IsNotCompleted(RebuildFarmV2))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setdecisionclick-string-mabuilding-float"><code>SetDecisionClick(String, MABuilding, Float)</code><a class="heading-anchor" href="#setdecisionclick-string-mabuilding-float" aria-label="Link to this section">#</a></h3>
-        <p>Sets the building that the camera shows when the player clicks the zoom button of a decision or day task.</p>
+        <p>Sets the building the camera shows when the player clicks a decision&#x27;s or day task&#x27;s zoom button.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>decision</code></td><td>String</td><td>The decision or day task name (NGBusinessDecision.json), for example RebuildFarmV2.</td></tr>
@@ -314,15 +314,15 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code calls MADecisionClick.Add(decision name, target, distance). It stores the target for that decision. When the player uses the zoom button of the decision or day task dialog (MAAdvisorDialog.ClickedZoom, MAGameFlowDialog.RadialClick), the camera moves to the target with MoveCamera, at the given distance. A second call with the same name replaces the old target (CreateNewEntryOrGetOld).</p>
+        <p>The code calls MADecisionClick.Add(decision name, target, distance), which stores the target for that decision. When the player uses the zoom button of the decision or day task dialog (MAAdvisorDialog.ClickedZoom, MAGameFlowDialog.RadialClick), the camera moves to the target with MoveCamera, at the given distance. A second call with the same name replaces the old target (CreateNewEntryOrGetOld).</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:77"><pre><code>SetDecisionClick(RebuildFarmV2, Building[ProduceFarm], 21)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setdecisionclick-string-maflowcharacter-float"><code>SetDecisionClick(String, MAFlowCharacter, Float)</code><a class="heading-anchor" href="#setdecisionclick-string-maflowcharacter-float" aria-label="Link to this section">#</a></h3>
-        <p>Sets the flow character that the camera shows when the player clicks the zoom button of a decision or day task.</p>
+        <p>Sets the flow character the camera shows when the player clicks a decision&#x27;s or day task&#x27;s zoom button.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>decision</code></td><td>String</td><td>The decision or day task name.</td></tr>
@@ -331,15 +331,15 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code calls MADecisionClick.Add(decision name, target, distance). It stores the target for that decision. When the player uses the zoom button of the decision or day task dialog (MAAdvisorDialog.ClickedZoom, MAGameFlowDialog.RadialClick), the camera moves to the target with MoveCamera, at the given distance. A second call with the same name replaces the old target (CreateNewEntryOrGetOld). Note: the click handler moves the camera to the character with the MAWorker overload of MoveCamera ((not tested) from the call).</p>
+        <p>The code calls MADecisionClick.Add(decision name, target, distance), which stores the target for that decision. When the player uses the zoom button of the decision or day task dialog (MAAdvisorDialog.ClickedZoom, MAGameFlowDialog.RadialClick), the camera moves to the target with MoveCamera, at the given distance. A second call with the same name replaces the old target (CreateNewEntryOrGetOld). The click handler seems to move the camera to the character with the MAWorker overload of MoveCamera (going by the call; not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:23"><pre><code>SetDecisionClick(FindValmeyInterlude, FlowCharacter[Valmey], 21)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setdecisionclick-string-vector3-float"><code>SetDecisionClick(String, Vector3, Float)</code><a class="heading-anchor" href="#setdecisionclick-string-vector3-float" aria-label="Link to this section">#</a></h3>
-        <p>Sets the point that the camera shows when the player clicks the zoom button of a decision or day task.</p>
+        <p>Sets the point the camera shows when the player clicks a decision&#x27;s or day task&#x27;s zoom button.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>decision</code></td><td>String</td><td>The decision or day task name.</td></tr>
@@ -348,15 +348,15 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code calls MADecisionClick.Add(decision name, target, distance). It stores the target for that decision. When the player uses the zoom button of the decision or day task dialog (MAAdvisorDialog.ClickedZoom, MAGameFlowDialog.RadialClick), the camera moves to the target with MoveCamera, at the given distance. A second call with the same name replaces the old target (CreateNewEntryOrGetOld).</p>
+        <p>The code calls MADecisionClick.Add(decision name, target, distance), which stores the target for that decision. When the player uses the zoom button of the decision or day task dialog (MAAdvisorDialog.ClickedZoom, MAGameFlowDialog.RadialClick), the camera moves to the target with MoveCamera, at the given distance. A second call with the same name replaces the old target (CreateNewEntryOrGetOld).</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:199"><pre><code>SetDecisionClick(DesignWall,Pos[-105;30], 40)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setdecisionhelper-string-float"><code>SetDecisionHelper(String, Float)</code><a class="heading-anchor" href="#setdecisionhelper-string-float" aria-label="Link to this section">#</a></h3>
-        <p>Sets the text and the delay of the decision helper. The decision helper is the reminder that tells the player how to get help with the current decision.</p>
+        <p>Sets the decision helper&#x27;s text and delay. The decision helper is the reminder that tells the player how to get help with the current decision.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>decisionMessage</code></td><td>String</td><td>The reminder text, for example &quot;&lt;LMB&gt; for help&quot;.</td></tr>
@@ -364,15 +364,15 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command writes the text to GameState m_gameInfoState.m_decisionHelperText and the delay to m_decisionReminderDelay. The values are part of the saved game. The command does not show anything itself; the decision dialog uses the values (not tested).</p>
+        <p>The command writes the text to GameState m_gameInfoState.m_decisionHelperText and the delay to m_decisionReminderDelay; both are part of the save. It doesn&#x27;t show anything itself; the decision dialog probably uses the values (not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:41"><pre><code>SetDecisionHelper(&quot;&lt;LMB&gt; for help&quot;, 30)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforchoice-string"><code>WaitForChoice(String)</code><a class="heading-anchor" href="#waitforchoice-string" aria-label="Link to this section">#</a></h3>
-        <p>Adds the current section as an option of the open choice dialog, and waits until the player chooses.</p>
+        <p>Adds the current section as an option in the open choice dialog and waits until the player chooses.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>explain</code></td><td>String</td><td>The text that describes this option.</td></tr>
@@ -380,25 +380,25 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player picks an option in the choice dialog.</dd>
         <dt>Result</dt><dd>true when the player has made a choice.</dd>
-        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        <dt>Source</dt><dd>Read in the game's code, but none of the game's scripts use this form.</dd>
         </dl>
-        <p>The choice dialog must be open: a BranchChoice command opens it and starts one section for each option. Each option section starts with WaitForChoice. While the player has not chosen, the command adds the current section as an option to the dialog (MAChoiceGUIManager.AddChoice) and waits. When the player has chosen (MAChoiceGUIManager.m_lastChoice is not empty), the line is done in every option section. Then use Where(WasChoiceNotMe()) to stop the sections that the player did not choose. If there is no choice dialog, the error is &quot;MAChoiceGUIManager - Could not find choice dialog&quot;.</p>
+        <p>The choice dialog must be open: a BranchChoice command opens it and starts one section for each option, and each option section starts with WaitForChoice. Until the player chooses, the command adds the current section as an option to the dialog (MAChoiceGUIManager.AddChoice) and waits. Once the player has chosen (MAChoiceGUIManager.m_lastChoice isn&#x27;t empty), the line is done in every option section; then use Where(WasChoiceNotMe()) to stop the sections the player didn&#x27;t choose. If there&#x27;s no choice dialog, the error is &quot;MAChoiceGUIManager - Could not find choice dialog&quot;.</p>
         <am-code label="Example (written by us)"><pre><code>WaitForChoice(&quot;Build a wall around the town.&quot;)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforchoice-string-string"><code>WaitForChoice(String, String)</code><a class="heading-anchor" href="#waitforchoice-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Adds the current section as an option with a picture, and waits until the player chooses.</p>
+        <p>Adds the current section as an option with a picture and waits until the player chooses.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>sprite</code></td><td>String</td><td>The picture for the option, for example a speaker name such as Keeper.</td></tr>
+        <tr><td>1. <code>sprite</code></td><td>String</td><td>The option&#x27;s picture, e.g. a speaker name such as Keeper.</td></tr>
         <tr><td>2. <code>explain</code></td><td>String</td><td>The text that describes this option.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player picks an option in the choice dialog.</dd>
         <dt>Result</dt><dd>true when the player has made a choice.</dd>
-        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        <dt>Source</dt><dd>Read in the game's code, but none of the game's scripts use this form.</dd>
         </dl>
-        <p>The choice dialog must be open: a BranchChoice command opens it and starts one section for each option. Each option section starts with WaitForChoice. While the player has not chosen, the command adds the current section as an option to the dialog (MAChoiceGUIManager.AddChoice) and waits. When the player has chosen (MAChoiceGUIManager.m_lastChoice is not empty), the line is done in every option section. Then use Where(WasChoiceNotMe()) to stop the sections that the player did not choose. If there is no choice dialog, the error is &quot;MAChoiceGUIManager - Could not find choice dialog&quot;.</p>
+        <p>The choice dialog must be open: a BranchChoice command opens it and starts one section for each option, and each option section starts with WaitForChoice. Until the player chooses, the command adds the current section as an option to the dialog (MAChoiceGUIManager.AddChoice) and waits. Once the player has chosen (MAChoiceGUIManager.m_lastChoice isn&#x27;t empty), the line is done in every option section; then use Where(WasChoiceNotMe()) to stop the sections the player didn&#x27;t choose. If there&#x27;s no choice dialog, the error is &quot;MAChoiceGUIManager - Could not find choice dialog&quot;.</p>
         <am-code label="Example (written by us)"><pre><code>WaitForChoice(&quot;Keeper&quot;, &quot;Build a wall around the town.&quot;)</code></pre></am-code>
         </section>
         <section class="command">
@@ -406,43 +406,43 @@
         <p>Adds the current section as an option with a speaker, a text and a video, and waits until the player chooses.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>advisor</code></td><td>String</td><td>The speaker for the option, for example Keeper, Cricket or Valmey.</td></tr>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The option&#x27;s speaker, e.g. Keeper, Cricket or Valmey.</td></tr>
         <tr><td>2. <code>explain</code></td><td>String</td><td>The text that describes this option. Rich text tags such as &lt;b&gt; work.</td></tr>
-        <tr><td>3. <code>video</code></td><td>String</td><td>A video name to show with the option, for example HarvestingMysticRunes. It can be empty.</td></tr>
+        <tr><td>3. <code>video</code></td><td>String</td><td>A video name to show with the option, e.g. HarvestingMysticRunes. It can be empty.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player picks an option in the choice dialog.</dd>
         <dt>Result</dt><dd>true when the player has made a choice.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The choice dialog must be open: a BranchChoice command opens it and starts one section for each option. Each option section starts with WaitForChoice. While the player has not chosen, the command adds the current section as an option to the dialog (MAChoiceGUIManager.AddChoice) and waits. When the player has chosen (MAChoiceGUIManager.m_lastChoice is not empty), the line is done in every option section. Then use Where(WasChoiceNotMe()) to stop the sections that the player did not choose. If there is no choice dialog, this form logs no error and returns true at once.</p>
+        <p>The choice dialog must be open: a BranchChoice command opens it and starts one section for each option, and each option section starts with WaitForChoice. Until the player chooses, the command adds the current section as an option to the dialog (MAChoiceGUIManager.AddChoice) and waits. Once the player has chosen (MAChoiceGUIManager.m_lastChoice isn&#x27;t empty), the line is done in every option section; then use Where(WasChoiceNotMe()) to stop the sections the player didn&#x27;t choose. If there&#x27;s no choice dialog, this form logs no error and returns true straight away.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:288"><pre><code>WaitForChoice(&quot;Cricket&quot;, &quot;It&#x27;s power you require, the power to kill with your hand alone. I&#x27;ll boost the power of your Lightning strikes to fry those dead heads fast.&quot;, HarvestingMysticRunes)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitfordecisiontargetlessorequal-string-float"><code>WaitForDecisionTargetLessOrEqual(String, Float)</code><a class="heading-anchor" href="#waitfordecisiontargetlessorequal-string-float" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the value that a decision tracks drops to a number or less, for example until few bandits are left.</p>
+        <p>Waits until the value a decision tracks drops to a number or less, e.g. until few bandits are left.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>decision</code></td><td>String</td><td>The name of a decision row in NGBusinessDecision.json (m_name).</td></tr>
-        <tr><td>2. <code>targetValue</code></td><td>Float</td><td>The limit. The line is done when the current value of the decision is this number or less.</td></tr>
+        <tr><td>2. <code>targetValue</code></td><td>Float</td><td>The limit. The line is done when the decision&#x27;s current value is this number or less.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the decision value is _targetValue or less</dd>
-        <dt>Result</dt><dd>true when the current value of the decision is less than or equal to _targetValue. false if the decision is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the decision&#x27;s current value is less than or equal to _targetValue. false if the decision isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the decision (NGBusinessDecision.GetInfo), calls its Activate method each frame to update its value, and compares the value field with _targetValue. If the name is not found, it logs &quot;WaitForDecisionTargetLessOrEqual - Could not find decision &#x27;&lt;name&gt;&#x27;&quot; and the line waits forever. A decision is a goal row of NGBusinessDecision.json, for example &#x27;kill all bandits in a district&#x27;.</p>
+        <p>The command finds the decision (NGBusinessDecision.GetInfo), calls its Activate method each frame to update its value and compares the value field with _targetValue. If the name isn&#x27;t found, it logs &quot;WaitForDecisionTargetLessOrEqual - Could not find decision &#x27;&lt;name&gt;&#x27;&quot; and the line waits forever. A decision is a goal row of NGBusinessDecision.json, e.g. &#x27;kill all bandits in a district&#x27;.</p>
         <am-code label="From Flows/Chapter1V2/Day15_CrystalCaves__v2.4.MOA:110"><pre><code>WaitForDecisionTargetLessOrEqual(KillBriarLakeBandits, 15)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waschoicenotme"><code>WasChoiceNotMe()</code><a class="heading-anchor" href="#waschoicenotme" aria-label="Link to this section">#</a></h3>
-        <p>Tests whether the player picked a different option than the one that this section belongs to.</p>
+        <p>Checks whether the player picked a different option from the one this section belongs to.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until true (when used alone)</dd>
-        <dt>Result</dt><dd>true when the last choice that the player made is not the section that runs this line.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the player&#x27;s last choice isn&#x27;t the section that runs this line.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command compares a static text ((not tested): the name of the chosen option section, set by the choice dialog) with the name of the current section. Vanilla choice sections start with WaitForChoice(...), then Where(WasChoiceNotMe()) with Abort() inside, so the sections of the options that the player did not pick stop.</p>
+        <p>The command compares a static text (probably the name of the chosen option&#x27;s section, set by the choice dialog; not tested) with the current section&#x27;s name. Vanilla choice sections start with WaitForChoice(...), then Where(WasChoiceNotMe()) with Abort() inside, so the sections for the options the player didn&#x27;t pick stop.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:252"><pre><code>Where(WasChoiceNotMe())</code></pre></am-code>
         </section>
         <!-- /generated:body -->

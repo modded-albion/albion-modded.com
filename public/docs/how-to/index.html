@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/" aria-current="page">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,61 +110,61 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
         <h1>How-to guides</h1>
-        <p class="lead">Step-by-step guides for the changes that modders make most. Each guide gives the exact text to write and how to check it.</p>
+        <p class="lead">Step-by-step guides for the most common changes. Each one gives you the exact text to write and how to check it worked.</p>
       </header>
       <div class="prose">
-        <h2 id="words-in-these-guides">Words in these guides<a class="heading-anchor" href="#words-in-these-guides" aria-label="Link to this section">#</a></h2>
-        <ul><li><strong>Mod</strong>: a folder of files that change the game. The official modding system of the game loads it.</li><li><strong>Content folder</strong>: the <code>Content</code> folder of your local mod. The game opens it when you click <strong>Open Content Folder</strong> on the <strong>Mod Creation</strong> tab of the <strong>Masters of Modding</strong> menu.</li><li><strong>Table</strong>: one JSON file in <code>Content/REACTXLS/NGBalance/NGKnack/</code>. For example <code>MAWorkerInfo.json</code>.</li><li><strong>Row</strong>: one object <code>{ ... }</code> in the list of a table. One row is one thing: one item, one character, one setting.</li><li><strong>Field</strong>: one <code>"name": value</code> pair in a row.</li><li><strong>Key</strong>: the field that names a row, usually <code>m_name</code>. Other tables and scripts use the key to find the row.</li><li><strong>Flow</strong>: a script file (<code>.MOA</code>) in <code>Content/Flows/</code>. Flows tell the story and run events.</li><li><strong>Prefab</strong>: a 3D object that is built into the game files. A row can point at a prefab by name. A mod cannot add a new prefab (see "What official mods cannot do").</li><li><strong>Profile</strong>: a separate play-through. Each profile has its own saves and its own active mod.</li><li><strong>Player.log</strong>: the log file of the game. It is in the data folder of the game: <code>%USERPROFILE%\AppData\LocalLow\22cans\MOA\Player.log</code> on Windows.</li></ul><h2 id="the-guides">The guides<a class="heading-anchor" href="#the-guides" aria-label="Link to this section">#</a></h2>
+        <h2 id="words-in-these-guides">Words used in these guides<a class="heading-anchor" href="#words-in-these-guides" aria-label="Link to this section">#</a></h2>
+        <ul><li><strong>Mod</strong>: a folder of files that change the game, loaded by the game's official mod system.</li><li><strong>Content folder</strong>: your local mod's <code>Content</code> folder. The game opens it when you click <strong>Open Content Folder</strong> on the <strong>Mod Creation</strong> tab of the <strong>Masters of Modding</strong> menu.</li><li><strong>Table</strong>: one JSON file in <code>Content/REACTXLS/NGBalance/NGKnack/</code>, e.g. <code>MAWorkerInfo.json</code>.</li><li><strong>Row</strong>: one object <code>{ ... }</code> in a table's list. Each row is one thing: an item, a character, a setting.</li><li><strong>Field</strong>: one <code>"name": value</code> pair in a row.</li><li><strong>Key</strong>: the field that names a row, usually <code>m_name</code>. Other tables and scripts use it to find the row.</li><li><strong>Flow</strong>: a script file (<code>.MOA</code>) in <code>Content/Flows/</code>. Flows tell the story and run events.</li><li><strong>Prefab</strong>: a 3D object built into the game files. A row can point at a prefab by name, but a mod can't add a new one (see "What official mods can't do").</li><li><strong>Profile</strong>: a separate play-through with its own saves and its own active mod.</li><li><strong>Player.log</strong>: the game's log file. It's in the game's data folder: <code>%USERPROFILE%\AppData\LocalLow\22cans\MOA\Player.log</code> on Windows.</li></ul><h2 id="the-guides">The guides<a class="heading-anchor" href="#the-guides" aria-label="Link to this section">#</a></h2>
         <div class="cards">
-        <a class="card" href="/docs/how-to/add-an-item/"><span class="tag official">Tested</span><h3>Add a new item</h3><p>Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using a model of the game.</p></a>
-        <a class="card" href="/docs/how-to/change-an-item-value/"><span class="tag dll">Partly tested</span><h3>Change the price or a value of an item</h3><p>Change the price, value or another field of an item in a Masters of Albion mod.</p></a>
-        <a class="card" href="/docs/how-to/change-starting-money/"><span class="tag official">Tested</span><h3>Change the starting money and other settings</h3><p>Change the starting money, the pay interval and the other global settings of Masters of Albion in NGSettings.</p></a>
-        <a class="card" href="/docs/how-to/add-a-character/"><span class="tag official">Tested</span><h3>Add a character and spawn it</h3><p>Add a new character to Masters of Albion in MAWorkerInfo and make it appear with a flow script.</p></a>
-        <a class="card" href="/docs/how-to/change-a-creature/"><span class="tag ">Not tested yet</span><h3>Change a creature</h3><p>Change the health, speed and damage of a creature in a Masters of Albion mod.</p></a>
-        <a class="card" href="/docs/how-to/change-night-spawns/"><span class="tag ">Not tested yet</span><h3>Change what spawns at night</h3><p>Change the creatures that spawn at night, and the night difficulty, in a Masters of Albion mod.</p></a>
-        <a class="card" href="/docs/how-to/change-a-building/"><span class="tag ">Not tested yet</span><h3>Change a building</h3><p>Change the production, stock and workers of a building in a Masters of Albion mod.</p></a>
-        <a class="card" href="/docs/how-to/change-a-hand-power-or-research/"><span class="tag ">Not tested yet</span><h3>Change a hand power or a research cost</h3><p>Change the levels of a hand power or the cost of a research item in a Masters of Albion mod.</p></a>
-        <a class="card" href="/docs/how-to/add-a-decoration/"><span class="tag dll">Not possible</span><h3>Add a decoration</h3><p>Why an official Masters of Albion mod cannot add a new decoration, and what to do in place of it.</p></a>
-        <a class="card" href="/docs/how-to/add-an-order/"><span class="tag ">Not tested yet</span><h3>Add an order</h3><p>Add a new order (a request for goods) in a Masters of Albion mod.</p></a>
-        <a class="card" href="/docs/how-to/change-one-value/"><span class="tag official">Tested</span><h3>Change one value of a table</h3><p>Change one value of a big Masters of Albion data table with a small .override patch, and keep the rest of the table.</p></a>
-        <a class="card" href="/docs/how-to/make-a-character-speak/"><span class="tag official">From the game code</span><h3>Make a character speak</h3><p>Write dialogue with portraits, screen positions and voice lines.</p></a>
-        </div><h2 id="before-you-start-do-this-one-time">Before you start (do this one time)<a class="heading-anchor" href="#before-you-start-do-this-one-time" aria-label="Link to this section">#</a></h2>
-        <ol><li>Open the game.</li><li>On the title screen, open the <strong>Masters of Modding</strong> menu.</li><li>Select the <strong>Mod Creation</strong> tab.</li><li>Type a name for your mod, for example <code>MyBalanceMod</code>.</li><li>Tick the box that activates the mod.</li><li>Click <strong>Create Mod</strong>. The game copies all the vanilla flows and tables into the new mod.</li><li>Click <strong>Open Content Folder</strong>. Your file browser opens the <code>Content</code> folder.</li><li>Make a copy of the <code>REACTXLS</code> folder somewhere outside the game folders. You can go back to it if you break a table.</li><li>Install a text editor that checks JSON (for example Visual Studio Code). The tables are large. One missing comma breaks the whole table.</li></ol>
-        <h3 id="rules-that-apply-to-every-recipe">Rules that apply to every recipe<a class="heading-anchor" href="#rules-that-apply-to-every-recipe" aria-label="Link to this section">#</a></h3>
-        <ol><li>Edit the copy of the table in your mod. Do not edit game files.</li><li>Keep <strong>all</strong> the rows of a table. The file in your mod replaces the whole vanilla table. A row that you delete is gone from the game.</li><li>Copy an existing row to make a new row. Then change the copy. A new row must have a new key and a new <code>id</code>.</li><li>Use the same value forms as the vanilla rows. Numbers can be <code>25</code> or <code>"25.00"</code>. True/false values are <code>"True"</code> or <code>"False"</code>.</li><li>A field name that the game does not know does nothing. Check the spelling of each field in <a href="/docs/data/">the table reference</a>.</li><li>Save the file as UTF-8.</li><li>After each change, check the file with a JSON validator.</li><li>Start a game with the profile of your mod (Advanced Management tab, <strong>Active profile</strong>). <strong>Steam must run and be logged on</strong>: without Steam, the title screen sets the profile back to "Default (no mods)". Most tables load when a game starts. Go back to the title screen and load again after each change.</li><li>If the change does not work, read <code>Player.log</code>. Search for the name of your row or the name of the table.</li></ol>
-        <h3 id="a-new-id">A new id<a class="heading-anchor" href="#a-new-id" aria-label="Link to this section">#</a></h3>
-        <p>Each row has an <code>id</code>: 24 hexadecimal digits (0-9, a-f). The game does not use it for most tables, but keep each id unique. Make one: take the id of the row that you copied and change the last 6 digits, for example <code>"7e57000000000000000000a1"</code>.</p>
-        <h2 id="what-official-mods-cannot-do">What official mods cannot do<a class="heading-anchor" href="#what-official-mods-cannot-do" aria-label="Link to this section">#</a></h2>
+        <a class="card" href="/docs/how-to/add-an-item/"><span class="tag official">Tested</span><h3>How to add a new item</h3><p>Add a new carried resource (an item) with a new row in NGCarriableResources, using one of the game's models.</p></a>
+        <a class="card" href="/docs/how-to/change-an-item-value/"><span class="tag dll">Partly tested</span><h3>How to change an item's price or values</h3><p>Change an item's price, value or any other field in a Masters of Albion mod.</p></a>
+        <a class="card" href="/docs/how-to/change-starting-money/"><span class="tag official">Tested</span><h3>How to change the starting money and other settings</h3><p>Change the starting money, the pay interval and the game's other global settings in NGSettings.</p></a>
+        <a class="card" href="/docs/how-to/add-a-character/"><span class="tag official">Tested</span><h3>How to add a character and spawn it</h3><p>Add a new character in MAWorkerInfo and make it appear with a flow script.</p></a>
+        <a class="card" href="/docs/how-to/change-a-creature/"><span class="tag ">Not tested yet</span><h3>How to change a creature</h3><p>Change a creature's health, speed and damage in a Masters of Albion mod.</p></a>
+        <a class="card" href="/docs/how-to/change-night-spawns/"><span class="tag ">Not tested yet</span><h3>How to change what spawns at night</h3><p>Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod.</p></a>
+        <a class="card" href="/docs/how-to/change-a-building/"><span class="tag ">Not tested yet</span><h3>How to change a building</h3><p>Change a building's production, stock and workers in a Masters of Albion mod.</p></a>
+        <a class="card" href="/docs/how-to/change-a-hand-power-or-research/"><span class="tag ">Not tested yet</span><h3>How to change a hand power or research cost</h3><p>Change a hand power's levels or a research item's cost in a Masters of Albion mod.</p></a>
+        <a class="card" href="/docs/how-to/add-a-decoration/"><span class="tag dll">Not possible</span><h3>How to add a decoration</h3><p>Why an official Masters of Albion mod can't add a new decoration, and what you can do instead.</p></a>
+        <a class="card" href="/docs/how-to/add-an-order/"><span class="tag ">Not tested yet</span><h3>How to add an order</h3><p>Add a new order (a request for goods) in a Masters of Albion mod.</p></a>
+        <a class="card" href="/docs/how-to/change-one-value/"><span class="tag official">Tested</span><h3>How to change one value in a table</h3><p>Change one value in a big data table with a small .override patch and leave the rest of the table alone.</p></a>
+        <a class="card" href="/docs/how-to/make-a-character-speak/"><span class="tag official">From the game code</span><h3>How to make a character speak</h3><p>Write dialogue with portraits, screen positions and voice lines.</p></a>
+        </div><h2 id="before-you-start-do-this-one-time">Before you start (you only need to do this once)<a class="heading-anchor" href="#before-you-start-do-this-one-time" aria-label="Link to this section">#</a></h2>
+        <ol><li>Start the game.</li><li>On the title screen, open the <strong>Masters of Modding</strong> menu.</li><li>Go to the <strong>Mod Creation</strong> tab.</li><li>Type a name for your mod, e.g. <code>MyBalanceMod</code>.</li><li>Tick the box to activate the mod.</li><li>Click <strong>Create Mod</strong>. The game copies all the vanilla flows and tables into your new mod.</li><li>Click <strong>Open Content Folder</strong> to open the <code>Content</code> folder in your file browser.</li><li>Back up the <code>REACTXLS</code> folder somewhere outside the game's folders so you can go back to it if you break a table.</li><li>Install a text editor that checks JSON (e.g. Visual Studio Code). The tables are large and one missing comma breaks the whole table.</li></ol>
+        <h3 id="rules-that-apply-to-every-recipe">Rules for every guide<a class="heading-anchor" href="#rules-that-apply-to-every-recipe" aria-label="Link to this section">#</a></h3>
+        <ol><li>Edit your mod's copy of the table, never the game files.</li><li>Keep <strong>all</strong> the rows in a table. Your mod's file replaces the whole vanilla table, so any row you delete is gone from the game.</li><li>To make a new row, copy an existing one and change the copy. A new row needs a new key and a new <code>id</code>.</li><li>Write values the same way the vanilla rows do. Numbers can be <code>25</code> or <code>"25.00"</code>; true/false values are <code>"True"</code> or <code>"False"</code>.</li><li>The game ignores field names it doesn't know, so check each field's spelling in <a href="/docs/data/">the table reference</a>.</li><li>Save the file as UTF-8.</li><li>Check the file with a JSON validator after every change.</li><li>Start a game with your mod's profile (Advanced Management tab, <strong>Active profile</strong>). <strong>Steam needs to be running and logged in</strong>; without it, the title screen sets the profile back to "Default (no mods)". Most tables load when a game starts, so go back to the title screen and load again after each change.</li><li>If the change doesn't work, read <code>Player.log</code> and search for your row's name or the table's name.</li></ol>
+        <h3 id="a-new-id">Making a new id<a class="heading-anchor" href="#a-new-id" aria-label="Link to this section">#</a></h3>
+        <p>Each row has an <code>id</code> of 24 hexadecimal digits (0-9, a-f). The game doesn't use it for most tables but you should keep each id unique. The easy way is to take the id of the row you copied and change the last 6 digits, e.g. <code>"7e57000000000000000000a1"</code>.</p>
+        <h2 id="what-official-mods-cannot-do">What official mods can't do<a class="heading-anchor" href="#what-official-mods-cannot-do" aria-label="Link to this section">#</a></h2>
         <div class="table-scroll">
         <table>
           <thead><tr><th>You want</th><th>Official mod</th><th>Why</th></tr></thead>
           <tbody>
-            <tr><td>A new 3D model (item, decoration, block, creature, person)</td><td>No</td><td>Prefabs are built into the game data. Every row points at an existing prefab name.</td></tr>
-            <tr><td>A new decoration with a new name</td><td>No</td><td>The prefab must carry the same name as the row.</td></tr>
-            <tr><td>A new hand power</td><td>No</td><td>The power names are fixed in the game code. You can change the five levels of the existing powers.</td></tr>
+            <tr><td>A new 3D model (item, decoration, block, creature, person)</td><td>No</td><td>Prefabs are built into the game data and every row points at an existing prefab name.</td></tr>
+            <tr><td>A new decoration with a new name</td><td>No</td><td>The prefab needs to have the same name as the row.</td></tr>
+            <tr><td>A new hand power</td><td>No</td><td>The power names are fixed in the game's code. You can change the five levels of the existing powers.</td></tr>
             <tr><td>A new building function</td><td>No</td><td>Component classes (<code>m_class</code>) are game code. You can combine existing components and change their numbers.</td></tr>
             <tr><td>New icons and portraits</td><td>No</td><td>Sprites are built into the game data. Rows can point at existing sprites.</td></tr>
-            <tr><td>Change <code>MADecorationInfo</code>, <code>MASpawnByDayInfoNew</code>, the language tables, <code>NGPowerLevel</code>, <code>ServerConfiguration</code></td><td>No</td><td>The game does not copy them into a mod.</td></tr>
+            <tr><td>Change <code>MADecorationInfo</code>, <code>MASpawnByDayInfoNew</code>, the language tables, <code>NGPowerLevel</code>, <code>ServerConfiguration</code></td><td>No</td><td>The game doesn't copy them into a mod.</td></tr>
           </tbody>
         </table>
-        </div><h3 id="the-mod-loader-can-do-more">Unofficial tools can do more<a class="heading-anchor" href="#the-mod-loader-can-do-more" aria-label="Link to this section">#</a></h3><p>The unofficial <a href="/docs/advanced/">mod loader</a> of Modded Albion loads DLL mods and mod zips. A mod zip can add new 3D models (items, throwables, sword blades), new spell levels, and a changed start map. The <a href="/mods/">Albion Editor</a> makes mod zips. See <a href="/docs/advanced/install/">Install DLL mods</a>.</p>
+        </div><h3 id="the-mod-loader-can-do-more">Unofficial tools can do more<a class="heading-anchor" href="#the-mod-loader-can-do-more" aria-label="Link to this section">#</a></h3><p>Modded Albion's unofficial <a href="/docs/advanced/">mod loader</a> loads DLL mods and mod zips. A mod zip can add new 3D models (items, throwables, sword blades), new spell levels and a changed start map. You make mod zips with the <a href="/mods/">Albion Editor</a>. See <a href="/docs/advanced/install/">Install DLL mods</a>.</p>
         <h2 id="troubleshooting">Troubleshooting<a class="heading-anchor" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
         <div class="table-scroll">
         <table>
           <thead><tr><th>What you see</th><th>Cause</th><th>What to do</th></tr></thead>
           <tbody>
-            <tr><td>The whole table is gone (for example no workers, no items)</td><td>A JSON syntax error</td><td>Check the file with a JSON validator. Look for a missing comma between rows.</td></tr>
+            <tr><td>The whole table is gone (e.g. no workers, no items)</td><td>A JSON syntax error</td><td>Check the file with a JSON validator and look for a missing comma between rows.</td></tr>
             <tr><td><code>Duplicate entry in the NGCarriableResource table</code></td><td>Two rows with the same <code>m_name</code></td><td>Give the new row a new name.</td></tr>
-            <tr><td><code>Cannot find CarriableResource 'X'</code></td><td>A table or a flow names an item that has no row</td><td>Add the row or correct the name.</td></tr>
-            <tr><td><code>No such Decoration Prefab as ...</code></td><td><code>m_location</code>/<code>m_prefabName</code> do not name a prefab</td><td>Use the values of an existing row.</td></tr>
-            <tr><td><code>Loaded Decoration X != Y</code></td><td>A decoration row with a new <code>m_name</code></td><td>Official mods cannot add decorations.</td></tr>
-            <tr><td><code>Houston we have a problem no prefab path has been set</code></td><td>An <code>NGBlockInfo</code> row with an empty <code>m_prefabPath</code></td><td>Copy the path of an existing block.</td></tr>
-            <tr><td><code>has unrecognised component of</code></td><td><code>NGBlockInfo.m_components</code> names no <code>MAComponentInfo</code> row</td><td>Correct the name.</td></tr>
-            <tr><td><code>Component 'X' has a m_class of 'Y' which is not implemented</code></td><td>Wrong <code>m_class</code></td><td>Use a class of an existing row.</td></tr>
-            <tr><td><code>Field[...] has no equivalent in m_value or '='</code></td><td>A bad line in <code>MAComponentInfo.m_field</code></td><td>Write <code>name=value</code> with a name that the component has.</td></tr>
-            <tr><td><code>Invalid dayNumString</code></td><td><code>m_dayNumString</code> is not <code>Day:NN</code></td><td>Correct the value.</td></tr>
+            <tr><td><code>Cannot find CarriableResource 'X'</code></td><td>A table or flow names an item that has no row</td><td>Add the row or fix the name.</td></tr>
+            <tr><td><code>No such Decoration Prefab as ...</code></td><td><code>m_location</code>/<code>m_prefabName</code> don't name a prefab</td><td>Use the values from an existing row.</td></tr>
+            <tr><td><code>Loaded Decoration X != Y</code></td><td>A decoration row with a new <code>m_name</code></td><td>Official mods can't add decorations.</td></tr>
+            <tr><td><code>Houston we have a problem no prefab path has been set</code></td><td>An <code>NGBlockInfo</code> row with an empty <code>m_prefabPath</code></td><td>Copy the path from an existing block.</td></tr>
+            <tr><td><code>has unrecognised component of</code></td><td><code>NGBlockInfo.m_components</code> names a component with no <code>MAComponentInfo</code> row</td><td>Fix the name.</td></tr>
+            <tr><td><code>Component 'X' has a m_class of 'Y' which is not implemented</code></td><td>Wrong <code>m_class</code></td><td>Use a class from an existing row.</td></tr>
+            <tr><td><code>Field[...] has no equivalent in m_value or '='</code></td><td>A bad line in <code>MAComponentInfo.m_field</code></td><td>Write <code>name=value</code> using a name the component has.</td></tr>
+            <tr><td><code>Invalid dayNumString</code></td><td><code>m_dayNumString</code> isn't <code>Day:NN</code></td><td>Fix the value.</td></tr>
             <tr><td><code>MAResearchInfo.LoadInfo incorrect faction type</code></td><td>Wrong <code>m_factionType</code></td><td>Use Royal, Lords, Commoners or Mystic.</td></tr>
-            <tr><td>A change does nothing</td><td>The field name is wrong (the game ignores unknown names), or the active profile is not your mod</td><td>Check the name in <a href="/docs/data/">the table reference</a>. Check the Active profile.</td></tr>
+            <tr><td>A change does nothing</td><td>The field name is wrong (the game ignores unknown names) or the active profile isn't your mod</td><td>Check the name in <a href="/docs/data/">the table reference</a> and check the Active profile.</td></tr>
           </tbody>
         </table>
         </div>
@@ -172,7 +172,7 @@
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
         <a class="previous" href="/docs/getting-started/"><span>Previous</span>Make your first mod</a>
-        <a class="next" href="/docs/how-to/make-a-character-speak/"><span>Next</span>Make a character speak</a>
+        <a class="next" href="/docs/how-to/make-a-character-speak/"><span>Next</span>How to make a character speak</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

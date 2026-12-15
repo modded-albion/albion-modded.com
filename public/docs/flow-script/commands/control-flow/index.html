@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,32 +114,32 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>19 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>19 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#abort"><code>Abort</code></a></li><li><a href="#call-string"><code>Call</code></a></li><li><a href="#check-string-string"><code>Check</code></a></li><li><a href="#clearsection-string"><code>ClearSection</code></a></li><li><a href="#destroycheck-string-string"><code>DestroyCheck</code></a></li><li><a href="#else"><code>Else</code></a></li><li><a href="#execute-string"><code>Execute</code></a></li><li><a href="#false"><code>False</code></a></li><li><a href="#gotolabel-string"><code>GotoLabel</code></a></li><li><a href="#label-string"><code>Label</code></a></li><li><a href="#nop"><code>Nop</code></a></li><li><a href="#not-string"><code>Not</code></a></li><li><a href="#setskipmode-bool"><code>SetSkipMode</code></a></li><li><a href="#startnewday-string-int"><code>StartNewDay</code></a></li><li><a href="#waitforcheckscomplete"><code>WaitForChecksComplete</code></a></li><li><a href="#waitfortime-float"><code>WaitForTime</code></a></li><li><a href="#where-string"><code>Where</code></a></li></ul>
         <section class="command">
         <h3 id="abort"><code>Abort()</code><a class="heading-anchor" href="#abort" aria-label="Link to this section">#</a></h3>
-        <p>Stops the section that runs this line. The lines after it in the section do not run.</p>
+        <p>Stops the section that runs this line, so the lines after it in the section don&#x27;t run.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command moves the section to its last line, so the section ends in the same frame. Use it in a Where block to stop a branch early. Only the current section stops. Sections that it started with Execute continue. Code: MAParserSection.Abort sets the current line to the last line of the section.</p>
+        <p>The command moves the section to its last line, so the section ends in the same frame. Use it in a Where block to stop a branch early. Only the current section stops; sections it started with Execute carry on. In the game&#x27;s code, MAParserSection.Abort sets the current line to the section&#x27;s last line.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:433"><pre><code>Abort()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="abort-string"><code>Abort(String)</code><a class="heading-anchor" href="#abort-string" aria-label="Link to this section">#</a></h3>
-        <p>Stops another active section by its name. The section is removed from the list of running sections.</p>
+        <p>Stops another active section by its name, removing it from the list of running sections.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>what</code></td><td>String</td><td>The name of the section to stop, as written after &#x27;section&#x27; in its file. Case is significant.</td></tr>
+        <tr><td>1. <code>what</code></td><td>String</td><td>The name of the section to stop, as written after &#x27;section&#x27; in its file. It&#x27;s case-sensitive.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game trims the name and finds the first active section with exactly that name (MAParserManager.FindByName). It removes that section from the active list. It does not close the message, dialog or saved statements of that section; use ClearSection for that. If no active section has the name, nothing happens and no error shows.</p>
+        <p>The game trims the name and finds the first active section with exactly that name (MAParserManager.FindByName), then removes it from the active list. It doesn&#x27;t close that section&#x27;s message, dialog or saved statements; use ClearSection for that. If no active section has the name, nothing happens and there&#x27;s no error.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:10"><pre><code>Abort(RemindPlayerGoldScroll)</code></pre></am-code>
         </section>
         <section class="command">
@@ -152,9 +152,9 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the called section ends</dd>
         <dt>Result</dt><dd>true when the called section is no longer active; the line waits until then.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The first time the line runs, the game resolves the file and section name. If a section with the same file and name is already active, Call waits for that one and does not start a second copy. Else it starts the section (MAParserManager.ExecuteSection) and stores it as the current call of this section. Each frame, the line checks if the called section is still in the active list. A section can wait for one Call at a time. Use Execute to start a section without a wait.</p>
+        <p>The first time the line runs, the game resolves the file and section name. If a section with the same file and name is already active, Call waits for that one rather than starting a second copy. Otherwise it starts the section (MAParserManager.ExecuteSection) and stores it as this section&#x27;s current call. Each frame, the line checks if the called section is still in the active list. A section can only wait for one Call at a time. Use Execute to start a section without waiting.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:16"><pre><code>Call(HireWorkers)</code></pre></am-code>
         </section>
         <section class="command">
@@ -167,10 +167,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game stores the check in the running section as &#x27;condition|action|line&#x27;. It does not add the same check two times. After each line attempt of the section, the game tests every check (MAParserSection.UpdateChecks). When the condition is true: if a line of the section starts with &#x27;label&#x27; and contains the action text, the section jumps there, closes its current message and dialog, and the check is removed. Otherwise the game runs the action as a statement each frame until it returns true; then the check is removed. Checks live only while their section runs. Remove a check with DestroyCheck. Wait for all checks with WaitForChecksComplete. If the game cannot find the current section, it logs &#x27;Check - could not find section ...&#x27;.</p>
+        <p>The game stores the check in the running section as &#x27;condition|action|line&#x27; and won&#x27;t add the same check twice. After each line attempt of the section, the game tests every check (MAParserSection.UpdateChecks). When the condition is true: if a line of the section starts with &#x27;label&#x27; and contains the action text, the section jumps there, closes its current message and dialog, and the check is removed. Otherwise the game runs the action as a statement each frame until it returns true, then removes the check. Checks only live while their section runs. Remove a check with DestroyCheck, and wait for all checks with WaitForChecksComplete. If the game can&#x27;t find the current section, it logs &#x27;Check - could not find section ...&#x27;.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:53"><pre><code>Check(WaitForDawn(), Label(AfterDawn))</code></pre></am-code>
         </section>
         <section class="command">
@@ -178,14 +178,14 @@
         <p>Stops an active section and cleans up after it: its message, dialog and saved statements go away.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>sectionFlow</code></td><td>String</td><td>The exact name of the active section to stop. Case is significant. No spaces are trimmed.</td></tr>
+        <tr><td>1. <code>sectionFlow</code></td><td>String</td><td>The exact name of the active section to stop. It&#x27;s case-sensitive and spaces aren&#x27;t trimmed.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game finds the first active section whose name is exactly the text. It calls MAParserSection.ClearCurrents (it destroys the current dialog and message of that section and removes its saved statements), then removes the section from the active list. If no section has the name, nothing happens. Abort(name) only removes the section and does not clean up.</p>
+        <p>The game finds the first active section whose name is exactly the text. It calls MAParserSection.ClearCurrents (which destroys that section&#x27;s current dialog and message and removes its saved statements), then removes the section from the active list. If no section has the name, nothing happens. Abort(name) only removes the section and doesn&#x27;t clean up.</p>
         <am-code label="From Flows/Chapter1V2/Day07_EfficiencyMcDickington.MOA:88"><pre><code>ClearSection(WaterPump)</code></pre></am-code>
         </section>
         <section class="command">
@@ -193,13 +193,13 @@
         <p>Removes a background check that Check added.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>conditionToWaitFor</code></td><td>String</td><td>The condition text, the same as in the Check that you want to remove.</td></tr>
+        <tr><td>1. <code>conditionToWaitFor</code></td><td>String</td><td>The condition text, the same as in the Check you want to remove.</td></tr>
         <tr><td>2. <code>labelToJumpTo</code></td><td>String</td><td>The action text, the same as in that Check.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The game trims both texts and joins them as &#x27;condition|action&#x27;. It looks at the checks of every active section and removes each check whose stored text contains this joined text. Write both texts exactly as in the Check line.</p>
         <am-code label="From Flows/Quests/QuestWaspProblem.MOA:70"><pre><code>DestroyCheck(WaitForQuestEvent(MAQuestWaspProblem, IsHeroDead), Label(HeroDies))</code></pre></am-code>
@@ -209,51 +209,51 @@
         <p>Marks the start of the block that runs when the Where() condition before it is false.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No (it jumps)</dd>
-        <dt>Result</dt><dd>true. The line is done at once (after the jump).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true. The line is done straight away (after the jump).</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Put Else() on the line after the closing brace of a Where() block, and put its own block in braces on the next lines. When the Where() condition is true, the Where() block runs and then Else() skips its block: it finds the matching closing brace and continues after it. When the Where() condition is false, Where() itself jumps past its block and past the Else() line, so the else block runs. The brace search counts lines that contain { and }, so do not put braces in message texts. If the braces do not match, the section stops with the error &quot;Else block has unmatched braces.&quot; A bare Else line (no brackets) also works in vanilla scripts, because Where() looks for the word else in the line.</p>
+        <p>Put Else() on the line after a Where() block&#x27;s closing brace, with its own block in braces on the next lines. When the Where() condition is true, the Where() block runs and then Else() skips its block: it finds the matching closing brace and carries on after it. When the condition is false, Where() itself jumps past its block and the Else() line, so the else block runs. The brace search counts lines that contain { and }, so don&#x27;t put braces in message texts. If the braces don&#x27;t match, the section stops with the error &quot;Else block has unmatched braces.&quot; A bare Else line (no brackets) also works in vanilla scripts, because Where() looks for the word else in the line.</p>
         <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:6"><pre><code>Else()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="execute-string"><code>Execute(String)</code><a class="heading-anchor" href="#execute-string" aria-label="Link to this section">#</a></h3>
-        <p>Starts another section. The new section runs at the same time as the current one.</p>
+        <p>Starts another section, which runs at the same time as the current one.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>section</code></td><td>String</td><td>The section to start. Write Section for a section in the same file, or Folder/File for the section with the name of the file (for example Quests/QuestWoodChopping), or Folder/File/Section.</td></tr>
+        <tr><td>1. <code>section</code></td><td>String</td><td>The section to start. Write Section for a section in the same file, Folder/File for the section named after the file (for example Quests/QuestWoodChopping), or Folder/File/Section.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls MAParserManager.ExecuteSection. The current section does not wait: it goes to the next line at once. Both sections then run one line each frame. A name with no / is a section of the current file. A name with / is resolved to Flows/&lt;path&gt;.MOA; the last part is the section name. If the same section is already running, the game does not start a second copy; it logs the info message &quot;Section is already active.&quot; If the file or section does not exist, the flow log gets an error such as &quot;Section not found.&quot; Use Call() when the current section must wait for the other section to end. Use Abort(Name) to stop a section that Execute started.</p>
+        <p>The command calls MAParserManager.ExecuteSection. The current section doesn&#x27;t wait: it goes to the next line straight away, and both sections then run one line each frame. A name with no / is a section of the current file. A name with / is resolved to Flows/&lt;path&gt;.MOA, with the last part as the section name. If the same section is already running, the game doesn&#x27;t start a second copy; it logs the info message &quot;Section is already active.&quot; If the file or section doesn&#x27;t exist, the flow log gets an error such as &quot;Section not found.&quot; Use Call() when the current section has to wait for the other one to end, and Abort(Name) to stop a section that Execute started.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:45"><pre><code>Execute(Quests/QuestWoodChopping)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="false"><code>False()</code><a class="heading-anchor" href="#false" aria-label="Link to this section">#</a></h3>
-        <p>A condition that is always false.</p>
+        <p>A condition that&#x27;s always false.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: forever (it never returns true)</dd>
         <dt>Result</dt><dd>false, always.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Use it in Where(False()) to turn off a block of lines without deleting them. As a line alone it stops the section forever, because the line waits for true.</p>
+        <p>Use it in Where(False()) to turn off a block of lines without deleting them. On its own as a line it stops the section forever, because the line waits for true.</p>
         <am-code label="From Flows/Chapter1V2/WaterPump.MOA:3"><pre><code>Where(False())</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="gotolabel-string"><code>GotoLabel(String)</code><a class="heading-anchor" href="#gotolabel-string" aria-label="Link to this section">#</a></h3>
-        <p>Jumps to a label line in the current section and continues from the line after it.</p>
+        <p>Jumps to a label line in the current section and carries on from the line after it.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>label</code></td><td>String</td><td>The label name, as written in a Label(Name) line of the same section.</td></tr>
+        <tr><td>1. <code>label</code></td><td>String</td><td>The label name, as written in a Label(Name) line in the same section.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No (it jumps)</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command searches the lines of the current section from the top. It stops at the first line that starts with &quot;label&quot; (case ignored), that contains the name (case-sensitive), and that does not contain &quot;check&quot;. So the search matches part of a name: GotoLabel(Start) can find Label(StartAgain) if that line comes first. Give labels unique names that are not parts of other names. After the jump, the command clears the current message, dialog and other current items of the section (ClearCurrents). You can jump forward or back. If no label is found, the flow log gets &quot;GotoLabel - Could not find label &#x27;&lt;name&gt;&#x27;&quot; and the section continues with the next line.</p>
+        <p>The command searches the current section&#x27;s lines from the top and stops at the first line that starts with &quot;label&quot; (case ignored), contains the name (case-sensitive) and doesn&#x27;t contain &quot;check&quot;. So the search matches part of a name: GotoLabel(Start) can find Label(StartAgain) if that line comes first, and you should give labels unique names that aren&#x27;t parts of other names. After the jump, it clears the section&#x27;s current message, dialog and other current items (ClearCurrents). You can jump forward or back. If no label is found, the flow log gets &quot;GotoLabel - Could not find label &#x27;&lt;name&gt;&#x27;&quot; and the section carries on with the next line.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:437"><pre><code>GotoLabel(FarmTestBegin)</code></pre></am-code>
         </section>
         <section class="command">
@@ -266,25 +266,25 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No (it jumps)</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the active section by name (MAParserManager.GetSection) and moves that section to the label, with the same search rules as GotoLabel(Label). It also clears the current items of that section. The section must be running. If it is not, the flow log gets &quot;GotoLabel - could not find section &lt;name&gt;&quot;. If the label is not found, the log gets &quot;GotoLabel - Could not find label &#x27;&lt;name&gt;&#x27;&quot;. Vanilla scripts use it to restart a loop in a section that Call() started.</p>
+        <p>The command finds the active section by name (MAParserManager.GetSection) and moves it to the label, with the same search rules as GotoLabel(Label), and clears that section&#x27;s current items too. The section has to be running; if it isn&#x27;t, the flow log gets &quot;GotoLabel - could not find section &lt;name&gt;&quot;. If the label isn&#x27;t found, the log gets &quot;GotoLabel - Could not find label &#x27;&lt;name&gt;&#x27;&quot;. Vanilla scripts use it to restart a loop in a section that Call() started.</p>
         <am-code label="From Flows/Chapter1V2/Day20_Tournament1To3__v2.4.MOA:161"><pre><code>GotoLabel(RunDay20Tournament, TournamentStart)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="label-string"><code>Label(String)</code><a class="heading-anchor" href="#label-string" aria-label="Link to this section">#</a></h3>
-        <p>Marks a place in a section. GotoLabel() and Check() can jump to it.</p>
+        <p>Marks a place in a section that GotoLabel() and Check() can jump to.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>label</code></td><td>String</td><td>The label name. Make it unique in the section, and do not make it a part of another label name.</td></tr>
+        <tr><td>1. <code>label</code></td><td>String</td><td>The label name. Make it unique in the section and don&#x27;t make it part of another label name.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>When the line runs, it only writes &quot;Label: &lt;name&gt;&quot; to the flow log as an info line. The label works because GotoLabel searches the section text for a line that starts with &quot;label&quot; and contains the name. In Check(condition, Label(Name)), the text Label(Name) is the jump target.</p>
+        <p>When the line runs, it only writes &quot;Label: &lt;name&gt;&quot; to the flow log as an info line. The label works because GotoLabel searches the section&#x27;s text for a line that starts with &quot;label&quot; and contains the name. In Check(condition, Label(Name)), the text Label(Name) is the jump target.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:78"><pre><code>Label(AfterDawn)</code></pre></am-code>
         </section>
         <section class="command">
@@ -292,67 +292,67 @@
         <p>Does nothing. Use it as a placeholder line.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The method body is empty (it shares its code with other empty methods). The line is done at once.</p>
+        <p>The method body is empty (it shares its code with other empty methods), so the line is done at once.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:3"><pre><code>Nop()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="not-string"><code>Not(String)</code><a class="heading-anchor" href="#not-string" aria-label="Link to this section">#</a></h3>
-        <p>Runs a condition and gives the opposite result. Use it inside Where or alone to wait until something is false.</p>
+        <p>Runs a condition and gives the opposite result. Use it inside Where, or alone to wait until something is false.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>what</code></td><td>String</td><td>The statement to test, for example WaitForNight() or MemoryIs(Key, true). Put it in quotes when it holds a comma.</td></tr>
+        <tr><td>1. <code>what</code></td><td>String</td><td>The statement to test, for example WaitForNight() or MemoryIs(Key, true). Put it in quotes if it has a comma.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the inner statement gives false (when used alone on a line).</dd>
-        <dt>Result</dt><dd>true when the inner statement gives false; false when it gives true or cannot run.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the inner statement gives false; false when it gives true or can&#x27;t run.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The argument is a statement, for example WaitForNight(). The code runs it once each time Not runs (MAParserSupport.TryParse). Not gives true when the statement ran and gave false. If the statement cannot run (unknown command, bad arguments), Not writes &quot;Parse: could not parse &#x27;&lt;text&gt;&#x27;&quot; and gives false; alone on a line it then waits for ever and repeats the error.</p>
+        <p>The argument is a statement, for example WaitForNight(), and the code runs it once each time Not runs (MAParserSupport.TryParse). Not gives true when the statement ran and gave false. If the statement can&#x27;t run (unknown command, bad arguments), Not writes &quot;Parse: could not parse &#x27;&lt;text&gt;&#x27;&quot; and gives false; alone on a line it then waits forever and repeats the error.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:360"><pre><code>Where(Not(WaitForNight()))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setskipmode-bool"><code>SetSkipMode(Bool)</code><a class="heading-anchor" href="#setskipmode-bool" aria-label="Link to this section">#</a></h3>
-        <p>Turns the debug step mode of the running section on or off. All vanilla quest scripts start with SetSkipMode(false).</p>
+        <p>Turns the running section&#x27;s debug step mode on or off. All vanilla quest scripts start with SetSkipMode(false).</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>flag</code></td><td>Bool</td><td>true = turn on step mode for this section. false = turn it off.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command writes the m_isStepping flag of the running section. When the flag is true, the section runs a line only when a debug tool asks for the next step, so the section stops. Do not use true in a mod. Use false, as the vanilla quests do, or leave the command out.</p>
+        <p>The command writes the running section&#x27;s m_isStepping flag. When it&#x27;s true, the section only runs a line when a debug tool asks for the next step, so the section stops (see MAParserManager.RunSectionLine). Don&#x27;t use true in a mod; use false, as the vanilla quests do, or leave the command out.</p>
         <am-code label="From Flows/Quests/QuestCaveBlockerMetal__v2.1.MOA:3"><pre><code>SetSkipMode(false)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="startnewday-string-int"><code>StartNewDay(String, Int)</code><a class="heading-anchor" href="#startnewday-string-int" aria-label="Link to this section">#</a></h3>
-        <p>Starts the script of a day, makes a day save, and waits until the day script ends.</p>
+        <p>Starts a day&#x27;s script, makes a day save and waits until the day script ends.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>section</code></td><td>String</td><td>The day section to run: Folder/File (the section has the name of the file), for example Chapter1V2/Day06_Revelation. A name with no / is a section of the current file.</td></tr>
-        <tr><td>2. <code>day</code></td><td>Int</td><td>The day number. The game uses it as the name of the day save.</td></tr>
+        <tr><td>1. <code>section</code></td><td>String</td><td>The day section to run: Folder/File (the section has the file&#x27;s name), e.g. Chapter1V2/Day06_Revelation. A name with no / is a section of the current file.</td></tr>
+        <tr><td>2. <code>day</code></td><td>Int</td><td>The day number. The game uses it as the day save&#x27;s name.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the day section ends.</dd>
         <dt>Result</dt><dd>true when the day section is no longer active (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>On the first run the command removes the version suffix (for example __v2.4) from the file and section names. If a section with these names is already active (for example after a load), the command waits for that section. If not, it calls GameManager.SaveDay with the day number, starts the section, and keeps it as the current call of the section. Each frame it checks if that section is still active. When the section ends, the command returns true and the next line runs. A day chain (Chapter1Flow) is a list of StartNewDay lines.</p>
+        <p>On the first run the command removes the version suffix (e.g. __v2.4) from the file and section names. If a section with these names is already active (e.g. after a load), it waits for that section. If not, it calls GameManager.SaveDay with the day number, starts the section and keeps it as the section&#x27;s current call. Each frame it checks if that section is still active, and when it ends the command returns true and the next line runs. A day chain (Chapter1Flow) is a list of StartNewDay lines.</p>
         <am-code label="From Flows/Chapter1V2/Chapter1Flow.MOA:8"><pre><code>StartNewDay(Chapter1V2/Day06_Revelation, 6)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforcheckscomplete"><code>WaitForChecksComplete()</code><a class="heading-anchor" href="#waitforcheckscomplete" aria-label="Link to this section">#</a></h3>
-        <p>Waits until all checks of the section have fired.</p>
+        <p>Waits until all the section&#x27;s checks have fired.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the current section has no checks left.</dd>
-        <dt>Result</dt><dd>true when the list of checks of the current section is empty.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the current section&#x27;s list of checks is empty.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>A check is a condition that Check(condition, action) adds to the section. A check goes away when its condition becomes true and its action is done. Use this command to wait until all checks are gone.</p>
+        <p>A check is a condition that Check(condition, action) adds to the section; it goes away once its condition is true and its action is done. Use this command to wait until all checks are gone.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:94"><pre><code>WaitForChecksComplete()</code></pre></am-code>
         </section>
         <section class="command">
@@ -364,25 +364,25 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until _time seconds have passed</dd>
-        <dt>Result</dt><dd>true when the game time is more than the time when the line started plus _time.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the game time is more than the time the line started plus _time.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>On the first frame the command sets the section timer to Time.time + _time. The line is done when Time.time is more than the timer; then the timer goes back to -1. Time.time is game time: it stops when the game pauses ((not tested) from Unity rules). The timer is shared with other timed commands of the same section, for example Message.</p>
+        <p>On the first frame the command sets the section timer to Time.time + _time. The line is done once Time.time is more than the timer, and the timer goes back to -1. Time.time is game time, so it should stop when the game pauses (based on how Unity works; not tested). The timer is shared with the section&#x27;s other timed commands, for example Message.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:22"><pre><code>WaitForTime(1.2)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="where-string"><code>Where(String)</code><a class="heading-anchor" href="#where-string" aria-label="Link to this section">#</a></h3>
-        <p>Runs a block of lines only if a condition is true. This is the &#x27;if&#x27; of the flow language.</p>
+        <p>Runs a block of lines only if a condition is true. It&#x27;s the &#x27;if&#x27; of the flow language.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>what</code></td><td>String</td><td>A condition: a statement such as MemoryIs(X, true) or IsQuestOn(Building[Mill]). Quote it if it holds a comma inside a nested call.</td></tr>
+        <tr><td>1. <code>what</code></td><td>String</td><td>A condition: a statement such as MemoryIs(X, true) or IsQuestOn(Building[Mill]). Put it in quotes if it has a comma inside a nested call.</td></tr>
         </tbody></table></div>
         <dl class="facts">
-        <dt>Waits</dt><dd>No: it runs the condition once and continues</dd>
-        <dt>Result</dt><dd>true when the condition is true (the next block runs). false when the block is skipped. The line is done either way.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Waits</dt><dd>No: it runs the condition once and carries on</dd>
+        <dt>Result</dt><dd>true when the condition is true (the next block runs), false when the block is skipped. Either way the line is done.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Write the block on the next lines between &#x27;{&#x27; and &#x27;}&#x27;. You can follow it with an Else() line and a second block. The command runs the condition as a statement (MAParserSupport.TryParse). If the statement fails to parse, it counts as false. When the result is false, the section skips to the matching &#x27;}&#x27; (MAParserSection.SkipToCloseBracketOrElse) and, if the next line contains the word &#x27;else&#x27; (any case), it enters the else block. When the result is true, the section enters the block; a later Else() skips the else block. A missing brace stops the section with &quot;Conditional block is missing its opening brace.&quot; or &quot;... closing brace.&quot;. Special case: when the condition text contains the word &#x27;decision&#x27; (any case), Where runs it once and enters the block when the statement returns false. With Decision(...) this means &#x27;the decision is not complete yet&#x27; (vanilla notes &#x27;Decision returns 0 when complete&#x27;). In that case Where also clears the current decision and closes its dialog. The brace search uses Contains on each line, so a &#x27;{&#x27; or &#x27;}&#x27; inside a message text in the block changes the depth.</p>
+        <p>Write the block on the next lines between &#x27;{&#x27; and &#x27;}&#x27;; you can follow it with an Else() line and a second block. The command runs the condition as a statement (MAParserSupport.TryParse), and a statement that fails to parse counts as false. When the result is false, the section skips to the matching &#x27;}&#x27; (MAParserSection.SkipToCloseBracketOrElse) and, if the next line contains the word &#x27;else&#x27; (any case), enters the else block. When it&#x27;s true, the section enters the block and a later Else() skips the else block. A missing brace stops the section with &quot;Conditional block is missing its opening brace.&quot; or &quot;... closing brace.&quot;. Special case: when the condition text contains the word &#x27;decision&#x27; (any case), Where runs it once and enters the block when the statement returns false. With Decision(...) this means &#x27;the decision isn&#x27;t complete yet&#x27; (vanilla notes &#x27;Decision returns 0 when complete&#x27;), and Where also clears the current decision and closes its dialog. The brace search uses Contains on each line, so a &#x27;{&#x27; or &#x27;}&#x27; inside a message text in the block changes the depth.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:63"><pre><code>Where(MemoryIs(FirstZombieKilled, false))</code></pre></am-code>
         </section>
         <!-- /generated:body -->

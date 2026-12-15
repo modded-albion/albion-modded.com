@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>Find and fix errors – Modded Albion docs</title>
-  <meta name="description" content="Every message of Verify Scripts in the Masters of Albion Modding Menu, what it means and how to fix it, and the error log of the game while it plays.">
+  <meta name="description" content="Every Verify Scripts message in the Masters of Albion Modding Menu, what it means and how to fix it, plus the game's error log while it plays.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,7 +110,7 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / Official modding</p>
         <h1>Find and fix errors</h1>
-        <p class="lead">Check your scripts before you play, read the errors that the game finds while it plays, and fix them.</p>
+        <p class="lead">Check your scripts before you play, read the errors the game finds while it plays and fix them.</p>
       </header>
       <div class="prose">
         <h2 id="check-before-you-play-verify-scripts">Check before you play: Verify Scripts<a class="heading-anchor" href="#check-before-you-play-verify-scripts" aria-label="Link to this section">#</a></h2>
@@ -118,9 +118,9 @@
           <li>Open the Modding Menu, then <strong>Mod Creation</strong>.</li>
           <li>Select your mod in <strong>Select a local mod</strong>.</li>
           <li>Click <strong>Verify scripts</strong>.</li>
-          <li>Read the first finding in the window. Click <strong>Open full results</strong> to read all of them.</li>
+          <li>Read the first finding in the window, or click <strong>Open full results</strong> to read all of them.</li>
         </ol>
-        <p>Verify Scripts starts at the first script of the campaign (<code>Flows/Chapter1V2/SetupChapter1</code>), or at your own start script if <code>mod.json</code> sets one. It follows each script that a script starts, and checks each section that it finds. It reads your files, applies your <code>.override</code> patches, and uses the files of the game where your mod has none. A mod with no errors gives:</p>
+        <p>Verify Scripts starts at the campaign's first script (<code>Flows/Chapter1V2/SetupChapter1</code>), or at your own start script if <code>mod.json</code> sets one. It follows every script that gets started from there and checks each section it finds. It reads your files, applies your <code>.override</code> patches and uses the game's files where your mod doesn't have one. A mod with no errors gives:</p>
         <am-code label="Script verification.txt"><pre><code>Script verification of MyFirstMod
 Entry script: Flows/Chapter1V2/SetupChapter1
 Analysed 197 sections sections
@@ -134,54 +134,54 @@ No errors or warnings</code></pre></am-code>
       DisableSaves(1, 2, 3)</code></pre></am-code>
         <dl>
           <dt><code>Warning</code> or <code>Error</code></dt>
-          <dd>How bad the problem is. Fix both.</dd>
+          <dd>How bad the problem is. You should fix both.</dd>
           <dt><code>Flows/Chapter1V2/SetupChapter1</code></dt>
-          <dd>The script, with no <code>.MOA</code>.</dd>
+          <dd>The script, without <code>.MOA</code>.</dd>
           <dt><code>5:5</code></dt>
-          <dd>The line and the column. Lines and columns count from 1.</dd>
+          <dd>The line and column, both counting from 1.</dd>
           <dt><code>[SetupChapter1]</code></dt>
-          <dd>The section that holds the line.</dd>
+          <dd>The section the line is in.</dd>
           <dt><code>Source</code></dt>
-          <dd>The file (and the patch) that gave the line.</dd>
+          <dd>The file (and patch) the line came from.</dd>
           <dt>The last line</dt>
-          <dd>The text of the line.</dd>
+          <dd>The line's text.</dd>
         </dl>
 
         <h2 id="the-messages-and-how-to-fix-them">The messages and how to fix them<a class="heading-anchor" href="#the-messages-and-how-to-fix-them" aria-label="Link to this section">#</a></h2>
         <div class="table-scroll">
         <table>
-          <thead><tr><th>Message</th><th>What is wrong</th><th>Fix</th></tr></thead>
+          <thead><tr><th>Message</th><th>What's wrong</th><th>Fix</th></tr></thead>
           <tbody>
-            <tr><td>There's no flow script command called 'X'</td><td>The game has no command with this name.</td><td>Check the spelling and the capital letters. Find the correct name in the command list of the game: in the Modding Menu, click <strong>Open Tutorial</strong>, then open <code>Flow Script Command List.pdf</code>.</td></tr>
-            <tr><td>'X' doesn't take N arguments</td><td>The command has a different number of values between its brackets.</td><td>Count the commas. A comma inside quote marks does not count.</td></tr>
+            <tr><td>There's no flow script command called 'X'</td><td>The game has no command with this name.</td><td>Check the spelling and capital letters. You can find the correct name in the game's command list: in the Modding Menu, click <strong>Open Tutorial</strong>, then open <code>Flow Script Command List.pdf</code>.</td></tr>
+            <tr><td>'X' doesn't take N arguments</td><td>The command has a different number of values between its brackets.</td><td>Count the commas. Commas inside quote marks don't count.</td></tr>
             <tr><td>This '(' never closes</td><td>A bracket has no closing bracket.</td><td>Add <code>)</code> at the end of the command.</td></tr>
-            <tr><td>This quote needs a closing quote</td><td>A text has no closing quote mark.</td><td>Add <code>"</code> at the end of the text.</td></tr>
-            <tr><td>Couldn't find the flow script file 'Flows/…'</td><td>A command starts a script that does not exist in your mod or in the game.</td><td>Check the name, the folder and the capital letters. Keep the version in names such as <code>Day03_Defence__v2.4.1</code>.</td></tr>
-            <tr><td>Couldn't find section '…'</td><td>A command names a section that does not exist.</td><td>Check the name after the word <code>section</code> in the script.</td></tr>
-            <tr><td>This section needs an opening brace</td><td>There is no <code>{</code> after <code>section Name</code>.</td><td>Put <code>{</code> on the next line.</td></tr>
+            <tr><td>This quote needs a closing quote</td><td>A piece of text has no closing quote mark.</td><td>Add <code>"</code> at the end of the text.</td></tr>
+            <tr><td>Couldn't find the flow script file 'Flows/…'</td><td>A command starts a script that doesn't exist in your mod or the game.</td><td>Check the name, folder and capital letters. Keep the version in names like <code>Day03_Defence__v2.4.1</code>.</td></tr>
+            <tr><td>Couldn't find section '…'</td><td>A command names a section that doesn't exist.</td><td>Check the name after <code>section</code> in the script.</td></tr>
+            <tr><td>This section needs an opening brace</td><td>There's no <code>{</code> after <code>section Name</code>.</td><td>Put <code>{</code> on the next line.</td></tr>
             <tr><td>This block needs a closing brace</td><td>A <code>{</code> has no <code>}</code>.</td><td>Add <code>}</code> at the end of the block.</td></tr>
-            <tr><td>This closing brace has no matching opening brace</td><td>There is one <code>}</code> too many.</td><td>Remove it, or add the missing <code>{</code>.</td></tr>
-            <tr><td>Content after the closing section brace.</td><td>There is text after the <code>}</code> of a section.</td><td>Move it into a section, or make it a comment with <code>//</code>.</td></tr>
-            <tr><td>This section is empty</td><td>The section has no commands.</td><td>Add a command, for example <code>Nop()</code> (it does nothing).</td></tr>
-            <tr><td>Duplicate section 'X' (first declared on line N).</td><td>Two sections have the same name.</td><td>Give one of them a new name.</td></tr>
-            <tr><td>Expected a flow script command here</td><td>The line is not a command.</td><td>Check for a missing bracket on the line before.</td></tr>
-            <tr><td>There's more than one replacement/patch for '…'</td><td>Your mod has two files for one file of the game.</td><td>Keep one <code>.MOA</code> (or <code>.json</code>) and one <code>.override</code> at most.</td></tr>
-            <tr><td>Couldn't apply the override patch.</td><td>The patch is not correct JSON, or a row or a column does not exist.</td><td>See <a href="/docs/official/override-patches/">Change part of a file with .override</a>.</td></tr>
-            <tr><td>Verification limit reached (…)</td><td>The scripts are too large for the check.</td><td>The check stops early. Split very long scripts.</td></tr>
+            <tr><td>This closing brace has no matching opening brace</td><td>There's one <code>}</code> too many.</td><td>Remove it, or add the missing <code>{</code>.</td></tr>
+            <tr><td>Content after the closing section brace.</td><td>There's text after a section's <code>}</code>.</td><td>Move it into a section, or make it a comment with <code>//</code>.</td></tr>
+            <tr><td>This section is empty</td><td>The section has no commands.</td><td>Add a command, e.g. <code>Nop()</code> (it does nothing).</td></tr>
+            <tr><td>Duplicate section 'X' (first declared on line N).</td><td>Two sections have the same name.</td><td>Rename one of them.</td></tr>
+            <tr><td>Expected a flow script command here</td><td>The line isn't a command.</td><td>Look for a missing bracket on the line before.</td></tr>
+            <tr><td>There's more than one replacement/patch for '…'</td><td>Your mod has two files for the same game file.</td><td>Keep one <code>.MOA</code> (or <code>.json</code>) and one <code>.override</code> at most.</td></tr>
+            <tr><td>Couldn't apply the override patch.</td><td>The patch isn't valid JSON, or a row or column doesn't exist.</td><td>See <a href="/docs/official/override-patches/">Change part of a file with .override</a>.</td></tr>
+            <tr><td>Verification limit reached (…)</td><td>The scripts are too large for the check.</td><td>The check stops early; split up very long scripts.</td></tr>
           </tbody>
         </table>
         </div>
-        <p>The game shows warnings for most problems. A warning can still stop a day: fix all of them.</p>
+        <p>Most problems show as warnings, but a warning can still stop a day, so you should fix all of them.</p>
 
         <h2 id="errors-while-you-play">Errors while you play<a class="heading-anchor" href="#errors-while-you-play" aria-label="Link to this section">#</a></h2>
-        <p>Verify Scripts reads your scripts, but does not run them. Some errors show only when the game runs a line: for example, a character name that does not exist, or a building that is not in the town.</p>
+        <p>Verify Scripts reads your scripts but doesn't run them. Some errors only show up when the game runs a line, e.g. a character name that doesn't exist or a building that isn't in the town.</p>
         <ul>
-          <li>When a modded profile is active, a window at the top right of the screen shows these errors. Click it to pause the game and read the errors. To open it again, use the tab <strong>Misc</strong> of the pause menu (on a controller, use the radial menu).</li>
-          <li>The game also writes the errors to <code>ParserErrors.log</code> in the folder of the profile, for example <code>MOA/Profiles/[Local] MyFirstMod/ParserErrors.log</code>. At each start the old log becomes <code>ParserErrors.prev.log</code>.</li>
+          <li>When a modded profile is active, these errors show in a window at the top right of the screen; click it to pause the game and read them. To open it again, use the pause menu's <strong>Misc</strong> tab (or the radial menu on a controller).</li>
+          <li>The game also writes the errors to <code>ParserErrors.log</code> in the profile's folder, e.g. <code>MOA/Profiles/[Local] MyFirstMod/ParserErrors.log</code>. Each time the game starts, the old log becomes <code>ParserErrors.prev.log</code>.</li>
         </ul>
-        <p>Each line of the log has this form:</p>
+        <p>Each line of the log looks like this:</p>
         <am-code label="ParserErrors.log"><pre><code>[2026-12-15 21:55:32 UTC] [Error] &lt;file&gt;:&lt;line&gt; [&lt;section&gt;] &lt;message&gt;</code></pre></am-code>
-        <p>Two messages about sections:</p>
+        <p>There are two messages about sections:</p>
         <ul>
           <li>"Section 'X' was not found in 'file'. Add 'section X' on its own line, followed by its braced body."</li>
           <li>"Section was not started because its opening brace is missing."</li>
@@ -191,7 +191,7 @@ No errors or warnings</code></pre></am-code>
         <ol class="steps">
           <li>Save the file.</li>
           <li>Click <strong>Verify scripts</strong> again.</li>
-          <li>A save from the middle of a day can keep the old state of the script. Load the start of the day again (<a href="/docs/official/profiles-and-saves/#start-a-mod-from-the-start-of-a-day">Start a mod from the start of a day</a>).</li>
+          <li>A save from the middle of a day can keep the script's old state, so load the start of the day again (<a href="/docs/official/profiles-and-saves/#start-a-mod-from-the-start-of-a-day">Start a mod from the start of a day</a>).</li>
         </ol>
       </div>
       <!-- part:page-nav -->

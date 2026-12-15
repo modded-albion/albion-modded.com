@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Change a creature – Modded Albion docs</title>
-  <meta name="description" content="Change the health, speed and damage of a creature in a Masters of Albion mod.">
+  <title>How to change a creature – Modded Albion docs</title>
+  <meta name="description" content="Change a creature's health, speed and damage in a Masters of Albion mod.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/" aria-current="page">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/" aria-current="page">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,21 +109,21 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Change a creature</h1>
-        <p class="lead">Change the health, speed and damage of a creature in a Masters of Albion mod.</p>
+        <h1>How to change a creature</h1>
+        <p class="lead">Change a creature's health, speed and damage in a Masters of Albion mod.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not tested yet</strong>The steps come from the code and the data of the game. We have not tested them in the game yet. Some field meanings are from their names only. Make a copy of the table before you change it, and tell us what you find.</div>
-        <p>Creatures, heroes and animals are rows of <code>MACreatureInfo.json</code>. Their attacks are in <code>MAAttackCombo.json</code> and <code>MAAttackSkill.json</code>.</p>
-        <ol><li>Open <code>MACreatureInfo.json</code>.</li><li>Find the creature, for example <code>"m_name": "Zombie"</code>.</li><li>Change <code>m_health</code> (vanilla <code>"50.0000"</code>).</li><li>Change <code>m_lowWalkSpeed</code> and <code>m_highWalkSpeed</code> (vanilla <code>"6.00000"</code> and <code>"7.00000"</code>). Each zombie gets a random speed between the two.</li><li>Note the value of <code>m_attackCombo</code> (vanilla <code>ZombieCombo</code>).</li><li>Save the file.</li><li>Open <code>MAAttackCombo.json</code>. Find the row with <code>"m_id": "ZombieCombo"</code>. Its <code>m_attackIds</code> lists the attacks, separated by <code>&lt;br /&gt;</code>.</li><li>Open <code>MAAttackSkill.json</code>. Find each attack by <code>m_id</code>. Change <code>m_damage</code> (damage to characters), <code>m_buildingDamage</code> and <code>m_wallDamage</code>.</li><li>Save the files.</li></ol>
-        <p>Rules:</p>
-        <ul><li><code>m_attackRate</code> must be more than 0.</li><li>A new creature row must reuse an existing <code>m_prefabName</code>. The game finds the creature model by that name.</li><li><code>m_creatureTargets</code>, <code>m_workerTargets</code>, <code>m_componentTargets</code> and <code>m_mATargetGroup</code> list what the creature attacks, separated by <code>|</code>.</li></ul>
-        <p><strong>Test result:</strong> Not tested in the game. The rules are ; the effects of the numbers are not tested.</p>
+        <div class="callout warning"><strong>Not tested yet</strong>These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.</div>
+        <p>Creatures, heroes and animals are rows in <code>MACreatureInfo.json</code> and their attacks are in <code>MAAttackCombo.json</code> and <code>MAAttackSkill.json</code>.</p>
+        <ol><li>Open <code>MACreatureInfo.json</code>.</li><li>Find the creature, e.g. <code>"m_name": "Zombie"</code>.</li><li>Change <code>m_health</code> (vanilla <code>"50.0000"</code>).</li><li>Change <code>m_lowWalkSpeed</code> and <code>m_highWalkSpeed</code> (vanilla <code>"6.00000"</code> and <code>"7.00000"</code>). Each zombie gets a random speed between the two.</li><li>Make a note of <code>m_attackCombo</code> (vanilla <code>ZombieCombo</code>).</li><li>Save the file.</li><li>Open <code>MAAttackCombo.json</code> and find the row with <code>"m_id": "ZombieCombo"</code>. Its <code>m_attackIds</code> lists the attacks, separated by <code>&lt;br /&gt;</code>.</li><li>Open <code>MAAttackSkill.json</code>, find each attack by <code>m_id</code> and change <code>m_damage</code> (damage to characters), <code>m_buildingDamage</code> and <code>m_wallDamage</code>.</li><li>Save the files.</li></ol>
+        <p>Things to know:</p>
+        <ul><li><code>m_attackRate</code> needs to be more than 0.</li><li>A new creature row needs to reuse an existing <code>m_prefabName</code>, as the game finds the creature's model by that name.</li><li><code>m_creatureTargets</code>, <code>m_workerTargets</code>, <code>m_componentTargets</code> and <code>m_mATargetGroup</code> list what the creature attacks, separated by <code>|</code>.</li></ul>
+        <p><strong>Test result:</strong> Not tested in the game yet. The rules come from the game's code; the effects of the numbers haven't been tested.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/add-a-character/"><span>Previous</span>Add a character and spawn it</a>
-        <a class="next" href="/docs/how-to/change-night-spawns/"><span>Next</span>Change what spawns at night</a>
+        <a class="previous" href="/docs/how-to/add-a-character/"><span>Previous</span>How to add a character and spawn it</a>
+        <a class="next" href="/docs/how-to/change-night-spawns/"><span>Next</span>How to change what spawns at night</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

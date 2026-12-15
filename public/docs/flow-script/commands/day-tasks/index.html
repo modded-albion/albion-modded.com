@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,7 +114,7 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>10 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>10 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#adddaytask-string-string"><code>AddDayTask</code></a></li><li><a href="#cleardaytasks"><code>ClearDayTasks</code></a></li><li><a href="#completedaytask-string"><code>CompleteDayTask</code></a></li><li><a href="#forcenextdaybutton"><code>ForceNextDayButton</code></a></li><li><a href="#highlightdaytask-string-bool"><code>HighlightDayTask</code></a></li><li><a href="#setdaytaskvisuals"><code>SetDayTaskVisuals</code></a></li><li><a href="#showandwaitdayreminder"><code>ShowAndWaitDayReminder</code></a></li><li><a href="#shownightreminder-bool"><code>ShowNightReminder</code></a></li><li><a href="#toggledaytaskvisuals-bool"><code>ToggleDayTaskVisuals</code></a></li></ul>
         <section class="command">
         <h3 id="adddaytask-string-string"><code>AddDayTask(String, String)</code><a class="heading-anchor" href="#adddaytask-string-string" aria-label="Link to this section">#</a></h3>
@@ -122,14 +122,14 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>taskID</code></td><td>String</td><td>Your name (ID) for the task. Use the same ID later in CompleteDayTask and HighlightDayTask.</td></tr>
-        <tr><td>2. <code>advisor</code></td><td>String</td><td>The character who gives the task, for example Valmey, Cricket, Keeper or Executioner. The icon of the task comes from this name (not tested).</td></tr>
+        <tr><td>2. <code>advisor</code></td><td>String</td><td>The character who gives the task, for example Valmey, Cricket, Keeper or Executioner. The task&#x27;s icon comes from this name (not tested).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game trims both texts and calls MADayTasks.AddDayTask(ID, advisor, no description). This makes a new task icon (MADayTaskIcon.Create) and makes the task bar wider. To tick the task, use CompleteDayTask with the same ID. To remove all tasks, use ClearDayTasks.</p>
+        <p>The game trims both texts and calls MADayTasks.AddDayTask(ID, advisor, no description), which makes a new task icon (MADayTaskIcon.Create) and widens the task bar. To tick the task, use CompleteDayTask with the same ID; to remove all tasks, use ClearDayTasks.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:9"><pre><code>AddDayTask(OakridgeBeacon, Cricket)</code></pre></am-code>
         </section>
         <section class="command">
@@ -143,10 +143,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Same as AddDayTask(ID, advisor), but it also gives the description to MADayTasks.AddDayTask. The vanilla scripts use the description as a note for the designer (&#x27;Teaches how to hire workers.&#x27;). Where the game shows this text is not known ((not tested): in the task tooltip).</p>
+        <p>Same as AddDayTask(ID, advisor), but it also passes the description to MADayTasks.AddDayTask. The vanilla scripts use the description as a note for the designer (&#x27;Teaches how to hire workers.&#x27;). We don&#x27;t know where the game shows this text (probably the task&#x27;s tooltip, but we haven&#x27;t tested this).</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:7"><pre><code>AddDayTask(HireWorkers, Valmey, &quot;Teaches how to hire workers.&quot;)</code></pre></am-code>
         </section>
         <section class="command">
@@ -154,36 +154,36 @@
         <p>Removes all tasks from the day task bar.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game calls MADayTasks.ClearDayTasks, which removes all task icons and makes the bar fit again. Vanilla days call it at the start before AddDayTask.</p>
+        <p>The game calls MADayTasks.ClearDayTasks, which removes all task icons and resizes the bar. Vanilla days call it at the start before AddDayTask.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:5"><pre><code>ClearDayTasks()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="completedaytask-string"><code>CompleteDayTask(String)</code><a class="heading-anchor" href="#completedaytask-string" aria-label="Link to this section">#</a></h3>
-        <p>Marks a day task as done. The task icon gets a tick.</p>
+        <p>Marks a day task as done, giving its icon a tick.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>taskID</code></td><td>String</td><td>The ID that you gave to AddDayTask.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game trims the ID and calls MADayTasks.CompleteDayTask. This plays the tick animation of the icon, stops its highlight and sends an analytics event. If no task has the ID, nothing visible happens (not tested).</p>
+        <p>The game trims the ID and calls MADayTasks.CompleteDayTask, which plays the icon&#x27;s tick animation, stops its highlight and sends an analytics event. If no task has the ID, nothing visible happens (not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:184"><pre><code>CompleteDayTask(HireWorkers)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="forcenextdaybutton"><code>ForceNextDayButton()</code><a class="heading-anchor" href="#forcenextdaybutton" aria-label="Link to this section">#</a></h3>
-        <p>Shows the next day button, as if all day tasks are complete.</p>
+        <p>Shows the next day button, as if all the day tasks are complete.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls CalendarUIManager.ReadyForEndOfDay(-1), which marks the day tasks as complete. Then the player can end the day.</p>
+        <p>The command calls CalendarUIManager.ReadyForEndOfDay(-1), which marks the day tasks as complete so the player can end the day.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:362"><pre><code>Save(NextDay, ForceNextDayButton())</code></pre></am-code>
         </section>
         <section class="command">
@@ -191,37 +191,37 @@
         <p>Highlights a task in the day task list.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>taskID</code></td><td>String</td><td>The ID of the day task, as given to AddDayTask.</td></tr>
+        <tr><td>1. <code>taskID</code></td><td>String</td><td>The day task&#x27;s ID, as given to AddDayTask.</td></tr>
         <tr><td>2. <code>isHighlighted</code></td><td>Bool</td><td>true to highlight the task, false to stop.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command trims the ID and calls MADayTasks.HighlightDayTask. It sets the highlight animation of the task and logs an analytics event.</p>
+        <p>The command trims the ID and calls MADayTasks.HighlightDayTask, which sets the task&#x27;s highlight animation and logs an analytics event.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:128"><pre><code>HighlightDayTask(HireWorkers, true)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setdaytaskvisuals"><code>SetDayTaskVisuals()</code><a class="heading-anchor" href="#setdaytaskvisuals" aria-label="Link to this section">#</a></h3>
-        <p>An old helper for day task visuals. It has no visible effect in this build (not tested). Do not use it in new scripts.</p>
+        <p>An old helper for day task visuals. It seems to have no visible effect in this build (not tested), so don&#x27;t use it in new scripts.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, but none of the game's scripts use this form.</dd>
         </dl>
-        <p>The code reads the lines of the section from the current line on. For each line whose first call is Decision(...), it looks up NGBusinessAdvisor.GetInfo(first argument) and builds a list with the names Task_1, Task_2 and so on. The lists are not used after the loop. When a line is not a Decision call, the code writes &quot;[ Trying to SetDayTaskVisuals but &#x27;&lt;first argument&gt;&#x27; not found&quot; and stops. Vanilla days put AddDayTask lines after it, so the scan stops at once ((not tested): the first line it reads is its own line, which has no argument; the effect of that is not known).</p>
+        <p>The code reads the section&#x27;s lines from the current line on. For each line whose first call is Decision(...), it looks up NGBusinessAdvisor.GetInfo(first argument) and builds a list with the names Task_1, Task_2 and so on, but the lists aren&#x27;t used after the loop. When a line isn&#x27;t a Decision call, the code writes &quot;[ Trying to SetDayTaskVisuals but &#x27;&lt;first argument&gt;&#x27; not found&quot; and stops. Vanilla days put AddDayTask lines after it, so the scan stops straight away (not tested: the first line it reads is probably its own, which has no argument, and we don&#x27;t know the effect of that).</p>
         <am-code label="From Flows/Chapter1V2/Day15_CrystalCaves__v2.4.MOA:4"><pre><code>SetDayTaskVisuals()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="showandwaitdayreminder"><code>ShowAndWaitDayReminder()</code><a class="heading-anchor" href="#showandwaitdayreminder" aria-label="Link to this section">#</a></h3>
-        <p>Shows the start-of-day reminder (the list of tasks for the day) and waits until the player closes it.</p>
+        <p>Shows the start-of-day reminder (the day&#x27;s task list) and waits until the player closes it.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player closes the start-of-day reminder</dd>
-        <dt>Result</dt><dd>true when the day reminder is closed, or at once when there is nothing to show (the line waits until then)</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the day reminder is closed, or straight away when there&#x27;s nothing to show (the line waits until then)</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>On the first run the command calls MADayTasks.ShowDayReminder(true) and stores the state &quot;showing&quot;. It then returns false each frame while MADayTasks.CheckStartOfDayShowing is true. When the reminder closes, it clears the state and returns true. It returns true at once during a night challenge (GameState_NightChallenge.m_inNight) and in some other game states that block the reminder. Day scripts put it on their first line.</p>
+        <p>On the first run the command calls MADayTasks.ShowDayReminder(true) and stores the state &quot;showing&quot;. It then returns false each frame while MADayTasks.CheckStartOfDayShowing is true, and when the reminder closes it clears the state and returns true. It returns true straight away during a night challenge (GameState_NightChallenge.m_inNight) and in some other game states that block the reminder. Day scripts put it on their first line.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:3"><pre><code>ShowAndWaitDayReminder()</code></pre></am-code>
         </section>
         <section class="command">
@@ -233,23 +233,23 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The command calls MADayTasks.ShowNightReminder(flag) and sets CalendarUIManager.ShowNightReminder to the same value. Vanilla day scripts call ShowNightReminder(true) near the end of the day part.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:106"><pre><code>ShowNightReminder(true)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="toggledaytaskvisuals-bool"><code>ToggleDayTaskVisuals(Bool)</code><a class="heading-anchor" href="#toggledaytaskvisuals-bool" aria-label="Link to this section">#</a></h3>
-        <p>Shows or hides the day task list (the list of tasks for the day).</p>
+        <p>Shows or hides the day task list (the day&#x27;s list of tasks).</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>flag</code></td><td>Bool</td><td>true shows the day task panel, false hides it.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The command calls MADayTasks.ToggleVisuals with the flag.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:5"><pre><code>ToggleDayTaskVisuals(true)</code></pre></am-code>

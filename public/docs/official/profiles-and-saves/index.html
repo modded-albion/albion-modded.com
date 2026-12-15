@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>Profiles and saves – Modded Albion docs</title>
-  <meta name="description" content="How Masters of Albion keeps the saves of each mod apart, and how to copy saves into a mod or load a day.">
+  <meta name="description" content="How Masters of Albion keeps each mod's saves apart, and how to copy saves into a mod or load a day.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,54 +110,54 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / Official modding</p>
         <h1>Profiles and saves</h1>
-        <p class="lead">Each mod has its own saves. You can copy saves into a mod, or start a mod from the start of a day.</p>
+        <p class="lead">Each mod has its own saves. You can copy saves into a mod or start a mod from the start of a day.</p>
       </header>
       <div class="prose">
         <h2 id="what-a-profile-is">What a profile is<a class="heading-anchor" href="#what-a-profile-is" aria-label="Link to this section">#</a></h2>
-        <p>A <strong>profile</strong> is one mod and its own folder of saves. When you activate a mod for the first time, the game makes a new profile for it, with an empty save folder. The game then loads and writes saves only in the folder of the active profile.</p>
+        <p>A <strong>profile</strong> is one mod and its own save folder. The first time you activate a mod, the game makes a new profile for it with an empty save folder, and from then on it only loads and writes saves in the active profile's folder.</p>
         <ul>
-          <li>The saves of the base game are in the profile <strong>Default</strong>.</li>
-          <li>The game cannot load a save of the base game in a mod, or a save of a mod in the base game. This is by design.</li>
-          <li>If you copy saves between profiles, the mod changes only the copies. The originals stay safe.</li>
+          <li>The base game's saves are in the <strong>Default</strong> profile.</li>
+          <li>The game can't load a base game save in a mod or a mod's save in the base game. This is by design.</li>
+          <li>If you copy saves between profiles, the mod only changes the copies and the originals stay safe.</li>
         </ul>
-        <p>22cans made profiles this way so that one mod can have more than one play-through, and for a future version that loads more than one mod.</p>
+        <p>22cans made profiles this way so one mod can have more than one play-through, and for a future version that loads more than one mod.</p>
 
         <div class="callout warning">
           <strong>Back up your saves</strong>
-          The tools below copy and replace saves. A wrong selection can replace saves that you want to keep. Make a copy of your save folder before you use them.
+          The tools below copy and replace saves, and picking the wrong option can replace saves you want to keep. You should make a copy of your save folder before using them.
         </div>
 
         <h2 id="copy-your-saves-into-a-mod">Copy your saves into a mod<a class="heading-anchor" href="#copy-your-saves-into-a-mod" aria-label="Link to this section">#</a></h2>
-        <p>Do this to play a mod from the day that you reached in the base game.</p>
+        <p>Do this to play a mod from the day you reached in the base game.</p>
         <ol class="steps">
-          <li>Open the Modding Menu, then the tab <strong>Advanced Management</strong>.</li>
+          <li>Open the Modding Menu, then the <strong>Advanced Management</strong> tab.</li>
           <li>Click <strong>Transfer Saves</strong>.</li>
-          <li>Select the mod that gets the saves.</li>
+          <li>Select the mod you want to copy the saves into.</li>
           <li>For <strong>Action</strong>, select <strong>Copy or restore saves</strong>.</li>
-          <li>For the source, select <strong>Default</strong> (the base game). You can also select the profile of another mod.</li>
+          <li>For the source, select <strong>Default</strong> (the base game). You can also select another mod's profile.</li>
           <li>Select <strong>Everything</strong>.</li>
           <li>Click <strong>Copy Save</strong>, then go back to the game.</li>
         </ol>
         <div class="callout">
           <strong>A save in the middle of a day</strong>
-          A mod can change the flow script of the day that you play. Then a save from the middle of that day can go wrong. To be safe, use <strong>Load Day</strong> on the title screen, or <a href="#start-a-mod-from-the-start-of-a-day">start the mod from the start of a day</a>.
+          A mod can change the flow script of the day you're playing, and then a save from the middle of that day can go wrong. To be safe, use <strong>Load Day</strong> on the title screen, or <a href="#start-a-mod-from-the-start-of-a-day">start the mod from the start of a day</a>.
         </div>
-        <p>The game cannot make sure that a copied save works as the mod maker wants: a mod can change anything.</p>
+        <p>The game can't make sure a copied save works the way the mod maker intended, as a mod can change anything.</p>
 
         <h2 id="start-a-mod-from-the-start-of-a-day">Start a mod from the start of a day<a class="heading-anchor" href="#start-a-mod-from-the-start-of-a-day" aria-label="Link to this section">#</a></h2>
-        <p>Each day of the game starts at a save point. You can load the save of one day into the profile of a mod. Use this to test the part of a mod that starts on a later day.</p>
+        <p>Each day of the game starts at a save point, and you can load a day's save into a mod's profile. Use this to test the part of a mod that starts on a later day.</p>
         <ol class="steps">
           <li>Open <strong>Advanced Management</strong>, then click <strong>Transfer Saves</strong>.</li>
           <li>Select the mod.</li>
           <li>For <strong>Action</strong>, select <strong>Load a day save</strong>.</li>
           <li>For the source, select <strong>Default</strong>.</li>
-          <li>Select the day, for example <strong>Day 6</strong>.</li>
+          <li>Select the day, e.g. <strong>Day 6</strong>.</li>
           <li>Click <strong>Load Day Save</strong>.</li>
-          <li>Make sure that the mod is the active profile, then go back to the game.</li>
+          <li>Make sure the mod is the active profile, then go back to the game.</li>
         </ol>
 
         <h2 id="select-the-active-profile">Select the active profile<a class="heading-anchor" href="#select-the-active-profile" aria-label="Link to this section">#</a></h2>
-        <p>The tab <strong>Advanced Management</strong> shows the active profile. Select the profile that you want to play, then go back to the title screen. The title screen then shows the saves of that profile.</p>
+        <p>The <strong>Advanced Management</strong> tab shows the active profile. Select the profile you want to play and go back to the title screen, which then shows that profile's saves.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Change a building – Modded Albion docs</title>
-  <meta name="description" content="Change the production, stock and workers of a building in a Masters of Albion mod.">
+  <title>How to change a building – Modded Albion docs</title>
+  <meta name="description" content="Change a building's production, stock and workers in a Masters of Albion mod.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/" aria-current="page">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/" aria-current="page">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,39 +109,39 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Change a building</h1>
-        <p class="lead">Change the production, stock and workers of a building in a Masters of Albion mod.</p>
+        <h1>How to change a building</h1>
+        <p class="lead">Change a building's production, stock and workers in a Masters of Albion mod.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not tested yet</strong>The steps come from the code and the data of the game. We have not tested them in the game yet. Some field meanings are from their names only. Make a copy of the table before you change it, and tell us what you find.</div>
-        <p>A building is a design of blocks. Each block has components (<code>NGBlockInfo.m_components</code>). A component is a row of <code>MAComponentInfo.json</code>. Its <code>m_field</code> sets the numbers of the component, one <code>name=value</code> per line.</p>
-        <p>Example: make the flour mill faster and give it two workers.</p>
+        <div class="callout warning"><strong>Not tested yet</strong>These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.</div>
+        <p>A building is a design made of blocks and each block has components (<code>NGBlockInfo.m_components</code>). A component is a row in <code>MAComponentInfo.json</code>, and its <code>m_field</code> sets the component's numbers, one <code>name=value</code> per line.</p>
+        <p>For example, to make the flour mill faster and give it two workers:</p>
         <ol><li>Open <code>MAComponentInfo.json</code>.</li><li>Find the row with <code>"m_name": "ActionFlourMill"</code>. Its <code>m_field</code> is:</li></ol>
         <am-code><pre><code>m_input = RefinedWheat\nm_output = Flour\nm_inputQuantity = 1\nm_energyRequiedToMake=1.25\nm_animationSpeedMultiplier=1\nm_maxWorkers=1</code></pre></am-code>
-        <p>(<code>\n</code> is a line end inside the JSON text.)</p>
-        <ol><li>Change <code>m_energyRequiedToMake=1.25</code> to <code>m_energyRequiedToMake=0.6</code>. Less energy for each item means faster work.</li><li>Change <code>m_maxWorkers=1</code> to <code>m_maxWorkers=2</code>.</li><li>Save the file.</li></ol>
-        <p>Other examples:</p>
+        <p>(<code>\n</code> is a line break inside the JSON text.)</p>
+        <ol><li>Change <code>m_energyRequiedToMake=1.25</code> to <code>m_energyRequiedToMake=0.6</code>. Less energy per item means it works faster.</li><li>Change <code>m_maxWorkers=1</code> to <code>m_maxWorkers=2</code>.</li><li>Save the file.</li></ol>
+        <p>More examples:</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Component (<code>m_name</code>)</th><th>Field in <code>m_field</code></th><th>What it changes</th></tr></thead>
           <tbody>
             <tr><td><code>StockIn</code>, <code>StockOut</code></td><td><code>m_maxStock=999</code></td><td>How much the stock block holds</td></tr>
             <tr><td><code>Bedroom</code>, <code>BedroomDouble</code></td><td><code>m_maxWorkers</code>, <code>m_restPerSecond</code></td><td>Beds and rest speed</td></tr>
-            <tr><td><code>ActionLumberMill</code></td><td><code>m_treeRadius=44</code>, <code>m_workerHarvestRate=0.05</code></td><td>Area of trees and harvest speed</td></tr>
+            <tr><td><code>ActionLumberMill</code></td><td><code>m_treeRadius=44</code>, <code>m_workerHarvestRate=0.05</code></td><td>Tree area and harvest speed</td></tr>
             <tr><td><code>ActionWheatFarm</code></td><td><code>m_harvestRegrowDawns=1</code>, <code>m_outputQuantity=1</code></td><td>Regrow time and output</td></tr>
             <tr><td><code>ActionTurretCannon</code></td><td><code>m_timeBetweenShots=6</code>, <code>m_damageMultiplier=98</code>, <code>m_explosionRadius=10</code></td><td>Turret power</td></tr>
-            <tr><td><code>Tap</code></td><td><code>m_clickAddsHowMuch = 0.1</code></td><td>Progress for each tap of the hand</td></tr>
+            <tr><td><code>Tap</code></td><td><code>m_clickAddsHowMuch = 0.1</code></td><td>Progress per tap of the hand</td></tr>
           </tbody>
         </table>
         </div>
-        <p>Rules:</p>
-        <ul><li>Use only names that the component already has, or names of the same component class. A wrong name logs <code>Field[...] has no equivalent in m_value or '='</code>.</li><li><code>m_input</code> and <code>m_output</code> must be names of <code>NGCarriableResources</code> rows.</li><li>The cost of a block is <code>m_basePrice</code>, <code>m_finalCostMultiplier</code> and <code>m_usageMultiplier</code> of its components, and <code>m_price</code> in <code>NGBlockInfo.json</code>.</li></ul>
-        <p><strong>Test result:</strong> Not tested in the game. The <code>m_field</code> mechanism is (<code>MAComponentInfo.SetupField</code>); the effect of each number is not tested from its name.</p>
+        <p>Things to know:</p>
+        <ul><li>Only use names the component already has, or names from the same component class. A wrong name logs <code>Field[...] has no equivalent in m_value or '='</code>.</li><li><code>m_input</code> and <code>m_output</code> need to be <code>NGCarriableResources</code> row names.</li><li>A block's cost comes from its components' <code>m_basePrice</code>, <code>m_finalCostMultiplier</code> and <code>m_usageMultiplier</code>, and <code>m_price</code> in <code>NGBlockInfo.json</code>.</li></ul>
+        <p><strong>Test result:</strong> Not tested in the game yet. The <code>m_field</code> mechanism comes from the game's code (<code>MAComponentInfo.SetupField</code>); the effect of each number is guessed from its name and hasn't been tested.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/change-night-spawns/"><span>Previous</span>Change what spawns at night</a>
-        <a class="next" href="/docs/how-to/change-a-hand-power-or-research/"><span>Next</span>Change a hand power or a research cost</a>
+        <a class="previous" href="/docs/how-to/change-night-spawns/"><span>Previous</span>How to change what spawns at night</a>
+        <a class="next" href="/docs/how-to/change-a-hand-power-or-research/"><span>Next</span>How to change a hand power or research cost</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

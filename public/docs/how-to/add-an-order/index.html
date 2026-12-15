@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Add an order – Modded Albion docs</title>
+  <title>How to add an order – Modded Albion docs</title>
   <meta name="description" content="Add a new order (a request for goods) in a Masters of Albion mod.">
 </head>
 <body>
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/" aria-current="page">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/" aria-current="page">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,20 +109,20 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Add an order</h1>
+        <h1>How to add an order</h1>
         <p class="lead">Add a new order (a request for goods) in a Masters of Albion mod.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not tested yet</strong>The steps come from the code and the data of the game. We have not tested them in the game yet. Some field meanings are from their names only. Make a copy of the table before you change it, and tell us what you find.</div>
-        <p>Orders are rows of <code>MAOrderInfo.json</code>. Customers are rows of <code>MAOrderGiver.json</code>.</p>
-        <ol><li>Open <code>MAOrderInfo.json</code>.</li><li>Copy an order of the same customer and product line. Example: <code>"m_indexer": "NewOrderSystem:1500"</code>.</li><li>Give the copy a new <code>id</code>, a new <code>m_name</code> and a new <code>m_index</code>. Set <code>m_indexer</code> to <code>&lt;m_blockName&gt;:&lt;m_index&gt;</code>, for example <code>NewOrderSystem:1599</code>.</li><li>Change <code>m_title</code>, <code>m_cardDescription</code> and <code>m_tagHint</code>.</li><li>Change what the customer wants: <code>m_product</code> (an <code>NGProductInfo</code> line: <code>Food</code>, <code>Clothing</code>, <code>Armour</code>, <code>Weapons</code> ...), <code>m_mustHaveTags</code>, <code>m_positiveTags</code>, <code>m_negativeTags</code> and <code>m_pDMTags</code> (block tags, <code>|</code> between, <code>Tag*2</code> for two).</li><li>Change the amount: <code>m_lowQuantity</code> and <code>m_highQuantity</code>.</li><li>Change the pay: <code>m_cashValue</code> (money) and <code>m_rewards</code> (an <code>MARewardOrderInfo</code> name, for example <code>PeopleFavour2</code>).</li><li>Keep <code>m_mAOrderGiver</code>. It must be an <code>MAOrderGiver</code> <code>m_name</code>.</li><li>Save the file.</li></ol>
-        <p>How the game offers a new order to the player was not traced. A flow can start orders, and order packs (<code>MAOrderPack.json</code>) list orders by <code>m_indexer</code>. Test your order in the game.</p>
-        <p><strong>Test result:</strong> Not tested. The row rules are (<code>MAOrderInfo.PostImport</code>).</p>
+        <div class="callout warning"><strong>Not tested yet</strong>These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.</div>
+        <p>Orders are rows in <code>MAOrderInfo.json</code> and customers are rows in <code>MAOrderGiver.json</code>.</p>
+        <ol><li>Open <code>MAOrderInfo.json</code>.</li><li>Copy an order from the same customer and product line, e.g. <code>"m_indexer": "NewOrderSystem:1500"</code>.</li><li>Give the copy a new <code>id</code>, <code>m_name</code> and <code>m_index</code>, then set <code>m_indexer</code> to <code>&lt;m_blockName&gt;:&lt;m_index&gt;</code>, e.g. <code>NewOrderSystem:1599</code>.</li><li>Change <code>m_title</code>, <code>m_cardDescription</code> and <code>m_tagHint</code>.</li><li>Change what the customer wants: <code>m_product</code> (an <code>NGProductInfo</code> line: <code>Food</code>, <code>Clothing</code>, <code>Armour</code>, <code>Weapons</code> ...), <code>m_mustHaveTags</code>, <code>m_positiveTags</code>, <code>m_negativeTags</code> and <code>m_pDMTags</code> (block tags separated by <code>|</code>, with <code>Tag*2</code> for two).</li><li>Change how many they want: <code>m_lowQuantity</code> and <code>m_highQuantity</code>.</li><li>Change the pay: <code>m_cashValue</code> (money) and <code>m_rewards</code> (an <code>MARewardOrderInfo</code> name, e.g. <code>PeopleFavour2</code>).</li><li>Leave <code>m_mAOrderGiver</code> as it is; it needs to be an <code>MAOrderGiver</code> <code>m_name</code>.</li><li>Save the file.</li></ol>
+        <p>We haven't traced how the game offers a new order to the player. A flow can start orders, and order packs (<code>MAOrderPack.json</code>) list orders by <code>m_indexer</code>. You should test your order in the game.</p>
+        <p><strong>Test result:</strong> Not tested yet. The row rules come from the game's code (<code>MAOrderInfo.PostImport</code>).</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/change-a-hand-power-or-research/"><span>Previous</span>Change a hand power or a research cost</a>
-        <a class="next" href="/docs/how-to/add-a-decoration/"><span>Next</span>Add a decoration</a>
+        <a class="previous" href="/docs/how-to/change-a-hand-power-or-research/"><span>Previous</span>How to change a hand power or research cost</a>
+        <a class="next" href="/docs/how-to/add-a-decoration/"><span>Next</span>How to add a decoration</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

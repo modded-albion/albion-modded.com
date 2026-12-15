@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,26 +114,26 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>21 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>21 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#applymarketforce-string"><code>ApplyMarketForce</code></a></li><li><a href="#buildinghasstock-mabuilding-ngcarriableresource-int"><code>BuildingHasStock</code></a></li><li><a href="#changeallreputations-float"><code>ChangeAllReputations</code></a></li><li><a href="#clearstock-mabuilding"><code>ClearStock</code></a></li><li><a href="#dispatchexistsfororder-string"><code>DispatchExistsForOrder</code></a></li><li><a href="#forcebuildinglightsonatnight-mabuilding-bool"><code>ForceBuildingLightsOnAtNight</code></a></li><li><a href="#hasbuildingmoved-mabuilding-float"><code>HasBuildingMoved</code></a></li><li><a href="#iscompletedordercontainstags-maorderinfo-string"><code>IsCompletedOrderContainsTags</code></a></li><li><a href="#iscompletedorderpercentgreater-maorderinfo-float"><code>IsCompletedOrderPercentGreater</code></a></li><li><a href="#loaddispatchorders-string-string"><code>LoadDispatchOrders</code></a></li><li><a href="#restrictwallbuildhandles-vector3-float"><code>RestrictWallBuildHandles</code></a></li><li><a href="#settavernworkerlevel-int"><code>SetTavernWorkerLevel</code></a></li><li><a href="#spendmoney-float-string"><code>SpendMoney</code></a></li><li><a href="#stopwallbuildingmode"><code>StopWallBuildingMode</code></a></li><li><a href="#unlockordergiver-string"><code>UnlockOrderGiver</code></a></li><li><a href="#waitforcompletebeacon-string"><code>WaitForCompleteBeacon</code></a></li><li><a href="#waitforhotspotdepleted-string-string"><code>WaitForHotspotDepleted</code></a></li><li><a href="#waitforinspectbuildings-macomponentinfo-maflowcharacter-float-string-string-string-string"><code>WaitForInspectBuildings</code></a></li><li><a href="#waitfornotinorderchoice"><code>WaitForNotInOrderChoice</code></a></li><li><a href="#wallnotsnappedtopath-vector3"><code>WallNotSnappedToPath</code></a></li><li><a href="#wallnotsnappedtopathordragging-vector3"><code>WallNotSnappedToPathOrDragging</code></a></li></ul>
         <section class="command">
         <h3 id="applymarketforce-string"><code>ApplyMarketForce(String)</code><a class="heading-anchor" href="#applymarketforce-string" aria-label="Link to this section">#</a></h3>
-        <p>Turns on market forces and applies one market force group. Market forces change the sales prices of product parts that the player uses most or least.</p>
+        <p>Turns on market forces and applies one market force group. Market forces change the sales prices of the product parts the player uses most or least.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>groupName</code></td><td>String</td><td>The market group name from MAMarketForce.json (field m_groupName). Vanilla values: BaseMarket, AdvancedMarket.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>If the name is empty, nothing happens. Else the game sets the unlock &#x27;m_marketForces=true&#x27; (NGUnlocks.Change, then MAUnlocks.Change) and calls MAMarketForcesManager.ApplyMarketForces(group). Each row of the group in MAMarketForce.json has a condition (MostUsedPart, LeastUsedPart), an effect (SalesPrice) and chances and ranges in percent.</p>
+        <p>If the name is empty, nothing happens. Otherwise the game sets the unlock &#x27;m_marketForces=true&#x27; (NGUnlocks.Change, then MAUnlocks.Change) and calls MAMarketForcesManager.ApplyMarketForces(group). Each row of the group in MAMarketForce.json has a condition (MostUsedPart, LeastUsedPart), an effect (SalesPrice) and chances and ranges in percent.</p>
         <am-code label="From Flows/Chapter1V2/Day07_EfficiencyMcDickington.MOA:79"><pre><code>ApplyMarketForce(&quot;BaseMarket&quot;)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="buildinghasstock-mabuilding-ngcarriableresource-int"><code>BuildingHasStock(MABuilding, NGCarriableResource, Int)</code><a class="heading-anchor" href="#buildinghasstock-mabuilding-ngcarriableresource-int" aria-label="Link to this section">#</a></h3>
-        <p>Checks if a building has an amount of a resource in its output stock. Use it in Where for a test, or alone to wait.</p>
+        <p>Checks if a building has an amount of a resource in its output stock. Use it in Where for a test, or on its own to wait.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building, for example Building[ProduceFarm].</td></tr>
@@ -142,25 +142,25 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the building has the stock</dd>
-        <dt>Result</dt><dd>true when one output stock of the building holds at least _count of the resource.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when one of the building&#x27;s output stocks holds at least _count of the resource.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game looks at each stock-out component of the building (MABuilding.m_stockOuts) and finds the resource with NGStock.Find. It returns true when the found amount is equal to or more than _count. If the resource has no entry in any stock, the result is false, also for a count of 0. Errors: &#x27;BuildingHasStock - could not find building&#x27; and &#x27;BuildingHasStock -  No Valid Resource &#x27;. After the building error, the game cannot read the building, and the section stops with an error.</p>
+        <p>The game looks at each of the building&#x27;s stock-out components (MABuilding.m_stockOuts) and finds the resource with NGStock.Find. It returns true when the found amount is equal to or more than _count. If the resource has no entry in any stock, the result is false, even for a count of 0. Errors: &#x27;BuildingHasStock - could not find building&#x27; and &#x27;BuildingHasStock -  No Valid Resource &#x27;. After the building error the game can&#x27;t read the building, so the section stops with an error (a null reference).</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:426"><pre><code>Where(BuildingHasStock(Building[ProduceFarm], Resource[RefinedWheat], 0))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="changeallreputations-float"><code>ChangeAllReputations(Float)</code><a class="heading-anchor" href="#changeallreputations-float" aria-label="Link to this section">#</a></h3>
-        <p>Multiplies the reputation of every order giver by one factor. Order givers are the clients who give the player orders.</p>
+        <p>Multiplies every order giver&#x27;s reputation by one factor. Order givers are the clients who give the player orders.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>value</code></td><td>Float</td><td>The factor. Each reputation score is multiplied by this value. 1 gives no change. 0.95 takes away 5 percent.</td></tr>
+        <tr><td>1. <code>value</code></td><td>Float</td><td>The factor each reputation score is multiplied by. 1 gives no change; 0.95 takes away 5 percent.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game reads the order givers of the game state (GameState.m_orderGivers) and multiplies m_reputationScore of each one by the value. It shows no message.</p>
+        <p>The game reads the game state&#x27;s order givers (GameState.m_orderGivers) and multiplies each one&#x27;s m_reputationScore by the value. It doesn&#x27;t show a message.</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:140"><pre><code>ChangeAllReputations(0.95)</code></pre></am-code>
         </section>
         <section class="command">
@@ -172,10 +172,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game calls MABuilding.DestroyStock on the building. If the building is not found, the game logs &#x27;No such building&#x27;.</p>
+        <p>The game calls MABuilding.DestroyStock on the building. If the building isn&#x27;t found, the game logs &#x27;No such building&#x27;.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:161"><pre><code>ClearStock(Building[QuestTable])</code></pre></am-code>
         </section>
         <section class="command">
@@ -188,14 +188,14 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until a building with a matching dispatch exists</dd>
         <dt>Result</dt><dd>true when one building in the town has a component whose sequence type is the same text (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command looks at every building in NGManager.m_maBuildings. For each building it looks at the components of one type and compares a text property of the component with the argument (String.Equals, exact). It returns true at the first match, otherwise false. The component type is not named in the code that we read; the vanilla use (&quot;food&quot;, &quot;metal&quot;) shows that it is the dispatch order type (not tested). Use it inside Where() to test, or alone to wait.</p>
+        <p>The command looks at every building in NGManager.m_maBuildings. For each one it looks at the components of one type and compares a text property of the component with the argument (String.Equals, exact). It returns true at the first match, otherwise false. The code we read doesn&#x27;t name the component type; the vanilla use (&quot;food&quot;, &quot;metal&quot;) suggests it&#x27;s the dispatch order type (not tested). Use it inside Where() to test, or on its own to wait.</p>
         <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:3"><pre><code>Where(DispatchExistsForOrder(&quot;food&quot;))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="forcebuildinglightsonatnight-mabuilding-bool"><code>ForceBuildingLightsOnAtNight(MABuilding, Bool)</code><a class="heading-anchor" href="#forcebuildinglightsonatnight-mabuilding-bool" aria-label="Link to this section">#</a></h3>
-        <p>Makes the lights of a building stay on at night ((not tested) from the name).</p>
+        <p>Makes a building&#x27;s lights stay on at night (going by the name; not tested).</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building, for example Building[190].</td></tr>
@@ -203,26 +203,26 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, but none of the game's scripts use this form.</dd>
         </dl>
-        <p>The command finds all components of one type in the building and its children (also inactive ones) and sets one flag on each to the value. The component type is not named in the code that we read. If the building is not found, nothing happens and no error is logged.</p>
+        <p>The command finds all components of one type in the building and its children (inactive ones too) and sets one flag on each to the value. The code we read doesn&#x27;t name the component type. If the building isn&#x27;t found, nothing happens and nothing is logged.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:41"><pre><code>ForceBuildingLightsOnAtNight(Building[190], true)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="hasbuildingmoved-mabuilding-float"><code>HasBuildingMoved(MABuilding, Float)</code><a class="heading-anchor" href="#hasbuildingmoved-mabuilding-float" aria-label="Link to this section">#</a></h3>
-        <p>Checks if the player moved a building away from its start position.</p>
+        <p>Checks if the player has moved a building away from its start position.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building, for example Building[Tavern].</td></tr>
-        <tr><td>2. <code>maxDistance</code></td><td>Float</td><td>The distance in metres that counts as a move ((not tested) unit).</td></tr>
+        <tr><td>2. <code>maxDistance</code></td><td>Float</td><td>The distance in metres that counts as a move (we haven&#x27;t tested the unit).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the building has moved</dd>
-        <dt>Result</dt><dd>true when the building has moved more than the distance from its place in the start map (the line waits until then). Also true when the building is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the building has moved more than the distance from its place in the start map (the line waits until then). Also true when the building isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls MABuilding.HasMovedFromSeed with the distance. The seed is the start map. If the building does not exist, the flow log gets &quot;No such building&quot; and the result is true, so a wait does not block forever.</p>
+        <p>The command calls MABuilding.HasMovedFromSeed with the distance; the seed is the start map. If the building doesn&#x27;t exist, the flow log gets &quot;No such building&quot; and the result is true, so a wait doesn&#x27;t block forever.</p>
         <am-code label="From Flows/Quests/QuestDogForeman__v2.3.MOA:28"><pre><code>Where(HasBuildingMoved(Building[Tavern], 1.0))</code></pre></am-code>
         </section>
         <section class="command">
@@ -231,14 +231,14 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>info</code></td><td>MAOrderInfo</td><td>The order, for example OrderInfo[QuestOrder:0090].</td></tr>
-        <tr><td>2. <code>tags</code></td><td>String</td><td>One or more design tags. Separate tags with ; or |. All tags must be present.</td></tr>
+        <tr><td>2. <code>tags</code></td><td>String</td><td>One or more design tags, separated with ; or |. All the tags have to be there.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the order is complete and has all the tags</dd>
         <dt>Result</dt><dd>true when the order is complete and the product design has every tag (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the order with MAOrderDataManager.FindOrderByInfo. It returns false if the order is not complete. It splits the tag text at ; and |, trims each tag and checks that MAOrder.GetDesignTags contains each one. If the order is not found, the flow log gets &quot;IsCompletedOrderPercentGreater - Could not find order with info &#x27;&lt;name&gt;&#x27;&quot; (the message names the other command).</p>
+        <p>The command finds the order with MAOrderDataManager.FindOrderByInfo and returns false if it isn&#x27;t complete. It then splits the tag text at ; and |, trims each tag and checks that MAOrder.GetDesignTags contains every one. If the order isn&#x27;t found, the flow log gets &quot;IsCompletedOrderPercentGreater - Could not find order with info &#x27;&lt;name&gt;&#x27;&quot; (the message names the other command).</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:148"><pre><code>Where(IsCompletedOrderContainsTags(OrderInfo[QuestOrder:0090], Poultry))</code></pre></am-code>
         </section>
         <section class="command">
@@ -252,14 +252,14 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the order is complete with that score</dd>
         <dt>Result</dt><dd>true when the order is complete and its stored percent value is equal to or more than the value (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the order with MAOrderDataManager.FindOrderByInfo. It returns false if the order is not complete. Then it compares a float field of the order (offset 0xc0; what it measures is (not tested) from the command name) with the value: true when the field is equal to or more than the value. If the order is not found, the flow log gets &quot;IsCompletedOrderPercentGreater - Could not find order with info &#x27;&lt;name&gt;&#x27;&quot;.</p>
+        <p>The command finds the order with MAOrderDataManager.FindOrderByInfo and returns false if it isn&#x27;t complete. It then compares one of the order&#x27;s float fields (what it measures isn&#x27;t tested; we&#x27;re going by the command&#x27;s name) with the value: true when the field is equal to or more than the value. If the order isn&#x27;t found, the flow log gets &quot;IsCompletedOrderPercentGreater - Could not find order with info &#x27;&lt;name&gt;&#x27;&quot;.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:139"><pre><code>Where(IsCompletedOrderPercentGreater(OrderInfo[QuestOrder:0090], 0.9))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="loaddispatchorders-string-string"><code>LoadDispatchOrders(String, String)</code><a class="heading-anchor" href="#loaddispatchorders-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Loads a block of orders into a dispatch order sequence. The orders then show at the dispatch (the building that sends products away).</p>
+        <p>Loads a block of orders into a dispatch order sequence, so the orders show at the dispatch (the building that sends products away).</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>sequenceName</code></td><td>String</td><td>The order sequence to fill: the dispatch type, for example food, metal or fabric.</td></tr>
@@ -267,41 +267,41 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code calls MAOrderDataManager.LoadDispatchOrders(_sequenceName, _blockName, &quot;&quot;). The block name selects the rows of MAOrderInfo.json whose m_blockName has that value. The sequence name is the dispatch type, for example food, metal or fabric; it is made lower case and trimmed. An empty sequence name logs &quot;Invalid sequence name when loading dispatch orders&quot;. A block with no orders logs &quot;TriggerOrderSequence - No orders found for block name: &lt;name&gt;&quot;. Both errors go to the Unity log only, not to the flow error overlay.</p>
+        <p>The code calls MAOrderDataManager.LoadDispatchOrders(_sequenceName, _blockName, &quot;&quot;). The block name selects the rows of MAOrderInfo.json whose m_blockName has that value. The sequence name is the dispatch type, for example food, metal or fabric, and is made lower case and trimmed. An empty sequence name logs &quot;Invalid sequence name when loading dispatch orders&quot;, and a block with no orders logs &quot;TriggerOrderSequence - No orders found for block name: &lt;name&gt;&quot;. Both errors only go to the Unity log, not the flow error overlay.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:203"><pre><code>LoadDispatchOrders(food, NewOrderSystem)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="restrictwallbuildhandles-vector3-float"><code>RestrictWallBuildHandles(Vector3, Float)</code><a class="heading-anchor" href="#restrictwallbuildhandles-vector3-float" aria-label="Link to this section">#</a></h3>
-        <p>Limits the wall build handles (the drag points to build walls) to an area around a point. Use it in a wall tutorial.</p>
+        <p>Limits the wall build handles (the drag points for building walls) to an area around a point. Use it in a wall tutorial.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>pos</code></td><td>Vector3</td><td>The centre of the area, in metres: Pos[x;z].</td></tr>
-        <tr><td>2. <code>radius</code></td><td>Float</td><td>The radius of the area, in metres.</td></tr>
+        <tr><td>1. <code>pos</code></td><td>Vector3</td><td>The area&#x27;s centre, in metres: Pos[x;z].</td></tr>
+        <tr><td>2. <code>radius</code></td><td>Float</td><td>The area&#x27;s radius, in metres.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code calls RoadManager.RestrictPathHandles(point, radius). DerestrictWallBuildHandles removes the limit ((not tested) pair).</p>
+        <p>The code calls RoadManager.RestrictPathHandles(point, radius). DerestrictWallBuildHandles probably removes the limit (not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:181"><pre><code>RestrictWallBuildHandles(Pos[-113.03;25.19], 8)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="settavernworkerlevel-int"><code>SetTavernWorkerLevel(Int)</code><a class="heading-anchor" href="#settavernworkerlevel-int" aria-label="Link to this section">#</a></h3>
-        <p>Sets the level of the workers that the tavern offers.</p>
+        <p>Sets the level of the workers the tavern offers.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>level</code></td><td>Int</td><td>The worker level of the tavern. Vanilla uses 0, 1 and 2.</td></tr>
+        <tr><td>1. <code>level</code></td><td>Int</td><td>The tavern&#x27;s worker level. Vanilla uses 0, 1 and 2.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The tavern is the building where the player hires workers. The command calls the static method BCActionTavern.SetWorkerLevel. The old region unlock script raised the level to 1 and 2 when the player unlocked regions. What each level changes is not known.</p>
+        <p>The tavern is the building where the player hires workers. The command calls the static method BCActionTavern.SetWorkerLevel. The old region unlock script raised the level to 1 and 2 when the player unlocked regions. We don&#x27;t know what each level changes.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:177"><pre><code>SetTavernWorkerLevel(0)</code></pre></am-code>
         </section>
         <section class="command">
@@ -309,26 +309,26 @@
         <p>Takes money from the player.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>amount</code></td><td>Float</td><td>The amount of money to take from the player. A value of 0 or less does nothing.</td></tr>
+        <tr><td>1. <code>amount</code></td><td>Float</td><td>The amount of money to take from the player. 0 or less does nothing.</td></tr>
         <tr><td>2. <code>reason</code></td><td>String</td><td>A short label for the payment. The game records it as the spend detail (for statistics).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>If the amount is more than 0, the command calls CurrencyContainer.Spend on the money of the player. The sink name is &quot;Flow&quot; and the detail is the reason text. The spend effect shows. The code does not check that the player has enough money ((not tested): Spend decides what happens).</p>
+        <p>If the amount is more than 0, the command calls CurrencyContainer.Spend on the player&#x27;s money, with the sink name &quot;Flow&quot; and the reason text as the detail, and the spend effect shows. The code doesn&#x27;t check that the player has enough money; we think Spend decides what happens (not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day17_ANewPlan__v2.4.MOA:138"><pre><code>SpendMoney(5, &quot;Drunk Bandit&quot;)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="stopwallbuildingmode"><code>StopWallBuildingMode()</code><a class="heading-anchor" href="#stopwallbuildingmode" aria-label="Link to this section">#</a></h3>
-        <p>Ends the wall building mode if the player is in it.</p>
+        <p>Ends wall building mode if the player is in it.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>If the road and wall manager is in build mode (m_roadBuildMode), the command calls RoadManager.EndRoadEdit. If not, nothing happens.</p>
+        <p>If the road and wall manager is in build mode (m_roadBuildMode), the command calls RoadManager.EndRoadEdit; otherwise nothing happens.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:205"><pre><code>StopWallBuildingMode()</code></pre></am-code>
         </section>
         <section class="command">
@@ -336,14 +336,14 @@
         <p>Unlocks an order giver (a person who gives orders for products).</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>what</code></td><td>String</td><td>The order giver name from MAOrderGiver.json (m_name), for example the_brackets.</td></tr>
+        <tr><td>1. <code>what</code></td><td>String</td><td>The order giver name from MAOrderGiver.json (m_name), e.g. the_brackets.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the order giver with MAOrderGiver.GetInfo. It adds the name to the list m_orderGiverUnlockedByFlow in the game state, if it is not there yet. The list is saved with the game. If the name is not found, the error is &quot;No such OrderGiver as &#x27;&lt;name&gt;&#x27;&quot;.</p>
+        <p>The command finds the order giver with MAOrderGiver.GetInfo and adds the name to the game state&#x27;s m_orderGiverUnlockedByFlow list if it isn&#x27;t there yet. The list is saved with the game. If the name isn&#x27;t found, the error is &quot;No such OrderGiver as &#x27;&lt;name&gt;&#x27;&quot;.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:21"><pre><code>UnlockOrderGiver(the_brackets)</code></pre></am-code>
         </section>
         <section class="command">
@@ -351,38 +351,38 @@
         <p>Waits until a beacon building is complete (repaired).</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>beaconName</code></td><td>String</td><td>The building name of the beacon, for example WyrmscarBeacon (as in Building[...]).</td></tr>
+        <tr><td>1. <code>beaconName</code></td><td>String</td><td>The beacon&#x27;s building name, e.g. WyrmscarBeacon (as in Building[...]).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the beacon is complete.</dd>
-        <dt>Result</dt><dd>true when the beacon component of the building reports that it is complete.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the building&#x27;s beacon component reports that it&#x27;s complete.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the building with MABuilding.FindBuilding and gets its beacon component. It returns the complete flag of that component. If the building is not found, the error is &quot;No such building as &lt;name&gt;&quot; and the line keeps waiting.</p>
+        <p>The command finds the building with MABuilding.FindBuilding, gets its beacon component and returns that component&#x27;s complete flag. If the building isn&#x27;t found, the error is &quot;No such building as &lt;name&gt;&quot; and the line keeps waiting.</p>
         <am-code label="From Flows/Chapter1V2/Day08_RebuildWyrmscar__v2.2.MOA:223"><pre><code>WaitForCompleteBeacon(WyrmscarBeacon)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforhotspotdepleted-string-string"><code>WaitForHotspotDepleted(String, String)</code><a class="heading-anchor" href="#waitforhotspotdepleted-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the resource hotspots (places where a resource grows, for example a wheat field) of one type in a region are used up.</p>
+        <p>Waits until the resource hotspots (places where a resource grows, e.g. a wheat field) of one type in a region are used up.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>type</code></td><td>String</td><td>The resource type of the hotspots, for example &quot;Wheat&quot;.</td></tr>
-        <tr><td>2. <code>districtID</code></td><td>String</td><td>The region (district) id, for example &quot;district1&quot;. See ReactDistrictTable.json.</td></tr>
+        <tr><td>1. <code>type</code></td><td>String</td><td>The hotspots&#x27; resource type, e.g. &quot;Wheat&quot;.</td></tr>
+        <tr><td>2. <code>districtID</code></td><td>String</td><td>The region (district) id, e.g. &quot;district1&quot;. See ReactDistrictTable.json.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the hotspots of that type in the region are used up</dd>
         <dt>Result</dt><dd>true when the second count from BCResourceNeededRegrow.GetResourcesInRegion is equal to or more than the first count.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls BCResourceNeededRegrow.GetResourcesInRegion(type, district). That returns two counts: the hotspots that match, and the hotspots without a resource left ((not tested) meaning of the second count). The line is done when all matching hotspots are empty. If no hotspot matches, the line is done at once.</p>
+        <p>The command calls BCResourceNeededRegrow.GetResourcesInRegion(type, district), which returns two counts: the hotspots that match, and (we think) the hotspots with no resource left (not tested). The line is done when all matching hotspots are empty, or straight away if no hotspot matches.</p>
         <am-code label="From Flows/Chapter1V2/WaterPump.MOA:9"><pre><code>WaitForHotspotDepleted(&quot;Wheat&quot;,&quot;district1&quot;)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforinspectbuildings-macomponentinfo-maflowcharacter-float-string-string-string-string"><code>WaitForInspectBuildings(MAComponentInfo, MAFlowCharacter, Float, String, String, String, String)</code><a class="heading-anchor" href="#waitforinspectbuildings-macomponentinfo-maflowcharacter-float-string-string-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Starts an inspection: a character walks to the buildings with one building part and grades them. Then the line waits until the inspection ends.</p>
+        <p>Starts an inspection, where a character walks to the buildings that have one building part and grades them, then waits until the inspection ends.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>component</code></td><td>MAComponentInfo</td><td>The building part to inspect. Write ComponentInfo[Name] (MAComponentInfo.json), for example ComponentInfo[Bedroom].</td></tr>
+        <tr><td>1. <code>component</code></td><td>MAComponentInfo</td><td>The building part to inspect. Write ComponentInfo[Name] (MAComponentInfo.json), e.g. ComponentInfo[Bedroom].</td></tr>
         <tr><td>2. <code>character</code></td><td>MAFlowCharacter</td><td>The inspector. Write FlowCharacter[Name].</td></tr>
         <tr><td>3. <code>maxRange</code></td><td>Float</td><td>The search distance in metres for buildings with that part.</td></tr>
         <tr><td>4. <code>noHouseExecute</code></td><td>String</td><td>The section to run when no building has the part.</td></tr>
@@ -393,50 +393,50 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the inspection has finished</dd>
         <dt>Result</dt><dd>true when the inspection object reports that it has finished (MAInspection.m_isFinished). false with an error if the component or the character is missing.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>On the first frame the command makes an MAInspection (MAInspection.Create with all seven arguments) and keeps it as the current inspection of the section. When the inspection reports finished, the command removes it and the line is done. The four section names are passed to the inspection; the grading rules are in MAInspection (not read). A missing component logs &quot;InspectBuildings - Component is null&quot;; a missing character logs &quot;InspectBuildings - Character is null&quot;. In both cases the line waits forever.</p>
+        <p>On the first frame the command makes an MAInspection (MAInspection.Create with all seven arguments) and keeps it as the section&#x27;s current inspection. When the inspection reports finished, the command removes it and the line is done. The four section names are passed to the inspection; the grading rules are in MAInspection (we haven&#x27;t read them). A missing component logs &quot;InspectBuildings - Component is null&quot; and a missing character logs &quot;InspectBuildings - Character is null&quot;; either way the line waits forever.</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:101"><pre><code>WaitForInspectBuildings(ComponentInfo[Bedroom], FlowCharacter[Grimshaw], 100, GrimshawNoHouses, GrimshawGood, GrimshawAverage, GrimshawBad)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitfornotinorderchoice"><code>WaitForNotInOrderChoice()</code><a class="heading-anchor" href="#waitfornotinorderchoice" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the player closes the order choice dialog (the screen where the player picks an order to make).</p>
+        <p>Waits until the player closes the order choice dialog (the screen where they pick an order to make).</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the order choice dialog is closed</dd>
-        <dt>Result</dt><dd>true when the static active flag of the order choice dialog is false.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the order choice dialog&#x27;s static active flag is false.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command reads a static flag ((not tested): MAOrderChoiceDialog.m_isActive).</p>
+        <p>The command reads a static flag, probably MAOrderChoiceDialog.m_isActive (not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day12_RoyalOrder__v2.3.MOA:27"><pre><code>WaitForNotInOrderChoice()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="wallnotsnappedtopath-vector3"><code>WallNotSnappedToPath(Vector3)</code><a class="heading-anchor" href="#wallnotsnappedtopath-vector3" aria-label="Link to this section">#</a></h3>
-        <p>Tests whether a wall that the player built is not yet joined to another wall or path.</p>
+        <p>Checks whether a wall the player built isn&#x27;t joined to another wall or path yet.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>wallPos</code></td><td>Vector3</td><td>A point on or near the wall. Write Pos[x;z].</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the wall is joined to another path (when used alone)</dd>
-        <dt>Result</dt><dd>true when the player wall near the point is not snapped (joined) to another path. false with an error if no wall is near.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the player&#x27;s wall near the point isn&#x27;t snapped (joined) to another path; false with an error if there&#x27;s no wall near.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the player path (a wall or road that the player draws) near the point with PathManager.PathSet.GetPlayerPathNearPoint and returns not IsSnappedToOtherPath. If no wall is found, it logs &quot;No wall found at [&lt;position&gt;]&quot; and returns false. Use it as a condition in Where.</p>
+        <p>The command finds the player path (a wall or road the player draws) near the point with PathManager.PathSet.GetPlayerPathNearPoint and returns not IsSnappedToOtherPath. If there&#x27;s no wall, it logs &quot;No wall found at [&lt;position&gt;]&quot; and returns false. Use it as a condition in Where.</p>
         <am-code label="From Flows/Chapter1V2/ReminderDragWall.MOA:9"><pre><code>Where(WallNotSnappedToPath(Pos[-124;77]))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="wallnotsnappedtopathordragging-vector3"><code>WallNotSnappedToPathOrDragging(Vector3)</code><a class="heading-anchor" href="#wallnotsnappedtopathordragging-vector3" aria-label="Link to this section">#</a></h3>
-        <p>Tests whether a wall that the player built is not joined to another path and is not being dragged now.</p>
+        <p>Checks whether a wall the player built isn&#x27;t joined to another path and isn&#x27;t being dragged right now.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>wallPos</code></td><td>Vector3</td><td>A point on or near the wall. Write Pos[x;z].</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the wall is snapped or being dragged (when used alone)</dd>
-        <dt>Result</dt><dd>true when the player wall near the point is not snapped to another path and the player is not dragging it.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the player&#x27;s wall near the point isn&#x27;t snapped to another path and the player isn&#x27;t dragging it.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Same as WallNotSnappedToPath, but it also returns false while Path.IsDragging is true. If no wall is found, it logs &quot;No wall found at [&lt;position&gt;]&quot; and returns false.</p>
+        <p>Same as WallNotSnappedToPath, but it also returns false while Path.IsDragging is true. If there&#x27;s no wall, it logs &quot;No wall found at [&lt;position&gt;]&quot; and returns false.</p>
         <am-code label="From Flows/Chapter1V2/ReminderDragWall.MOA:4"><pre><code>Where(WallNotSnappedToPathOrDragging(Pos[-124;77]))</code></pre></am-code>
         </section>
         <!-- /generated:body -->

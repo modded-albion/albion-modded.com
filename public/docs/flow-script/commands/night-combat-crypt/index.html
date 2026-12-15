@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,26 +114,26 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>25 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>25 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#crypthashealth"><code>CryptHasHealth</code></a></li><li><a href="#deactivatehandpower"><code>DeactivateHandPower</code></a></li><li><a href="#enablenighttimegame-bool"><code>EnableNighttimeGame</code></a></li><li><a href="#exitfailsection"><code>ExitFailSection</code></a></li><li><a href="#exitsuccesssection"><code>ExitSuccessSection</code></a></li><li><a href="#hasfailednightcryptcount-int"><code>HasFailedNightCryptCount</code></a></li><li><a href="#hasfailednighttaskscount-int"><code>HasFailedNightTasksCount</code></a></li><li><a href="#isincrypt"><code>IsInCrypt</code></a></li><li><a href="#reincarnateheroes"><code>ReincarnateHeroes</code></a></li><li><a href="#setnightfailscript-string"><code>SetNightFailScript</code></a></li><li><a href="#setnightfailspecial-string-string"><code>SetNightFailSpecial</code></a></li><li><a href="#setnightsuccessspecial-string"><code>SetNightSuccessSpecial</code></a></li><li><a href="#setspawnmarkercolour-string"><code>SetSpawnMarkerColour</code></a></li><li><a href="#togglenighttimegui-string-bool"><code>ToggleNighttimeGUI</code></a></li><li><a href="#unlockorkenstonedisplay-bool"><code>UnlockOrkenStoneDisplay</code></a></li><li><a href="#waitfor3rdpersonend"><code>WaitFor3rdPersonEnd</code></a></li><li><a href="#waitfor3rdpersonentercrypt"><code>WaitFor3rdPersonEnterCrypt</code></a></li><li><a href="#waitforbeaconhit-int"><code>WaitForBeaconHit</code></a></li><li><a href="#waitforcharacterdamagecount-maflowcharacter-int"><code>WaitForCharacterDamageCount</code></a></li><li><a href="#waitforcreaturedeath-int"><code>WaitForCreatureDeath</code></a></li><li><a href="#waitforcreaturedeathbylightning-int"><code>WaitForCreatureDeathByLightning</code></a></li><li><a href="#waitforherodeath"><code>WaitForHeroDeath</code></a></li><li><a href="#waitforinnighttimedialogue"><code>WaitForInNighttimeDialogue</code></a></li><li><a href="#waitfornighttimeresultsdialog"><code>WaitForNighttimeResultsDialog</code></a></li><li><a href="#waitfornotinnighttimedialogue"><code>WaitForNotInNighttimeDialogue</code></a></li></ul>
         <section class="command">
         <h3 id="crypthashealth"><code>CryptHasHealth()</code><a class="heading-anchor" href="#crypthashealth" aria-label="Link to this section">#</a></h3>
-        <p>Checks if the crypt still has health. The crypt is the special building (TardisCrypt) that the player must defend at night.</p>
+        <p>Checks if the crypt still has health. The crypt is the special building (TardisCrypt) that the player has to defend at night.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the crypt has health</dd>
-        <dt>Result</dt><dd>true when the health of the crypt is more than 0.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the crypt&#x27;s health is more than 0.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game finds the crypt with MASpecialMABuilding.Crypt (the building named TardisCrypt) and reads its health with a virtual method. The result is true when the health is more than 0. If there is no crypt, the game logs &#x27;CryptHasHealth - Crypt is null&#x27; and the result is false.</p>
+        <p>The game finds the crypt with MASpecialMABuilding.Crypt (the building named TardisCrypt) and reads its health with a virtual method. The result is true when the health is more than 0. If there&#x27;s no crypt, the game logs &#x27;CryptHasHealth - Crypt is null&#x27; and the result is false.</p>
         <am-code label="From Flows/Chapter1V2/Day13_Turrets.MOA:104"><pre><code>Where(CryptHasHealth())</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="deactivatehandpower"><code>DeactivateHandPower()</code><a class="heading-anchor" href="#deactivatehandpower" aria-label="Link to this section">#</a></h3>
-        <p>Turns off the hand power that the player has selected. A hand power is a spell of the hand, such as Lightning or Fireball.</p>
+        <p>Turns off the hand power the player has selected. A hand power is a spell of the hand, such as Lightning or Fireball.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The game calls PlayerHandManager.ActivatePower with an empty name, which selects no power.</p>
         <am-code label="From Flows/Chapter1V2/Day21_Tournament4To6__v2.4.MOA:135"><pre><code>DeactivateHandPower()</code></pre></am-code>
@@ -147,21 +147,21 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls MANighttimeDialog.EnableNighttimeGame. It sets the three saved flags isNighttimeHUDEnabled, isNighttimeDialogEnabled and isNighttimeResultsEnabled of the night challenge state to the value. The vanilla start-of-game section keeps it in a saved statement: Save(EnableNighttimeGameSaveFalse, EnableNighttimeGame(false)). Then the game runs it again after a load.</p>
+        <p>The command calls MANighttimeDialog.EnableNighttimeGame, which sets the night challenge state&#x27;s three saved flags isNighttimeHUDEnabled, isNighttimeDialogEnabled and isNighttimeResultsEnabled to the value. The vanilla start-of-game section keeps it in a saved statement, Save(EnableNighttimeGameSaveFalse, EnableNighttimeGame(false)), so the game runs it again after a load.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:113"><pre><code>Save(EnableNighttimeGameSaveFalse, EnableNighttimeGame(false))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="exitfailsection"><code>ExitFailSection()</code><a class="heading-anchor" href="#exitfailsection" aria-label="Link to this section">#</a></h3>
-        <p>Tells the game that the night fail section has ended, so the fail sequence can continue.</p>
+        <p>Tells the game that the night fail section has ended, so the fail sequence can carry on.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Use it as the last line of a section that SetNightFailSpecial() names (the section that runs when the player fails a night). The command sets FailSequenceController.HasExternalHandlingFinished to true (the field name matches; the class link is (not tested) from the field offset). Without this line, the fail sequence waits for the script.</p>
+        <p>Use it as the last line of a section that SetNightFailSpecial() names (the section that runs when the player fails a night). The command sets FailSequenceController.HasExternalHandlingFinished to true (the field name matches, but we haven&#x27;t confirmed the class). Without this line, the fail sequence waits for the script.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:144"><pre><code>ExitFailSection()</code></pre></am-code>
         </section>
         <section class="command">
@@ -169,15 +169,15 @@
         <p>Tells the game that the night success section has ended.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Use it as the last line of the section that SetNightSuccessSpecial() names (the section that runs when the player wins a night). The command clears MAParserManager.m_successWhatToDoSection, so the game does not wait for that section any more.</p>
+        <p>Use it as the last line of the section that SetNightSuccessSpecial() names (the section that runs when the player wins a night). The command clears MAParserManager.m_successWhatToDoSection, so the game stops waiting for that section.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:128"><pre><code>ExitSuccessSection()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="hasfailednightcryptcount-int"><code>HasFailedNightCryptCount(Int)</code><a class="heading-anchor" href="#hasfailednightcryptcount-int" aria-label="Link to this section">#</a></h3>
-        <p>Checks how many times the player failed a night because the crypt was destroyed.</p>
+        <p>Checks how many times the player has failed a night because the crypt was destroyed.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>count</code></td><td>Int</td><td>The number of failed nights to test for.</td></tr>
@@ -185,22 +185,22 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the count is equal to the number</dd>
         <dt>Result</dt><dd>true when the number of nights failed because the crypt fell is exactly the number (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The command reads MAParserManager.m_failWhatToDo.m_failCryptCount and compares it with the number (equal, not greater). Vanilla scripts use it in Check() lines to give a tip after the first, second and third failure.</p>
         <am-code label="From Flows/Chapter1V2/Day10_Survive.MOA:52"><pre><code>Check(HasFailedNightCryptCount(1), Message(Valmey, &quot;Buy more turrets I would.&quot;, Survive_turrets_would))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="hasfailednighttaskscount-int"><code>HasFailedNightTasksCount(Int)</code><a class="heading-anchor" href="#hasfailednighttaskscount-int" aria-label="Link to this section">#</a></h3>
-        <p>Checks how many times the player failed a day because the tasks were not complete.</p>
+        <p>Checks how many times the player has failed a day because the tasks weren&#x27;t complete.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>count</code></td><td>Int</td><td>The number of failed days to test for.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the count is equal to the number</dd>
-        <dt>Result</dt><dd>true when the number of days failed because the day tasks were not done is exactly the number (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the number of days failed because the day tasks weren&#x27;t done is exactly the number (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The command reads MAParserManager.m_failWhatToDo.m_failTasksCount and compares it with the number (equal).</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:214"><pre><code>Check(HasFailedNightTasksCount(1), Message(Keeper, &quot;Spend some time with Valmey, she has much to offer.&quot;, Survive_time_valmey))</code></pre></am-code>
@@ -211,9 +211,9 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player is in the crypt</dd>
         <dt>Result</dt><dd>true when the intro character is inside the crypt (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command reads IntroControl.m_inCrypt. It is for the intro; outside the intro the value is probably false (not tested).</p>
+        <p>The command reads IntroControl.m_inCrypt. It&#x27;s for the intro; outside the intro the value is probably false (not tested).</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:63"><pre><code>Where(IsInCrypt())</code></pre></am-code>
         </section>
         <section class="command">
@@ -221,25 +221,25 @@
         <p>Brings dead heroes back to life.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code goes through all heroes (NGManager.m_MAHeroList). For each hero that is dead (a virtual check), it calls a virtual method with the reincarnation health of the hero (MACharacterBase.get_ReincarnationHealth). Exact effect of that call (not tested): the hero lives again with that health.</p>
+        <p>The code goes through all heroes (NGManager.m_MAHeroList) and, for each dead one (a virtual check), calls a virtual method with the hero&#x27;s reincarnation health (MACharacterBase.get_ReincarnationHealth). We haven&#x27;t tested the exact effect, but the hero most likely lives again with that health.</p>
         <am-code label="From Flows/Chapter1V2/Day05_VentureForth__v2.2.MOA:16"><pre><code>ReincarnateHeroes()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setnightfailscript-string"><code>SetNightFailScript(String)</code><a class="heading-anchor" href="#setnightfailscript-string" aria-label="Link to this section">#</a></h3>
-        <p>Sets the section that the game runs when the player fails a night.</p>
+        <p>Sets the section the game runs when the player fails a night.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>sectionName</code></td><td>String</td><td>The section that runs when the player fails a night, for example Chapter1V2/NightFail (Folder/File or Folder/File/Section).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command writes MAParserManager.m_nightFailSectionName. The game runs this section from MAParserManager.DayNighFailCallback when the night fails, unless a special fail section (SetNightFailSpecial) handles the fail. The vanilla start script sets Chapter1V2/NightFail.</p>
+        <p>The command writes MAParserManager.m_nightFailSectionName. The game runs this section from MAParserManager.DayNighFailCallback when the night fails, unless a special fail section (SetNightFailSpecial) handles it. The vanilla start script sets Chapter1V2/NightFail.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:116"><pre><code>SetNightFailScript(Chapter1V2/NightFail)</code></pre></am-code>
         </section>
         <section class="command">
@@ -248,14 +248,14 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>crypt</code></td><td>String</td><td>The section to run when the night fails because the crypt is destroyed. A section name in the same file.</td></tr>
-        <tr><td>2. <code>tasks</code></td><td>String</td><td>The section to run when the night fails because the night tasks are not done.</td></tr>
+        <tr><td>2. <code>tasks</code></td><td>String</td><td>The section to run when the night fails because the night tasks aren&#x27;t done.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The crypt is the building that the player must defend at night. The command makes a new MAParserManager.FailWhatToDo with the two names and stores it in m_failWhatToDo. When the night fails, MAParserManager.FailDayCheck reads the fail type, runs the matching section, and adds one to the crypt fail count or the task fail count. HasFailedNightCryptCount and HasFailedNightTasksCount read these counts. The day scripts call it at the start of each day.</p>
+        <p>The crypt is the building the player has to defend at night. The command makes a new MAParserManager.FailWhatToDo with the two names and stores it in m_failWhatToDo. When the night fails, MAParserManager.FailDayCheck reads the fail type, runs the matching section and adds one to the crypt fail count or the task fail count; HasFailedNightCryptCount and HasFailedNightTasksCount read these counts. The day scripts call it at the start of each day.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:4"><pre><code>SetNightFailSpecial(NightAttackFail, NightTasksFail)</code></pre></am-code>
         </section>
         <section class="command">
@@ -267,10 +267,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command stores the section name and the file of the calling section in MAParserManager.m_successWhatToDoSection. End that section with ExitSuccessSection(); it clears the value. Which game code runs the section is (not tested) from the name and from vanilla use (Day06 section NightAttackSuccess).</p>
+        <p>The command stores the section name and the calling section&#x27;s file in MAParserManager.m_successWhatToDoSection. End that section with ExitSuccessSection(), which clears the value. Which part of the game&#x27;s code runs the section is a guess from the name and from vanilla use (Day06 section NightAttackSuccess); we haven&#x27;t tested it.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:5"><pre><code>SetNightSuccessSpecial(NightAttackSuccess)</code></pre></am-code>
         </section>
         <section class="command">
@@ -282,10 +282,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Spawn markers show where creatures come from at night. red gives the colour (1, 0, 0). Any other text gives orange (1, 0.4, 0). The command writes GameState.m_spawnMarkerColour (saved) and redraws the overlay with TowerDefenseVisualsManager.DestroyOverlay.</p>
+        <p>Spawn markers show where creatures come from at night. red gives the colour (1, 0, 0) and any other text gives orange (1, 0.4, 0). The command writes GameState.m_spawnMarkerColour (saved) and redraws the overlay with TowerDefenseVisualsManager.DestroyOverlay.</p>
         <am-code label="From Flows/Chapter1V2/Day05_VentureForth__v2.2.MOA:63"><pre><code>SetSpawnMarkerColour(red)</code></pre></am-code>
         </section>
         <section class="command">
@@ -298,10 +298,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command sets isNighttimeHUDEnabled, isNighttimeDialogEnabled or isNighttimeResultsEnabled in the night challenge state of the game. These values are saved with the game. An unknown name does nothing. Vanilla scripts put the call inside Save(...), so the setting comes back after a load.</p>
+        <p>The command sets isNighttimeHUDEnabled, isNighttimeDialogEnabled or isNighttimeResultsEnabled in the game&#x27;s night challenge state, and these are saved with the game. An unknown name does nothing. Vanilla scripts put the call inside Save(...) so the setting comes back after a load.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:353"><pre><code>Save(NightGUI2_1,ToggleNighttimeGUI(&quot;NightHUD&quot;, true))</code></pre></am-code>
         </section>
         <section class="command">
@@ -313,21 +313,21 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command sets m_showOrkenStoneInNighttimeDialogs in the night challenge state of the game. The value is saved with the game.</p>
+        <p>The command sets m_showOrkenStoneInNighttimeDialogs in the game&#x27;s night challenge state. It&#x27;s saved with the game.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:20"><pre><code>UnlockOrkenStoneDisplay(true)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitfor3rdpersonend"><code>WaitFor3rdPersonEnd()</code><a class="heading-anchor" href="#waitfor3rdpersonend" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the third-person part of the game intro ends.</p>
+        <p>Waits until the third-person part of the game&#x27;s intro ends.</p>
         <dl class="facts">
-        <dt>Waits</dt><dd>Yes: until the intro third-person part ends.</dd>
+        <dt>Waits</dt><dd>Yes: until the intro&#x27;s third-person part ends.</dd>
         <dt>Result</dt><dd>true when the player is no longer in the intro possession (IntroControl.m_inIntroPossess is false).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command reads IntroControl.m_inIntroPossess. It is for the intro (see EnableIntro3rdPerson). Outside the intro the flag is false, so the line is done at once (not tested).</p>
+        <p>The command reads IntroControl.m_inIntroPossess. It&#x27;s meant for the intro (see EnableIntro3rdPerson); outside the intro the flag is false, so we think the line is done straight away (not tested).</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:76"><pre><code>WaitFor3rdPersonEnd()</code></pre></am-code>
         </section>
         <section class="command">
@@ -336,7 +336,7 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the intro character is in the crypt, or the player skipped the intro.</dd>
         <dt>Result</dt><dd>true when IntroControl.m_inCrypt is true, or when m_haveSkippedIntro is true.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The command reads IntroControl.m_inCrypt. It also returns true if the player skipped the intro.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:61"><pre><code>WaitFor3rdPersonEnterCrypt()</code></pre></am-code>
@@ -350,31 +350,31 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the beacon was hit _count more times.</dd>
-        <dt>Result</dt><dd>true when the beacon attack count went up by _count or more since the line started.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the beacon attack count has gone up by _count or more since the line started.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>On the first run, the command stores the current beacon attack count (GameState.m_beaconAttackedCount) as a start value (MAParserManager.GetOrSetTrackValue). Then it waits until the count minus the start value is _count or more. The start value belongs to the current line ((not tested): vanilla uses 1, 2 and 4 on three lines in a row).</p>
+        <p>On the first run the command stores the current beacon attack count (GameState.m_beaconAttackedCount) as a start value (MAParserManager.GetOrSetTrackValue), then waits until the count minus the start value is _count or more. We think the start value belongs to the current line, since vanilla uses 1, 2 and 4 on three lines in a row (not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day13_Turrets.MOA:113"><pre><code>WaitForBeaconHit(2)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforcharacterdamagecount-maflowcharacter-int"><code>WaitForCharacterDamageCount(MAFlowCharacter, Int)</code><a class="heading-anchor" href="#waitforcharacterdamagecount-maflowcharacter-int" aria-label="Link to this section">#</a></h3>
-        <p>Waits until a character was hit a number of times.</p>
+        <p>Waits until a character has been hit a number of times.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>character</code></td><td>MAFlowCharacter</td><td>The character: FlowCharacter[name].</td></tr>
         <tr><td>2. <code>count</code></td><td>Int</td><td>How many hits to wait for.</td></tr>
         </tbody></table></div>
         <dl class="facts">
-        <dt>Waits</dt><dd>Yes: until the character took _count hits or more.</dd>
-        <dt>Result</dt><dd>true when the hit list of the character has _count or more entries.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Waits</dt><dd>Yes: until the character has taken _count hits or more.</dd>
+        <dt>Result</dt><dd>true when the character&#x27;s hit list has _count or more entries.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command counts the entries of a damage list of the character (field at offset 0xaa8). If the character is not found, the error &quot;WaitForCharacterDamageCount - Could not find character&quot; shows and the line keeps waiting.</p>
+        <p>The command counts the entries of a damage list on the character. If the character isn&#x27;t found, the error &quot;WaitForCharacterDamageCount - Could not find character&quot; shows and the line keeps waiting.</p>
         <am-code label="From Flows/Chapter1V2/Day24_VisitGarrick__v2.4.MOA:126"><pre><code>WaitForCharacterDamageCount(FlowCharacter[GateKeeper], 1)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforcreaturedeath-int"><code>WaitForCreatureDeath(Int)</code><a class="heading-anchor" href="#waitforcreaturedeath-int" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the player kills a number of night creatures. The count starts when the line starts.</p>
+        <p>Waits until the player kills a number of night creatures, counting from when the line starts.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>count</code></td><td>Int</td><td>The number of creatures that must die after this line starts.</td></tr>
@@ -382,24 +382,24 @@
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player has defeated _count more creatures</dd>
         <dt>Result</dt><dd>true when the number of defeated creatures has gone up by _count or more since the line started (the line waits until then).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command reads the game total of defeated creatures (GameState.m_creaturesDefeated). On the first frame it keeps that total as a start value for this section (MAParserManager.GetOrSetTrackValue). The line is done when the total minus the start value is equal to or more than _count. Use it in a Check to react to the first, second and third kill, as Day 1 does.</p>
+        <p>The command reads the game&#x27;s total of defeated creatures (GameState.m_creaturesDefeated). On the first frame it keeps that total as a start value for this section (MAParserManager.GetOrSetTrackValue), and the line is done when the total minus the start value is equal to or more than _count. Use it in a Check to react to the first, second and third kill, as Day 1 does.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:86"><pre><code>Check(WaitForCreatureDeath(1), Execute(ValmeyFirstKill))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforcreaturedeathbylightning-int"><code>WaitForCreatureDeathByLightning(Int)</code><a class="heading-anchor" href="#waitforcreaturedeathbylightning-int" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the player kills a number of creatures with the lightning hand power. The count starts when the line starts.</p>
+        <p>Waits until the player kills a number of creatures with the lightning hand power, counting from when the line starts.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>count</code></td><td>Int</td><td>The number of creatures that lightning must kill after this line starts.</td></tr>
+        <tr><td>1. <code>count</code></td><td>Int</td><td>The number of creatures lightning must kill after this line starts.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until lightning has killed _count more creatures</dd>
         <dt>Result</dt><dd>true when the number of creatures killed by lightning has gone up by _count or more since the line started.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Same as WaitForCreatureDeath, but it reads the lightning kill total (GameState.m_creaturesDefeatedByLightning). Lightning is a hand power (a spell that the player casts with the hand).</p>
+        <p>Same as WaitForCreatureDeath, but it reads the lightning kill total (GameState.m_creaturesDefeatedByLightning). Lightning is a hand power (a spell the player casts with the hand).</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:401"><pre><code>Check(WaitForCreatureDeathByLightning(1), Message(Cricket, OswaldCricket_Happy, &quot;Take that! You accursed corpse.&quot;, Growth_accursed_corpse, 0,1))</code></pre></am-code>
         </section>
         <section class="command">
@@ -407,32 +407,32 @@
         <p>Waits until a hero (a fighter character) dies.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until one more hero has died</dd>
-        <dt>Result</dt><dd>true when the total of hero deaths is more than the total when the line started.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the hero death total is more than it was when the line started.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>On the first frame the command keeps the hero death total (GameState.m_gameStats.m_heroDeaths) in the section data. Each frame it compares the current total with that value. The line is done when one or more heroes have died since the line started.</p>
+        <p>On the first frame the command keeps the hero death total (GameState.m_gameStats.m_heroDeaths) in the section data, and each frame it compares the current total with it. The line is done once one or more heroes have died since the line started.</p>
         <am-code label="From Flows/Chapter1V2/ReminderHeroDeath.MOA:3"><pre><code>WaitForHeroDeath()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforinnighttimedialogue"><code>WaitForInNighttimeDialogue()</code><a class="heading-anchor" href="#waitforinnighttimedialogue" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the night dialog (the screen that the game shows before the night starts) is open.</p>
+        <p>Waits until the night dialog (the screen the game shows before the night starts) is open.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the night dialog is open</dd>
-        <dt>Result</dt><dd>true when the static active flag of the night dialog (MANighttimeDialog.m_isActive) is true.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the night dialog&#x27;s static active flag (MANighttimeDialog.m_isActive) is true.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command reads a static flag ((not tested): MANighttimeDialog.m_isActive, the first static field of that class).</p>
+        <p>The command reads a static flag, probably MANighttimeDialog.m_isActive, that class&#x27;s first static field (not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:442"><pre><code>WaitForInNighttimeDialogue()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitfornighttimeresultsdialog"><code>WaitForNighttimeResultsDialog()</code><a class="heading-anchor" href="#waitfornighttimeresultsdialog" aria-label="Link to this section">#</a></h3>
-        <p>Waits until the player has closed the results of the night and the new day has started.</p>
+        <p>Waits until the player has closed the night&#x27;s results and the new day has started.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the night results dialog is closed and it is dawn</dd>
-        <dt>Result</dt><dd>true when no night results dialog exists and it is dawn (same dawn test as WaitForDawn).</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when no night results dialog exists and it&#x27;s dawn (same dawn test as WaitForDawn).</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command returns false while a dialog instance exists ((not tested): the night results dialog). Then it uses the WaitForDawn test: DayNight.m_isDawn, no night challenge in progress, time not rewinding. Day scripts use it as one of the first lines.</p>
+        <p>The command returns false while a dialog instance exists, which we think is the night results dialog (not tested). It then uses the WaitForDawn test: DayNight.m_isDawn, no night challenge in progress, time not rewinding. Day scripts use it as one of their first lines.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:6"><pre><code>WaitForNighttimeResultsDialog()</code></pre></am-code>
         </section>
         <section class="command">
@@ -440,10 +440,10 @@
         <p>Waits until the night dialog is closed.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the night dialog is closed</dd>
-        <dt>Result</dt><dd>true when the static active flag of the night dialog is false.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the night dialog&#x27;s static active flag is false.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Opposite of WaitForInNighttimeDialogue.</p>
+        <p>The opposite of WaitForInNighttimeDialogue.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:457"><pre><code>WaitForNotInNighttimeDialogue()</code></pre></am-code>
         </section>
         <!-- /generated:body -->

@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,7 +114,7 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>8 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>8 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#dividememoryobjects-string-string"><code>DivideMemoryObjects</code></a></li><li><a href="#greater-string-string"><code>Greater</code></a></li><li><a href="#memory-string"><code>Memory</code></a></li><li><a href="#memoryis-string-string"><code>MemoryIs</code></a></li><li><a href="#remember-string-string"><code>Remember</code></a></li><li><a href="#rememberadd-string-float"><code>RememberAdd</code></a></li><li><a href="#rememberwalllength-vector3"><code>RememberWallLength</code></a></li><li><a href="#waitforgamestateinfovalue-string-int"><code>WaitForGameStateInfoValue</code></a></li></ul>
         <section class="command">
         <h3 id="dividememoryobjects-string-string"><code>DivideMemoryObjects(String, String)</code><a class="heading-anchor" href="#dividememoryobjects-string-string" aria-label="Link to this section">#</a></h3>
@@ -127,9 +127,9 @@
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
         <dt>Result</dt><dd>A text: the first memory value divided by the second, as a number text. Comparison commands such as Greater read it.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command trims both names and reads the two memory values (set with Remember or RememberAdd). It reads each value as a float. If a value is not a number, the flow log gets the warning &quot;Cannot parse val1 &#x27;&lt;value&gt;&#x27; to float&quot; or &quot;Cannot parse val2 &#x27;&lt;value&gt;&#x27; to float&quot; and that value counts as 0. If the second value is 0, the result is 0 (no division by zero). If a memory value does not exist, the result is 0. Use it inside a comparison: the outer command runs it and reads the result. Put the whole comparison in quotes, because the arguments hold commas.</p>
+        <p>The command trims both names and reads the two memory values (set with Remember or RememberAdd), each as a float. If a value isn&#x27;t a number, the flow log gets the warning &quot;Cannot parse val1 &#x27;&lt;value&gt;&#x27; to float&quot; or &quot;Cannot parse val2 &#x27;&lt;value&gt;&#x27; to float&quot; and that value counts as 0. If the second value is 0, the result is 0 (no division by zero). If a memory value doesn&#x27;t exist, the result is 0. Use it inside a comparison: the outer command runs it and reads the result. Put the whole comparison in quotes, because the arguments have commas.</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:115"><pre><code>Where(&quot;Greater(DivideMemoryObjects(&quot;GrimshawInspection&quot;, &quot;GrimshawInspectionCount&quot;), 0.7)&quot;)</code></pre></am-code>
         </section>
         <section class="command">
@@ -142,25 +142,25 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the first value is more than the second</dd>
-        <dt>Result</dt><dd>true when the first value is more than the second value (the line waits until then). false when a value is not a number.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the first value is more than the second (the line waits until then); false when a value isn&#x27;t a number.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>For each argument: if the text contains (, the command runs it as a statement and takes its value (MAParserSupport.TryParseGetValue): a number value is used directly, a text value is read as a float. Otherwise the text is read as a float (invariant, with a point). If a value is not a number, the flow log gets &quot;[ Trying to compare &#x27;&lt;a&gt;&#x27; with &#x27;&lt;b&gt;&#x27; but could not parse to float&quot; and the result is false. The compare is strict (&gt;). Put the whole Greater call in quotes inside Where(), because the nested arguments contain commas and quotes.</p>
+        <p>For each argument, if the text contains (, the command runs it as a statement and takes its value (MAParserSupport.TryParseGetValue): a number value is used directly and a text value is read as a float. Otherwise the text is read as a float (invariant, with a point). If a value isn&#x27;t a number, the flow log gets &quot;[ Trying to compare &#x27;&lt;a&gt;&#x27; with &#x27;&lt;b&gt;&#x27; but could not parse to float&quot; and the result is false. The compare is strict (&gt;). Put the whole Greater call in quotes inside Where(), because the nested arguments contain commas and quotes.</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:109"><pre><code>Where(&quot;Greater(Memory(&quot;GrimshawInspection&quot;), 998)&quot;)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="memory-string"><code>Memory(String)</code><a class="heading-anchor" href="#memory-string" aria-label="Link to this section">#</a></h3>
-        <p>Gives the text that is stored in a memory key. Use it inside a comparison command.</p>
+        <p>Gives the text stored in a memory key. Use it inside a comparison command.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>key</code></td><td>String</td><td>The name of the memory key.</td></tr>
+        <tr><td>1. <code>key</code></td><td>String</td><td>The memory key&#x27;s name.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>A text: the stored value, or an empty text when the key does not exist.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>A text: the stored value, or an empty text when the key doesn&#x27;t exist.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Memory keys are named values of the flow scripts (Remember sets them). The game saves them with the game. The key is trimmed, then found with an exact, case-sensitive match. If the key does not exist, the result is an empty text. Used alone on a line, the command only reads the value; the line is done at once.</p>
+        <p>Memory keys are the flow scripts&#x27; named values (Remember sets them), and they&#x27;re saved with the game. The key is trimmed, then found with an exact, case-sensitive match; if it doesn&#x27;t exist, the result is an empty text. Used alone on a line, the command only reads the value and the line is done at once.</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:109"><pre><code>Where(&quot;Greater(Memory(&quot;GrimshawInspection&quot;), 998)&quot;)</code></pre></am-code>
         </section>
         <section class="command">
@@ -168,31 +168,31 @@
         <p>Checks if a memory key holds a given value. Use it as a condition, for example in Where.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>key</code></td><td>String</td><td>The name of the memory key.</td></tr>
+        <tr><td>1. <code>key</code></td><td>String</td><td>The memory key&#x27;s name.</td></tr>
         <tr><td>2. <code>is</code></td><td>String</td><td>The value to compare with, as text.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the key holds the value (only when used alone on a line).</dd>
-        <dt>Result</dt><dd>true when the key exists and its value is equal to _is; else false.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the key exists and its value is equal to _is, otherwise false.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Both texts are trimmed. The comparison is exact and case-sensitive (&quot;true&quot; is not &quot;True&quot;). If the key does not exist, the result is false. Used alone on a line, the line waits until the key has the value.</p>
+        <p>Both texts are trimmed and the comparison is exact and case-sensitive (&quot;true&quot; is not &quot;True&quot;). If the key doesn&#x27;t exist, the result is false. Used alone on a line, the line waits until the key has the value.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:63"><pre><code>Where(MemoryIs(FirstZombieKilled, false))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="remember-string-string"><code>Remember(String, String)</code><a class="heading-anchor" href="#remember-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Stores a text value under a memory key. The game saves memory keys with the game.</p>
+        <p>Stores a text value under a memory key. Memory keys are saved with the game.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>key</code></td><td>String</td><td>The name of the memory key. Keys are case-sensitive.</td></tr>
+        <tr><td>1. <code>key</code></td><td>String</td><td>The memory key&#x27;s name. Keys are case-sensitive.</td></tr>
         <tr><td>2. <code>value</code></td><td>String</td><td>The value to store, as text.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Key and value are trimmed. If the key exists, its value changes; else the code adds a new key (MAParserManager.m_memories, type ParserMemory). Values are always text: Remember(X, true) stores the text &quot;true&quot;. Read them with Memory, MemoryIs and the comparison commands.</p>
+        <p>Key and value are trimmed. If the key exists its value changes, otherwise the code adds a new key (MAParserManager.m_memories, type ParserMemory). Values are always text: Remember(X, true) stores the text &quot;true&quot;. Read them with Memory, MemoryIs and the comparison commands.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:54"><pre><code>Remember(FirstZombieKilled, false)</code></pre></am-code>
         </section>
         <section class="command">
@@ -200,15 +200,15 @@
         <p>Adds a number to the number stored in a memory key.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>key</code></td><td>String</td><td>The name of the memory key.</td></tr>
+        <tr><td>1. <code>key</code></td><td>String</td><td>The memory key&#x27;s name.</td></tr>
         <tr><td>2. <code>value</code></td><td>Float</td><td>The number to add. Use a negative number to subtract.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The key is trimmed. If the key exists, the code reads its value as a number (invariant format, for example 2.5), adds _value and stores the sum as text. If the key does not exist, it stores _value. If the stored value is not a number, the parse fails and the section aborts ((not tested): floatinv.Parse throws).</p>
+        <p>The key is trimmed. If it exists, the code reads its value as a number (invariant format, for example 2.5), adds _value and stores the sum as text; if it doesn&#x27;t, it stores _value. If the stored value isn&#x27;t a number, the parse fails and the section aborts (floatinv.Parse throws; not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:177"><pre><code>RememberAdd(&quot;GrimshawInspection&quot;, 0.5)</code></pre></am-code>
         </section>
         <section class="command">
@@ -220,26 +220,26 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code finds the player path (wall) near the point (search radius 10000 metres) and reads its total length. It stores the length with Remember under the key WallLength:&lt;x&gt;:&lt;z&gt;, where x and z are the point coordinates cut to whole numbers. If there is no wall, it writes &quot;No wall found at [&lt;point&gt;]&quot;. A vanilla comment says the line stays only for old saves.</p>
+        <p>The code finds the player path (wall) near the point (search radius 10000 metres) and reads its total length, then stores it with Remember under the key WallLength:&lt;x&gt;:&lt;z&gt;, where x and z are the point&#x27;s coordinates cut to whole numbers. If there&#x27;s no wall, it writes &quot;No wall found at [&lt;point&gt;]&quot;. A vanilla comment says the line is only kept for old saves.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:25"><pre><code>RememberWallLength(Pos[-124;77])</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforgamestateinfovalue-string-int"><code>WaitForGameStateInfoValue(String, Int)</code><a class="heading-anchor" href="#waitforgamestateinfovalue-string-int" aria-label="Link to this section">#</a></h3>
-        <p>Waits until a game statistic (a counter that the game keeps, for example the number of weapons made) reaches a value.</p>
+        <p>Waits until a game statistic (a counter the game keeps, e.g. the number of weapons made) reaches a value.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>fieldName</code></td><td>String</td><td>The name of an integer field of GameState_Info, for example m_numWeaponsMade, m_numWeaponsDelivered, m_numWeaponsCollected, m_numSalesDispatch, m_numBuildingClicks.</td></tr>
+        <tr><td>1. <code>fieldName</code></td><td>String</td><td>The name of an integer field of GameState_Info, e.g. m_numWeaponsMade, m_numWeaponsDelivered, m_numWeaponsCollected, m_numSalesDispatch, m_numBuildingClicks.</td></tr>
         <tr><td>2. <code>amount</code></td><td>Int</td><td>The value to reach. The line is done when the field is this number or more.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the field value is _amount or more</dd>
-        <dt>Result</dt><dd>true when the game statistic is equal to or more than _amount. Also true at once (with a warning) if the field does not exist or is not an integer.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the game statistic is equal to or more than _amount. Also true straight away (with a warning) if the field doesn&#x27;t exist or isn&#x27;t an integer.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>This overload calls WaitForGameStateInfoValue(_fieldName, _amount, -1, null), so it has no time limit. The command finds the field by reflection on GameState_Info (case is significant). A field that does not exist gives the warning &quot;No such field as &lt;name&gt; in GameState_Info&quot;. A field that is not an integer gives &quot;&lt;name&gt; in GameState_Info is not an integer&quot;. In both cases the line is done at once. The counters are totals for the whole game, not for this line.</p>
+        <p>This overload calls WaitForGameStateInfoValue(_fieldName, _amount, -1, null), so it has no time limit. The command finds the field by reflection on GameState_Info (case matters). A field that doesn&#x27;t exist gives the warning &quot;No such field as &lt;name&gt; in GameState_Info&quot;, and one that isn&#x27;t an integer gives &quot;&lt;name&gt; in GameState_Info is not an integer&quot;; either way the line is done straight away. The counters are totals for the whole game, not for this line.</p>
         <am-code label="From Flows/Chapter1V2/Day08_RebuildWyrmscar__v2.2.MOA:159"><pre><code>WaitForGameStateInfoValue(m_numWeaponsMade, 1)</code></pre></am-code>
         </section>
         <!-- /generated:body -->

@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Add a decoration – Modded Albion docs</title>
-  <meta name="description" content="Why an official Masters of Albion mod cannot add a new decoration, and what to do in place of it.">
+  <title>How to add a decoration – Modded Albion docs</title>
+  <meta name="description" content="Why an official Masters of Albion mod can't add a new decoration, and what you can do instead.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/" aria-current="page">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/" aria-current="page">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,21 +109,21 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Add a decoration</h1>
-        <p class="lead">Why an official Masters of Albion mod cannot add a new decoration, and what to do in place of it.</p>
+        <h1>How to add a decoration</h1>
+        <p class="lead">Why an official Masters of Albion mod can't add a new decoration, and what you can do instead.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not possible with an official mod</strong>We tested it: the game needs a 3D model with the same name as the row. For new models, use the unofficial tools: see <a href="/docs/advanced/">Unofficial / Advanced modding</a>.</div>
-        <p>The game makes a decoration from the prefab <code>m_location/m_prefabName</code>. The prefab stores its own decoration name, and the game checks that this name is the same as <code>m_name</code> of the row. So with an official mod:</p>
-        <ul><li><strong>You can</strong> change every value of an existing decoration (price, strip, starter pack, throw damage, health).</li><li><strong>You can</strong> make a decoration that is not on the strip available: set <code>m_isOnDecorationStrip</code> and <code>m_starterPack</code> to <code>"True"</code>.</li><li><strong>You cannot</strong> add a new decoration model, and a copied row with a new <code>m_name</code> that points at an existing prefab fails the name check.</li></ul>
-        <p>Steps to make a hidden decoration available from the start:</p>
-        <ol><li>Open <code>NGDecorationInfo.json</code>.</li><li>Find the row, for example <code>"m_name": "MA_Throwable_SpikyBall"</code>.</li><li>Set <code>"m_isOnDecorationStrip": "True"</code>.</li><li>Set <code>"m_starterPack": "True"</code>.</li><li>Set <code>"m_price"</code> to a cost.</li><li>Save the file.</li></ol>
-        <p><strong>Test result:</strong> A new row <code>ModTestAnchor</code> that points at the <code>MA_Anchor</code> prefab loads, but the game logs <code>Loaded Decoration ModTestAnchor != MA_Anchor</code>, so the row has no prefab. (The vanilla game logs the same warning for its own row <code>MA_Buoy</code>.)</p>
+        <div class="callout warning"><strong>Not possible with an official mod</strong>We've tested it and the game needs a 3D model with the same name as the row. For new models, you'll need the unofficial tools; see <a href="/docs/advanced/">Unofficial / Advanced modding</a>.</div>
+        <p>The game makes a decoration from the prefab <code>m_location/m_prefabName</code>. The prefab stores its own decoration name and the game checks it matches the row's <code>m_name</code>. So with an official mod:</p>
+        <ul><li><strong>You can</strong> change any value of an existing decoration (price, strip, starter pack, throw damage, health).</li><li><strong>You can</strong> make a decoration that isn't on the strip available: set <code>m_isOnDecorationStrip</code> and <code>m_starterPack</code> to <code>"True"</code>.</li><li><strong>You can't</strong> add a new decoration model, and a copied row with a new <code>m_name</code> pointing at an existing prefab fails the name check.</li></ul>
+        <p>To make a hidden decoration available from the start:</p>
+        <ol><li>Open <code>NGDecorationInfo.json</code>.</li><li>Find the row, e.g. <code>"m_name": "MA_Throwable_SpikyBall"</code>.</li><li>Set <code>"m_isOnDecorationStrip": "True"</code>.</li><li>Set <code>"m_starterPack": "True"</code>.</li><li>Set <code>"m_price"</code> to whatever cost you want.</li><li>Save the file.</li></ol>
+        <p><strong>Test result:</strong> A new row <code>ModTestAnchor</code> pointing at the <code>MA_Anchor</code> prefab loads, but the game logs <code>Loaded Decoration ModTestAnchor != MA_Anchor</code>, so the row has no prefab. (The vanilla game logs the same warning for its own row <code>MA_Buoy</code>.)</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/add-an-order/"><span>Previous</span>Add an order</a>
-        <a class="next" href="/docs/how-to/change-one-value/"><span>Next</span>Change one value of a table</a>
+        <a class="previous" href="/docs/how-to/add-an-order/"><span>Previous</span>How to add an order</a>
+        <a class="next" href="/docs/how-to/change-one-value/"><span>Next</span>How to change one value in a table</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,7 +114,7 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>11 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>11 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#fadeindof-float"><code>FadeInDOF</code></a></li><li><a href="#fadeoutdof-float"><code>FadeOutDOF</code></a></li><li><a href="#movecamera-mabuilding-float"><code>MoveCamera</code></a></li><li><a href="#setinitialcamera-vector3-float-float"><code>SetInitialCamera</code></a></li><li><a href="#setmiddleclickcamera-vector3-float-float"><code>SetMiddleClickCamera</code></a></li><li><a href="#startcameratransition-mabuilding-float"><code>StartCameraTransition</code></a></li><li><a href="#startcameratransitiontohero-float"><code>StartCameraTransitionToHero</code></a></li><li><a href="#startcrossfadein"><code>StartCrossfadeIn</code></a></li><li><a href="#waitforcamerapan-float"><code>WaitForCameraPan</code></a></li></ul>
         <section class="command">
         <h3 id="fadeindof-float"><code>FadeInDOF(Float)</code><a class="heading-anchor" href="#fadeindof-float" aria-label="Link to this section">#</a></h3>
@@ -125,10 +125,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls GameManager.FadeInDOF with the time. The fade runs in the background; the script does not wait. Use FadeOutDOF() to remove the effect. The vanilla judgement quest uses both around a close-up scene.</p>
+        <p>The command calls GameManager.FadeInDOF with the time. The fade runs in the background and the script doesn&#x27;t wait. Use FadeOutDOF() to remove the effect. The vanilla judgement quest uses both around a close-up scene.</p>
         <am-code label="From Flows/Quests/QuestJudgementDefault__v2.4.MOA:173"><pre><code>FadeInDOF(0.2)</code></pre></am-code>
         </section>
         <section class="command">
@@ -140,31 +140,31 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls GameManager.FadeOutDOF with the time. The script does not wait for the fade.</p>
+        <p>The command calls GameManager.FadeOutDOF with the time. The script doesn&#x27;t wait for the fade.</p>
         <am-code label="From Flows/Quests/QuestJudgementDefault__v2.4.MOA:26"><pre><code>FadeOutDOF(0.2)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="movecamera-mabuilding-float"><code>MoveCamera(MABuilding, Float)</code><a class="heading-anchor" href="#movecamera-mabuilding-float" aria-label="Link to this section">#</a></h3>
-        <p>Moves the camera smoothly so that it looks at a building from a given distance.</p>
+        <p>Moves the camera smoothly to look at a building from a given distance.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building to look at. Use Building[name or id].</td></tr>
-        <tr><td>2. <code>distance</code></td><td>Float</td><td>Camera distance from the point, in metres.</td></tr>
+        <tr><td>2. <code>distance</code></td><td>Float</td><td>The camera&#x27;s distance from the point, in metres.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code takes a position of the building (a virtual method of the building; which point is not known) and calls MoveCamera(Vector3, Float). That calls GameManager.CameraTransition(position, 1 second, distance) and sets the MoveCamera flag of the parser; the flag clears when the move ends. The command does not wait. A missing building stops the command with an exception and the section aborts.</p>
+        <p>The code takes a position from the building (one of the building&#x27;s virtual methods; we don&#x27;t know which point) and calls MoveCamera(Vector3, Float). That calls GameManager.CameraTransition(position, 1 second, distance) and sets the parser&#x27;s MoveCamera flag, which clears when the move ends. The command doesn&#x27;t wait. A missing building stops the command with an exception and the section aborts.</p>
         <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:106"><pre><code>MoveCamera(Building[Factory], 25)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setinitialcamera-vector3-float-float"><code>SetInitialCamera(Vector3, Float, Float)</code><a class="heading-anchor" href="#setinitialcamera-vector3-float-float" aria-label="Link to this section">#</a></h3>
-        <p>Sets the default camera reset position and angle. The camera goes there when the game resets the camera to its default.</p>
+        <p>Sets the default camera reset position and angle, where the camera goes when the game resets it to its default.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>pos</code></td><td>Vector3</td><td>Camera position in metres. Write Pos[x;y;z]; the y value is the camera height.</td></tr>
@@ -173,15 +173,15 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command writes GameManager.m_defaultCameraResetPosition and m_defaultCameraResetRotation (incline, heading, 0). _incline is the camera pitch in degrees (vanilla 25). _heading is the camera yaw in degrees (vanilla -90.4). The roll is 0. These GameManager values are not saved with the game, so vanilla scripts put the command in Save(...): the game then runs it again after a load.</p>
+        <p>The command writes GameManager.m_defaultCameraResetPosition and m_defaultCameraResetRotation (incline, heading, 0). _incline is the camera pitch in degrees (vanilla 25), _heading is the camera yaw in degrees (vanilla -90.4) and the roll is 0. These GameManager values aren&#x27;t saved with the game, so vanilla scripts put the command in Save(...) and the game runs it again after a load.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:8"><pre><code>Save(InitialCamera, SetInitialCamera(Pos[13.1;133.4;82.98], 25, -90.4))</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setmiddleclickcamera-vector3-float-float"><code>SetMiddleClickCamera(Vector3, Float, Float)</code><a class="heading-anchor" href="#setmiddleclickcamera-vector3-float-float" aria-label="Link to this section">#</a></h3>
-        <p>Sets the camera reset point. The camera goes to this point when the player resets the camera (for example with the middle mouse button).</p>
+        <p>Sets the camera reset point, where the camera goes when the player resets it (for example with the middle mouse button).</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>pos</code></td><td>Vector3</td><td>Camera position in metres. Write Pos[x;y;z].</td></tr>
@@ -190,10 +190,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command writes GameManager.m_cameraResetPosition and m_cameraResetRotation (incline, heading, 0), and sets m_cameraResetDisableSnapPoints to true. _incline is the camera pitch in degrees (vanilla 25). _heading is the camera yaw in degrees (vanilla -90.4). The roll is 0. The values are not saved with the game; put the command in Save(...) so that it runs again after a load. That the middle mouse button uses this point is (not tested) from the name.</p>
+        <p>The command writes GameManager.m_cameraResetPosition and m_cameraResetRotation (incline, heading, 0) and sets m_cameraResetDisableSnapPoints to true. _incline is the camera pitch in degrees (vanilla 25), _heading is the camera yaw in degrees (vanilla -90.4) and the roll is 0. The values aren&#x27;t saved with the game, so put the command in Save(...) to run it again after a load. We&#x27;re going by the name that the middle mouse button uses this point; we haven&#x27;t tested it.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:9"><pre><code>Save(MiddleClick, SetMiddleClickCamera(Pos[13.1;133.4;82.98], 25, -90.4))</code></pre></am-code>
         </section>
         <section class="command">
@@ -202,14 +202,14 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building to look at: Building[name or id].</td></tr>
-        <tr><td>2. <code>distance</code></td><td>Float</td><td>The distance of the camera from the building, in metres.</td></tr>
+        <tr><td>2. <code>distance</code></td><td>Float</td><td>The camera&#x27;s distance from the building, in metres.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The focus point is the position of the building. The move takes 1 second (fixed in code). The command does not wait for the end of the move; use WaitForTime or another wait after it. The command sets the MoveCamera trigger of the parser while the move runs (the flag is cleared by the end callback, (not tested)).</p>
+        <p>The focus point is the building&#x27;s position and the move takes 1 second (fixed in code). The command doesn&#x27;t wait for the move to end, so put WaitForTime or another wait after it. It sets the parser&#x27;s MoveCamera trigger while the move runs (we think the end callback clears it; not tested).</p>
         <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:12"><pre><code>StartCameraTransition(Building[Dispatch], 40)</code></pre></am-code>
         </section>
         <section class="command">
@@ -222,10 +222,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, but none of the game's scripts use this form.</dd>
         </dl>
-        <p>The focus point is 70 percent of the way from the feet of the character to its head bone (Head_Attach). If the character has no head bone, the focus is its position. The move takes 1 second. The command does not wait. If the character is not found, the error is &quot;StartCameraTransition - could not find focus character &quot;.</p>
+        <p>The focus point is 70 percent of the way from the character&#x27;s feet to its head bone (Head_Attach), or its position if it has no head bone. The move takes 1 second and the command doesn&#x27;t wait. If the character isn&#x27;t found, the error is &quot;StartCameraTransition - could not find focus character &quot;.</p>
         <am-code label="Example (written by us)"><pre><code>StartCameraTransition(FlowCharacter[Valmey], Pos[-90.5;131.2;88.0])</code></pre></am-code>
         </section>
         <section class="command">
@@ -238,10 +238,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The move takes 1 second. The command does not wait; vanilla scripts put WaitForTime after it. Copy the position and rotation from the game camera to set up a shot.</p>
+        <p>The move takes 1 second and the command doesn&#x27;t wait; vanilla scripts put WaitForTime after it. To set up a shot, copy the position and rotation from the game camera.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:375"><pre><code>StartCameraTransition(Pos[-91.3155136;131.255112;90.4938812], Rot[24.343;-163.791;0])</code></pre></am-code>
         </section>
         <section class="command">
@@ -249,14 +249,14 @@
         <p>Moves the camera smoothly to look at a hero.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>distance</code></td><td>Float</td><td>The distance of the camera from the hero, in metres.</td></tr>
+        <tr><td>1. <code>distance</code></td><td>Float</td><td>The camera&#x27;s distance from the hero, in metres.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command takes a hero from the hero list of the game (NGManager.m_MAHeroList). The focus is 70 percent of the way from the feet of the hero to its head bone. The move takes 1 second and the command does not wait. If there is no hero, nothing happens ((not tested) from the list loop).</p>
+        <p>The command takes a hero from the game&#x27;s hero list (NGManager.m_MAHeroList). The focus is 70 percent of the way from the hero&#x27;s feet to its head bone. The move takes 1 second and the command doesn&#x27;t wait. If there&#x27;s no hero, nothing happens (from the list loop; not tested).</p>
         <am-code label="From Flows/Chapter1V2/Day04_Heroes.MOA:82"><pre><code>StartCameraTransitionToHero(4)</code></pre></am-code>
         </section>
         <section class="command">
@@ -264,25 +264,25 @@
         <p>Asks the screen to fade back in after a crossfade (a fade to black and back).</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command only sets the parser flag s_shouldCrossfadeIn to true. The fade itself runs elsewhere. Use WaitForCrossfadeIn after it to wait until the screen is visible again.</p>
+        <p>The command only sets the parser flag s_shouldCrossfadeIn to true; the fade itself runs elsewhere. Use WaitForCrossfadeIn after it to wait until the screen is visible again.</p>
         <am-code label="From Flows/Quests/QuestChickenHerding.MOA:183"><pre><code>StartCrossfadeIn()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforcamerapan-float"><code>WaitForCameraPan(Float)</code><a class="heading-anchor" href="#waitforcamerapan-float" aria-label="Link to this section">#</a></h3>
-        <p>Waits a number of seconds, and then also until a camera pan sequence ends.</p>
+        <p>Waits a number of seconds, then also until a camera pan sequence ends.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>time</code></td><td>Float</td><td>The minimum wait, in seconds.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: for at least _time seconds and until no camera pan sequence runs.</dd>
-        <dt>Result</dt><dd>true when the time is over and GameManager.CameraPanSequenceInProgress is false.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the time is up and GameManager.CameraPanSequenceInProgress is false.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>On the first run the command sets the parser timer to the current time plus _time. When that time is over, it checks if a camera pan sequence runs. When none runs, it resets the timer to -1 and returns true.</p>
+        <p>On the first run the command sets the parser timer to the current time plus _time. Once that time is up, it checks if a camera pan sequence is running; when none is, it resets the timer to -1 and returns true.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:70"><pre><code>WaitForCameraPan(5)</code></pre></am-code>
         </section>
         <!-- /generated:body -->

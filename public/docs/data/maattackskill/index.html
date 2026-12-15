@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -117,31 +117,31 @@
         <dl class="facts">
         <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/MAAttackSkill.json</code></dd>
         <dt>Rows</dt><dd>81 in the base game</dd>
-        <dt>Key</dt><dd><code>m_id</code> (the name that other tables and scripts use)</dd>
+        <dt>Key</dt><dd><code>m_id</code> (the name other tables and scripts use)</dd>
         </dl>
         <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
-        <p>LoadInfo -&gt; PostImport (an id that starts with &quot;B:&quot; is treated specially).</p>
+        <p>LoadInfo -&gt; PostImport (an id that starts with &quot;B:&quot; is handled specially).</p>
         <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
-        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <p>The <strong>Source</strong> column says how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (plus the base game's values).</p>
         <am-filter for="fields-maattackskill" placeholder="Find a field"></am-filter>
         <div class="table-scroll"><table class="fields" id="fields-maattackskill"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
-        <tr><td><code>id</code></td><td>text</td><td><code>68c7dce76a22c10305b5db40, 68c7dcdf7ac5550316f05bfe</code></td><td>Record id from the developer database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_id</code></td><td>text</td><td><code>BanditCaveMeleeAttack, BanditCaveRangedAttack</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>id</code></td><td>text</td><td><code>68c7dce76a22c10305b5db40, 68c7dcdf7ac5550316f05bfe</code></td><td>Record id from the developers&#x27; database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_id</code></td><td>text</td><td><code>BanditCaveMeleeAttack, BanditCaveRangedAttack</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         <tr><td><code>m_damage</code></td><td>decimal number</td><td><code>1.00, 6.00</code></td><td>Damage to characters.</td><td>yes</td><td>game code</td></tr>
         <tr><td><code>m_buildingDamage</code></td><td>decimal number</td><td><code>1.00, 6.00</code></td><td>Damage to buildings.</td><td>yes</td><td>game code</td></tr>
         <tr><td><code>m_wallDamage</code></td><td>decimal number</td><td><code>1.00, 6.00</code></td><td>Damage to walls.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_canInterrupt</code></td><td>true/false</td><td><code>False, True</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_canMove</code></td><td>true/false</td><td><code>False</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_knockbackPower</code></td><td>decimal number</td><td><code>0.00, 20.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_explosionPower</code></td><td>decimal number</td><td><code>0.00, 20.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_attackWidth</code></td><td>decimal number</td><td><code>15.00, 360.00</code></td><td>Arc of the attack in degrees (360 = all around).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_attackRadius</code></td><td>decimal number</td><td><code>3.00, 50.00</code></td><td>Reach of the attack.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_visualsUsed</code></td><td>text</td><td><code>Attack, RangedAttack</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_runeEffect</code></td><td>text</td><td><code>Fire Rune, Lightning Rune</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_weaponGlow</code></td><td>true/false</td><td><code>False, True</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_isProjectile</code></td><td>true/false</td><td><code>False, True</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_hitChance</code></td><td>decimal number</td><td><code>1.00, 0.18</code></td><td>Chance to hit (0 to 1), ranged attacks.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_animSpeed</code></td><td>decimal number</td><td><code>1.00, 1.25</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_canInterrupt</code></td><td>true/false</td><td><code>False, True</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_canMove</code></td><td>true/false</td><td><code>False</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_knockbackPower</code></td><td>decimal number</td><td><code>0.00, 20.00</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_explosionPower</code></td><td>decimal number</td><td><code>0.00, 20.00</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_attackWidth</code></td><td>decimal number</td><td><code>15.00, 360.00</code></td><td>The attack&#x27;s arc in degrees (360 = all around).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_attackRadius</code></td><td>decimal number</td><td><code>3.00, 50.00</code></td><td>The attack&#x27;s reach.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_visualsUsed</code></td><td>text</td><td><code>Attack, RangedAttack</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_runeEffect</code></td><td>text</td><td><code>Fire Rune, Lightning Rune</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_weaponGlow</code></td><td>true/false</td><td><code>False, True</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_isProjectile</code></td><td>true/false</td><td><code>False, True</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_hitChance</code></td><td>decimal number</td><td><code>1.00, 0.18</code></td><td>Chance to hit (0 to 1) for ranged attacks.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_animSpeed</code></td><td>decimal number</td><td><code>1.00, 1.25</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
         </tbody></table></div>
         <!-- /generated:body -->
       </div>

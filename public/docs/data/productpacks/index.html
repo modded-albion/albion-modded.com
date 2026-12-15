@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -117,27 +117,27 @@
         <dl class="facts">
         <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/ProductPacks.json</code></dd>
         <dt>Rows</dt><dd>64 in the base game</dd>
-        <dt>Key</dt><dd><code>m_packName</code> (the name that other tables and scripts use)</dd>
+        <dt>Key</dt><dd><code>m_packName</code> (the name other tables and scripts use)</dd>
         </dl>
         <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
-        <p>LoadInfo -&gt; PostImportARecord; errors for no name, no rarity, no product line.</p>
+        <p>LoadInfo -&gt; PostImportARecord; errors for no name, no rarity or no product line.</p>
         <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
         <ul>
-        <li>m_stickerData and m_patternData are StickerData/PatternData m_iD numbers; m_paintPotData are PaintPotData names; all &quot;|&quot; between.</li>
+        <li>m_stickerData and m_patternData are StickerData/PatternData m_iD numbers and m_paintPotData are PaintPotData names, all &quot;|&quot; between.</li>
         </ul>
         <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
-        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <p>The <strong>Source</strong> column says how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (plus the base game's values).</p>
         <am-filter for="fields-productpacks" placeholder="Find a field"></am-filter>
         <div class="table-scroll"><table class="fields" id="fields-productpacks"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
-        <tr><td><code>id</code></td><td>text</td><td><code>6141c0878f63aa002239c5d0, 665f291f9fbae700282bab3e</code></td><td>Record id from the developer database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_packName</code></td><td>text</td><td><code>01_Patterns_Moat_Pack, 01_Stickers_Moat_Pack</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_nGProductInfo</code></td><td>text</td><td><code>Food|Weapons, Weapons</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_rarity</code></td><td>text</td><td><code>Common, Rare</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_nGBlocks</code></td><td>text</td><td><code></code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_paintPotData</code></td><td>text</td><td><code>Grey 1 (White)|Grey 2|Grey 3|Grey 4|Grey 5, Blue 1|Blue 2|Bl</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_stickerData</code></td><td>text</td><td><code>193|257, 257</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_patternData</code></td><td>text</td><td><code>1|2|3|4|5|6|7|8|9|10</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_starterPack</code></td><td>true/false</td><td><code>True, False</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>id</code></td><td>text</td><td><code>6141c0878f63aa002239c5d0, 665f291f9fbae700282bab3e</code></td><td>Record id from the developers&#x27; database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_packName</code></td><td>text</td><td><code>01_Patterns_Moat_Pack, 01_Stickers_Moat_Pack</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_nGProductInfo</code></td><td>text</td><td><code>Food|Weapons, Weapons</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_rarity</code></td><td>text</td><td><code>Common, Rare</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_nGBlocks</code></td><td>text</td><td><code></code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_paintPotData</code></td><td>text</td><td><code>Grey 1 (White)|Grey 2|Grey 3|Grey 4|Grey 5, Blue 1|Blue 2|Bl</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_stickerData</code></td><td>text</td><td><code>193|257, 257</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_patternData</code></td><td>text</td><td><code>1|2|3|4|5|6|7|8|9|10</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_starterPack</code></td><td>true/false</td><td><code>True, False</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>yes</td><td>name only</td></tr>
         </tbody></table></div>
         <!-- /generated:body -->
       </div>

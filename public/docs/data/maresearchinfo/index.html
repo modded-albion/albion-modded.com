@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -117,51 +117,51 @@
         <dl class="facts">
         <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/MAResearchInfo.json</code></dd>
         <dt>Rows</dt><dd>178 in the base game</dd>
-        <dt>Key</dt><dd><code>m_key (&quot;Faction::Name&quot;)</code> (the name that other tables and scripts use)</dd>
+        <dt>Key</dt><dd><code>m_key (&quot;Faction::Name&quot;)</code> (the name other tables and scripts use)</dd>
         </dl>
         <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
         <p>LoadInfo -&gt; ImportKnackInto -&gt; PostImport; LoadInfo splits m_linkToString on &quot;|&quot;.</p>
         <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
         <ul>
-        <li>m_factionType must be Royal, Lords, Commoners or Mystic, else &quot;MAResearchInfo.LoadInfo incorrect faction type&quot;.</li>
+        <li>m_factionType must be Royal, Lords, Commoners or Mystic, else you get &quot;MAResearchInfo.LoadInfo incorrect faction type&quot;.</li>
         <li>BuyItem spends m_dollarCost money and m_factionCost favours of m_factionType (plus m_additionalFactionCost &quot;Faction=N&quot; lines), then calls MAUnlocks.Change(m_unlock) and gives the NGBusinessGift m_giftCard.</li>
-        <li>m_unlock is &quot;member=value&quot; for a member of MAUnlocks, e.g. m_handPowerFireball=true or m_armourSalesPriceMarkup= 1.05. An unknown member logs &quot;Unable to find X in MAUnlocks&quot; (earlier research).</li>
-        <li>m_position is the place of the node in the tree, &quot;(x, y, z)&quot;.</li>
+        <li>m_unlock is &quot;member=value&quot; for an MAUnlocks member, e.g. m_handPowerFireball=true or m_armourSalesPriceMarkup= 1.05. An unknown member logs &quot;Unable to find X in MAUnlocks&quot; (from earlier research).</li>
+        <li>m_position is the node&#x27;s place in the tree, &quot;(x, y, z)&quot; (read with ToVector3).</li>
         <li>m_icon is loaded from &quot;_art/Icons/&quot; + m_icon.</li>
         </ul>
         <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
-        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <p>The <strong>Source</strong> column says how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (plus the base game's values).</p>
         <am-filter for="fields-maresearchinfo" placeholder="Find a field"></am-filter>
         <div class="table-scroll"><table class="fields" id="fields-maresearchinfo"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
-        <tr><td><code>id</code></td><td>text</td><td><code>68d12e13685cbf030f02cda1, 68c92ee9240cc202ef849830</code></td><td>Record id from the developer database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
-        <tr><td><code>m_key</code></td><td>text</td><td><code>Royal::AdvancedProducts, Lords::Advanced_Turrets</code></td><td>Key &quot;Faction::Name&quot;. Saves and links use it. Refers to: MAResearchInfo.m_linkToString; NGBusinessDecision.m_execute.</td><td>no</td><td>game code</td></tr>
-        <tr><td><code>m_name</code></td><td>text</td><td><code>AdvancedProducts, Advanced_Turrets</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_index</code></td><td>text</td><td><code></code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_factionType</code></td><td>text</td><td><code>Royal, Lords</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_linkTo</code></td><td>text</td><td><code>&lt;span class=&quot;691c859cb1eafa98e777fe4e&quot; data-kn=&quot;connection-v</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_linkToString</code></td><td>text</td><td><code>Royal::MoreCakes|Royal::BlacksmithSet|Royal::Condiments_Epic</code></td><td>Nodes that this node leads to, &quot;|&quot; between. Refers to: MAResearchInfo.m_key.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>id</code></td><td>text</td><td><code>68d12e13685cbf030f02cda1, 68c92ee9240cc202ef849830</code></td><td>Record id from the developers&#x27; database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_key</code></td><td>text</td><td><code>Royal::AdvancedProducts, Lords::Advanced_Turrets</code></td><td>Key &quot;Faction::Name&quot;, used by saves and links. Refers to: MAResearchInfo.m_linkToString; NGBusinessDecision.m_execute.</td><td>no</td><td>game code</td></tr>
+        <tr><td><code>m_name</code></td><td>text</td><td><code>AdvancedProducts, Advanced_Turrets</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_index</code></td><td>text</td><td><code></code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_factionType</code></td><td>text</td><td><code>Royal, Lords</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_linkTo</code></td><td>text</td><td><code>&lt;span class=&quot;691c859cb1eafa98e777fe4e&quot; data-kn=&quot;connection-v</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_linkToString</code></td><td>text</td><td><code>Royal::MoreCakes|Royal::BlacksmithSet|Royal::Condiments_Epic</code></td><td>Nodes this node leads to, &quot;|&quot; between. Refers to: MAResearchInfo.m_key.</td><td>with care</td><td>game code</td></tr>
         <tr><td><code>m_unlock</code></td><td>text</td><td><code>m_handGestureAHole=true, BuildArmorer=true</code></td><td>What the node unlocks (MAUnlocks member=value). Refers to: MAUnlocks.</td><td>with care</td><td>game code</td></tr>
         <tr><td><code>m_giftCard</code></td><td>text</td><td><code>MA_RL_Armoury_Base, RL_MA_Clothes_Blacksmith</code></td><td>Gift given on purchase. Refers to: NGBusinessGift.m_name.</td><td>with care</td><td>game code</td></tr>
         <tr><td><code>m_dollarCost</code></td><td>whole number</td><td><code>0, 500</code></td><td>Money cost.</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_factionCost</code></td><td>whole number</td><td><code>0, 15</code></td><td>Favour cost of the node faction.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_factionCost</code></td><td>whole number</td><td><code>0, 15</code></td><td>Favour cost in the node&#x27;s faction.</td><td>yes</td><td>game code</td></tr>
         <tr><td><code>m_additionalFactionCost</code></td><td>text</td><td><code>Dark=1, Lords=2</code></td><td>More favour costs, &quot;Faction=N&quot; lines. Refers to: MAFactionInfo.m_name.</td><td>with care</td><td>game code</td></tr>
-        <tr><td><code>m_icon</code></td><td>text</td><td><code>ARC_AdvancedProducts, ARC_AdvancedTurrets</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_title</code></td><td>text</td><td><code>Adv. Products, Advanced Turrets</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_description</code></td><td>text</td><td><code>A selection of more advanced product parts for your perusal </code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_position</code></td><td>text</td><td><code>(103.00, 61.00, 0.00), (338.43, -275.52, 0.00)</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_scale</code></td><td>text</td><td><code>(1.00, 1.00, 1.00)</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_updateTime</code></td><td>text</td><td><code>2026-04-06 13:42:35, 2026-04-06 13:42:04</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_icon</code></td><td>text</td><td><code>ARC_AdvancedProducts, ARC_AdvancedTurrets</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_title</code></td><td>text</td><td><code>Adv. Products, Advanced Turrets</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_description</code></td><td>text</td><td><code>A selection of more advanced product parts for your perusal </code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_position</code></td><td>text</td><td><code>(103.00, 61.00, 0.00), (338.43, -275.52, 0.00)</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_scale</code></td><td>text</td><td><code>(1.00, 1.00, 1.00)</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_updateTime</code></td><td>text</td><td><code>2026-04-06 13:42:35, 2026-04-06 13:42:04</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         <tr><td><code>m_activatedAtStart</code></td><td>true/false</td><td><code>True, False</code></td><td>True: the node is open from the start.</td><td>yes</td><td>game code</td></tr>
         <tr><td><code>m_isLocked</code></td><td>true/false</td><td><code>False, True</code></td><td>True: the node is locked (until a flow unlocks it).</td><td>yes</td><td>game code</td></tr>
-        <tr><td><code>m_newDisplayName</code></td><td>text</td><td><code>Advanced Products, Advanced Turrets</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_newDescription</code></td><td>text</td><td><code>The way to a royal&#x27;s heart is through their greed. , New Def</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_newDetails</code></td><td>text</td><td><code>A selection of more advanced product parts that cost more an</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_newDetailsLine</code></td><td>text</td><td><code>Part:NGBusinessGift[RL_MA_Clothes_Blacksmith].GetCardPowerPa</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_newUsage</code></td><td>text</td><td><code>Products &amp; Manufacturing, Defense</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_newHint</code></td><td>text</td><td><code>Consider the tactical uses…, Increase profit without additio</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_newWarning</code></td><td>text</td><td><code>Abusing your workforce may lead to a loss of cohesion among </code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_flowWhenPurchased</code></td><td>text</td><td><code>ArcadiumExplains/Gestures</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
-        <tr><td><code>m_newLore</code></td><td>text</td><td><code></code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_newDisplayName</code></td><td>text</td><td><code>Advanced Products, Advanced Turrets</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_newDescription</code></td><td>text</td><td><code>The way to a royal&#x27;s heart is through their greed. , New Def</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_newDetails</code></td><td>text</td><td><code>A selection of more advanced product parts that cost more an</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_newDetailsLine</code></td><td>text</td><td><code>Part:NGBusinessGift[RL_MA_Clothes_Blacksmith].GetCardPowerPa</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_newUsage</code></td><td>text</td><td><code>Products &amp; Manufacturing, Defense</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_newHint</code></td><td>text</td><td><code>Consider the tactical uses…, Increase profit without additio</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_newWarning</code></td><td>text</td><td><code>Abusing your workforce may lead to a loss of cohesion among </code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_flowWhenPurchased</code></td><td>text</td><td><code>ArcadiumExplains/Gestures</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_newLore</code></td><td>text</td><td><code></code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         </tbody></table></div>
         <!-- /generated:body -->
       </div>

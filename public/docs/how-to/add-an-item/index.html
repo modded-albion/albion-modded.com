@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Add a new item – Modded Albion docs</title>
-  <meta name="description" content="Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using a model of the game.">
+  <title>How to add a new item – Modded Albion docs</title>
+  <meta name="description" content="Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using one of the game's models.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/" aria-current="page">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/" aria-current="page">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,14 +109,14 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Add a new item</h1>
-        <p class="lead">Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using a model of the game.</p>
+        <h1>How to add a new item</h1>
+        <p class="lead">Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using one of the game's models.</p>
       </header>
       <div class="prose">
-        <div class="callout tip"><strong>Tested</strong>We tested this guide in the game (build of December 2026).</div>
-        <p>A carried resource is a thing that workers and your hand carry: wood, ore, flour, cotton. Currencies (Money and the Favours) are carried resources too. This recipe adds a new item that uses the model of an existing item.</p>
+        <div class="callout tip"><strong>Tested</strong>We've tested this guide in the game (December 2026 build).</div>
+        <p>A carried resource is anything workers and your hand carry: wood, ore, flour, cotton. Currencies (Money and the Favours) are carried resources too. This guide adds a new item that reuses an existing item's model.</p>
         <p><strong>Table:</strong> <code>NGCarriableResources.json</code>. <strong>Key:</strong> <code>m_name</code>.</p>
-        <ol><li>Open <code>NGCarriableResources.json</code>.</li><li>Find the row of the item that has the model you want. Example: the row with <code>"m_name": "Ore"</code>.</li><li>Copy the whole row, from <code>{</code> to <code>},</code>.</li><li>Paste the copy after the last row, before the final <code>]</code>. Put a comma after the row before it.</li><li>Change <code>m_name</code> to a new name. Use letters, digits and <code>_</code> only. Do not use <code>:</code>. Do not use <code>Favour</code> or <code>Favor</code> in the name (the game treats those names as currencies).</li><li>Change <code>id</code> to a new id.</li><li>Change <code>m_title</code> and <code>m_description</code>. The player reads these texts.</li><li>Keep <code>m_prefab</code>. It names the model: the game loads <code>_Prefabs/RawMaterials/&lt;m_prefab&gt;</code>.</li><li>Save the file.</li></ol>
+        <ol><li>Open <code>NGCarriableResources.json</code>.</li><li>Find the row of an item with the model you want, e.g. the row with <code>"m_name": "Ore"</code>.</li><li>Copy the whole row, from <code>{</code> to <code>},</code>.</li><li>Paste it after the last row, before the final <code>]</code>, and put a comma after the row before it.</li><li>Change <code>m_name</code> to a new name using only letters, digits and <code>_</code>. Don't use <code>:</code>, and don't put <code>Favour</code> or <code>Favor</code> in the name (the game treats those names as currencies).</li><li>Change <code>id</code> to a new id.</li><li>Change <code>m_title</code> and <code>m_description</code>; these are the texts the player sees.</li><li>Leave <code>m_prefab</code> as it is. It names the model and the game loads <code>_Prefabs/RawMaterials/&lt;m_prefab&gt;</code>.</li><li>Save the file.</li></ol>
         <p>Example row:</p>
         <am-code><pre><code>	{
 		"id": "7e57000000000000000000a1",
@@ -129,18 +129,18 @@
 		"m_spriteColour": "#378A3FFF"
 	}</code></pre></am-code>
         <h2 id="make-the-item-useful">Make the item useful<a class="heading-anchor" href="#make-the-item-useful" aria-label="Link to this section">#</a></h2>
-        <p>A new item does nothing by itself. Give it a place in the economy:</p>
-        <ul><li><strong>A building makes it:</strong> in <code>MAComponentInfo.json</code>, set <code>m_output = ModTestOre</code> in the <code>m_field</code> of a producer (see Recipe 7).</li><li><strong>A building uses it:</strong> set <code>m_input = ModTestOre</code> in the <code>m_field</code> of a producer.</li><li><strong>A reward gives it:</strong> use the name in <code>MARewardOrderInfo.m_currencyReward</code> or in <code>MATournamentInfo.m_rewards</code>.</li></ul>
+        <p>A new item doesn't do anything on its own, so you need to give it a place in the economy:</p>
+        <ul><li><strong>A building makes it:</strong> in <code>MAComponentInfo.json</code>, set <code>m_output = ModTestOre</code> in a producer's <code>m_field</code> (see <a href="/docs/how-to/change-a-building/">How to change a building</a>).</li><li><strong>A building uses it:</strong> set <code>m_input = ModTestOre</code> in a producer's <code>m_field</code>.</li><li><strong>A reward gives it:</strong> use the name in <code>MARewardOrderInfo.m_currencyReward</code> or in <code>MATournamentInfo.m_rewards</code>.</li></ul>
         <h2 id="what-the-game-does-with-the-row">What the game does with the row<a class="heading-anchor" href="#what-the-game-does-with-the-row" aria-label="Link to this section">#</a></h2>
-        <ul><li>The game reads the rows into a list by <code>m_name</code>. A second row with the same name is dropped, with the error <code>Duplicate entry in the NGCarriableResource table</code> in Player.log.</li><li>The game gives special behaviour only to built-in names (Wood, Timber, Ore, Metal, Wheat, Flour, Cotton, Fabric, Water and the <code>Refined...</code> names). A new name gets none of it: for example a factory does not take it as a top-level material.</li><li>The label over the item in the world shows <code>m_name</code>, not <code>m_title</code>.</li><li>If a save has your item and you remove the mod, the game drops the item from the world when it loads the save.</li></ul>
+        <ul><li>The game reads the rows into a list by <code>m_name</code>. If a second row has the same name, it's dropped and Player.log shows <code>Duplicate entry in the NGCarriableResource table</code>.</li><li>Only the built-in names (Wood, Timber, Ore, Metal, Wheat, Flour, Cotton, Fabric, Water and the <code>Refined...</code> names) get special behaviour. A new name gets none of it, e.g. a factory won't take it as a top-level material.</li><li>The label above the item in the world shows <code>m_name</code>, not <code>m_title</code>.</li><li>If a save has your item in it and you remove the mod, the game drops the item from the world when it loads the save.</li></ul>
         <h2 id="check">Check<a class="heading-anchor" href="#check" aria-label="Link to this section">#</a></h2>
-        <ol><li>Start a game with your mod profile.</li><li>Read Player.log. It must not show <code>Duplicate entry</code> or <code>Cannot find CarriableResource 'ModTestOre'</code>.</li><li>Give the item to the player. For example, make it the output of a building, or a reward.</li></ol>
-        <p><strong>Test result:</strong> With the mod, <code>NGCarriableResource.GetInfo("ModTestOre")</code> logs no error. Without the mod, the same call logs <code>Cannot find CarriableResource 'ModTestOre'</code>. Not tested: an item in the hand or in a building.</p>
+        <ol><li>Start a game with your mod's profile.</li><li>Read Player.log; it shouldn't show <code>Duplicate entry</code> or <code>Cannot find CarriableResource 'ModTestOre'</code>.</li><li>Give the item to the player, e.g. make it a building's output or a reward.</li></ol>
+        <p><strong>Test result:</strong> With the mod, <code>NGCarriableResource.GetInfo("ModTestOre")</code> logs no error; without the mod, the same call logs <code>Cannot find CarriableResource 'ModTestOre'</code>. We haven't tested the item in the hand or in a building yet.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/make-a-character-speak/"><span>Previous</span>Make a character speak</a>
-        <a class="next" href="/docs/how-to/change-an-item-value/"><span>Next</span>Change the price or a value of an item</a>
+        <a class="previous" href="/docs/how-to/make-a-character-speak/"><span>Previous</span>How to make a character speak</a>
+        <a class="next" href="/docs/how-to/change-an-item-value/"><span>Next</span>How to change an item&#x27;s price or values</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

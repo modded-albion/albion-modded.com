@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>Change part of a file with .override – Modded Albion docs</title>
-  <meta name="description" content="Use a .override patch file to change some lines or cells of a Masters of Albion flow script or data table without a copy of the whole file.">
+  <meta name="description" content="Use a .override patch file to change some lines or cells of a Masters of Albion flow script or data table without copying the whole file.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,17 +110,17 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / Official modding</p>
         <h1>Change part of a file with .override</h1>
-        <p class="lead">Change one line of a script, or one cell of a table, and leave the rest of the file to the base game.</p>
+        <p class="lead">Change one line of a script or one cell of a table and leave the rest of the file to the base game.</p>
       </header>
       <div class="prose">
-        <div class="callout tip"><strong>For tables too</strong>A patch works for a data table in the same way. See <a href="/docs/how-to/change-one-value/">Change one value of a table</a>.</div>
-        <p>A <code>.MOA</code> or <code>.json</code> file in your mod replaces the whole file of the game. A <strong>patch</strong> is different: it changes only the lines or cells that it names. The rest comes from the file of the game. Thus a patch is small, and it keeps the other changes of a game update.</p>
+        <div class="callout tip"><strong>For tables too</strong>A patch works the same way for a data table. See <a href="/docs/how-to/change-one-value/">Change one value of a table</a>.</div>
+        <p>A <code>.MOA</code> or <code>.json</code> file in your mod replaces the game's whole file. A <strong>patch</strong> is different: it only changes the lines or cells it names and the rest comes from the game's file. That keeps a patch small, and it keeps a game update's other changes.</p>
 
         <h2 id="change-one-line-of-a-script">Change one line of a script<a class="heading-anchor" href="#change-one-line-of-a-script" aria-label="Link to this section">#</a></h2>
-        <p>Example: in <code>SetupChapter1.MOA</code>, replace line 3.</p>
+        <p>For example, to replace line 3 in <code>SetupChapter1.MOA</code>:</p>
         <ol class="steps">
-          <li>Open the original file and find the number of the line. Most editors show line numbers. In the patch, the first line is row <code>0</code>, so line 3 is row <code>2</code>.</li>
-          <li>In the same folder as the file (<code>Content/Flows/Chapter1V2/</code>), make a text file with the name <code>SetupChapter1.override</code>. Use the name of the file with no <code>.MOA</code>: not <code>SetupChapter1.MOA.override</code>.</li>
+          <li>Open the original file and find the line number (most editors show them). In the patch, the first line is row <code>0</code>, so line 3 is row <code>2</code>.</li>
+          <li>In the same folder as the file (<code>Content/Flows/Chapter1V2/</code>), make a text file called <code>SetupChapter1.override</code>. Use the file's name without <code>.MOA</code>, not <code>SetupChapter1.MOA.override</code>.</li>
           <li>Write the patch:
             <am-code label="SetupChapter1.override"><pre><code>{
   "m_rowSep": "\r\n",
@@ -129,21 +129,21 @@
   ]
 }</code></pre></am-code>
           </li>
-          <li>If your mod also has <code>SetupChapter1.MOA</code>, the patch changes your file. If not, it changes the file of the game. You do not need a copy of the file.</li>
-          <li>Click <strong>Verify scripts</strong>. The result shows the source of each line as <code>SetupChapter1.MOA + SetupChapter1.override</code>, and finds the errors in your new line.</li>
+          <li>If your mod also has <code>SetupChapter1.MOA</code>, the patch changes your file; if not, it changes the game's file. You don't need a copy of the file.</li>
+          <li>Click <strong>Verify scripts</strong>. The result shows each line's source as <code>SetupChapter1.MOA + SetupChapter1.override</code> and finds any errors in your new line.</li>
         </ol>
         <div class="callout">
           <strong>Line numbers in messages</strong>
-          Verify Scripts counts lines from 1. A patch counts rows from 0. A message about "line 3" is row 2 of your patch.
+          Verify Scripts counts lines from 1 but a patch counts rows from 0, so a message about "line 3" is row 2 of your patch.
         </div>
 
         <h2 id="the-format">The format<a class="heading-anchor" href="#the-format" aria-label="Link to this section">#</a></h2>
         <p>A patch is a JSON object:</p>
         <dl>
           <dt><code>m_rowSep</code></dt>
-          <dd>The text between rows. Use <code>"\r\n"</code>: the files of the game use Windows line ends. With <code>"\n"</code> each row keeps a hidden <code>\r</code> at its end. With no value, the whole file is one row.</dd>
+          <dd>The text between rows. Use <code>"\r\n"</code>, as the game's files use Windows line endings; with <code>"\n"</code> each row keeps a hidden <code>\r</code> at the end. Without a value, the whole file is one row.</dd>
           <dt><code>m_colSep</code></dt>
-          <dd>The text between cells in a row, for example <code>"\t"</code> (a tab). With no value, each row is one cell.</dd>
+          <dd>The text between cells in a row, e.g. <code>"\t"</code> (a tab). Without a value, each row is one cell.</dd>
           <dt><code>m_overrides</code></dt>
           <dd>A list of changes. Each change has <code>row</code>, <code>col</code> and <code>replace</code>.</dd>
         </dl>
@@ -151,16 +151,16 @@
         <table>
           <thead><tr><th><code>row</code></th><th><code>col</code></th><th>What changes</th></tr></thead>
           <tbody>
-            <tr><td>0 or more</td><td>0 or more</td><td>One cell. <code>replace</code> is its new text.</td></tr>
-            <tr><td>0 or more</td><td><code>-1</code></td><td>The whole row. The game splits <code>replace</code> into cells at each <code>m_colSep</code>.</td></tr>
-            <tr><td><code>-1</code></td><td>0 or more</td><td>The whole column. The game splits <code>replace</code> at each <code>m_rowSep</code>, and puts piece 1 in row 0, piece 2 in row 1, and so on.</td></tr>
+            <tr><td>0 or more</td><td>0 or more</td><td>One cell; <code>replace</code> is its new text.</td></tr>
+            <tr><td>0 or more</td><td><code>-1</code></td><td>The whole row; the game splits <code>replace</code> into cells at each <code>m_colSep</code>.</td></tr>
+            <tr><td><code>-1</code></td><td>0 or more</td><td>The whole column; the game splits <code>replace</code> at each <code>m_rowSep</code> and puts piece 1 in row 0, piece 2 in row 1 and so on.</td></tr>
           </tbody>
         </table>
         </div>
-        <p>Rows and cells that no change names keep their text. The game then joins the rows and cells again with the same separators.</p>
+        <p>Rows and cells that aren't named in a change keep their text, and the game joins everything back together with the same separators.</p>
 
         <h2 id="change-many-lines">Change many lines<a class="heading-anchor" href="#change-many-lines" aria-label="Link to this section">#</a></h2>
-        <p>Add one object for each line:</p>
+        <p>Add an object for each line:</p>
         <am-code label="Day01_Awakening.override"><pre><code>{
   "m_rowSep": "\r\n",
   "m_overrides": [
@@ -172,14 +172,14 @@
 
         <h2 id="rules-and-errors">Rules and errors<a class="heading-anchor" href="#rules-and-errors" aria-label="Link to this section">#</a></h2>
         <ul>
-          <li>One patch for each file. Two patches for one file give "There's more than one replacement/patch".</li>
-          <li>A patch for a file that does not exist gives "Couldn't find the original text for '…' to patch".</li>
-          <li>A patch that the game cannot read or use gives "Couldn't apply the override patch."</li>
-          <li>After a game update, the lines of a file can move. Check the row numbers of your patches after each update.</li>
+          <li>One patch per file. Two patches for the same file give "There's more than one replacement/patch".</li>
+          <li>A patch for a file that doesn't exist gives "Couldn't find the original text for '…' to patch".</li>
+          <li>A patch the game can't read or use gives "Couldn't apply the override patch."</li>
+          <li>A game update can move a file's lines, so you should check your patches' row numbers after each update.</li>
         </ul>
         <div class="callout">
           <strong>How we know</strong>
-          We tested patches with Verify Scripts, which uses them and reports the patched lines, and in a running game: a patch of one cell of the table <code>RarityInfo</code> changed its value. The format comes from the code of the game.
+          We tested patches with Verify Scripts, which uses them and reports the patched lines, and in a running game, where patching one cell of the <code>RarityInfo</code> table changed its value. The format comes from the game's code.
         </div>
       </div>
       <!-- part:page-nav -->

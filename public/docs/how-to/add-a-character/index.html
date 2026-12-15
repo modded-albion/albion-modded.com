@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Add a character and spawn it – Modded Albion docs</title>
+  <title>How to add a character and spawn it – Modded Albion docs</title>
   <meta name="description" content="Add a new character to Masters of Albion in MAWorkerInfo and make it appear with a flow script.">
 </head>
 <body>
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/" aria-current="page">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/" aria-current="page">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,34 +109,34 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Add a character and spawn it</h1>
+        <h1>How to add a character and spawn it</h1>
         <p class="lead">Add a new character to Masters of Albion in MAWorkerInfo and make it appear with a flow script.</p>
       </header>
       <div class="prose">
-        <div class="callout tip"><strong>Tested</strong>We tested this guide in the game (build of December 2026).</div>
-        <p>A character type is a row of <code>MAWorkerInfo.json</code>. A flow script creates a character of that type with <code>CreateCharacter</code>. The look of a character comes from two prefabs that are built into the game, so a new row must reuse the prefab names of an existing row.</p>
-        <p><strong>Table:</strong> <code>MAWorkerInfo.json</code>. <strong>Key:</strong> <code>m_name</code> (the game ignores upper and lower case).</p>
+        <div class="callout tip"><strong>Tested</strong>We've tested this guide in the game (December 2026 build).</div>
+        <p>A character type is a row in <code>MAWorkerInfo.json</code> and a flow script creates a character of that type with <code>CreateCharacter</code>. A character's look comes from two prefabs built into the game, so a new row needs to reuse an existing row's prefab names.</p>
+        <p><strong>Table:</strong> <code>MAWorkerInfo.json</code>. <strong>Key:</strong> <code>m_name</code> (not case-sensitive).</p>
         <h2 id="part-a-add-the-row">Part A: add the row<a class="heading-anchor" href="#part-a-add-the-row" aria-label="Link to this section">#</a></h2>
-        <ol><li>Open <code>MAWorkerInfo.json</code>.</li><li>Find a row whose look you want. Example: <code>"m_name": "ChickenFarmer"</code>.</li><li>Copy the whole row.</li><li>Paste it after the last row. Put a comma after the row before it.</li><li>Change <code>m_name</code> to a new name, for example <code>ModTestFarmer</code>.</li><li>Change <code>id</code> to a new id.</li><li>Change <code>m_displayName</code> (the name on screen) and <code>m_description</code>.</li><li>Keep <code>m_prefabName</code> and <code>m_characterPrefabName</code>. The game loads <code>_Prefabs/Workers/&lt;m_prefabName&gt;</code> and <code>_Prefabs/Characters/&lt;m_characterPrefabName&gt;</code>.</li><li>Change the stats that you want: <code>m_health</code>, <code>m_lowWalkSpeed</code>, <code>m_highWalkSpeed</code>, <code>m_energy</code>, <code>m_attack</code>.</li><li>Keep <code>m_workerType</code>. It is one of <code>Worker</code>, <code>Craftsman</code>, <code>Tourist</code>, <code>QuestGiver</code>, <code>Valmey</code>, <code>Player</code>, <code>Worshipper</code>. A quest character uses <code>QuestGiver</code>.</li><li>Save the file.</li></ol>
+        <ol><li>Open <code>MAWorkerInfo.json</code>.</li><li>Find a row with the look you want, e.g. <code>"m_name": "ChickenFarmer"</code>.</li><li>Copy the whole row.</li><li>Paste it after the last row and put a comma after the row before it.</li><li>Change <code>m_name</code> to a new name, e.g. <code>ModTestFarmer</code>.</li><li>Change <code>id</code> to a new id.</li><li>Change <code>m_displayName</code> (the name on screen) and <code>m_description</code>.</li><li>Leave <code>m_prefabName</code> and <code>m_characterPrefabName</code> as they are. The game loads <code>_Prefabs/Workers/&lt;m_prefabName&gt;</code> and <code>_Prefabs/Characters/&lt;m_characterPrefabName&gt;</code>.</li><li>Change any stats you want: <code>m_health</code>, <code>m_lowWalkSpeed</code>, <code>m_highWalkSpeed</code>, <code>m_energy</code>, <code>m_attack</code>.</li><li>Leave <code>m_workerType</code> as it is. It's one of <code>Worker</code>, <code>Craftsman</code>, <code>Tourist</code>, <code>QuestGiver</code>, <code>Valmey</code>, <code>Player</code>, <code>Worshipper</code>; quest characters use <code>QuestGiver</code>.</li><li>Save the file.</li></ol>
         <h2 id="part-b-spawn-the-character-from-a-flow">Part B: spawn the character from a flow<a class="heading-anchor" href="#part-b-spawn-the-character-from-a-flow" aria-label="Link to this section">#</a></h2>
-        <ol><li>In <code>Content/Flows/Quests/</code>, make a new text file <code>MyCharacter.MOA</code>.</li><li>Write a section with the same name as the file:</li></ol>
+        <ol><li>Make a new text file called <code>MyCharacter.MOA</code> in <code>Content/Flows/Quests/</code>.</li><li>Write a section with the same name as the file:</li></ol>
         <am-code><pre><code>section MyCharacter
 {
     CreateCharacter("ModTestFarmer", WorkerInfo[ModTestFarmer], Pos[-60;100], Rot[90])
 }</code></pre></am-code>
-        <ol><li>The first argument is the name of this one character. Other flow commands use it, for example <code>FlowCharacter[ModTestFarmer]</code>. <code>WorkerInfo[ModTestFarmer]</code> picks your new row. <code>Pos[x;z]</code> is the place in metres. <code>Rot[...]</code> is the turn in degrees.</li><li>Run the section from a flow that the game already runs. For example, add this line to the day flow of the day that you want (in <code>Content/Flows/Chapter1V2/</code>):</li></ol>
+        <ol><li>The first argument is this character's own name, which other flow commands use, e.g. <code>FlowCharacter[ModTestFarmer]</code>. <code>WorkerInfo[ModTestFarmer]</code> picks your new row, <code>Pos[x;z]</code> is the position in metres and <code>Rot[...]</code> is the rotation in degrees.</li><li>Run the section from a flow the game already runs, e.g. add this line to the day flow for the day you want (in <code>Content/Flows/Chapter1V2/</code>):</li></ol>
         <am-code><pre><code>    Execute(Quests/MyCharacter)</code></pre></am-code>
-        <ol><li>Save the files.</li><li>Click <strong>Verify Scripts</strong> on the Mod Creation tab. Correct each error that it shows.</li></ol>
+        <ol><li>Save the files.</li><li>Click <strong>Verify Scripts</strong> on the Mod Creation tab and fix any errors it shows.</li></ol>
         <h2 id="make-the-character-speak">Make the character speak<a class="heading-anchor" href="#make-the-character-speak" aria-label="Link to this section">#</a></h2>
-        <p>Messages name a speaker: <code>MessageHold(ChickenFarmer, "text", audio_id)</code>. The speaker is a row of <code>NGBusinessAdvisor.json</code> (name, title and portrait). To give your character its own name and portrait in messages, copy an <code>NGBusinessAdvisor</code> row, give it your new <code>m_name</code>, and keep its sprite names (portraits are built into the game). To link the quest data, add a row to <code>MAQuestCharacterInfo.json</code> with <code>m_workerInfo</code> = your row, <code>m_businessAdvisor</code> = the advisor row and <code>m_reactDistrictTable</code> = a district id (<code>District1</code> ...).</p>
+        <p>Messages name a speaker, e.g. <code>MessageHold(ChickenFarmer, "text", audio_id)</code>. The speaker is a row in <code>NGBusinessAdvisor.json</code> (name, title and portrait). To give your character its own name and portrait in messages, copy an <code>NGBusinessAdvisor</code> row, give it your new <code>m_name</code> and leave its sprite names alone (portraits are built into the game). To link up the quest data, add a row to <code>MAQuestCharacterInfo.json</code> with <code>m_workerInfo</code> = your row, <code>m_businessAdvisor</code> = the advisor row and <code>m_reactDistrictTable</code> = a district id (<code>District1</code> ...).</p>
         <h2 id="check">Check<a class="heading-anchor" href="#check" aria-label="Link to this section">#</a></h2>
-        <ol><li>Start a game with your mod profile and reach the day of your flow.</li><li>The character stands at the position. Hover the hand over it: the panel shows <code>m_displayName</code>.</li><li>If it does not appear, read <code>ParserErrors.log</code> (in the data folder of the profile) and Player.log.</li></ol>
-        <p><strong>Test result:</strong> <code>MAWorkerInfo.GetInfo("ModTestFarmer")</code> gives the row (vanilla: null). <code>Execute(Quests/RefTestSpawn)</code> ran the flow; <code>MAParser.CharacterExists("ModTestFarmer")</code> changed from false to true, and the message "I come from a mod table." showed on screen. <code>ParserErrors.log</code>: "No parser errors recorded".</p>
+        <ol><li>Start a game with your mod's profile and play until your flow's day.</li><li>The character should be standing at the position. Hover the hand over it and the panel shows <code>m_displayName</code>.</li><li>If it doesn't appear, read <code>ParserErrors.log</code> (in the profile's data folder) and Player.log.</li></ol>
+        <p><strong>Test result:</strong> <code>MAWorkerInfo.GetInfo("ModTestFarmer")</code> returns the row (vanilla: null). <code>Execute(Quests/RefTestSpawn)</code> ran the flow, <code>MAParser.CharacterExists("ModTestFarmer")</code> went from false to true and the message "I come from a mod table." showed on screen. <code>ParserErrors.log</code>: "No parser errors recorded".</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/change-starting-money/"><span>Previous</span>Change the starting money and other settings</a>
-        <a class="next" href="/docs/how-to/change-a-creature/"><span>Next</span>Change a creature</a>
+        <a class="previous" href="/docs/how-to/change-starting-money/"><span>Previous</span>How to change the starting money and other settings</a>
+        <a class="next" href="/docs/how-to/change-a-creature/"><span>Next</span>How to change a creature</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

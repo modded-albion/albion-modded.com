@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,39 +114,39 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>28 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>28 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#clearquestrewards"><code>ClearQuestRewards</code></a></li><li><a href="#givequestrewards"><code>GiveQuestRewards</code></a></li><li><a href="#givequestrewardsonly"><code>GiveQuestRewardsOnly</code></a></li><li><a href="#isquestnoton-mabuilding"><code>IsQuestNotOn</code></a></li><li><a href="#isqueston-mabuilding"><code>IsQuestOn</code></a></li><li><a href="#killquesttrigger-string"><code>KillQuestTrigger</code></a></li><li><a href="#questobjectivecomplete-string"><code>QuestObjectiveComplete</code></a></li><li><a href="#questtrigger-string-mabuilding-float-string-string-string-bool"><code>QuestTrigger</code></a></li><li><a href="#resetquest-string"><code>ResetQuest</code></a></li><li><a href="#setcurrentquest-string"><code>SetCurrentQuest</code></a></li><li><a href="#setcutscenehide-bool"><code>SetCutsceneHide</code></a></li><li><a href="#setquestchallengedetails-string-string"><code>SetQuestChallengeDetails</code></a></li><li><a href="#setquestreward-manightcardinfo"><code>SetQuestReward</code></a></li><li><a href="#setqueststatus-string-string"><code>SetQuestStatus</code></a></li><li><a href="#triggerquestevent-string"><code>TriggerQuestEvent</code></a></li><li><a href="#waitforcompletequest-string"><code>WaitForCompleteQuest</code></a></li><li><a href="#waitforquestactivate-mabuilding-float"><code>WaitForQuestActivate</code></a></li><li><a href="#waitforquestcomplete-string"><code>WaitForQuestComplete</code></a></li><li><a href="#waitforquestevent-string"><code>WaitForQuestEvent</code></a></li><li><a href="#waitforquesttrigger-string-mabuilding-float-string-bool"><code>WaitForQuestTrigger</code></a></li></ul>
         <section class="command">
         <h3 id="clearquestrewards"><code>ClearQuestRewards()</code><a class="heading-anchor" href="#clearquestrewards" aria-label="Link to this section">#</a></h3>
-        <p>Removes all rewards of the current quest. The current quest is the quest that belongs to the running section.</p>
+        <p>Removes all rewards of the current quest, which is the quest the running section belongs to.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The game gets the current quest (MAParserManager.CurrentQuest; set by the quest that started the section, or by SetCurrentQuest) and calls MAQuestBase.ClearQuestRewards, which clears its reward lists. Use SetQuestReward after it to give new rewards. If there is no current quest, the game logs &#x27;ClearQuestRewards - parsedQuestBase is null&#x27;.</p>
+        <p>The game gets the current quest (MAParserManager.CurrentQuest; set by the quest that started the section, or by SetCurrentQuest) and calls MAQuestBase.ClearQuestRewards, which clears its reward lists. Use SetQuestReward after it to give new rewards. If there&#x27;s no current quest, the game logs &#x27;ClearQuestRewards - parsedQuestBase is null&#x27;.</p>
         <am-code label="From Flows/Quests/QuestCaveBlockerMetal__v2.1.MOA:6"><pre><code>ClearQuestRewards()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="givequestrewards"><code>GiveQuestRewards()</code><a class="heading-anchor" href="#givequestrewards" aria-label="Link to this section">#</a></h3>
-        <p>Gives the rewards of the current quest and completes the quest.</p>
+        <p>Gives the current quest&#x27;s rewards and completes the quest.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command gets the quest of the running section (MAParserManager.CurrentQuest) and calls its GiveRewards(true). The rewards are the quest&#x27;s currencies (Money, PeoplesFavour, RoyalFavour, LordsFavour, MysticFavour, DarkFavour), gifts and night cards. Use it in a quest script. If the section has no current quest, the flow log gets &quot;GiveQuestRewards - parsedQuestBase is null&quot;.</p>
+        <p>The command gets the running section&#x27;s quest (MAParserManager.CurrentQuest) and calls its GiveRewards(true). The rewards are the quest&#x27;s currencies (Money, PeoplesFavour, RoyalFavour, LordsFavour, MysticFavour, DarkFavour), gifts and night cards. Use it in a quest script. If the section has no current quest, the flow log gets &quot;GiveQuestRewards - parsedQuestBase is null&quot;.</p>
         <am-code label="From Flows/Quests/QuestChickenFootball.MOA:51"><pre><code>GiveQuestRewards()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="givequestrewardsonly"><code>GiveQuestRewardsOnly()</code><a class="heading-anchor" href="#givequestrewardsonly" aria-label="Link to this section">#</a></h3>
-        <p>Gives the rewards of the current quest but does not complete the quest.</p>
+        <p>Gives the current quest&#x27;s rewards but doesn&#x27;t complete the quest.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command calls GiveRewards(false) on the current quest of the section. Use it when the script completes the quest in another way. If the section has no current quest, the flow log gets &quot;GiveQuestRewardsOnly - parsedQuestBase is null&quot;.</p>
+        <p>The command calls GiveRewards(false) on the section&#x27;s current quest. Use it when the script completes the quest another way. If the section has no current quest, the flow log gets &quot;GiveQuestRewardsOnly - parsedQuestBase is null&quot;.</p>
         <am-code label="From Flows/Quests/QuestCaveBlockerMetal__v2.1.MOA:144"><pre><code>GiveQuestRewardsOnly()</code></pre></am-code>
         </section>
         <section class="command">
@@ -158,10 +158,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the building has no quest</dd>
-        <dt>Result</dt><dd>true when the building has no quest component (the line waits until then). Also true when the building is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the building has no quest component (the line waits until then). Also true when the building isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command gets one component type from the building and returns true when it is missing. The component type is not named in the code that we read ((not tested): the quest marker of the building). If the building is not found, the flow log gets &quot;No building found&quot; and the result is true.</p>
+        <p>The command gets one component type from the building and returns true when it&#x27;s missing. The code we read doesn&#x27;t name the component type (not tested: probably the building&#x27;s quest marker). If the building isn&#x27;t found, the flow log gets &quot;No building found&quot; and the result is true.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:158"><pre><code>Where(IsQuestNotOn(Building[TardisCrypt]))</code></pre></am-code>
         </section>
         <section class="command">
@@ -173,10 +173,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the building has a quest</dd>
-        <dt>Result</dt><dd>true when the building has a quest component (the line waits until then). false when the building is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the building has a quest component (the line waits until then); false when the building isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command gets one component type from the building and returns true when it exists (the same type as IsQuestNotOn). If the building is not found, the flow log gets &quot;No building found&quot; and the result is false.</p>
+        <p>The command gets one component type from the building (the same type as IsQuestNotOn) and returns true when it exists. If the building isn&#x27;t found, the flow log gets &quot;No building found&quot; and the result is false.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:165"><pre><code>Where(IsQuestOn(Building[TardisCrypt]))</code></pre></am-code>
         </section>
         <section class="command">
@@ -184,14 +184,14 @@
         <p>Removes a quest trigger (an area that starts a section when the player comes near).</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>name</code></td><td>String</td><td>The name of the quest trigger, as given to QuestTrigger().</td></tr>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The quest trigger&#x27;s name, as given to QuestTrigger().</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command trims the name and calls MAQuestTrigger.KillTrigger, which destroys the trigger with that name if it exists.</p>
+        <p>The command trims the name and calls MAQuestTrigger.KillTrigger, which destroys the trigger with that name if there is one.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:62"><pre><code>KillQuestTrigger(ZombieAttack)</code></pre></am-code>
         </section>
         <section class="command">
@@ -203,10 +203,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the objective value is 0 (when used alone on a line).</dd>
-        <dt>Result</dt><dd>true when QuestObjectiveValue(_event) of the current quest is 0.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the current quest&#x27;s QuestObjectiveValue(_event) is 0.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The current quest is the quest that SetCurrentQuest linked to this section. The code calls the virtual method QuestObjectiveValue(objective) of that quest. The result is true when the value is exactly 0. Each quest class gives its own objective names (for example InStocks, InGallows, WasLastPickupAddedByWorker); the base quest gives 0 for all names. With no current quest the command writes &quot;QuestObjective - m_parsedQuestGiver is null&quot; and gives false.</p>
+        <p>The current quest is the one SetCurrentQuest linked to this section. The code calls that quest&#x27;s virtual method QuestObjectiveValue(objective), and the result is true when the value is exactly 0. Each quest class has its own objective names (for example InStocks, InGallows, WasLastPickupAddedByWorker); the base quest gives 0 for all names. With no current quest the command writes &quot;QuestObjective - m_parsedQuestGiver is null&quot; and gives false.</p>
         <am-code label="From Flows/Quests/QuestJudgementDefault__v2.4.MOA:83"><pre><code>Where(QuestObjectiveComplete(&quot;InStocks&quot;))</code></pre></am-code>
         </section>
         <section class="command">
@@ -215,19 +215,19 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>name</code></td><td>String</td><td>A name for the trigger. KillQuestTrigger uses it.</td></tr>
-        <tr><td>2. <code>building</code></td><td>MABuilding</td><td>The centre of the sphere. Use Building[name or id].</td></tr>
-        <tr><td>3. <code>radius</code></td><td>Float</td><td>The radius of the sphere, in metres.</td></tr>
-        <tr><td>4. <code>triggerType</code></td><td>String</td><td>OneShot (fires one time) or Repeat (enum MAQuestTrigger.TriggerType).</td></tr>
-        <tr><td>5. <code>lookFor</code></td><td>String</td><td>The names of the characters that set it off, divided by ; or |, for example HoodedCharacter (the player character).</td></tr>
+        <tr><td>2. <code>building</code></td><td>MABuilding</td><td>The sphere&#x27;s centre. Use Building[name or id].</td></tr>
+        <tr><td>3. <code>radius</code></td><td>Float</td><td>The sphere&#x27;s radius, in metres.</td></tr>
+        <tr><td>4. <code>triggerType</code></td><td>String</td><td>OneShot (fires once) or Repeat (enum MAQuestTrigger.TriggerType).</td></tr>
+        <tr><td>5. <code>lookFor</code></td><td>String</td><td>The names of the characters that set it off, separated by ; or |, for example HoodedCharacter (the player character).</td></tr>
         <tr><td>6. <code>questName</code></td><td>String</td><td>The flow section to start, for example Chapter1V2/PlayerNearCottersHouse.</td></tr>
         <tr><td>7. <code>debug</code></td><td>Bool</td><td>true shows a debug sphere. Use false.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code uses the position of the building and calls QuestTrigger(name, position, ...). That splits _lookFor at ; and | into names and calls MAQuestTrigger.Create. Each frame the trigger looks at all workers, creatures, heroes, humans, animals and characters. When one whose name is in the list is nearer than _radius, it starts the section _questName (if it is not already active). With an empty section name it only marks itself as triggered (for WaitForQuestTrigger, (not tested)). OneShot triggers remove themselves after they fire ((not tested) from TriggerType). A missing building writes &quot;QuestTrigger - Building is null&quot;.</p>
+        <p>The code takes the building&#x27;s position and calls QuestTrigger(name, position, ...), which splits _lookFor at ; and | into names and calls MAQuestTrigger.Create. Each frame the trigger looks at all workers, creatures, heroes, humans, animals and characters, and when one whose name is in the list is nearer than _radius, it starts the section _questName (if it isn&#x27;t already active). With an empty section name it only marks itself as triggered, for WaitForQuestTrigger (not tested). OneShot triggers remove themselves after they fire (going by TriggerType; not tested). A missing building writes &quot;QuestTrigger - Building is null&quot;.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:54"><pre><code>QuestTrigger(CottersHearSomething, Building[CottersHouse], 10, OneShot, HoodedCharacter, Chapter1V2/PlayerNearCottersHouse, false)</code></pre></am-code>
         </section>
         <section class="command">
@@ -239,41 +239,41 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code finds the quest with MAQuestManager.GetQuest(id). If the quest exists and runs (MAQuestBase.IsRunning), it calls the virtual reset method of the quest (MAQuestBase.Reset, (not tested) slot). Else nothing happens and no error shows.</p>
+        <p>The code finds the quest with MAQuestManager.GetQuest(id). If the quest exists and is running (MAQuestBase.IsRunning), it calls the quest&#x27;s virtual reset method (MAQuestBase.Reset; the slot isn&#x27;t confirmed). Otherwise nothing happens and no error shows.</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:65"><pre><code>ResetQuest(MAQuestChickenHerding)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setcurrentquest-string"><code>SetCurrentQuest(String)</code><a class="heading-anchor" href="#setcurrentquest-string" aria-label="Link to this section">#</a></h3>
-        <p>Links the running section to a quest, so the quest commands of the section act on that quest.</p>
+        <p>Links the running section to a quest, so the section&#x27;s quest commands act on that quest.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest component name, for example MAQuestCaveBlockerMetal or MAQuestChickenFootball.</td></tr>
+        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest component&#x27;s name, for example MAQuestCaveBlockerMetal or MAQuestChickenFootball.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code finds the quest component under the scene object Town/QuestSpawnHolder whose name matches _quest. Then it calls MAQuestBase.AddSectionFlow(this section, isMain). After that, quest commands in this section (QuestObjectiveComplete, GiveQuestRewards and others) use this quest. If the quest is not found, the code writes &quot;SetCurrentQuest - could not find &lt;name&gt;&quot; as an error. This form uses isMain false.</p>
+        <p>The code finds the quest component under the scene object Town/QuestSpawnHolder whose name matches _quest and calls MAQuestBase.AddSectionFlow(this section, isMain). After that, quest commands in this section (QuestObjectiveComplete, GiveQuestRewards and others) use this quest. If the quest isn&#x27;t found, the code writes &quot;SetCurrentQuest - could not find &lt;name&gt;&quot; as an error. This form uses isMain false.</p>
         <am-code label="From Flows/Quests/QuestCaveBlockerMetal__v2.1.MOA:4"><pre><code>SetCurrentQuest(MAQuestCaveBlockerMetal)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setcurrentquest-string-bool"><code>SetCurrentQuest(String, Bool)</code><a class="heading-anchor" href="#setcurrentquest-string-bool" aria-label="Link to this section">#</a></h3>
-        <p>Links the running section to a quest and says if it is the main section of the quest.</p>
+        <p>Links the running section to a quest and says if it&#x27;s the quest&#x27;s main section.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest component name.</td></tr>
-        <tr><td>2. <code>isMain</code></td><td>Bool</td><td>true when this section is the main flow of the quest.</td></tr>
+        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest component&#x27;s name.</td></tr>
+        <tr><td>2. <code>isMain</code></td><td>Bool</td><td>true when this section is the quest&#x27;s main flow.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The code finds the quest component under the scene object Town/QuestSpawnHolder whose name matches _quest. Then it calls MAQuestBase.AddSectionFlow(this section, isMain). After that, quest commands in this section (QuestObjectiveComplete, GiveQuestRewards and others) use this quest. If the quest is not found, the code writes &quot;SetCurrentQuest - could not find &lt;name&gt;&quot; as an error. _isMain goes to AddSectionFlow; what the game does with it is not known.</p>
+        <p>The code finds the quest component under the scene object Town/QuestSpawnHolder whose name matches _quest and calls MAQuestBase.AddSectionFlow(this section, isMain). After that, quest commands in this section (QuestObjectiveComplete, GiveQuestRewards and others) use this quest. If the quest isn&#x27;t found, the code writes &quot;SetCurrentQuest - could not find &lt;name&gt;&quot; as an error. _isMain goes to AddSectionFlow; we don&#x27;t know what the game does with it.</p>
         <am-code label="From Flows/Quests/QuestPirateCloth__v2.1.MOA:7"><pre><code>SetCurrentQuest(MAQuestPirate, true)</code></pre></am-code>
         </section>
         <section class="command">
@@ -285,46 +285,46 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The code calls MAQuestCutscene.HideAll(_hide).</p>
         <am-code label="From Flows/Quests/QuestPirateCloth__v2.1.MOA:222"><pre><code>SetCutsceneHide(true)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setquestchallengedetails-string-string"><code>SetQuestChallengeDetails(String, String)</code><a class="heading-anchor" href="#setquestchallengedetails-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Sets the challenge text and picture of the current quest.</p>
+        <p>Sets the current quest&#x27;s challenge text and picture.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>challengeText</code></td><td>String</td><td>The challenge text that the quest scroll shows. Put it in quotes.</td></tr>
+        <tr><td>1. <code>challengeText</code></td><td>String</td><td>The challenge text the quest scroll shows. Put it in quotes.</td></tr>
         <tr><td>2. <code>challengeSpriteName</code></td><td>String</td><td>The name of the picture next to the text, for example a portrait name such as OswaldCricket_Thoughtful.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The current quest is the quest that SetCurrentQuest selected for this section. The command writes MAQuestBase.m_challengeText and m_challengeSpriteName. These values are saved with the quest. If there is no current quest, the error is &quot;SetQuestChallengeText - m_parsedQuest is null&quot;.</p>
+        <p>The current quest is the one SetCurrentQuest picked for this section. The command writes MAQuestBase.m_challengeText and m_challengeSpriteName, which are saved with the quest. If there&#x27;s no current quest, the error is &quot;SetQuestChallengeText - m_parsedQuest is null&quot;.</p>
         <am-code label="From Flows/Quests/QuestStigmata__v2.4.MOA:14"><pre><code>SetQuestChallengeDetails(&quot;Fetch the spherical artefact and return it to the Crypt for inspection.&quot;, OswaldCricket_Thoughtful)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setquestreward-manightcardinfo"><code>SetQuestReward(MANightCardInfo)</code><a class="heading-anchor" href="#setquestreward-manightcardinfo" aria-label="Link to this section">#</a></h3>
-        <p>Adds a card to the rewards of the current quest.</p>
+        <p>Adds a card to the current quest&#x27;s rewards.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>nightCard</code></td><td>MANightCardInfo</td><td>The reward card. Write Card[name] (a row of MANightCardInfo.json), for example Card[Reward_Cash500].</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command adds the card to MAQuestBase.m_questCompleteNightCards of the current quest (set it first with SetCurrentQuest). The player gets the rewards when the quest gives them (GiveQuestRewards). Call ClearQuestRewards first to remove the default rewards. If there is no current quest, the error is &quot;SetQuestReward - parsedQuestBase is null&quot;.</p>
+        <p>The command adds the card to the current quest&#x27;s MAQuestBase.m_questCompleteNightCards (set it first with SetCurrentQuest). The player gets the rewards when the quest gives them (GiveQuestRewards). Call ClearQuestRewards first to remove the default rewards. If there&#x27;s no current quest, the error is &quot;SetQuestReward - parsedQuestBase is null&quot;.</p>
         <am-code label="From Flows/Quests/QuestChickenFootball.MOA:6"><pre><code>SetQuestReward(Card[Reward_Cash500])</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setquestreward-string-ngbusinessgift"><code>SetQuestReward(String, NGBusinessGift)</code><a class="heading-anchor" href="#setquestreward-string-ngbusinessgift" aria-label="Link to this section">#</a></h3>
-        <p>Adds a gift to the rewards of a named quest.</p>
+        <p>Adds a gift to a named quest&#x27;s rewards.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>quest</code></td><td>String</td><td>The quest ID (MAQuestBase.m_id), for example MAQuestValmeysInterlude.</td></tr>
@@ -332,41 +332,41 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the quest with MAQuestManager.GetQuest and adds the gift to MAQuestBase.m_questCompleteGifts. It does not use the current quest. If the quest is missing, the error is &quot;SetQuestReward - parsedQuestBase is null&quot;.</p>
+        <p>The command finds the quest with MAQuestManager.GetQuest and adds the gift to MAQuestBase.m_questCompleteGifts; it doesn&#x27;t use the current quest. If the quest is missing, the error is &quot;SetQuestReward - parsedQuestBase is null&quot;.</p>
         <am-code label="From Flows/Quests/QuestValmeysInterlude.MOA:209"><pre><code>SetQuestReward(MAQuestValmeysInterlude, Gift[GoodRing])</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="setqueststatus-string-string"><code>SetQuestStatus(String, String)</code><a class="heading-anchor" href="#setqueststatus-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Changes the status of a quest.</p>
+        <p>Changes a quest&#x27;s status.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest ID (MAQuestBase.m_id), for example MAQuestAntiCorruption or QuestLostBoy. Case is significant.</td></tr>
+        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest ID (MAQuestBase.m_id), for example MAQuestAntiCorruption or QuestLostBoy. Case matters.</td></tr>
         <tr><td>2. <code>status</code></td><td>String</td><td>The new status: Active, InProgress, Completed, Invalid or Intro. Write the name exactly.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Quest status values: Intro (the quest giver waits), Active, InProgress, Completed, Invalid. The command parses the status name; a bad name gives the error &quot;SetQuestStatus - could parse QuestStatus:&quot; and the name. Important: if the running section has a current quest (SetCurrentQuest), the command changes that quest and ignores the _quest text. Else it searches the quests under the scene object Town/QuestSpawnHolder for a quest whose m_id is equal to _quest. If no quest is found, the error is &quot;SetQuestStatus - could not find quest:&quot; and the name. The command calls the status method of the quest only when the status is different.</p>
+        <p>Quest status values: Intro (the quest giver waits), Active, InProgress, Completed, Invalid. The command parses the status name; a bad name gives the error &quot;SetQuestStatus - could parse QuestStatus:&quot; and the name. Important: if the running section has a current quest (SetCurrentQuest), the command changes that quest and ignores the _quest text. Otherwise it searches the quests under the scene object Town/QuestSpawnHolder for one whose m_id is equal to _quest, and if none is found the error is &quot;SetQuestStatus - could not find quest:&quot; and the name. The command only calls the quest&#x27;s status method when the status is different.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:8"><pre><code>SetQuestStatus(MAQuestAntiCorruption, Intro)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="triggerquestevent-string"><code>TriggerQuestEvent(String)</code><a class="heading-anchor" href="#triggerquestevent-string" aria-label="Link to this section">#</a></h3>
-        <p>Sends an event to the quest of the current section.</p>
+        <p>Sends an event to the current section&#x27;s quest.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>event</code></td><td>String</td><td>The event name. Each quest type has its own events, for example InitReferences or SetFollowing:true.</td></tr>
+        <tr><td>1. <code>event</code></td><td>String</td><td>The event name. Each quest type has its own events, e.g. InitReferences or SetFollowing:true.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command takes the current quest of the section (the quest that runs this flow, or the quest set with SetCurrentQuest). It calls the event method of that quest with the text. The quest class decides what the event does. If there is no current quest, the error is &quot;TriggerQuestEvent &lt;event&gt; - parsedQuestBase is null&quot;.</p>
+        <p>The command takes the section&#x27;s current quest (the quest that runs this flow, or the one set with SetCurrentQuest) and calls its event method with the text. The quest class decides what the event does. If there&#x27;s no current quest, the error is &quot;TriggerQuestEvent &lt;event&gt; - parsedQuestBase is null&quot;.</p>
         <am-code label="From Flows/Quests/QuestChickenHerding.MOA:37"><pre><code>TriggerQuestEvent(InitReferences)</code></pre></am-code>
         </section>
         <section class="command">
@@ -374,15 +374,15 @@
         <p>Sends an event to a named quest.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest id, for example MAQuest6Stones or MAQuestAntiCorruption.</td></tr>
-        <tr><td>2. <code>event</code></td><td>String</td><td>The event name, for example ShowQuestGiver, HideQuestGiver, ShowQuestElements.</td></tr>
+        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest id, e.g. MAQuest6Stones or MAQuestAntiCorruption.</td></tr>
+        <tr><td>2. <code>event</code></td><td>String</td><td>The event name, e.g. ShowQuestGiver, HideQuestGiver, ShowQuestElements.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the quest with MAQuestManager.GetQuest and calls the event method of that quest. The quest class decides what the event does. If the quest is not found, the error is &quot;TriggerQuestEvent - parsedQuestBase is null&quot;.</p>
+        <p>The command finds the quest with MAQuestManager.GetQuest and calls its event method. The quest class decides what the event does. If the quest isn&#x27;t found, the error is &quot;TriggerQuestEvent - parsedQuestBase is null&quot;.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:7"><pre><code>TriggerQuestEvent(&quot;MAQuest6Stones&quot;, ShowQuestGiver)</code></pre></am-code>
         </section>
         <section class="command">
@@ -390,14 +390,14 @@
         <p>Waits until a quest is complete.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest id, for example QuestLostBoy or MAQuest6Stones.</td></tr>
+        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest id, e.g. QuestLostBoy or MAQuest6Stones.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the quest is complete.</dd>
-        <dt>Result</dt><dd>true when the quest reports that it is complete. Also true when the quest is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the quest reports that it&#x27;s complete. Also true when the quest isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the quest with MAQuestManager.GetQuest and asks the quest if it is complete (a virtual method of the quest). If the quest is not found, the error is &quot;WaitForCompleteQuest - quest is null&quot; and the line is done at once.</p>
+        <p>The command finds the quest with MAQuestManager.GetQuest and asks it if it&#x27;s complete (a virtual method of the quest). If the quest isn&#x27;t found, the error is &quot;WaitForCompleteQuest - quest is null&quot; and the line is done straight away.</p>
         <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:93"><pre><code>WaitForCompleteQuest(MAQuest6Stones)</code></pre></am-code>
         </section>
         <section class="command">
@@ -406,14 +406,14 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building that shows the scroll. Write Building[Name or id].</td></tr>
-        <tr><td>2. <code>offset</code></td><td>Float</td><td>The height of the scroll above the building, in metres.</td></tr>
+        <tr><td>2. <code>offset</code></td><td>Float</td><td>The scroll&#x27;s height above the building, in metres.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player clicks the quest scroll</dd>
         <dt>Result</dt><dd>true when the player has clicked the scroll.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>This overload uses the interact type GodMode (the player clicks with the hand) and the flow type FlowQuest (a main story quest). The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon above the object) at _offset metres above it, once. It waits until the player clicks the scroll (m_beenClicked), then removes the scroll and the line is done. The scroll is kept as the current quest scroll of the section; the section data value &quot;c&quot; marks that it was made.</p>
+        <p>This overload uses the GodMode interact type (the player clicks with the hand) and the FlowQuest flow type (a main story quest). The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon) _offset metres above the object, once, and waits until the player clicks it (m_beenClicked). It then removes the scroll and the line is done. The scroll is kept as the section&#x27;s current quest scroll, and the section data value &quot;c&quot; marks that it was made.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:9"><pre><code>WaitForQuestActivate(Building[TardisCrypt], 10)</code></pre></am-code>
         </section>
         <section class="command">
@@ -422,14 +422,14 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>character</code></td><td>MAFlowCharacter</td><td>The story character that shows the scroll. Write FlowCharacter[Name].</td></tr>
-        <tr><td>2. <code>offset</code></td><td>Float</td><td>The height of the scroll above the character, in metres.</td></tr>
+        <tr><td>2. <code>offset</code></td><td>Float</td><td>The scroll&#x27;s height above the character, in metres.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player clicks the quest scroll</dd>
         <dt>Result</dt><dd>true when the player has clicked the scroll.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>This overload calls the 3-argument form with the interact type GodMode and the flow type FlowQuest. The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon above the object) at _offset metres above it, once. It waits until the player clicks the scroll (m_beenClicked), then removes the scroll and the line is done. The scroll is kept as the current quest scroll of the section; the section data value &quot;c&quot; marks that it was made.</p>
+        <p>This overload calls the 3-argument form with the GodMode interact type and the FlowQuest flow type. The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon) _offset metres above the object, once, and waits until the player clicks it (m_beenClicked). It then removes the scroll and the line is done. The scroll is kept as the section&#x27;s current quest scroll, and the section data value &quot;c&quot; marks that it was made.</p>
         <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:70"><pre><code>WaitForQuestActivate(FlowCharacter[Grimshaw], 5)</code></pre></am-code>
         </section>
         <section class="command">
@@ -438,49 +438,49 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>character</code></td><td>MAFlowCharacter</td><td>The story character. Write FlowCharacter[Name].</td></tr>
-        <tr><td>2. <code>offset</code></td><td>Float</td><td>The height of the scroll above the character, in metres.</td></tr>
+        <tr><td>2. <code>offset</code></td><td>Float</td><td>The scroll&#x27;s height above the character, in metres.</td></tr>
         <tr><td>3. <code>questInteractType</code></td><td>String</td><td>Who can click the scroll: GodMode (the hand), Possessed (a possessed character) or Both. Case is ignored.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the scroll is activated</dd>
-        <dt>Result</dt><dd>true when the scroll is activated. false with an error if the character is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the scroll is activated. false with an error if the character isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The flow type is FlowQuest. If the character is missing, the command logs &quot;WaitForQuestActivate - Could not find character in &lt;section&gt; at line &lt;n&gt;&quot; and the line waits. A wrong interact type name makes Enum.Parse fail, which aborts the section ((not tested) from the use of Enum.Parse). The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon above the object) at _offset metres above it, once. It waits until the player clicks the scroll (m_beenClicked), then removes the scroll and the line is done. The scroll is kept as the current quest scroll of the section; the section data value &quot;c&quot; marks that it was made.</p>
+        <p>The flow type is FlowQuest. If the character is missing, the command logs &quot;WaitForQuestActivate - Could not find character in &lt;section&gt; at line &lt;n&gt;&quot; and the line waits. We think a wrong interact type name makes Enum.Parse fail and aborts the section (not tested). The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon) _offset metres above the object, once, and waits until the player clicks it (m_beenClicked). It then removes the scroll and the line is done. The scroll is kept as the section&#x27;s current quest scroll, and the section data value &quot;c&quot; marks that it was made.</p>
         <am-code label="From Flows/Chapter1V2/Day16_RebuildBriarLake__v2.4.MOA:44"><pre><code>WaitForQuestActivate(FlowCharacter[Valmey], 4, Both)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforquestactivate-maflowcharacter-float-string-string"><code>WaitForQuestActivate(MAFlowCharacter, Float, String, String)</code><a class="heading-anchor" href="#waitforquestactivate-maflowcharacter-float-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Shows a quest scroll over a story character, with a choice of who can activate it and of the quest kind, and waits.</p>
+        <p>Shows a quest scroll over a story character, with a choice of who can activate it and the quest kind, and waits.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>character</code></td><td>MAFlowCharacter</td><td>The story character. Write FlowCharacter[Name].</td></tr>
-        <tr><td>2. <code>offset</code></td><td>Float</td><td>The height of the scroll above the character, in metres.</td></tr>
+        <tr><td>2. <code>offset</code></td><td>Float</td><td>The scroll&#x27;s height above the character, in metres.</td></tr>
         <tr><td>3. <code>questInteractType</code></td><td>String</td><td>Who can click the scroll: GodMode, Possessed or Both.</td></tr>
-        <tr><td>4. <code>questFlowType</code></td><td>String</td><td>The kind of quest: FlowQuest (main story) or SideQuest. (not tested): it changes the look of the scroll.</td></tr>
+        <tr><td>4. <code>questFlowType</code></td><td>String</td><td>The kind of quest: FlowQuest (main story) or SideQuest. We think it changes the scroll&#x27;s look (not tested).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the scroll is activated</dd>
-        <dt>Result</dt><dd>true when the scroll is activated. false with an error if the character is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the scroll is activated. false with an error if the character isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Same as the 3-argument form, but you set the flow type too. The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon above the object) at _offset metres above it, once. It waits until the player clicks the scroll (m_beenClicked), then removes the scroll and the line is done. The scroll is kept as the current quest scroll of the section; the section data value &quot;c&quot; marks that it was made.</p>
+        <p>Same as the 3-argument form, but you set the flow type too. The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon) _offset metres above the object, once, and waits until the player clicks it (m_beenClicked). It then removes the scroll and the line is done. The scroll is kept as the section&#x27;s current quest scroll, and the section data value &quot;c&quot; marks that it was made.</p>
         <am-code label="From Flows/Quests/QuestChickenHerding.MOA:34"><pre><code>WaitForQuestActivate(FlowCharacter[ChickenFarmer], 4, Both, SideQuest)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforquestactivate-ngdecoration-float"><code>WaitForQuestActivate(NGDecoration, Float)</code><a class="heading-anchor" href="#waitforquestactivate-ngdecoration-float" aria-label="Link to this section">#</a></h3>
-        <p>Shows a quest scroll over a decoration (a placed object, for example a scarecrow) and waits until the player clicks it.</p>
+        <p>Shows a quest scroll over a decoration (a placed object, e.g. a scarecrow) and waits until the player clicks it.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>decoration</code></td><td>NGDecoration</td><td>The decoration that shows the scroll. Write Decoration[Name].</td></tr>
-        <tr><td>2. <code>offset</code></td><td>Float</td><td>The height of the scroll above the decoration, in metres.</td></tr>
+        <tr><td>2. <code>offset</code></td><td>Float</td><td>The scroll&#x27;s height above the decoration, in metres.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the player clicks the quest scroll</dd>
         <dt>Result</dt><dd>true when the player has clicked the scroll.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>This overload uses the interact type GodMode and the default flow type ((not tested): FlowQuest, through the 3-argument GameObject form). The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon above the object) at _offset metres above it, once. It waits until the player clicks the scroll (m_beenClicked), then removes the scroll and the line is done. The scroll is kept as the current quest scroll of the section; the section data value &quot;c&quot; marks that it was made.</p>
+        <p>This overload uses the GodMode interact type and the default flow type (we think FlowQuest, through the 3-argument GameObject form; not tested). The command makes a quest scroll (MAQuestCreateScroll, a clickable scroll icon) _offset metres above the object, once, and waits until the player clicks it (m_beenClicked). It then removes the scroll and the line is done. The scroll is kept as the section&#x27;s current quest scroll, and the section data value &quot;c&quot; marks that it was made.</p>
         <am-code label="From Flows/Chapter1V2/WaterPump.MOA:13"><pre><code>WaitForQuestActivate(Decoration[MA_Scarecrow], 4)</code></pre></am-code>
         </section>
         <section class="command">
@@ -488,45 +488,45 @@
         <p>Waits until a quest is completed.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>quest</code></td><td>String</td><td>The id of a quest (MAQuestBase.m_id), for example MAQuestPirate. Case is ignored.</td></tr>
+        <tr><td>1. <code>quest</code></td><td>String</td><td>A quest&#x27;s id (MAQuestBase.m_id), for example MAQuestPirate. Case doesn&#x27;t matter.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the quest status is Completed</dd>
-        <dt>Result</dt><dd>true when the quest status is Completed. false with an error if the quest is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the quest status is Completed. false with an error if the quest isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the quest with MAQuestManager.GetQuest (it compares m_id, case ignored) and checks that m_status is Completed (value 2). If the quest is not found, it logs &quot;WaitForQuestComplete - m_controlObject &lt;MAQuestBase&gt; is null&quot; and the line waits. The quest ids are the quest classes of the scene, for example MAQuestAntiCorruption, MAQuestPirate, MAQuestGarricksHideout.</p>
+        <p>The command finds the quest with MAQuestManager.GetQuest (comparing m_id, ignoring case) and checks that m_status is Completed (value 2). If the quest isn&#x27;t found, it logs &quot;WaitForQuestComplete - m_controlObject &lt;MAQuestBase&gt; is null&quot; and the line waits. The quest ids are the scene&#x27;s quest classes, e.g. MAQuestAntiCorruption, MAQuestPirate, MAQuestGarricksHideout.</p>
         <am-code label="From Flows/Chapter1V2/Day16_RebuildBriarLake__v2.4.MOA:119"><pre><code>WaitForQuestComplete(MAQuestPirate)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforquestevent-string"><code>WaitForQuestEvent(String)</code><a class="heading-anchor" href="#waitforquestevent-string" aria-label="Link to this section">#</a></h3>
-        <p>Waits for an event of the quest that runs this section.</p>
+        <p>Waits for an event from the quest that runs this section.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>event</code></td><td>String</td><td>The name of an event that the quest of this section knows, for example IsHeroDead.</td></tr>
+        <tr><td>1. <code>event</code></td><td>String</td><td>The name of an event this section&#x27;s quest knows, for example IsHeroDead.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the quest reports the event</dd>
-        <dt>Result</dt><dd>true when the quest of this section returns true from its WaitForQuestEvent(_event) method. false with an error if the section has no quest.</dd>
-        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        <dt>Result</dt><dd>true when this section&#x27;s quest returns true from its WaitForQuestEvent(_event) method; false with an error if the section has no quest.</dd>
+        <dt>Source</dt><dd>Read in the game's code, but none of the game's scripts use this form.</dd>
         </dl>
-        <p>The command takes the current quest of the section (MAParserManager.CurrentQuest) and calls its virtual method WaitForQuestEvent(event). Each quest class has its own event names, so the valid names depend on the quest. If the section has no quest, it logs &quot;WaitForQuestEvent &lt;event&gt; - m_controlObject &lt;MAQuestBase&gt; is null&quot; and the line waits. Use the 2-argument form in day scripts.</p>
+        <p>The command takes the section&#x27;s current quest (MAParserManager.CurrentQuest) and calls its virtual method WaitForQuestEvent(event). Each quest class has its own event names, so the valid names depend on the quest. If the section has no quest, it logs &quot;WaitForQuestEvent &lt;event&gt; - m_controlObject &lt;MAQuestBase&gt; is null&quot; and the line waits. You should use the 2-argument form in day scripts.</p>
         <am-code label="Example (written by us)"><pre><code>WaitForQuestEvent(IsHeroDead)</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="waitforquestevent-string-string"><code>WaitForQuestEvent(String, String)</code><a class="heading-anchor" href="#waitforquestevent-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Waits for an event of a named quest, for example &#x27;the key was found&#x27;.</p>
+        <p>Waits for an event from a named quest, for example &#x27;the key was found&#x27;.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>quest</code></td><td>String</td><td>The id of the quest (MAQuestBase.m_id), for example MAQuestPirate. Case is ignored.</td></tr>
-        <tr><td>2. <code>event</code></td><td>String</td><td>The name of an event that this quest knows, for example PirateKeyFound.</td></tr>
+        <tr><td>1. <code>quest</code></td><td>String</td><td>The quest&#x27;s id (MAQuestBase.m_id), for example MAQuestPirate. Case doesn&#x27;t matter.</td></tr>
+        <tr><td>2. <code>event</code></td><td>String</td><td>The name of an event this quest knows, for example PirateKeyFound.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until the quest reports the event</dd>
-        <dt>Result</dt><dd>true when the quest returns true from its WaitForQuestEvent(_event) method. false with an error if the quest is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the quest returns true from its WaitForQuestEvent(_event) method; false with an error if the quest isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command finds the quest with MAQuestManager.GetQuest(_quest) and calls its virtual method WaitForQuestEvent(_event). The event names belong to each quest class (examples in vanilla: PirateKeyFound, LightningTriggered, IsBallEnabled, SleepingApeSceneComplete, IsHeroDead). If the quest is not found, it logs &quot;WaitForQuestEvent &lt;quest&gt; - m_controlObject &lt;MAQuestBase&gt; is null&quot; and the line waits.</p>
+        <p>The command finds the quest with MAQuestManager.GetQuest(_quest) and calls its virtual method WaitForQuestEvent(_event). Each quest class has its own event names (vanilla examples: PirateKeyFound, LightningTriggered, IsBallEnabled, SleepingApeSceneComplete, IsHeroDead). If the quest isn&#x27;t found, it logs &quot;WaitForQuestEvent &lt;quest&gt; - m_controlObject &lt;MAQuestBase&gt; is null&quot; and the line waits.</p>
         <am-code label="From Flows/Chapter1V2/Day15_CrystalCaves__v2.4.MOA:19"><pre><code>WaitForQuestEvent(MAQuestPirate, PirateKeyFound)</code></pre></am-code>
         </section>
         <section class="command">
@@ -535,17 +535,17 @@
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>name</code></td><td>String</td><td>A name for the trigger.</td></tr>
-        <tr><td>2. <code>building</code></td><td>MABuilding</td><td>The building at the centre of the trigger. Write Building[Name or id].</td></tr>
-        <tr><td>3. <code>radius</code></td><td>Float</td><td>The radius of the trigger area in metres.</td></tr>
-        <tr><td>4. <code>lookFor</code></td><td>String</td><td>The characters that set off the trigger: names separated by &#x27;;&#x27;, for example TavernZombie;FirstZombie;Zombie ((not tested): character or creature type names).</td></tr>
+        <tr><td>2. <code>building</code></td><td>MABuilding</td><td>The building at the trigger&#x27;s centre. Write Building[Name or id].</td></tr>
+        <tr><td>3. <code>radius</code></td><td>Float</td><td>The trigger area&#x27;s radius in metres.</td></tr>
+        <tr><td>4. <code>lookFor</code></td><td>String</td><td>The characters that set off the trigger, as names separated by &#x27;;&#x27;, for example TavernZombie;FirstZombie;Zombie (probably character or creature type names; not tested).</td></tr>
         <tr><td>5. <code>debug</code></td><td>Bool</td><td>true shows debug output for the trigger (not tested).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>Yes: until something in the list enters the area</dd>
-        <dt>Result</dt><dd>true when the trigger has fired (MAQuestTrigger.m_triggered). false with an error if the building is not found.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>true when the trigger has fired (MAQuestTrigger.m_triggered); false with an error if the building isn&#x27;t found.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>On the first frame the command makes an MAQuestTrigger with the name, the building position, the radius, the _lookFor list (split by MAParserSupport.StringToList) and the debug flag. It keeps it as the current quest trigger of the section. Each frame it returns the m_triggered flag. If the building is missing, it logs &quot;WaitForQuestTrigger - Building is null&quot; and the line waits.</p>
+        <p>On the first frame the command makes an MAQuestTrigger with the name, the building&#x27;s position, the radius, the _lookFor list (split by MAParserSupport.StringToList) and the debug flag, and keeps it as the section&#x27;s current quest trigger. Each frame it returns the m_triggered flag. If the building is missing, it logs &quot;WaitForQuestTrigger - Building is null&quot; and the line waits.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:61"><pre><code>WaitForQuestTrigger(ZombieAttack, Building[Mill], 36, TavernZombie;FirstZombie;Zombie, false)</code></pre></am-code>
         </section>
         <!-- /generated:body -->

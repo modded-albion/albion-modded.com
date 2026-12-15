@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>Settings and hotkeys – Modded Albion docs</title>
-  <meta name="description" content="The mods.json settings file, the menu bar and the hotkeys of the Modded Albion mod loader and its mods.">
+  <meta name="description" content="The mods.json settings file, the menu bar and the hotkeys for the Modded Albion mod loader and its mods.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,26 +110,26 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / <a href="/docs/advanced/">Unofficial / Advanced modding</a></p>
         <h1>Settings and hotkeys</h1>
-        <p class="lead">Change the mods with the menu bar while you play, with hotkeys, or in the file mods.json.</p>
+        <p class="lead">Change the mods while you play using the menu bar or hotkeys, or edit mods.json.</p>
       </header>
       <div class="prose">
-        <div class="callout warning unofficial"><strong>Unofficial</strong>This is not part of the official modding system of Masters of Albion. Modded Albion (players) makes these tools. 22cans does not make or support them, and a game update can stop them until we release a fix.</div>
-        <p>There are three ways to change the settings. Use the menu bar first: it shows each setting with its help text and checks each value.</p>
+        <div class="callout warning unofficial"><strong>Unofficial</strong>This isn't part of Masters of Albion's official mod system. These tools are made by players (Modded Albion), not by 22cans, and 22cans doesn't support them. A game update can break them until we release a fix.</div>
+        <p>There are three ways to change the settings. You should use the menu bar first: it shows each setting with its help text and checks each value.</p>
 
         <h2 id="the-menu-bar">The menu bar<a class="heading-anchor" href="#the-menu-bar" aria-label="Link to this section">#</a></h2>
         <ol class="steps">
           <li>In the game, press <kbd>Esc</kbd> to open the game menu. The menu bar shows at the top of the screen.</li>
-          <li>Open the menu of a mod, for example <strong>Camera</strong> or <strong>Sky</strong>.</li>
-          <li>Change a value. The change works at once, and the loader saves it in <code>mods.json</code>.</li>
+          <li>Open a mod's menu, e.g. <strong>Camera</strong> or <strong>Sky</strong>.</li>
+          <li>Change a value. Changes apply straight away and are saved to <code>mods.json</code>.</li>
         </ol>
-        <p>To keep the menu bar on the screen when the game menu is closed, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>. The menu <strong>Mod list</strong> turns each DLL mod and each mod zip on or off. A change in <strong>Mod list</strong> works after a restart of the game.</p>
+        <p>To keep the menu bar on screen when the game menu is closed, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>. The <strong>Mod list</strong> menu turns each DLL mod and mod zip on or off; changes there apply after you restart the game.</p>
         <figure>
           <img src="/img/menu-bar.webp" alt="The menu bar of the mod loader at the top of the game" width="800" height="450" loading="lazy">
           <figcaption>The menu bar, pinned in the town.</figcaption>
         </figure>
 
         <h2 id="hotkeys">Hotkeys<a class="heading-anchor" href="#hotkeys" aria-label="Link to this section">#</a></h2>
-        <p>The hotkeys work while you play. A short message in the game tells you what changed.</p>
+        <p>The hotkeys work while you play, and a short message in the game tells you what changed.</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Keys</th><th>Mod</th><th>What it does</th><th>Name in mods.json</th></tr></thead>
@@ -147,16 +147,16 @@
           </tbody>
         </table>
         </div>
-        <p>To change a hotkey, add its name to the object <code>hotkeys.keys</code> in <code>mods.json</code>:</p>
+        <p>To change a hotkey, add its name to the <code>hotkeys.keys</code> object in <code>mods.json</code>:</p>
         <am-code label="mods.json"><pre><code>{
   "hotkeys": {
     "keys": { "toggleCamera": "Ctrl+Alt+C" }
   }
 }</code></pre></am-code>
 
-        <h2 id="the-file-mods-json">The file mods.json<a class="heading-anchor" href="#the-file-mods-json" aria-label="Link to this section">#</a></h2>
-        <p>The loader writes this file when you change a setting in the menu bar. You can also change it in a text editor while the game runs: the loader reads the changed file and uses it. Some settings work only after a restart of the game; the menu bar tells which.</p>
-        <p>The file is one JSON object. The loader reads its own keys. Each mod reads its own object: <code>camera</code>, <code>moon</code>, <code>sky</code>, <code>inspector</code>. A key that is not in the file keeps its default value.</p>
+        <h2 id="the-file-mods-json">The mods.json file<a class="heading-anchor" href="#the-file-mods-json" aria-label="Link to this section">#</a></h2>
+        <p>The loader writes this file when you change a setting in the menu bar. You can also edit it in a text editor while the game is running and the loader will pick up the changes. Some settings only apply after you restart the game; the menu bar tells you which.</p>
+        <p>The file is one JSON object. The loader reads its own keys and each mod reads its own object: <code>camera</code>, <code>moon</code>, <code>sky</code>, <code>inspector</code>. Any key that isn't in the file keeps its default value.</p>
         <am-code label="mods.json"><pre><code>{
   "liveReload": true,
   "overlay": { "enabled": true, "fontScale": 1.0 },
@@ -167,28 +167,28 @@
   "sky": { "enabled": true, "aurora": "alignment" }
 }</code></pre></am-code>
 
-        <h3 id="keys-of-the-loader">Keys of the loader<a class="heading-anchor" href="#keys-of-the-loader" aria-label="Link to this section">#</a></h3>
+        <h3 id="keys-of-the-loader">The loader's keys<a class="heading-anchor" href="#keys-of-the-loader" aria-label="Link to this section">#</a></h3>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
           <tbody>
-            <tr><td><code>liveReload</code></td><td><code>true</code></td><td>Watch <code>mods.json</code> and use a changed file while the game runs. Also needed for the hotkeys. Works after a restart.</td></tr>
+            <tr><td><code>liveReload</code></td><td><code>true</code></td><td>Watch <code>mods.json</code> and use the changed file while the game runs. The hotkeys need this too. Applies after a restart.</td></tr>
             <tr><td><code>hotkeys.enabled</code></td><td><code>true</code></td><td>Read the hotkeys.</td></tr>
             <tr><td><code>hotkeys.messages</code></td><td><code>true</code></td><td>Show a short message when a hotkey changes something.</td></tr>
             <tr><td><code>hotkeys.messageSeconds</code></td><td><code>2.0</code></td><td>How long the message stays, in seconds.</td></tr>
-            <tr><td><code>hotkeys.keys</code></td><td><code>{}</code></td><td>Your own hotkeys, by the name of the action.</td></tr>
-            <tr><td><code>overlay.enabled</code></td><td><code>true</code></td><td>Install the menu bar. Works after a restart.</td></tr>
-            <tr><td><code>overlay.fontScale</code></td><td><code>1.0</code></td><td>The size of the text of the menu bar.</td></tr>
-            <tr><td><code>modDlls.disabled</code></td><td><code>[]</code></td><td>The file names of the DLL mods that do not load, for example <code>"better_skybox.dll"</code>. Works after a restart.</td></tr>
-            <tr><td><code>mods.disabled</code></td><td><code>[]</code></td><td>The ids of the mod zips that do not load. Works after a restart.</td></tr>
-            <tr><td><code>mods.map</code></td><td>(none)</td><td>The id of the mod zip whose map the game loads. No value: the first mod zip with a map. An empty text: no map from a mod zip.</td></tr>
-            <tr><td><code>frameHook</code></td><td><code>false</code></td><td>Write a line to the log one time in each 3600 frames. For tests.</td></tr>
+            <tr><td><code>hotkeys.keys</code></td><td><code>{}</code></td><td>Your own hotkeys, by action name.</td></tr>
+            <tr><td><code>overlay.enabled</code></td><td><code>true</code></td><td>Install the menu bar. Applies after a restart.</td></tr>
+            <tr><td><code>overlay.fontScale</code></td><td><code>1.0</code></td><td>The menu bar's text size.</td></tr>
+            <tr><td><code>modDlls.disabled</code></td><td><code>[]</code></td><td>File names of DLL mods that shouldn't load, e.g. <code>"better_skybox.dll"</code>. Applies after a restart.</td></tr>
+            <tr><td><code>mods.disabled</code></td><td><code>[]</code></td><td>IDs of mod zips that shouldn't load. Applies after a restart.</td></tr>
+            <tr><td><code>mods.map</code></td><td>(none)</td><td>The ID of the mod zip whose map the game loads. If it isn't set, the game uses the first mod zip with a map; an empty string means no map from a mod zip.</td></tr>
+            <tr><td><code>frameHook</code></td><td><code>false</code></td><td>Write a line to the log once every 3600 frames. For testing.</td></tr>
           </tbody>
         </table>
         </div>
         <div class="callout warning">
           <strong>A JSON error</strong>
-          If the file is not correct JSON, the loader keeps the settings that it has and writes the error in the log. Check commas and quotes first.
+          If the file isn't valid JSON, the loader keeps the settings it already has and writes the error to the log. Check commas and quotes first.
         </div>
       </div>
       <!-- part:page-nav -->

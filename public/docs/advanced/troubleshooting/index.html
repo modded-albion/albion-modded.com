@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>When a DLL mod does not work – Modded Albion docs</title>
-  <meta name="description" content="Find and fix the problems of the mod loader and DLL mods of Masters of Albion: logs, game updates, Proton and start-up problems.">
+  <meta name="description" content="Find and fix problems with the Masters of Albion mod loader and DLL mods: logs, game updates, Proton and start-up problems.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,52 +110,52 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / <a href="/docs/advanced/">Unofficial / Advanced modding</a></p>
         <h1>When a DLL mod does not work</h1>
-        <p class="lead">Start with the log. It tells what each mod did, and why a mod turned off.</p>
+        <p class="lead">Start with the log. It tells you what each mod did and why a mod turned off.</p>
       </header>
       <div class="prose">
-        <div class="callout warning unofficial"><strong>Unofficial</strong>This is not part of the official modding system of Masters of Albion. Modded Albion (players) makes these tools. 22cans does not make or support them, and a game update can stop them until we release a fix.</div>
+        <div class="callout warning unofficial"><strong>Unofficial</strong>This isn't part of Masters of Albion's official mod system. These tools are made by players (Modded Albion), not by 22cans, and 22cans doesn't support them. A game update can break them until we release a fix.</div>
         <h2 id="read-the-log">Read the log<a class="heading-anchor" href="#read-the-log" aria-label="Link to this section">#</a></h2>
-        <p>Each start of the game makes a new log, for example <code>mod-loader-20261215-185732-312.log</code>, in the folder <code>logs</code> next to <code>mods.json</code> (see <a href="/docs/advanced/#where-the-files-are">Where the files are</a>). Open the newest file in a text editor. Each line starts with the time and a level: <code>[info]</code>, <code>[warning]</code> or <code>[error]</code>. Look for <code>[error]</code> first.</p>
+        <p>Every time the game starts it makes a new log, e.g. <code>mod-loader-20261215-185732-312.log</code>, in the <code>logs</code> folder next to <code>mods.json</code> (see <a href="/docs/advanced/#where-the-files-are">Where the files are</a>). Open the newest one in a text editor. Each line starts with the time and a level: <code>[info]</code>, <code>[warning]</code> or <code>[error]</code>. Look for <code>[error]</code> first.</p>
         <p>A normal start has these lines, in this order:</p>
         <am-code label="mod-loader log (shortened)"><pre><code>[info] start-up: the late start is complete
 [info] menu bar: the first Present came through the hook ...
 [info] start-up: the game ran 720 frames and is stable ...</code></pre></am-code>
 
-        <h2 id="there-is-no-log-and-no-menu-bar">There is no log, and no menu bar<a class="heading-anchor" href="#there-is-no-log-and-no-menu-bar" aria-label="Link to this section">#</a></h2>
-        <p>The game did not load the mod loader.</p>
+        <h2 id="there-is-no-log-and-no-menu-bar">There's no log and no menu bar<a class="heading-anchor" href="#there-is-no-log-and-no-menu-bar" aria-label="Link to this section">#</a></h2>
+        <p>The game didn't load the mod loader.</p>
         <ol class="steps">
-          <li>Check that <code>version.dll</code> is in the game folder, next to <code>moa.exe</code>, and not in <code>mods</code>.</li>
-          <li>On Linux, check the launch option <code>WINEDLLOVERRIDES="version=n,b" %command%</code> (<a href="/docs/advanced/install/#install-on-linux-steam-with-proton">Install on Linux</a>). With no launch option, Proton uses its own <code>version.dll</code>, and the mods do not load.</li>
-          <li>Check that you started the game after the copy. Steam can verify the files of the game and remove files that are not from Steam. If <code>version.dll</code> is gone, copy it again.</li>
+          <li>Check that <code>version.dll</code> is in the game folder, next to <code>moa.exe</code>, not in <code>mods</code>.</li>
+          <li>On Linux, check the launch option <code>WINEDLLOVERRIDES="version=n,b" %command%</code> (<a href="/docs/advanced/install/#install-on-linux-steam-with-proton">Install on Linux</a>). Without it, Proton uses its own <code>version.dll</code> and the mods don't load.</li>
+          <li>Check that you started the game after copying the files. Steam can verify the game's files and remove any that aren't from Steam; if <code>version.dll</code> is gone, copy it again.</li>
         </ol>
 
-        <h2 id="the-log-has-a-new-line-the-last-start-of-the-game-did-not-complete">The log has a new line "THE LAST START OF THE GAME DID NOT COMPLETE"<a class="heading-anchor" href="#the-log-has-a-new-line-the-last-start-of-the-game-did-not-complete" aria-label="Link to this section">#</a></h2>
-        <p>The game stopped (or you stopped it) before the last start was stable. To keep the game safe, the loader turned off the menu bar and each DLL mod that the failed start used.</p>
+        <h2 id="the-log-has-a-new-line-the-last-start-of-the-game-did-not-complete">The log says "THE LAST START OF THE GAME DID NOT COMPLETE"<a class="heading-anchor" href="#the-log-has-a-new-line-the-last-start-of-the-game-did-not-complete" aria-label="Link to this section">#</a></h2>
+        <p>The game stopped (or you stopped it) before the last start was stable. To keep the game safe, the loader turned off the menu bar and every DLL mod the failed start used.</p>
         <ol class="steps">
-          <li>Read the lines after it: they name the parts that the loader turned off.</li>
-          <li>Start the game again. If it starts correctly, turn the parts on again one at a time in the menu bar (<strong>Mod list</strong>), or remove their names from <code>modDlls.disabled</code> in <code>mods.json</code>.</li>
+          <li>Read the lines after it; they name the parts the loader turned off.</li>
+          <li>Start the game again. If it starts fine, turn the parts back on one at a time in the menu bar (<strong>Mod list</strong>), or remove their names from <code>modDlls.disabled</code> in <code>mods.json</code>.</li>
           <li>If the game stops again with one part on, that part is the problem. Keep it off and report it (see below).</li>
         </ol>
         <div class="callout">
-          <strong>Do not stop the game while it loads</strong>
-          If you stop the game during a load, the game itself starts in Safe Mode the next time, with low graphics settings. Change the settings back in <strong>Settings &gt; Visuals</strong>.
+          <strong>Don't stop the game while it's loading</strong>
+          If you stop the game during a load, the game itself starts in Safe Mode next time, with low graphics settings. You can change them back in <strong>Settings &gt; Visuals</strong>.
         </div>
 
-        <h2 id="a-mod-worked-and-after-a-game-update-it-does-not">A mod worked, and after a game update it does not<a class="heading-anchor" href="#a-mod-worked-and-after-a-game-update-it-does-not" aria-label="Link to this section">#</a></h2>
-        <p>A DLL mod finds parts of the game by name. A game update can change these names. The mod then turns off the part that it cannot find, and writes an <code>[error]</code> line that names it. Wait for a new release of the mod, and check <a href="/downloads/">Downloads</a>.</p>
-        <p>A mod zip names the game builds that it is for. After a game update the loader refuses it, and the log tells why:</p>
+        <h2 id="a-mod-worked-and-after-a-game-update-it-does-not">A mod stopped working after a game update<a class="heading-anchor" href="#a-mod-worked-and-after-a-game-update-it-does-not" aria-label="Link to this section">#</a></h2>
+        <p>A DLL mod finds parts of the game by name, and a game update can change these names. The mod then turns off the part it can't find and writes an <code>[error]</code> line naming it. Wait for a new release of the mod and check <a href="/downloads/">Downloads</a>.</p>
+        <p>A mod zip names the game builds it's for. After a game update the loader refuses it, and the log tells you why:</p>
         <am-code label="mod-loader log"><pre><code>[error] mods:   my-mod 1.0.0 (my-mod.zip) is refused: the mod is for the game build 8a91370f..., and the game is the build 240cb493...</code></pre></am-code>
-        <p>The maker of the mod must export it again for the new build.</p>
+        <p>The mod's maker needs to export it again for the new build.</p>
 
-        <h2 id="the-menu-bar-does-not-show">The menu bar does not show<a class="heading-anchor" href="#the-menu-bar-does-not-show" aria-label="Link to this section">#</a></h2>
+        <h2 id="the-menu-bar-does-not-show">The menu bar doesn't show<a class="heading-anchor" href="#the-menu-bar-does-not-show" aria-label="Link to this section">#</a></h2>
         <ul>
-          <li>The menu bar shows only while the game menu is open. Press <kbd>Esc</kbd>, or pin it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>.</li>
-          <li>Check that <code>overlay.enabled</code> is <code>true</code> in <code>mods.json</code>. The start-up guard can set it to <code>false</code> (see above).</li>
-          <li>Look for lines that start with <code>menu bar:</code> in the log.</li>
+          <li>The menu bar only shows while the game menu is open. Press <kbd>Esc</kbd>, or pin it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>.</li>
+          <li>Check that <code>overlay.enabled</code> is <code>true</code> in <code>mods.json</code>; the start-up guard can set it to <code>false</code> (see above).</li>
+          <li>Look for lines starting with <code>menu bar:</code> in the log.</li>
         </ul>
 
         <h2 id="report-a-problem">Report a problem<a class="heading-anchor" href="#report-a-problem" aria-label="Link to this section">#</a></h2>
-        <p>Open an issue in the GitHub repository of the mod (links on <a href="/mods/">Mods</a>). Attach the newest log, and tell us your system (Windows, or Linux with the Proton version) and what you did before the problem.</p>
+        <p>Open an issue in the mod's GitHub repository (links on <a href="/mods/">Mods</a>). Attach the newest log and tell us your system (Windows, or Linux with the Proton version) and what you did before the problem.</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -114,17 +114,17 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <p>6 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <p>6 commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>
         <ul class="command-names"><li><a href="#disablesaves"><code>DisableSaves</code></a></li><li><a href="#enablesaves"><code>EnableSaves</code></a></li><li><a href="#save-string-string"><code>Save</code></a></li><li><a href="#saveday"><code>SaveDay</code></a></li><li><a href="#unsave-string"><code>Unsave</code></a></li></ul>
         <section class="command">
         <h3 id="disablesaves"><code>DisableSaves()</code><a class="heading-anchor" href="#disablesaves" aria-label="Link to this section">#</a></h3>
         <p>Stops the game from saving.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command sets GameManager.SaveEnabled to false. The game stays in this mode until a script runs EnableSaves(). The vanilla start-of-game section turns saves off during the intro and turns them on again at its end. Do not forget EnableSaves(): if you do, the player cannot save.</p>
+        <p>The command sets GameManager.SaveEnabled to false, and the game stays that way until a script runs EnableSaves(). The vanilla start-of-game section turns saves off during the intro and back on at its end. Don&#x27;t forget EnableSaves(), or the player can&#x27;t save.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:5"><pre><code>DisableSaves()</code></pre></am-code>
         </section>
         <section class="command">
@@ -132,15 +132,15 @@
         <p>Lets the game save again.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
         <p>The command sets GameManager.SaveEnabled to true. Use it after DisableSaves().</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:115"><pre><code>EnableSaves()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="save-string-string"><code>Save(String, String)</code><a class="heading-anchor" href="#save-string-string" aria-label="Link to this section">#</a></h3>
-        <p>Runs a command now and saves it under a tag, so that the game runs it again after a save is loaded.</p>
+        <p>Runs a command now and saves it under a tag, so the game runs it again after a save is loaded.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
         <tr><td>1. <code>tag</code></td><td>String</td><td>A name for the saved command. Unsave uses it.</td></tr>
@@ -148,10 +148,10 @@
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>Use it for things that a load does not keep, for example a god beam (CreateGodBeam), a helper arrow (ShowHelper), a time fade or a price change. The code stores the tag and the command in the section (MAParserManager.SaveFlowStep) and runs the command once at once (ParserCommand.Execute, no wait). If the tag is already saved, the code writes &quot;Trying to save step that already exists Tag: ...&quot; to the Unity log only. Use Unsave(tag) to remove the saved command. The inner command is one argument: its commas are inside its own brackets, so they do not split the arguments of Save.</p>
+        <p>Use it for things a load doesn&#x27;t keep, for example a god beam (CreateGodBeam), a helper arrow (ShowHelper), a time fade or a price change. The code stores the tag and the command in the section (MAParserManager.SaveFlowStep) and runs the command once straight away (ParserCommand.Execute, no wait). If the tag is already saved, the code only writes &quot;Trying to save step that already exists Tag: ...&quot; to the Unity log. Use Unsave(tag) to remove the saved command. The inner command is a single argument: its commas are inside its own brackets, so they don&#x27;t split Save&#x27;s arguments.</p>
         <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:53"><pre><code>Save(TardisCryptGodBeam, CreateGodBeam(Building[TardisCrypt], &quot;TardisCrypt&quot;, &quot;Gold&quot;))</code></pre></am-code>
         </section>
         <section class="command">
@@ -159,25 +159,25 @@
         <p>Does nothing in this build.</p>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The method body is empty: it shares its code with Nop and other empty methods. The day save that a modder may expect happens in StartNewDay (GameManager.SaveDay). Vanilla still calls SaveDay() at the start of some days.</p>
+        <p>The method body is empty; it shares its code with Nop and other empty methods. The day save a modder might expect happens in StartNewDay (GameManager.SaveDay). Vanilla still calls SaveDay() at the start of some days.</p>
         <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:3"><pre><code>SaveDay()</code></pre></am-code>
         </section>
         <section class="command">
         <h3 id="unsave-string"><code>Unsave(String)</code><a class="heading-anchor" href="#unsave-string" aria-label="Link to this section">#</a></h3>
-        <p>Removes a saved command, so the game does not run it again after a load.</p>
+        <p>Removes a saved command so the game doesn&#x27;t run it again after a load.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>tag</code></td><td>String</td><td>The tag that you gave to Save(tag, command).</td></tr>
+        <tr><td>1. <code>tag</code></td><td>String</td><td>The tag you gave to Save(tag, command).</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command removes the flow step with that tag (MAParserManager.RemoveFlowStep). It does not undo the effect of the saved command. Use Unsave(tag, command) to also run a command that undoes it.</p>
+        <p>The command removes the flow step with that tag (MAParserManager.RemoveFlowStep). It doesn&#x27;t undo the saved command&#x27;s effect; use Unsave(tag, command) to also run a command that undoes it.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:52"><pre><code>Unsave(TimeFade)</code></pre></am-code>
         </section>
         <section class="command">
@@ -185,15 +185,15 @@
         <p>Runs a command once, then removes a saved command.</p>
         <div class="table-scroll"><table class="params">
         <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td>1. <code>tag</code></td><td>String</td><td>The tag that you gave to Save(tag, command).</td></tr>
-        <tr><td>2. <code>functionCommand</code></td><td>String</td><td>A command to run now, for example DestroyGodBeam(&quot;TardisCrypt&quot;). It usually undoes the saved command.</td></tr>
+        <tr><td>1. <code>tag</code></td><td>String</td><td>The tag you gave to Save(tag, command).</td></tr>
+        <tr><td>2. <code>functionCommand</code></td><td>String</td><td>A command to run now, e.g. DestroyGodBeam(&quot;TardisCrypt&quot;). It usually undoes the saved command.</td></tr>
         </tbody></table></div>
         <dl class="facts">
         <dt>Waits</dt><dd>No</dd>
-        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
-        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        <dt>Result</dt><dd>Nothing. The line is done straight away.</dd>
+        <dt>Source</dt><dd>Read in the game's code, and the game's own scripts use it this way.</dd>
         </dl>
-        <p>The command runs the second argument as a statement one time (it does not wait for it). Then it removes the flow step with the tag. Vanilla scripts use it to remove a god beam and forget the saved CreateGodBeam.</p>
+        <p>The command runs the second argument as a statement once (it doesn&#x27;t wait for it), then removes the flow step with the tag. Vanilla scripts use it to remove a god beam and forget the saved CreateGodBeam.</p>
         <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:11"><pre><code>Unsave(TardisCryptGodBeam, DestroyGodBeam(&quot;TardisCrypt&quot;))</code></pre></am-code>
         </section>
         <!-- /generated:body -->

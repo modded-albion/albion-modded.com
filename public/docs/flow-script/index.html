@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>How flow scripts work – Modded Albion docs</title>
-  <meta name="description" content="How Masters of Albion flow scripts (.MOA files) are made: files, sections, how a script starts, the layout of a file, comments, and saved games.">
+  <meta name="description" content="How Masters of Albion flow scripts (.MOA files) work: files, sections, how a script starts, file layout, comments and saved games.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,23 +110,23 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / Flow scripts</p>
         <h1>How flow scripts work</h1>
-        <p class="lead">A flow script tells the game what happens: dialogue, tasks, characters and quests. Learn the parts of a script and how the game runs it.</p>
+        <p class="lead">A flow script tells the game what happens: dialogue, tasks, characters and quests. This page covers the parts of a script and how the game runs it.</p>
       </header>
       <div class="prose">
-        <h2 id="words-in-these-pages">Words in these pages<a class="heading-anchor" href="#words-in-these-pages" aria-label="Link to this section">#</a></h2>
+        <h2 id="words-in-these-pages">Terms used on these pages<a class="heading-anchor" href="#words-in-these-pages" aria-label="Link to this section">#</a></h2>
         <dl>
           <dt>Flow script</dt><dd>A text file (<code>.MOA</code>) that tells the game what happens: dialogue, tasks, characters, quests.</dd>
           <dt>Section</dt><dd>A named block of lines in a flow script. The game runs sections, not files.</dd>
-          <dt>Statement</dt><dd>One line of a section. It holds one command, sometimes more.</dd>
-          <dt>Command</dt><dd>A function of the game that a statement calls, for example <code>MessageHold(...)</code>.</dd>
-          <dt>Wait</dt><dd>A command that holds its section on its line until a condition is true.</dd>
+          <dt>Statement</dt><dd>One line of a section, holding one command or sometimes more.</dd>
+          <dt>Command</dt><dd>A game function that a statement calls, e.g. <code>MessageHold(...)</code>.</dd>
+          <dt>Wait</dt><dd>A command that keeps its section on that line until a condition is true.</dd>
         </dl>
         <div class="callout tip"><strong>The ten rules</strong>
-        <ol><li>One statement per line. A comment is a whole line that starts with <code>//</code>.</li><li>Command names are case-sensitive.</li><li>Quote text that holds a comma or a bracket. A text cannot hold <code>"</code>.</li><li>Put <code>{</code> on the line right after <code>Where(...)</code> and <code>Else()</code>. Keep <code>{</code> and <code>}</code> out of texts.</li><li>Commands that return true/false wait on their own line, and test once inside <code>Where</code>.</li><li><code>Execute</code> runs in parallel. <code>Call</code> waits for the end.</li><li>Section names: a name with no <code>/</code> is in the same file. <code>Folder/File</code> runs the section named like the file.</li><li>Positions in metres, angles in degrees, times in seconds.</li><li>Wrap effects that must survive a load in <code>Save(...)</code>, and remove them with <code>Unsave(...)</code>.</li><li>Run Verify Scripts, then read <code>ParserErrors.log</code>.</li></ol>
+        <ol><li>One statement per line. A comment is a whole line starting with <code>//</code>.</li><li>Command names are case-sensitive.</li><li>Quote any text that has a comma or bracket in it. Text can't contain <code>"</code>.</li><li>Put <code>{</code> on the line straight after <code>Where(...)</code> and <code>Else()</code>, and keep <code>{</code> and <code>}</code> out of texts.</li><li>Commands that return true/false wait when they're on their own line, and test once inside <code>Where</code>.</li><li><code>Execute</code> runs in parallel; <code>Call</code> waits for the section to end.</li><li>Section names: a name with no <code>/</code> is in the same file. <code>Folder/File</code> runs the section with the same name as the file.</li><li>Positions in metres, angles in degrees, times in seconds.</li><li>Wrap effects that need to survive a load in <code>Save(...)</code>, and remove them with <code>Unsave(...)</code>.</li><li>Run Verify Scripts, then read <code>ParserErrors.log</code>.</li></ol>
 
         </div>
-        <h2 id="where-flow-scripts-are">Where flow scripts are<a class="heading-anchor" href="#where-flow-scripts-are" aria-label="Link to this section">#</a></h2>
-        <h3 id="the-files-of-a-mod">The files of a mod<a class="heading-anchor" href="#the-files-of-a-mod" aria-label="Link to this section">#</a></h3>
+        <h2 id="where-flow-scripts-are">Where flow scripts live<a class="heading-anchor" href="#where-flow-scripts-are" aria-label="Link to this section">#</a></h2>
+        <h3 id="the-files-of-a-mod">A mod's files<a class="heading-anchor" href="#the-files-of-a-mod" aria-label="Link to this section">#</a></h3>
         <p>A mod keeps its content in its <code>Content</code> folder (Modding Menu &gt; Mod Creation &gt; Open Content Folder):</p>
         <am-code label="flow script"><pre><code>Content/
   mod.json            the mod manifest
@@ -135,25 +135,25 @@
     Quests/           quest scripts
   REACTXLS/NGBalance/NGKnack/*.json   game data tables (characters, creatures, gifts, orders ...)
   VO/                 extra voice-over .wav files</code></pre></am-code>
-        <ul><li>A new mod gets a copy of the vanilla flows and tables (<code>ModStarterTemplate.CopyFlows</code>, <code>CopyBalanceTables</code>).</li><li>The game looks for a flow file first in the active mod. If the mod has <code>Content/Flows/&lt;path&gt;.MOA</code>, the game reads that file in place of its own copy. A file that the mod does not have comes from the game.</li><li>The mod file replaces the whole vanilla file. Keep every section that other scripts call.</li></ul>
-        <h3 id="names-of-files-and-sections">Names of files and sections<a class="heading-anchor" href="#names-of-files-and-sections" aria-label="Link to this section">#</a></h3>
-        <ul><li>You name a section by its file path under <code>Flows/</code>, without <code>.MOA</code>: <code>Chapter1V2/Day06_Revelation</code>.</li><li>The last part of the path is the section name. The game opens the file of the whole path and finds the section with that name in it. So <code>Execute(Quests/QuestWoodChopping)</code> runs section <code>QuestWoodChopping</code> of <code>Flows/Quests/QuestWoodChopping.MOA</code>.</li><li>A name with no <code>/</code> is a section of the <strong>same file</strong> as the section that calls it: <code>Execute(ShowMiniMap)</code>.</li><li><code>Execute(File, Section)</code> and <code>GotoLabel(Section, Label)</code> take a file and a section in separate arguments.</li><li>Many vanilla files have a version suffix: <code>Day02_Growth__v2.4.MOA</code>. The suffix is part of the file name, so call it with the suffix: <code>StartNewDay(Chapter1V2/Day02_Growth__v2.4, 2)</code>. The game removes the suffix (regular expression <code>__v\d+(\.\d+)*</code>) only to compare a section with a running or saved section.</li></ul>
+        <ul><li>A new mod gets a copy of the vanilla flows and tables (<code>ModStarterTemplate.CopyFlows</code>, <code>CopyBalanceTables</code>).</li><li>The game looks for a flow file in the active mod first. If the mod has <code>Content/Flows/&lt;path&gt;.MOA</code>, the game reads that instead of its own copy; any file the mod doesn't have comes from the game.</li><li>The mod's file replaces the whole vanilla file, so keep every section that other scripts call.</li></ul>
+        <h3 id="names-of-files-and-sections">File and section names<a class="heading-anchor" href="#names-of-files-and-sections" aria-label="Link to this section">#</a></h3>
+        <ul><li>You refer to a section by its file path under <code>Flows/</code>, without <code>.MOA</code>: <code>Chapter1V2/Day06_Revelation</code>.</li><li>The last part of the path is the section name. The game opens the file at the whole path and finds the section with that name in it, so <code>Execute(Quests/QuestWoodChopping)</code> runs the <code>QuestWoodChopping</code> section of <code>Flows/Quests/QuestWoodChopping.MOA</code>.</li><li>A name with no <code>/</code> is a section in the <strong>same file</strong> as the section calling it: <code>Execute(ShowMiniMap)</code>.</li><li><code>Execute(File, Section)</code> takes the file and the section as separate arguments, and <code>GotoLabel(Section, Label)</code> makes another running section jump to one of its labels.</li><li>Many vanilla files have a version suffix: <code>Day02_Growth__v2.4.MOA</code>. The suffix is part of the file name, so you need to include it when you call it: <code>StartNewDay(Chapter1V2/Day02_Growth__v2.4, 2)</code>. The game only strips the suffix (regular expression <code>__v\d+(\.\d+)*</code>) when comparing a section with a running or saved section.</li></ul>
         <h2 id="how-a-script-starts">How a script starts<a class="heading-anchor" href="#how-a-script-starts" aria-label="Link to this section">#</a></h2>
         <h3 id="a-new-game">A new game<a class="heading-anchor" href="#a-new-game" aria-label="Link to this section">#</a></h3>
-        <ol><li>The game starts the mod entry flow if the mod asks for one (see 2.2).</li><li>If not, it starts the campaign start section, <code>Chapter1V2/SetupChapter1</code>.</li><li><code>SetupChapter1</code> prepares the world. At its end it runs <code>Execute(Chapter1V2/Chapter1Flow)</code>.</li><li><code>Chapter1Flow</code> is a list of <code>StartNewDay</code> lines, one for each day:</li></ol>
+        <ol><li>The game starts the mod's entry flow if the mod asks for one (see Your own entry flow below).</li><li>If not, it starts the campaign's start section, <code>Chapter1V2/SetupChapter1</code>.</li><li><code>SetupChapter1</code> sets up the world, and at the end it runs <code>Execute(Chapter1V2/Chapter1Flow)</code>.</li><li><code>Chapter1Flow</code> is a list of <code>StartNewDay</code> lines, one per day:</li></ol>
         <am-code label="flow script"><pre><code>section Chapter1Flow
 {
     StartNewDay(Chapter1V2/Day01_Awakening, 1)
     StartNewDay(Chapter1V2/Day02_Growth__v2.4, 2)
     ...
 }</code></pre></am-code>
-        <p><code>StartNewDay(Section, DayNumber)</code> makes a day save (only when the section is not already running, so not after a load), starts the day section, and <strong>waits until the day section ends</strong>. Then the next <code>StartNewDay</code> line runs.</p>
-        <p>A day section usually ends with <code>WaitForDawn()</code>. When its last line is done, the section ends, and the next day starts.</p>
+        <p><code>StartNewDay(Section, DayNumber)</code> makes a day save (only if the section isn't already running, so not after a load), starts the day section and <strong>waits until the day section ends</strong>. Then the next <code>StartNewDay</code> line runs.</p>
+        <p>A day section usually ends with <code>WaitForDawn()</code>. When its last line is done the section ends and the next day starts.</p>
         <h3 id="your-own-entry-flow-mod-json">Your own entry flow (mod.json)<a class="heading-anchor" href="#your-own-entry-flow-mod-json" aria-label="Link to this section">#</a></h3>
         <p><code>mod.json</code> has these fields for flows:</p>
         <am-code label="flow script"><pre><code>"overrideFlowEntryPoint": false,
 "flowEntryPoint": "ModFlow",</code></pre></am-code>
-        <ul><li>Set <code>overrideFlowEntryPoint</code> to <code>true</code> to start your own section in place of <code>SetupChapter1</code>.</li><li><code>flowEntryPoint</code> is a path under <code>Flows/</code>, for example <code>Tutorial/Main</code>. A leading <code>Flows/</code> and a trailing <code>.MOA</code> are removed. Each part of the path must be a valid mod name.</li><li>The game opens <code>Content/Flows/&lt;flowEntryPoint&gt;.MOA</code> and starts the section whose name is the last part of the path. For the entry flow the header must match exactly: <code>section Main</code> on its own line.</li><li>If the game cannot start the entry flow, it shows the dialog "Could not start the mod's entry flow ... Starting the usual campaign flow instead." and starts <code>SetupChapter1</code>.</li></ul>
+        <ul><li>Set <code>overrideFlowEntryPoint</code> to <code>true</code> to start your own section instead of <code>SetupChapter1</code>.</li><li><code>flowEntryPoint</code> is a path under <code>Flows/</code>, e.g. <code>Tutorial/Main</code>. A leading <code>Flows/</code> and trailing <code>.MOA</code> are stripped, and each part of the path needs to be a valid mod name.</li><li>The game opens <code>Content/Flows/&lt;flowEntryPoint&gt;.MOA</code> and starts the section named after the last part of the path. For the entry flow the header has to match exactly: <code>section Main</code> on its own line.</li><li>If the game can't start the entry flow, it shows the dialog "Could not start the mod's entry flow ... Starting the usual campaign flow instead." and starts <code>SetupChapter1</code> instead.</li></ul>
         <h3 id="other-ways-a-section-starts">Other ways a section starts<a class="heading-anchor" href="#other-ways-a-section-starts" aria-label="Link to this section">#</a></h3>
         <div class="table-scroll">
         <table>
@@ -163,11 +163,11 @@
             <tr><td>A quest</td><td>Quests run their quest sections when they activate.</td></tr>
             <tr><td>A quest trigger area</td><td><code>QuestTrigger(Name, Building[X], 10, OneShot, HoodedCharacter, Chapter1V2/PlayerNearCottersHouse, false)</code></td></tr>
             <tr><td>Night results</td><td><code>SetNightFailScript(Chapter1V2/NightFail)</code>, <code>SetNightFailSpecial(NightAttackFail, NightTasksFail)</code>, <code>SetNightSuccessSpecial(NightAttackSuccess)</code></td></tr>
-            <tr><td>A load of a saved game</td><td>The game starts again each section that was running, at its saved line.</td></tr>
+            <tr><td>Loading a save</td><td>The game restarts each section that was running, at its saved line.</td></tr>
           </tbody>
         </table>
         </div>
-        <h2 id="the-layout-of-a-file">The layout of a file<a class="heading-anchor" href="#the-layout-of-a-file" aria-label="Link to this section">#</a></h2>
+        <h2 id="the-layout-of-a-file">File layout<a class="heading-anchor" href="#the-layout-of-a-file" aria-label="Link to this section">#</a></h2>
         <am-code label="flow script"><pre><code>// A comment line. The game ignores it.
 section Day06_Revelation
 {
@@ -183,8 +183,8 @@ section NightAttackFail
     ExitFailSection()
 }</code></pre></am-code>
         <p>Rules:</p>
-        <ol><li>The game splits the text into lines at CR LF, CR or LF. It removes the spaces and tabs at the start and end of each line.</li><li>A section starts at a line that starts with <code>section</code> (any case) and <strong>ends with</strong> the section name. Put one section header on its own line.<ul><li>Caution: the match is "ends with". A call for section <code>Growth</code> also finds <code>section Day02_Growth</code>, if that header comes first in the file. Give each section a name that is not the end of another name in the same file.</li></ul></li><li>The next line that starts with <code>{</code> opens the body. The game does not keep that line.</li><li>In the body, the game skips:<ul><li>empty lines,</li><li>lines that start with <code>//</code> (comments),</li><li>lines that start with <code>section</code>.</li></ul></li><li>A line that starts with <code>{</code> adds one level. A line that starts with <code>}</code> removes one level. The body ends at the <code>}</code> that closes the first <code>{</code>.</li><li>All other lines are statements. Inner <code>{</code> and <code>}</code> lines stay in the section; they mark the blocks of <code>Where</code> and <code>Else</code> (see 6.1).</li><li>Text after <code>{</code> or <code>}</code> on the same line is not read.</li></ol>
-        <p>Errors when a section loads (in the flow log, see 9):</p>
+        <ol><li>The game splits the text into lines at CR LF, CR or LF and trims spaces and tabs from the start and end of each line.</li><li>A section starts at a line that starts with <code>section</code> (any case) and <strong>ends with</strong> the section name. Put each section header on its own line.<ul><li>Watch out: the match is "ends with". A call for section <code>Growth</code> also finds <code>section Day02_Growth</code> if that header comes first in the file, so give each section a name that isn't the end of another name in the same file.</li></ul></li><li>The next line starting with <code>{</code> opens the body. The game doesn't keep that line.</li><li>In the body, the game skips:<ul><li>empty lines,</li><li>lines that start with <code>//</code> (comments),</li><li>lines that start with <code>section</code>.</li></ul></li><li>A line starting with <code>{</code> adds one level and a line starting with <code>}</code> removes one. The body ends at the <code>}</code> that closes the first <code>{</code>.</li><li>Every other line is a statement. Inner <code>{</code> and <code>}</code> lines stay in the section; they mark the <code>Where</code> and <code>Else</code> blocks (see Conditions, waits and parallel sections).</li><li>Any text after <code>{</code> or <code>}</code> on the same line isn't read.</li></ol>
+        <p>Errors you can get when a section loads (these go in the flow log):</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Message</th><th>Cause</th></tr></thead>
@@ -192,22 +192,22 @@ section NightAttackFail
             <tr><td><code>Section '&lt;name&gt;' was not found in '&lt;file&gt;'. Add 'section &lt;name&gt;' on its own line, followed by its braced body.</code></td><td>No header ends with the name.</td></tr>
             <tr><td><code>Section was not started because its opening brace is missing.</code> / <code>... closing brace is missing.</code></td><td>The <code>{</code> or the last <code>}</code> is missing.</td></tr>
             <tr><td><code>Section is empty.</code></td><td>The body has no statements.</td></tr>
-            <tr><td><code>Section is already active.</code></td><td>The section runs already. The game does not start a second copy.</td></tr>
+            <tr><td><code>Section is already active.</code></td><td>The section is already running, so the game doesn't start a second copy.</td></tr>
             <tr><td><code>Saved step index N was out of range. Restarting from the first step.</code></td><td>A saved game points past the end of an edited section.</td></tr>
-            <tr><td><code>Could not load flow file '&lt;path&gt;'.</code></td><td>The file does not exist in the mod or in the game.</td></tr>
+            <tr><td><code>Could not load flow file '&lt;path&gt;'.</code></td><td>The file doesn't exist in the mod or the game.</td></tr>
           </tbody>
         </table>
         </div>
         <h3 id="comments">Comments<a class="heading-anchor" href="#comments" aria-label="Link to this section">#</a></h3>
-        <ul><li>A comment is a <strong>whole line</strong> that starts with <code>//</code>.</li><li>There is no end-of-line comment. Text after the last <code>)</code> of a line is ignored <strong>only if</strong> it has no comma, bracket or quote.<ul><li>Safe: <code>Else() // 3</code></li><li>Not safe: <code>Execute(A) // see (B)</code>. The game reads <code>(B)</code> as a second call.</li></ul></li><li>There are no block comments (<code>/* */</code>).</li></ul>
-        <h2 id="saved-games-and-edits">Saved games and edits<a class="heading-anchor" href="#saved-games-and-edits" aria-label="Link to this section">#</a></h2>
-        <ul><li>A save stores each running section (file, name, current line), the memory, the checks and the <code>Save</code> statements.</li><li>After a load, each section continues at its saved <strong>line number</strong>. If you add or remove lines above that place, the section continues at a different line.</li><li>Test an edited day from the start of the day: use Advanced Management &gt; Transfer Saves &gt; Load a day save.</li><li><code>DisableSaves()</code> and <code>EnableSaves()</code> stop and allow saves. <code>SaveDay()</code> does nothing in this build (its code is the shared empty body); the day save happens in <code>StartNewDay</code>.</li></ul>
+        <ul><li>A comment is a <strong>whole line</strong> starting with <code>//</code>.</li><li>There's no end-of-line comment. Text after the last <code>)</code> of a line is ignored <strong>only if</strong> it has no comma, bracket or quote.<ul><li>Safe: <code>Else() // 3</code></li><li>Not safe: <code>Execute(A) // see (B)</code>. The game reads <code>(B)</code> as a second call.</li></ul></li><li>There are no block comments (<code>/* */</code>).</li></ul>
+        <h2 id="saved-games-and-edits">Saves and edited scripts<a class="heading-anchor" href="#saved-games-and-edits" aria-label="Link to this section">#</a></h2>
+        <ul><li>A save stores each running section (file, name, current line), the memory, the checks and the <code>Save</code> statements.</li><li>After a load, each section carries on from its saved <strong>line number</strong>. If you add or remove lines above that point, the section carries on from a different line.</li><li>Test an edited day from the start of the day: use Advanced Management &gt; Transfer Saves &gt; Load a day save.</li><li><code>DisableSaves()</code> and <code>EnableSaves()</code> turn saving off and on. <code>SaveDay()</code> does nothing in this build (its code is the shared empty body); the day save happens in <code>StartNewDay</code>.</li></ul>
 
-        <div class="callout"><strong>How we know</strong>The rules on this page come from the scripts of the game and from its code (build of December 2026). Where a rule is not tested, the page says so.</div>
+        <div class="callout"><strong>How we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.</div>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/change-one-value/"><span>Previous</span>Change one value of a table</a>
+        <a class="previous" href="/docs/how-to/change-one-value/"><span>Previous</span>How to change one value in a table</a>
         <a class="next" href="/docs/flow-script/statements/"><span>Next</span>Commands and arguments</a>
       </nav>
       <!-- /part:page-nav -->

@@ -6,35 +6,35 @@ The full text of all the docs is in https://albion-modded.com/llms-full.txt (one
 
 ## Site
 
-- [Modded Albion](https://albion-modded.com/): Guides, references and mods for Masters of Albion: learn the game's official modding step by step, and get DLL mods for a better camera and a real night sky.
-- [Mods](https://albion-modded.com/mods/): The DLL mods of Modded Albion for Masters of Albion: the mod loader, the improved camera, the better skybox, the inspector and the map editor.
+- [Modded Albion](https://albion-modded.com/): Guides, references and mods for Masters of Albion. Learn the game's official modding step by step, and get DLL mods for a better camera and a real night sky.
+- [Mods](https://albion-modded.com/mods/): Modded Albion's DLL mods for Masters of Albion: the mod loader, the improved camera, the better skybox, the inspector and the map editor.
 - [Downloads](https://albion-modded.com/downloads/): Download the mod loader, the improved camera, the better skybox, the inspector and the Albion Editor for Masters of Albion.
 
 ## Official modding: Start
 
-- [Docs](https://albion-modded.com/docs/): The Modded Albion docs: make mods for Masters of Albion with flow scripts and data tables, step by step, and install and use DLL mods.
-- [Make your first mod](https://albion-modded.com/docs/getting-started/): Make your first Masters of Albion mod: create a local mod in the Modding Menu, change a line of dialogue in a flow script, check it, and see it in the game.
+- [Docs](https://albion-modded.com/docs/): The Modded Albion docs: make mods for Masters of Albion step by step with flow scripts and data tables, and install and use DLL mods.
+- [Make your first mod](https://albion-modded.com/docs/getting-started/): Make your first Masters of Albion mod: create a local mod in the Modding Menu, change a line of dialogue in a flow script, check it and see it in the game.
 
 ## Official modding: How-to guides
 
 - [How-to guides](https://albion-modded.com/docs/how-to/): Step-by-step guides for Masters of Albion mods: add an item, add a character, change prices, settings, creatures, night spawns, buildings and more.
-- [Make a character speak](https://albion-modded.com/docs/how-to/make-a-character-speak/): Write dialogue in a Masters of Albion flow script with Message, MessageHold and MessageInterrupted: speakers, portraits, screen positions, voice-over IDs and the table of built-in speakers.
-- [Add a new item](https://albion-modded.com/docs/how-to/add-an-item/): Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using a model of the game.
-- [Change the price or a value of an item](https://albion-modded.com/docs/how-to/change-an-item-value/): Change the price, value or another field of an item in a Masters of Albion mod.
-- [Change the starting money and other settings](https://albion-modded.com/docs/how-to/change-starting-money/): Change the starting money, the pay interval and the other global settings of Masters of Albion in NGSettings.
-- [Add a character and spawn it](https://albion-modded.com/docs/how-to/add-a-character/): Add a new character to Masters of Albion in MAWorkerInfo and make it appear with a flow script.
-- [Change a creature](https://albion-modded.com/docs/how-to/change-a-creature/): Change the health, speed and damage of a creature in a Masters of Albion mod.
-- [Change what spawns at night](https://albion-modded.com/docs/how-to/change-night-spawns/): Change the creatures that spawn at night, and the night difficulty, in a Masters of Albion mod.
-- [Change a building](https://albion-modded.com/docs/how-to/change-a-building/): Change the production, stock and workers of a building in a Masters of Albion mod.
-- [Change a hand power or a research cost](https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/): Change the levels of a hand power or the cost of a research item in a Masters of Albion mod.
-- [Add an order](https://albion-modded.com/docs/how-to/add-an-order/): Add a new order (a request for goods) in a Masters of Albion mod.
-- [Add a decoration](https://albion-modded.com/docs/how-to/add-a-decoration/): Why an official Masters of Albion mod cannot add a new decoration, and what to do in place of it.
-- [Change one value of a table](https://albion-modded.com/docs/how-to/change-one-value/): Change one value of a big Masters of Albion data table with a small .override patch, and keep the rest of the table.
+- [How to make a character speak](https://albion-modded.com/docs/how-to/make-a-character-speak/): Write dialogue in a Masters of Albion flow script with Message, MessageHold and MessageInterrupted: speakers, portraits, screen positions, voice-over IDs and the table of built-in speakers.
+- [How to add a new item](https://albion-modded.com/docs/how-to/add-an-item/): Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using one of the game's models.
+- [How to change an item's price or values](https://albion-modded.com/docs/how-to/change-an-item-value/): Change an item's price, value or any other field in a Masters of Albion mod.
+- [How to change the starting money and other settings](https://albion-modded.com/docs/how-to/change-starting-money/): Change the starting money, the pay interval and Masters of Albion's other global settings in NGSettings.
+- [How to add a character and spawn it](https://albion-modded.com/docs/how-to/add-a-character/): Add a new character to Masters of Albion in MAWorkerInfo and make it appear with a flow script.
+- [How to change a creature](https://albion-modded.com/docs/how-to/change-a-creature/): Change a creature's health, speed and damage in a Masters of Albion mod.
+- [How to change what spawns at night](https://albion-modded.com/docs/how-to/change-night-spawns/): Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod.
+- [How to change a building](https://albion-modded.com/docs/how-to/change-a-building/): Change a building's production, stock and workers in a Masters of Albion mod.
+- [How to change a hand power or research cost](https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/): Change a hand power's levels or a research item's cost in a Masters of Albion mod.
+- [How to add an order](https://albion-modded.com/docs/how-to/add-an-order/): Add a new order (a request for goods) in a Masters of Albion mod.
+- [How to add a decoration](https://albion-modded.com/docs/how-to/add-a-decoration/): Why an official Masters of Albion mod can't add a new decoration, and what you can do instead.
+- [How to change one value in a table](https://albion-modded.com/docs/how-to/change-one-value/): Change one value in a big Masters of Albion data table with a small .override patch and leave the rest of the table alone.
 
 ## Official modding: Flow scripts
 
-- [How flow scripts work](https://albion-modded.com/docs/flow-script/): How Masters of Albion flow scripts (.MOA files) are made: files, sections, how a script starts, the layout of a file, comments, and saved games.
-- [Commands and arguments](https://albion-modded.com/docs/flow-script/statements/): How to write a Masters of Albion flow script statement: the form of a call, quotes and brackets, how the game picks a command, and every kind of argument, with the typed references such as Pos, Building and WorkerInfo.
+- [How flow scripts work](https://albion-modded.com/docs/flow-script/): How Masters of Albion flow scripts (.MOA files) work: files, sections, how a script starts, file layout, comments and saved games.
+- [Commands and arguments](https://albion-modded.com/docs/flow-script/statements/): How to write a Masters of Albion flow script statement: the form of a call, quotes and brackets, how the game picks a command, and every kind of argument, including typed references like Pos, Building and WorkerInfo.
 - [Conditions, waits and parallel sections](https://albion-modded.com/docs/flow-script/control-flow/): Control flow in Masters of Albion flow scripts: Where and Else, conditions, labels and jumps, memory variables, checks, waits, parallel sections, choices and night results.
 - [Command reference](https://albion-modded.com/docs/flow-script/commands/): Every command of the Masters of Albion flow script language, by topic and from A to Z, with arguments, waits and examples.
 - [More commands](https://albion-modded.com/docs/flow-script/commands/more/): The Masters of Albion flow script commands that the game accepts but the official command list does not document.
@@ -45,19 +45,19 @@ The full text of all the docs is in https://albion-modded.com/llms-full.txt (one
 
 ## Official modding: Mods in the game
 
-- [Play mods](https://albion-modded.com/docs/official/play-mods/): Find, download, activate and turn off official mods of Masters of Albion in the Modding Menu.
-- [Profiles and saves](https://albion-modded.com/docs/official/profiles-and-saves/): How Masters of Albion keeps the saves of each mod apart, and how to copy saves into a mod or load a day.
-- [Find and fix errors](https://albion-modded.com/docs/official/errors/): Every message of Verify Scripts in the Masters of Albion Modding Menu, what it means and how to fix it, and the error log of the game while it plays.
-- [Mod files and folders](https://albion-modded.com/docs/official/mod-files/): Reference for the files of a Masters of Albion mod: the folders, mod.json, how mod files replace the files of the game, and the allowed file types.
-- [Change part of a file with .override](https://albion-modded.com/docs/official/override-patches/): Use a .override patch file to change some lines or cells of a Masters of Albion flow script or data table without a copy of the whole file.
-- [Publish a mod](https://albion-modded.com/docs/official/publish/): Publish a Masters of Albion mod on the Steam Workshop from the Modding Menu, and update it later.
+- [Play mods](https://albion-modded.com/docs/official/play-mods/): Find, download, activate and turn off official Masters of Albion mods in the Modding Menu.
+- [Profiles and saves](https://albion-modded.com/docs/official/profiles-and-saves/): How Masters of Albion keeps each mod's saves apart, and how to copy saves into a mod or load a day.
+- [Find and fix errors](https://albion-modded.com/docs/official/errors/): Every Verify Scripts message in the Masters of Albion Modding Menu, what it means and how to fix it, plus the game's error log while it plays.
+- [Mod files and folders](https://albion-modded.com/docs/official/mod-files/): Reference for a Masters of Albion mod's files: the folders, mod.json, how mod files replace the game's files and the allowed file types.
+- [Change part of a file with .override](https://albion-modded.com/docs/official/override-patches/): Use a .override patch file to change some lines or cells of a Masters of Albion flow script or data table without copying the whole file.
+- [Publish a mod](https://albion-modded.com/docs/official/publish/): Publish a Masters of Albion mod on the Steam Workshop from the Modding Menu and update it later.
 
 ## Unofficial / Advanced modding: Mod loader and DLL mods
 
-- [Unofficial / Advanced modding](https://albion-modded.com/docs/advanced/): Unofficial and advanced modding of Masters of Albion with the Modded Albion mod loader: DLL mods, mod zips with new 3D models, map overrides and tools. Not made or supported by 22cans.
+- [Unofficial / Advanced modding](https://albion-modded.com/docs/advanced/): Unofficial and advanced modding for Masters of Albion with the Modded Albion mod loader: DLL mods, mod zips with new 3D models, map overrides and tools. Not made or supported by 22cans.
 - [Install DLL mods](https://albion-modded.com/docs/advanced/install/): Install the mod loader and DLL mods for Masters of Albion on Windows, and on Linux with Steam Proton.
-- [Settings and hotkeys](https://albion-modded.com/docs/advanced/settings/): The mods.json settings file, the menu bar and the hotkeys of the Modded Albion mod loader and its mods.
-- [When a DLL mod does not work](https://albion-modded.com/docs/advanced/troubleshooting/): Find and fix the problems of the mod loader and DLL mods of Masters of Albion: logs, game updates, Proton and start-up problems.
+- [Settings and hotkeys](https://albion-modded.com/docs/advanced/settings/): The mods.json settings file, the menu bar and the hotkeys for the Modded Albion mod loader and its mods.
+- [When a DLL mod does not work](https://albion-modded.com/docs/advanced/troubleshooting/): Find and fix problems with the Masters of Albion mod loader and DLL mods: logs, game updates, Proton and start-up problems.
 
 ## Command reference by topic
 

@@ -27,33 +27,33 @@ DATA = ROOT / "site" / "data"
 TOPICS = {
     "dialogue": (
         "Dialogue and messages",
-        "Make characters speak, show messages, and play voice lines.",
+        "Make characters talk, show messages and play voice lines.",
     ),
-    "characters": ("Characters", "Make, find, change and remove characters."),
+    "characters": ("Characters", "Create, find, change and remove characters."),
     "movement-animation": (
         "Movement and animation",
-        "Move characters, turn them, and play animations.",
+        "Move and turn characters, and play animations.",
     ),
     "camera": ("Camera", "Move the camera and control the view."),
-    "quests": ("Quests", "Start, control and complete quests and their triggers."),
-    "day-tasks": ("Day tasks", "Add, highlight and complete the tasks of a day."),
+    "quests": ("Quests", "Start, run and complete quests and their triggers."),
+    "day-tasks": ("Day tasks", "Add, highlight and complete a day's tasks."),
     "decisions-choices": (
         "Decisions and choices",
-        "Give the player goals and choices, and wait for them.",
+        "Give the player goals and choices, and wait on them.",
     ),
     "memory-variables": ("Memory (variables)", "Remember values and compare them."),
     "buildings-stock-orders": (
         "Buildings, stock and orders",
-        "Read and change buildings, their stock, and orders.",
+        "Read and change buildings, their stock and orders.",
     ),
     "night-combat-crypt": (
         "Night, combat and the crypt",
         "Control the night, fights, heroes and the crypt.",
     ),
-    "tournaments": ("Tournaments", "Control the tournaments of the arena."),
+    "tournaments": ("Tournaments", "Run the arena's tournaments."),
     "ui-hud-helpers": (
         "Interface, HUD and helpers",
-        "Show helpers, highlights and parts of the interface.",
+        "Show helpers, highlights and bits of the interface.",
     ),
     "time-audio-video": (
         "Time, audio and video",
@@ -61,23 +61,26 @@ TOPICS = {
     ),
     "control-flow": (
         "Control flow",
-        "Start, stop, wait for and jump between sections.",
+        "Start, stop, wait on and jump between sections.",
     ),
-    "saving": ("Saving", "Allow and stop saves, and keep effects after a load."),
+    "saving": (
+        "Saving",
+        "Allow or block saving, and keep effects after loading a save.",
+    ),
     "world-objects": (
         "World objects",
         "Change gates, blockers, decorations, walls and other objects.",
     ),
     "rewards-unlocks": (
         "Rewards and unlocks",
-        "Give gifts and rewards, and unlock parts of the game.",
+        "Hand out gifts and rewards, and unlock parts of the game.",
     ),
 }
 
 SOURCE_TEXT = {
-    "VERIFIED": "Read in the game code, and used in this way by the scripts of the game.",
-    "FROM CODE": "Read in the game code. No script of the game uses this form.",
-    "INFERRED": "Not tested. Use with care.",
+    "VERIFIED": "Read in the game's code, and the game's own scripts use it this way.",
+    "FROM CODE": "Read in the game's code, but none of the game's scripts use this form.",
+    "INFERRED": "Not tested, so use it with care.",
 }
 FIELD_SOURCE = {"VERIFIED": "tested", "FROM CODE": "game code", "INFERRED": "name only"}
 SAFE = {"yes": "yes", "care": "with care", "no": "no"}
@@ -232,12 +235,12 @@ def write_commands() -> None:
             url,
             title,
             "Command reference",
-            f"The Masters of Albion flow script commands for {title.lower()}: what each one does, its arguments, whether it waits, and a real example.",
+            f"Masters of Albion flow script commands for {title.lower()}: what each one does, its arguments, whether it waits, and a real example.",
             purpose,
         )
         names = sorted({c["name"] for c in items}, key=str.lower)
         body = [
-            f"<p>{len(items)} commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>"
+            f"<p>{len(items)} commands. Each entry lists the arguments in order, whether the line waits, and an example from the game's scripts where there is one.</p>"
         ]
         body.append(
             '<ul class="command-names">'
@@ -264,8 +267,8 @@ def write_commands() -> None:
         "/docs/flow-script/commands/",
         "Command reference",
         "Flow scripts",
-        "Every command of the Masters of Albion flow script language, by topic and from A to Z, with arguments, waits and examples.",
-        "Every command of the official command list: what it does, its arguments, and an example.",
+        "Every command in the Masters of Albion flow script language, by topic and A to Z, with arguments, waits and examples.",
+        "Every command in the official command list: what it does, its arguments and an example.",
     )
     body = ["<h2>By topic</h2>", '<div class="cards">']
     for topic, (title, purpose) in TOPICS.items():
@@ -276,7 +279,7 @@ def write_commands() -> None:
     body.append("</div>")
     body.append("<h2>From A to Z</h2>")
     body.append(
-        '<am-filter for="all-commands" placeholder="Find a command, for example Message"></am-filter>'
+        '<am-filter for="all-commands" placeholder="Find a command, e.g. Message"></am-filter>'
     )
     body.append('<ul class="command-index" id="all-commands">')
     for name, signature, link, title, summary in sorted(
@@ -287,7 +290,7 @@ def write_commands() -> None:
         )
     body.append("</ul>")
     body.append(
-        '<p>The game also accepts commands that are not in the official list. See <a href="/docs/flow-script/commands/more/">More commands</a>.</p>'
+        '<p>The game also accepts commands that aren\'t in the official list; see <a href="/docs/flow-script/commands/more/">More commands</a>.</p>'
     )
     put(page, "\n".join(body))
     write_unlisted()
@@ -299,11 +302,11 @@ def write_unlisted() -> None:
         "/docs/flow-script/commands/more/",
         "More commands",
         "Command reference",
-        "The Masters of Albion flow script commands that the game accepts but the official command list does not document.",
-        "The game accepts these commands too, but the official list does not have them. We have not described them yet.",
+        "Masters of Albion flow script commands that the game accepts but the official command list doesn't document.",
+        "The game accepts these commands too, but they're not in the official list. We haven't described them yet.",
     )
     body = [
-        '<div class="callout warning"><strong>Use with care</strong>These commands work in scripts, because the game accepts every command of its script class. 22cans does not document them, and a game update can change them. Test each one before you use it in a published mod.</div>',
+        '<div class="callout warning"><strong>Use with care</strong>These commands work in scripts because the game accepts every command in its script class. 22cans doesn\'t document them and a game update can change them, so you should test each one before using it in a published mod.</div>',
         '<am-filter for="more-commands" placeholder="Find a command"></am-filter>',
         '<div class="table-scroll"><table id="more-commands"><thead><tr><th>Command</th><th>Result</th><th>Waits</th></tr></thead><tbody>',
     ]
@@ -332,7 +335,7 @@ def write_tables() -> None:
             '<dl class="facts">',
             f"<dt>File</dt><dd><code>{html.escape(table.get('file', ''))}</code></dd>",
             f"<dt>Rows</dt><dd>{table.get('rows', '')} in the base game</dd>",
-            f"<dt>Key</dt><dd><code>{html.escape(str(table.get('key', '')))}</code> (the name that other tables and scripts use)</dd>",
+            f"<dt>Key</dt><dd><code>{html.escape(str(table.get('key', '')))}</code> (the name other tables and scripts use)</dd>",
             "</dl>",
         ]
         if table.get("howTheGameReadsIt"):
@@ -348,7 +351,7 @@ def write_tables() -> None:
             )
         body += [
             "<h2>Fields</h2>",
-            "<p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>",
+            "<p>The <strong>Source</strong> column says how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (plus the base game's values).</p>",
             f'<am-filter for="fields-{slug(name)}" placeholder="Find a field"></am-filter>',
             f'<div class="table-scroll"><table class="fields" id="fields-{slug(name)}"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>',
         ]
@@ -369,8 +372,8 @@ def write_tables() -> None:
         "/docs/data/",
         "Data tables",
         "Data tables",
-        "How Masters of Albion mods change the REACTXLS data tables: the JSON format, how the game reads them, how tables refer to each other, and the list of all 49 tables.",
-        "The data tables hold the numbers and names of the game: items, characters, buildings, prices, night spawns and more.",
+        "How Masters of Albion mods change the REACTXLS data tables: the JSON format, how the game reads them, how the tables refer to each other, and a list of all 49 tables.",
+        "The data tables hold the game's numbers and names: items, characters, buildings, prices, night spawns and more.",
     )
     loading = data.get("loading", {})
     body = ["<h2>How the game reads a table</h2>", "<dl>"]
@@ -397,7 +400,7 @@ def write_tables() -> None:
     body += [
         "</tbody></table></div>",
         "<h2>How the tables refer to each other</h2>",
-        "<p>A field of one table often holds the key of a row of another table. When you add a row, add the rows that it refers to as well.</p>",
+        "<p>A field in one table often holds the key of a row in another table. When you add a row, you need to add the rows it refers to as well.</p>",
         '<am-filter for="table-links" placeholder="Find a table or a field"></am-filter>',
         '<ul id="table-links">',
     ]

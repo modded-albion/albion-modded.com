@@ -325,7 +325,7 @@ class TextOf(HTMLParser):
                 self.skip.pop()
             return
         if tag == "strong":
-            self.out.append(" ")
+            self.space = True
         if tag == "pre":
             self.pre = False
             self.out.append("\n```\n")
@@ -340,6 +340,10 @@ class TextOf(HTMLParser):
     def handle_data(self, data):
         if not self.inside or self.skip:
             return
+        if getattr(self, "space", False):
+            self.space = False
+            if data and not data[0].isspace() and data[0] not in ".,;:!?)":
+                self.out.append(" ")
         self.out.append(data if self.pre else re.sub(r"\s+", " ", data))
 
     def text(self) -> str:

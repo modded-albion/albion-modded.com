@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>Commands and arguments – Modded Albion docs</title>
-  <meta name="description" content="How to write a Masters of Albion flow script statement: the form of a call, quotes and brackets, how the game picks a command, and every kind of argument, with the typed references such as Pos, Building and WorkerInfo.">
+  <meta name="description" content="How to write a Masters of Albion flow script statement: the form of a call, quotes and brackets, how the game picks a command, and every kind of argument, including typed references like Pos, Building and WorkerInfo.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -110,13 +110,13 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / Flow scripts</p>
         <h1>Commands and arguments</h1>
-        <p class="lead">Each line of a section calls a command. Learn how to write the call and its arguments.</p>
+        <p class="lead">Each line of a section calls a command. This page covers how to write the call and its arguments.</p>
       </header>
       <div class="prose">
         <h2 id="statements">Statements<a class="heading-anchor" href="#statements" aria-label="Link to this section">#</a></h2>
-        <h3 id="the-form-of-a-call">The form of a call<a class="heading-anchor" href="#the-form-of-a-call" aria-label="Link to this section">#</a></h3>
+        <h3 id="the-form-of-a-call">How a call looks<a class="heading-anchor" href="#the-form-of-a-call" aria-label="Link to this section">#</a></h3>
         <am-code label="flow script"><pre><code>CommandName(argument1, argument2, ...)</code></pre></am-code>
-        <ul><li>The name is case-sensitive: <code>MessageHold</code>, not <code>messagehold</code>.</li><li>A command with no arguments still needs the brackets: <code>WaitForDawn()</code>.</li><li>Arguments are separated by commas. Spaces around an argument are kept, then most commands trim them.</li><li>A <code>;</code> at the end of a line does nothing: <code>Abort();</code> works.</li><li>You can put more than one call on a line: <code>A() B()</code>. The game runs all of them each frame. The line is done when every call is done.</li></ul>
+        <ul><li>The name is case-sensitive: <code>MessageHold</code>, not <code>messagehold</code>.</li><li>A command with no arguments still needs the brackets: <code>WaitForDawn()</code>.</li><li>Arguments are separated by commas. Spaces around an argument are kept, but most commands trim them.</li><li>A <code>;</code> at the end of a line does nothing, so <code>Abort();</code> works.</li><li>You can put more than one call on a line: <code>A() B()</code>. The game runs all of them each frame and the line is done when every call is done.</li></ul>
         <h3 id="how-the-game-reads-a-line-tokenizer">How the game reads a line (tokenizer)<a class="heading-anchor" href="#how-the-game-reads-a-line-tokenizer" aria-label="Link to this section">#</a></h3>
         <p>The game reads a line one character at a time:</p>
         <div class="table-scroll">
@@ -124,64 +124,64 @@
           <thead><tr><th>Character</th><th>Outside quotes</th><th>Inside quotes</th></tr></thead>
           <tbody>
             <tr><td><code>"</code></td><td>starts a quoted part (the quote is removed)</td><td>ends the quoted part (the quote is removed)</td></tr>
-            <tr><td><code>(</code> or <code>[</code></td><td>one level deeper; at level 1 it starts a call, the text before it is the name</td><td>kept as text</td></tr>
+            <tr><td><code>(</code> or <code>[</code></td><td>one level deeper; at level 1 it starts a call and the text before it is the name</td><td>kept as text</td></tr>
             <tr><td><code>)</code> or <code>]</code></td><td>one level up; at level 0 it ends the call</td><td>kept as text</td></tr>
             <tr><td><code>,</code></td><td>at level 1 it ends an argument</td><td>kept as text</td></tr>
             <tr><td>anything else</td><td>kept as text</td><td>kept as text</td></tr>
           </tbody>
         </table>
         </div>
-        <p>Results of these rules:</p>
-        <ul><li>Quotes protect commas and brackets: <code>"Hello, friend"</code> is one argument.</li><li>The quotes themselves are removed. There is <strong>no escape character</strong>. A text cannot hold a <code>"</code>. Use <code>'</code> or the typographic quotes <code>“ ”</code> in dialogue.</li><li><code>""</code> gives <strong>no</strong> argument at all, not an empty argument.</li><li><code>Foo()</code> has no argument. <code>Foo( )</code> has one argument (a space).</li><li>An unclosed bracket gives <code>Mismatched brackets in '&lt;line&gt;'</code>. An unclosed quote gives <code>Mismatched quotes in '&lt;line&gt;'</code>. The line does not run, and the section goes on to the next line.</li><li><code>[</code> and <code>]</code> count as brackets. So <code>Pos[1;2]</code> is one argument, and its comma-free inside is safe.</li></ul>
+        <p>What this means:</p>
+        <ul><li>Quotes protect commas and brackets: <code>"Hello, friend"</code> is one argument.</li><li>The quotes themselves are removed and there's <strong>no escape character</strong>, so text can't contain a <code>"</code>. Use <code>'</code> or the typographic quotes <code>“ ”</code> in dialogue.</li><li><code>""</code> gives <strong>no</strong> argument at all, not an empty one.</li><li><code>Foo()</code> has no argument. <code>Foo( )</code> has one argument (a space).</li><li>An unclosed bracket gives <code>Mismatched brackets in '&lt;line&gt;'</code> and an unclosed quote gives <code>Mismatched quotes in '&lt;line&gt;'</code>. The line doesn't run and the section moves on to the next line.</li><li><code>[</code> and <code>]</code> count as brackets, so <code>Pos[1;2]</code> is one argument and the inside (which has no commas) is safe.</li></ul>
         <h3 id="how-the-game-finds-the-command">How the game finds the command<a class="heading-anchor" href="#how-the-game-finds-the-command" aria-label="Link to this section">#</a></h3>
-        <p>When a line runs, the game finds the command in these steps:</p>
-        <ol><li>It finds all the commands of the game with the exact name.</li><li>For each overload (same name, other parameters), it tries to convert each argument text to the parameter type. It gives a score: +3 for an exact conversion, +1 for a flexible conversion, -2 for each missing optional argument.</li><li>It runs the overload with the best score.</li><li>Too many arguments: that overload does not fit. A missing argument fits only if the parameter is optional.</li></ol>
-        <p>Optional parameters are rare. Only these commands have default values: <code>Unpossess(_zoomOut, _zoomDistance = 1.0)</code>, <code>ShowHelperComponent(..., _count = 1, _getComponentExplicitly = false)</code>, the last position and rotation of <code>SpawnCreature</code> and <code>SpawnCreatures</code> So in practice you must give every argument of the overload that you want.</p>
-        <p>A number is also a valid text. So <code>Message(Keeper, "And you, Oswald?", ANewPlan_you_oswald, 0, 7.2)</code> fits two overloads with the same score. The vanilla scripts work only if the game takes the overload with the numbers; we think that the first overload in the code wins (not tested). If you have a choice, write texts that are not numbers.</p>
+        <p>When a line runs, the game finds the command like this:</p>
+        <ol><li>It finds every game command with that exact name.</li><li>For each overload (same name, different parameters), it tries to convert each argument's text to the parameter type and gives it a score: +3 for an exact conversion, +1 for a flexible one, -2 for each missing optional argument.</li><li>It runs the overload with the best score.</li><li>If there are too many arguments, that overload doesn't fit. A missing argument only fits if the parameter is optional.</li></ol>
+        <p>Optional parameters are rare. Only these commands have default values: <code>Unpossess(_zoomOut, _zoomDistance = 1.0)</code>, <code>ShowHelperComponent(..., _count = 1, _getComponentExplicitly = false)</code>, and the last position and rotation of <code>SpawnCreature</code> and <code>SpawnCreatures</code>. So in practice you need to give every argument of the overload you want.</p>
+        <p>A number is also valid text, so <code>Message(Keeper, "And you, Oswald?", ANewPlan_you_oswald, 0, 7.2)</code> fits two overloads with the same score. The vanilla scripts only work if the game picks the overload with the numbers; we think the first overload in the code wins, but we haven't tested this. If you have the choice, write texts that aren't numbers.</p>
         <p>Errors:</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Message</th><th>Cause</th></tr></thead>
           <tbody>
-            <tr><td><code>Function 'X' not found</code></td><td>No command has that name. Check the spelling and the case.</td></tr>
+            <tr><td><code>Function 'X' not found</code></td><td>No command has that name. Check the spelling and case.</td></tr>
             <tr><td><code>Function 'X' not found with matching parameter count or types.</code></td><td>The name exists, but no overload fits your arguments.</td></tr>
             <tr><td><code>Function 'X(args)' failed to execute.</code></td><td>The command started but failed inside the game. <strong>The game stops the whole section</strong> ("Section aborted").</td></tr>
             <tr><td><code>No command found in '&lt;line&gt;'.</code></td><td>The line has no call.</td></tr>
           </tbody>
         </table>
         </div>
-        <p>The game also accepts 337 commands that are not in the official command list (for example <code>And</code>, <code>Or</code>, <code>Equals</code>, <code>Less</code>, <code>Forget</code>, <code>ClearChecks</code>, <code>WaitForDay</code>, <code>UnlockRegion</code>). The official list does not document them.</p>
+        <p>The game also accepts 337 commands that the official command list doesn't document, e.g. <code>And</code>, <code>Or</code>, <code>Equals</code>, <code>Less</code>, <code>Forget</code>, <code>ClearChecks</code>, <code>WaitForDay</code> and <code>UnlockRegion</code>.</p>
         <h2 id="arguments">Arguments<a class="heading-anchor" href="#arguments" aria-label="Link to this section">#</a></h2>
         <h3 id="simple-values">Simple values<a class="heading-anchor" href="#simple-values" aria-label="Link to this section">#</a></h3>
-        <p>The parameter type of the command decides how the game reads the text.</p>
+        <p>The command's parameter type decides how the game reads the text.</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Type</th><th>Write it like this</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td>Text (<code>String</code>)</td><td><code>Keeper</code>, <code>"Hello, friend"</code></td><td>Quotes are needed only for commas, brackets or leading spaces. The word <code>Null</code> (any case) gives an empty text.</td></tr>
+            <tr><td>Text (<code>String</code>)</td><td><code>Keeper</code>, <code>"Hello, friend"</code></td><td>Quotes are only needed for commas, brackets or leading spaces. The word <code>Null</code> (any case) gives an empty text.</td></tr>
             <tr><td>Whole number (<code>Int</code>)</td><td><code>3</code>, <code>-1</code></td><td></td></tr>
             <tr><td>Decimal number (<code>Float</code>)</td><td><code>0.5</code>, <code>-117.44</code>, <code>60</code></td><td>Use a point, not a comma.</td></tr>
             <tr><td>Flag (<code>Bool</code>)</td><td><code>true</code>, <code>false</code></td><td>Any case.</td></tr>
-            <tr><td>Named option (enum)</td><td><code>Intro</code>, <code>Completed</code>, <code>Off</code></td><td>Name of the option, any case.</td></tr>
-            <tr><td>Time of day</td><td><code>7.45pm</code>, <code>11am</code>, <code>11.00am</code>, <code>5.15pm</code></td><td>The command takes a text and reads it as a time. The forms differ by command: <code>WaitForTimeOfDay</code> takes only 24-hour <code>HH.MM</code> or <code>HH:MM</code> (for example <code>19.45</code>), and <code>7.45pm</code> there stops the section. See the command reference.</td></tr>
+            <tr><td>Named option (enum)</td><td><code>Intro</code>, <code>Completed</code>, <code>Off</code></td><td>The option's name, any case.</td></tr>
+            <tr><td>Time of day</td><td><code>7.45pm</code>, <code>11am</code>, <code>11.00am</code>, <code>5.15pm</code></td><td>The command takes a text and reads it as a time. The accepted forms differ by command: <code>WaitForTimeOfDay</code> only takes 24-hour <code>HH.MM</code> or <code>HH:MM</code> (e.g. <code>19.45</code>), and <code>7.45pm</code> there stops the section. See the command reference.</td></tr>
           </tbody>
         </table>
         </div>
-        <p>Units: distances and positions are in <strong>metres</strong> (world units). Angles are in <strong>degrees</strong>. Durations are in <strong>seconds</strong>, unless the command says something different.</p>
+        <p>Units: distances and positions are in <strong>metres</strong> (world units), angles in <strong>degrees</strong> and durations in <strong>seconds</strong>, unless the command says otherwise.</p>
         <h3 id="typed-references-type-value">Typed references: <code>Type[value]</code><a class="heading-anchor" href="#typed-references-type-value" aria-label="Link to this section">#</a></h3>
         <p>A typed reference finds a game object or a data record by name or number.</p>
-        <ul><li>The text must split into exactly three parts at <code>[</code> and <code>]</code>: the type word, the value, and a tail (often empty).</li><li>The type word is compared with no case: <code>building[Mill]</code> works.</li><li>The value is not trimmed for every type. Do not put spaces inside the brackets.</li><li>The type word also picks the overload. <code>FlowCharacter[...]</code> fits only parameters of a script-made character, and <code>Character[...]</code> fits only general character parameters. So <code>SetHeadTrackerTarget(FlowCharacter[A], Character[QuestDog])</code> and <code>SetHeadTrackerTarget(FlowCharacter[A], FlowCharacter[B])</code> run different overloads.</li><li>If the object is not found, the conversion fails. Then the overload does not fit, or the command gets nothing and logs an error.</li></ul>
+        <ul><li>The text has to split into exactly three parts at <code>[</code> and <code>]</code>: the type word, the value and a tail (often empty).</li><li>The type word isn't case-sensitive: <code>building[Mill]</code> works.</li><li>The value isn't trimmed for every type, so don't put spaces inside the brackets.</li><li>The type word also picks the overload. <code>FlowCharacter[...]</code> only fits parameters for a script-made character, and <code>Character[...]</code> only fits general character parameters, so <code>SetHeadTrackerTarget(FlowCharacter[A], Character[QuestDog])</code> and <code>SetHeadTrackerTarget(FlowCharacter[A], FlowCharacter[B])</code> run different overloads.</li><li>If the object isn't found, the conversion fails; then either the overload doesn't fit, or the command gets nothing and logs an error.</li></ul>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Form</th><th>Finds</th><th>Where the names come from</th></tr></thead>
           <tbody>
-            <tr><td><code>Pos[x;z]</code></td><td>A point on the ground. The game sets the height (y) to the height of the land at x, z.</td><td>World coordinates in metres.</td></tr>
+            <tr><td><code>Pos[x;z]</code></td><td>A point on the ground. The game sets the height (y) to the land's height at x, z.</td><td>World coordinates in metres.</td></tr>
             <tr><td><code>Pos[x;y;z]</code></td><td>An exact point or an offset vector (some commands use it as an offset, for example the god beam offset <code>Pos[9.0;-10.0;0.0]</code>).</td><td></td></tr>
             <tr><td><code>Rot[y]</code></td><td>A turn around the vertical axis (yaw), in degrees.</td><td></td></tr>
             <tr><td><code>Rot[x;y;z]</code></td><td>A rotation from three angles, in degrees.</td><td></td></tr>
-            <tr><td><code>Building[name]</code> or <code>Building[id]</code></td><td>A building in the world. <code>Building[lastbuilt]</code> is the building the player built last.</td><td>Building names of the map (<code>Mill</code>, <code>Tavern</code>, <code>Dispatch</code>, <code>TardisCrypt</code>, <code>RoadToWyrmscarBeacon</code> ...).</td></tr>
+            <tr><td><code>Building[name]</code> or <code>Building[id]</code></td><td>A building in the world. <code>Building[lastbuilt]</code> is the building the player built last.</td><td>The map's building names (<code>Mill</code>, <code>Tavern</code>, <code>Dispatch</code>, <code>TardisCrypt</code>, <code>RoadToWyrmscarBeacon</code> ...).</td></tr>
             <tr><td><code>FlowCharacter[name]</code></td><td>A character that a script made (<code>CreateCharacter</code>, <code>CreateCharacterInBuilding</code> ...).</td><td>The name you gave in the first argument of <code>CreateCharacter</code>.</td></tr>
-            <tr><td><code>Character[name]</code> or <code>Character[id]</code></td><td>Any character (worker, hero, quest character, animal ...) by its ID number or its name.</td><td>Characters of the map and of scripts (<code>LostBoy</code>, <code>Norman</code>).</td></tr>
+            <tr><td><code>Character[name]</code> or <code>Character[id]</code></td><td>Any character (worker, hero, quest character, animal ...) by its ID number or its name.</td><td>Characters from the map and scripts (<code>LostBoy</code>, <code>Norman</code>).</td></tr>
             <tr><td><code>Worker[name]</code> or <code>Worker[id]</code></td><td>A worker.</td><td></td></tr>
             <tr><td><code>Animal[name]</code> or <code>Animal[id]</code></td><td>An animal.</td><td>Names from <code>SpawnAnimal</code>.</td></tr>
             <tr><td><code>WorkerInfo[name]</code></td><td>A character type (looks, stats).</td><td><code>MAWorkerInfo.json</code></td></tr>
@@ -204,9 +204,9 @@
             <tr><td><code>OrderPack[name]</code></td><td>A pack of orders.</td><td><code>MAOrderPack.json</code></td></tr>
             <tr><td><code>Message[id]</code></td><td>A message type.</td><td><code>MAMessageType.json</code></td></tr>
             <tr><td><code>GUI[name]</code></td><td>A screen element (<code>MessageDialog</code> ...).</td><td>The game interface.</td></tr>
-            <tr><td><code>Decoration[name]</code></td><td>A decoration object in the world.</td><td>Decoration names of the map (<code>MA_Tardis_Crypt</code>).</td></tr>
-            <tr><td><code>NamedPoint[name]</code></td><td>A named point of the map (<code>Entrance</code>).</td><td>The map.</td></tr>
-            <tr><td><code>GameObject[Path/To:Object]</code> or <code>GameObject[Folder&gt;Child]</code></td><td>Any object of the scene by its path.</td><td>The scene. Vanilla: <code>GameObject[Town/QuestSpawnHolder/MAQuest6StonesV2/QuestElements:OverrideScrollHolder]</code>.</td></tr>
+            <tr><td><code>Decoration[name]</code></td><td>A decoration object in the world.</td><td>The map's decoration names (<code>MA_Tardis_Crypt</code>).</td></tr>
+            <tr><td><code>NamedPoint[name]</code></td><td>A named point on the map (<code>Entrance</code>).</td><td>The map.</td></tr>
+            <tr><td><code>GameObject[Path/To:Object]</code> or <code>GameObject[Folder&gt;Child]</code></td><td>Any object in the scene, by its path.</td><td>The scene. Vanilla: <code>GameObject[Town/QuestSpawnHolder/MAQuest6StonesV2/QuestElements:OverrideScrollHolder]</code>.</td></tr>
             <tr><td><code>Pickup[resource]</code></td><td>A pickup (a carried item) of that resource.</td><td></td></tr>
             <tr><td><code>Path[x;z]</code></td><td>The player-made path nearest to the point.</td><td></td></tr>
             <tr><td><code>ListStr{a;;b;;c}</code></td><td>A list of texts. Note the braces and the double <code>;;</code>.</td><td></td></tr>
@@ -214,11 +214,11 @@
         </table>
         </div>
         <h3 id="names-that-commands-take-as-plain-text">Names that commands take as plain text<a class="heading-anchor" href="#names-that-commands-take-as-plain-text" aria-label="Link to this section">#</a></h3>
-        <p>Many commands take a name as plain text, not as a typed reference. The command looks it up itself. Examples:</p>
-        <ul><li>The speaker of a message (<code>Keeper</code>, <code>Valmey</code>, <code>Cricket</code>, <code>MessageBottleHusband</code>). See 7.1.</li><li>Decision names (<code>NGBusinessDecision.json</code>), gift names (<code>NGBusinessGift.json</code>), day task names, quest class names (<code>MAQuest6Stones</code>), audio IDs (<code>Revelation_finding_echo</code>), section names.</li></ul>
-        <p>The command reference gives the source of each name.</p>
+        <p>Many commands take a name as plain text rather than a typed reference, and look it up themselves. Examples:</p>
+        <ul><li>The speaker of a message (<code>Keeper</code>, <code>Valmey</code>, <code>Cricket</code>, <code>MessageBottleHusband</code>).</li><li>Decision names (<code>NGBusinessDecision.json</code>), gift names (<code>NGBusinessGift.json</code>), day task names, quest class names (<code>MAQuest6Stones</code>), audio IDs (<code>Revelation_finding_echo</code>), section names.</li></ul>
+        <p>The command reference lists where each name comes from.</p>
 
-        <div class="callout"><strong>How we know</strong>The rules on this page come from the scripts of the game and from its code (build of December 2026). Where a rule is not tested, the page says so.</div>
+        <div class="callout"><strong>How we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.</div>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

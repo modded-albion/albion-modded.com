@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="/index.css">
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
-  <title>Change a hand power or a research cost – Modded Albion docs</title>
-  <meta name="description" content="Change the levels of a hand power or the cost of a research item in a Masters of Albion mod.">
+  <title>How to change a hand power or research cost – Modded Albion docs</title>
+  <meta name="description" content="Change a hand power's levels or a research item's cost in a Masters of Albion mod.">
 </head>
 <body>
   <!-- part:header -->
@@ -53,18 +53,18 @@
         <summary>How-to guides</summary>
         <ul>
           <li><a href="/docs/how-to/">All guides and rules</a></li>
-          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
-          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
-          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
-          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
-          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
-          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
-          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
-          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
-          <li><a href="/docs/how-to/change-a-hand-power-or-research/" aria-current="page">Change a hand power or a research cost</a></li>
-          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
-          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
-          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">How to make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">How to add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">How to change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">How to add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">How to change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">How to change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/" aria-current="page">How to change a hand power or research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">How to add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">How to add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">How to change one value in a table</a></li>
         </ul>
       </details>
       <details open>
@@ -109,26 +109,26 @@
     <article class="docs-article" id="doc">
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
-        <h1>Change a hand power or a research cost</h1>
-        <p class="lead">Change the levels of a hand power or the cost of a research item in a Masters of Albion mod.</p>
+        <h1>How to change a hand power or research cost</h1>
+        <p class="lead">Change a hand power's levels or a research item's cost in a Masters of Albion mod.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not tested yet</strong>The steps come from the code and the data of the game. We have not tested them in the game yet. Some field meanings are from their names only. Make a copy of the table before you change it, and tell us what you find.</div>
+        <div class="callout warning"><strong>Not tested yet</strong>These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.</div>
         <h2 id="a-hand-power">A hand power<a class="heading-anchor" href="#a-hand-power" aria-label="Link to this section">#</a></h2>
-        <p>Hand powers are rows of <code>MAHandPowerInfo.json</code>, one row for each power and level (<code>Fireball</code> levels 1 to 5).</p>
+        <p>Hand powers are rows in <code>MAHandPowerInfo.json</code>, one row per power and level (<code>Fireball</code> levels 1 to 5).</p>
         <ol><li>Open <code>MAHandPowerInfo.json</code>.</li><li>Find the row with <code>"m_name": "Fireball"</code> and <code>"m_level": 1</code>.</li><li>Change <code>m_manaCost</code> (vanilla 25), <code>m_baseDamage</code>, <code>m_aoeRadius</code> or <code>m_baseCooldownTime</code>.</li><li>Save the file.</li></ol>
-        <p>You cannot add a new power name (only Dig, Fireball, Flamethrower, Lightning, WaterBlob and WaterSpout have rows, and the power names are fixed in the game code).</p>
+        <p>You can't add a new power name; only Dig, Fireball, Flamethrower, Lightning, WaterBlob and WaterSpout have rows and the power names are fixed in the game's code.</p>
         <h2 id="a-research-cost">A research cost<a class="heading-anchor" href="#a-research-cost" aria-label="Link to this section">#</a></h2>
-        <p>Research is in <code>MAResearchInfo.json</code>. The key is <code>m_key</code>, for example <code>Mystic::HandPowerFireballL1</code>.</p>
+        <p>Research lives in <code>MAResearchInfo.json</code> and the key is <code>m_key</code>, e.g. <code>Mystic::HandPowerFireballL1</code>.</p>
         <ol><li>Open <code>MAResearchInfo.json</code>.</li><li>Find the row with <code>"m_key": "Mystic::HandPowerFireballL1"</code>.</li><li>Change <code>m_dollarCost</code> (money, vanilla 8000) and <code>m_factionCost</code> (favours of <code>m_factionType</code>, vanilla 10).</li><li>Save the file.</li></ol>
-        <p>Rules:</p>
-        <ul><li><code>m_factionType</code> must be <code>Royal</code>, <code>Lords</code>, <code>Commoners</code> or <code>Mystic</code>.</li><li><code>m_additionalFactionCost</code> adds other favour costs, one <code>Faction=N</code> per line, for example <code>Dark=1</code>.</li><li><code>m_unlock</code> is what the research gives: <code>member=value</code> of the game unlock list, for example <code>m_handPowerFireball=true</code>. Copy forms from other rows.</li><li><code>m_giftCard</code> gives a gift (a row of <code>NGBusinessGift.json</code>), for example a block pack.</li></ul>
-        <p><strong>Test result:</strong> Not tested in the game (the test mod changed <code>m_manaCost</code> of Fireball 1 to 1, and the table loaded with no error, but the test save has no Fireball). Research purchase rules are (<code>MAResearchInfo.BuyItem</code>).</p>
+        <p>Things to know:</p>
+        <ul><li><code>m_factionType</code> needs to be <code>Royal</code>, <code>Lords</code>, <code>Commoners</code> or <code>Mystic</code>.</li><li><code>m_additionalFactionCost</code> adds other favour costs, one <code>Faction=N</code> per line, e.g. <code>Dark=1</code>.</li><li><code>m_unlock</code> is what the research gives you, as <code>member=value</code> from the game's unlock list, e.g. <code>m_handPowerFireball=true</code>. Copy the format from other rows.</li><li><code>m_giftCard</code> gives a gift (a row in <code>NGBusinessGift.json</code>), e.g. a block pack.</li></ul>
+        <p><strong>Test result:</strong> Not tested in the game yet. The test mod changed Fireball 1's <code>m_manaCost</code> to 1 and the table loaded without errors, but the test save doesn't have Fireball. The research purchase rules come from the game's code (<code>MAResearchInfo.BuyItem</code>).</p>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/how-to/change-a-building/"><span>Previous</span>Change a building</a>
-        <a class="next" href="/docs/how-to/add-an-order/"><span>Next</span>Add an order</a>
+        <a class="previous" href="/docs/how-to/change-a-building/"><span>Previous</span>How to change a building</a>
+        <a class="next" href="/docs/how-to/add-an-order/"><span>Next</span>How to add an order</a>
       </nav>
       <!-- /part:page-nav -->
     </article>
