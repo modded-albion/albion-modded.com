@@ -2822,15 +2822,15 @@ Copy two kinds of file into the game folder. On Linux you also need to tell Prot
 
 Unofficial This isn't part of Masters of Albion's official mod system. These tools are made by players (Modded Albion), not by 22cans, and 22cans doesn't support them. A game update can break them until we release a fix.
 
- Before you start Get the files from Downloads (https://albion-modded.com/downloads/): `version.dll` (the mod loader) and the DLL for each mod you want.
+ Before you start Download the zips you want from Downloads (https://albion-modded.com/downloads/) and extract them. The mod loader's zip has `version.dll`, and each mod's zip has its own DLL.
 
 ## Install on Windows
 
 - Quit the game.
 - Open the game folder: in Steam, right-click Masters of Albion, then select Manage > Browse local files.
-- Copy `version.dll` into the game folder, next to `moa.exe`.
+- Copy `version.dll` (from the mod loader's zip) into the game folder, next to `moa.exe`.
 - Open the `mods` folder in the game folder. If there's no `mods` folder, make one.
-- Copy each mod's DLL into `mods`, e.g. `improved_camera.dll` and `better_skybox.dll`.
+- Copy each mod's DLL (from its zip) into `mods`, e.g. `improved_camera.dll` and `better_skybox.dll`.
 - Start the game from Steam.
 - Check that the mods work.
 
