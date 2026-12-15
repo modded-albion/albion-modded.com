@@ -53,6 +53,7 @@
     color: var(--text-muted);
     text-decoration: none;
     font-weight: 600;
+    white-space: nowrap;
     transition: color 0.15s ease, background 0.15s ease;
 
     &:hover {
@@ -106,7 +107,7 @@
   }
 }
 
-@media (width > 44rem) {
+@media (width > 52rem) {
   .site-header nav[popover] {
     display: block;
     position: static;
@@ -119,7 +120,7 @@
   }
 }
 
-@media (width <= 44rem) {
+@media (width <= 52rem) {
   .site-header {
     & .menu-button {
       display: block;

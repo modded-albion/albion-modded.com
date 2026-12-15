@@ -173,3 +173,8 @@
     }
   }
 }
+
+/* The name column of the table lists: table names are long words that must not wrap. */
+#all-tables td:first-child {
+  white-space: nowrap;
+}

@@ -76,9 +76,13 @@ def docs_order():
 def mark_current(text: str, current: str, prefix: bool) -> str:
     """Set aria-current on the link to the current page. With prefix, a link to a section is current for its pages."""
 
+    hrefs = re.findall(r'<a href="([^"]+)"', text)
+    under = [h for h in hrefs if prefix and h != "/" and current.startswith(h)]
+    best = max(under, key=len) if under else None
+
     def replace(match):
         href = match["href"]
-        hit = current == href or (prefix and href != "/" and current.startswith(href))
+        hit = current == href or href == best
         attrs = re.sub(r'\s+aria-current="[^"]*"', "", match["attrs"])
         return f'<a href="{href}"{attrs}{' aria-current="page"' if hit else ""}>'
 
