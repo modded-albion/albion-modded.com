@@ -1,0 +1,1976 @@
+[
+ {
+  "signature": "ActivateGUI(MAGUIBase, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009437A0"
+ },
+ {
+  "signature": "AddInsult(String, String, String, String, String, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00943A80"
+ },
+ {
+  "signature": "AddLipSyncer(String, MACharacterBase)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00943C90"
+ },
+ {
+  "signature": "AddMoney(Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00943FA0"
+ },
+ {
+  "signature": "AddRewardToRegionUnlockDialog(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00944020"
+ },
+ {
+  "signature": "And(String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009440F0"
+ },
+ {
+  "signature": "BlockSideQuests(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009445B0"
+ },
+ {
+  "signature": "BranchChoice(String, String, String, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00945320"
+ },
+ {
+  "signature": "BranchChoiceDialog(String, String, String, String, String, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00944800"
+ },
+ {
+  "signature": "BranchChoiceDialog(String, String, String, String, String, String, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00944C40"
+ },
+ {
+  "signature": "BranchChoiceNoWait(String, String, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00944E80"
+ },
+ {
+  "signature": "BranchChoiceNoWait(String, String, String, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00944F10"
+ },
+ {
+  "signature": "BranchChoiceWaitFor(String, String, String, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009450E0"
+ },
+ {
+  "signature": "CanBeTargeted(MAFlowCharacter, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00945B40"
+ },
+ {
+  "signature": "CancelFollowCamera()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00945C10"
+ },
+ {
+  "signature": "Change(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009462D0"
+ },
+ {
+  "signature": "ChangeAlignment(String, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00945E40"
+ },
+ {
+  "signature": "ChangeAlignment(String, Float, String, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00945D30"
+ },
+ {
+  "signature": "ClearBanners()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "ClearChecks()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00946D00"
+ },
+ {
+  "signature": "ClearDispatchOrderSequence()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00946EB0"
+ },
+ {
+  "signature": "ClearDispatchOrderSequence(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00946E60"
+ },
+ {
+  "signature": "ClearMarketForce()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00946F10"
+ },
+ {
+  "signature": "ClearSaves()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00947030"
+ },
+ {
+  "signature": "ClearTavernSequence()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00947290"
+ },
+ {
+  "signature": "CreateCharacter(String, MAWorkerInfo, MABuilding, Bool, Float, Vector3, Quaternion)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009476A0"
+ },
+ {
+  "signature": "CreateDecision(String, String, String, String, Float, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00947E90"
+ },
+ {
+  "signature": "CreateDistrictUnlockSphere(Vector3, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00948120"
+ },
+ {
+  "signature": "CreateGodBeam(GameObject, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00948D60"
+ },
+ {
+  "signature": "CreateGodBeam(GameObject, String, String, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00949020"
+ },
+ {
+  "signature": "CreateGodBeam(MABuilding, String, String, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009481A0"
+ },
+ {
+  "signature": "CreateGodBeam(MAFlowCharacter, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009484D0"
+ },
+ {
+  "signature": "CreateGodBeam(MAFlowCharacter, String, String, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009491A0"
+ },
+ {
+  "signature": "CreateGodBeam(Vector3, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00948670"
+ },
+ {
+  "signature": "CreateSpawnPoint(String, MACreatureSpawnInfo, MABuilding, Vector3, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009493E0"
+ },
+ {
+  "signature": "CreatureDestination(MABuilding)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009494A0"
+ },
+ {
+  "signature": "CreatureDestination(NGDecoration)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00949690"
+ },
+ {
+  "signature": "CreatureDestination(NGMovingObject)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00949590"
+ },
+ {
+  "signature": "CreatureDestination(Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00949780"
+ },
+ {
+  "signature": "Decision(String, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0094A030"
+ },
+ {
+  "signature": "DecisionInternal(String, String, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00949930"
+ },
+ {
+  "signature": "DesignTableReaction(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0094A750"
+ },
+ {
+  "signature": "DespawnCharacter(MACharacterBase, String, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094A7F0"
+ },
+ {
+  "signature": "DestroyDistrictUnlockSphere(Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094B1A0"
+ },
+ {
+  "signature": "DisablePlotExcluder(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094B3D0"
+ },
+ {
+  "signature": "DisableStudioMode()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "DoTeleportEffect(Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094B9F0"
+ },
+ {
+  "signature": "DoesCharacterExist(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0094BB40"
+ },
+ {
+  "signature": "EnableStudioMode()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "EndCharacterSelection()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0094BFB0"
+ },
+ {
+  "signature": "Equals(String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0094C110"
+ },
+ {
+  "signature": "Execute(String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094C310"
+ },
+ {
+  "signature": "FadeTimeOfDayThenContinue(String, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094C4D0"
+ },
+ {
+  "signature": "FeedbackAllowBlock(String, String, String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094C5B0"
+ },
+ {
+  "signature": "FeedbackAllowBuildLocation(String, String, String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094C670"
+ },
+ {
+  "signature": "FeedbackAllowDesignScore(Float, Float, String, String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094C730"
+ },
+ {
+  "signature": "FeedbackDenyBlock(String, String, String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094C810"
+ },
+ {
+  "signature": "FeedbackDenyBuildLocation(String, String, String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094C8D0"
+ },
+ {
+  "signature": "FeedbackDenyDesignScore(Float, Float, String, String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094C990"
+ },
+ {
+  "signature": "FeedbackOnlyBlocks(String, String, String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CA70"
+ },
+ {
+  "signature": "FeedbackRequiredComponentsInDesign(String, Int, String, String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CB30"
+ },
+ {
+  "signature": "FlowAudioMessage(String, String, String, String, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CC10"
+ },
+ {
+  "signature": "FlowBannerMessage(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CCC0"
+ },
+ {
+  "signature": "FlowMessage(String, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CD80"
+ },
+ {
+  "signature": "FollowCamera(BCBase, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CE10"
+ },
+ {
+  "signature": "FollowCamera(MABuilding, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CE90"
+ },
+ {
+  "signature": "FollowCamera(MAWorker, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CF10"
+ },
+ {
+  "signature": "FollowCamera(ReactPickup, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094CF90"
+ },
+ {
+  "signature": "FollowMovingObject(MACharacterBase, NGMovingObject)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094D010"
+ },
+ {
+  "signature": "ForceEODGUI(Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094D0E0"
+ },
+ {
+  "signature": "Forget(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094D290"
+ },
+ {
+  "signature": "GestureDrag(MABuilding, MABuilding, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "GestureDrag(String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "GetLatestTournamentState()",
+  "returns": "Int32",
+  "waits": false,
+  "rva": "0x0094EAC0"
+ },
+ {
+  "signature": "GetPosition(MABuilding)",
+  "returns": "Vector3",
+  "waits": false,
+  "rva": "0x0094EC40"
+ },
+ {
+  "signature": "GetPosition(MAWorker)",
+  "returns": "Vector3",
+  "waits": false,
+  "rva": "0x0094EE50"
+ },
+ {
+  "signature": "GetPosition(NGMovingObject)",
+  "returns": "Vector3",
+  "waits": false,
+  "rva": "0x0094ED80"
+ },
+ {
+  "signature": "GetPosition(Vector3)",
+  "returns": "Vector3",
+  "waits": false,
+  "rva": "0x0094ED00"
+ },
+ {
+  "signature": "GetRememberWallID(Vector3)",
+  "returns": "String",
+  "waits": false,
+  "rva": "0x0094EF20"
+ },
+ {
+  "signature": "GetTournamentLevel()",
+  "returns": "Int32",
+  "waits": false,
+  "rva": "0x0094EFA0"
+ },
+ {
+  "signature": "GetTournamentWave()",
+  "returns": "Int32",
+  "waits": false,
+  "rva": "0x0094EFF0"
+ },
+ {
+  "signature": "GiveChoiceGift(String, Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "GiveGift(String, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094F2B0"
+ },
+ {
+  "signature": "GiveGiftNow(String, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094F250"
+ },
+ {
+  "signature": "GiveKey(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094F700"
+ },
+ {
+  "signature": "GiveQuestRewardsOnly(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094F9D0"
+ },
+ {
+  "signature": "GiveRing(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094FC80"
+ },
+ {
+  "signature": "GiveSpecialGifts()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0094FD40"
+ },
+ {
+  "signature": "GreaterOrEquals(String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00950240"
+ },
+ {
+  "signature": "HandGesture(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00950620"
+ },
+ {
+  "signature": "HasResourcesNotBeenDragged()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00950830"
+ },
+ {
+  "signature": "Highlight(BCBase, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00950FD0"
+ },
+ {
+  "signature": "Highlight(Block, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00951050"
+ },
+ {
+  "signature": "Highlight(MABuilding, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00950C70"
+ },
+ {
+  "signature": "Highlight(MABuilding, Int, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00950E70"
+ },
+ {
+  "signature": "Highlight(MAResearchInfo, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00950AC0"
+ },
+ {
+  "signature": "Highlight(MAWorker, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00951120"
+ },
+ {
+  "signature": "Highlight(ReactPickup, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00950BA0"
+ },
+ {
+  "signature": "IsAcquired(MAResearchInfo)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00951210"
+ },
+ {
+  "signature": "IsEvil()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00951870"
+ },
+ {
+  "signature": "IsGood()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009518C0"
+ },
+ {
+  "signature": "IsHarvestGreaterThan(MABuilding, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00951910"
+ },
+ {
+  "signature": "IsNeutral()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00951D60"
+ },
+ {
+  "signature": "IsNotAcquired(MAResearchInfo)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00951DB0"
+ },
+ {
+  "signature": "IsOrderCompleted(MAOrderInfo)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00951F70"
+ },
+ {
+  "signature": "IsOrderHistoryGreaterThan(Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00952090"
+ },
+ {
+  "signature": "IsRegionNotUnlocked(Vector3)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009525D0"
+ },
+ {
+  "signature": "IsRegionUnlocked(Vector3)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00952640"
+ },
+ {
+  "signature": "IsTournamentEnterDialogShowing()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009526B0"
+ },
+ {
+  "signature": "IsUnlocked(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00952710"
+ },
+ {
+  "signature": "KillGestures()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00952720"
+ },
+ {
+  "signature": "Less(String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00952B20"
+ },
+ {
+  "signature": "LessOrEquals(String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00952A90"
+ },
+ {
+  "signature": "LoadDispatchOrder(String, MAOrderInfo)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00952E60"
+ },
+ {
+  "signature": "LoadOrderPack(MAOrderPack, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00952F40"
+ },
+ {
+  "signature": "LockBuildingBlocks()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00952FA0"
+ },
+ {
+  "signature": "MAPauseAllSpawnPoints(Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00953370"
+ },
+ {
+  "signature": "MAPauseSpawnPoint(Int, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009534E0"
+ },
+ {
+  "signature": "Message(Bool, String, String, String, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00955E00"
+ },
+ {
+  "signature": "Message(Bool, String, String, String, String, String, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009555A0"
+ },
+ {
+  "signature": "Message(Bool, String, String, String, String, String, Float, Bool, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00954AC0"
+ },
+ {
+  "signature": "Message(Bool, String, String, String, String, String, Float, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00955B40"
+ },
+ {
+  "signature": "Message(String, String, String, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00955C90"
+ },
+ {
+  "signature": "Message(String, String, String, String, String, Float, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00955A90"
+ },
+ {
+  "signature": "MessageHold(String, String, String, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00953ED0"
+ },
+ {
+  "signature": "MessageHold(String, String, String, Float, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00953C50"
+ },
+ {
+  "signature": "MessageHold(String, String, String, String, Float, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00953D90"
+ },
+ {
+  "signature": "MessageHold(String, String, String, String, String, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00954040"
+ },
+ {
+  "signature": "MessageHold(String, String, String, String, String, Float, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009540E0"
+ },
+ {
+  "signature": "MessageInterrupted(String, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00954710"
+ },
+ {
+  "signature": "MessageInterrupted(String, String, String, Float, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00954510"
+ },
+ {
+  "signature": "MessageInterrupted(String, String, String, String, Float, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009548A0"
+ },
+ {
+  "signature": "MessageInterrupted(String, String, String, String, String, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009542F0"
+ },
+ {
+  "signature": "MessageInterrupted(String, String, String, String, String, Float, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00954650"
+ },
+ {
+  "signature": "MoveCamera(Block, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00955FE0"
+ },
+ {
+  "signature": "MoveCamera(MAWorker, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00956450"
+ },
+ {
+  "signature": "MoveCamera(ReactPickup, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009563A0"
+ },
+ {
+  "signature": "MoveCamera(Vector3, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00956130"
+ },
+ {
+  "signature": "MoveCamera(Vector3, Float, Float, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00956250"
+ },
+ {
+  "signature": "MoveCharacterToBuilding(MAFlowCharacter, MABuilding)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00956500"
+ },
+ {
+  "signature": "MoveCharacterToPosition(MAFlowCharacter, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00956620"
+ },
+ {
+  "signature": "MoveToBuilding(MACharacterBase, MABuilding)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00956880"
+ },
+ {
+  "signature": "Nop(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "NotEquals(String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00956D40"
+ },
+ {
+  "signature": "NotIt(Bool)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00956EB0"
+ },
+ {
+  "signature": "OnPlayedDesignTableReaction()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00956FC0"
+ },
+ {
+  "signature": "Or(String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009570D0"
+ },
+ {
+  "signature": "OrderAtDispatch(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00957250"
+ },
+ {
+  "signature": "ParserError(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009577E0"
+ },
+ {
+  "signature": "PlayAudio(String, MABuilding)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009578F0"
+ },
+ {
+  "signature": "PlayGesture(MACharacterBase, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00957980"
+ },
+ {
+  "signature": "PlaySingleAnimation(MACharacterBase, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00957B20"
+ },
+ {
+  "signature": "QuestObjectiveComplete(String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00958540"
+ },
+ {
+  "signature": "QuestTrigger(String, NGDecoration, Float, String, String, String, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009587B0"
+ },
+ {
+  "signature": "QuestTrigger(String, Vector3, Float, String, String, String, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00958910"
+ },
+ {
+  "signature": "RegrowAllResources()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00958BC0"
+ },
+ {
+  "signature": "RemoveNextDayButton()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00959360"
+ },
+ {
+  "signature": "ReplaceChoice(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009593B0"
+ },
+ {
+  "signature": "ResetGameFlowDialogClick()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009594F0"
+ },
+ {
+  "signature": "Screenshot(Int)",
+  "returns": "IEnumerator",
+  "waits": false,
+  "rva": "0x00959970"
+ },
+ {
+  "signature": "SetAcquired(MAResearchInfo, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009599D0"
+ },
+ {
+  "signature": "SetAsQuestCharacter(MACharacterBase, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00959D40"
+ },
+ {
+  "signature": "SetBeaconLocked(String, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00959D60"
+ },
+ {
+  "signature": "SetBuildingLocked(MABuilding, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00959EF0"
+ },
+ {
+  "signature": "SetCalenderTasks(String, Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "SetCanPickup(MAFlowCharacter, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00959FC0"
+ },
+ {
+  "signature": "SetCharacterDespawnPosition(String, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095A080"
+ },
+ {
+  "signature": "SetCharacterState(MACharacterBase, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095A190"
+ },
+ {
+  "signature": "SetCharacterToGoHome(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095A2E0"
+ },
+ {
+  "signature": "SetCreatureDestination(MACharacterBase, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095ADC0"
+ },
+ {
+  "signature": "SetCreatureDestination(MACharacterBase, Vector3, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095AC30"
+ },
+ {
+  "signature": "SetCreatureDestination(String, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095A7F0"
+ },
+ {
+  "signature": "SetCreatureDestination(String, Vector3, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095A3F0"
+ },
+ {
+  "signature": "SetDayNightCycleDayLength(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095B250"
+ },
+ {
+  "signature": "SetDayNightCycleFractions(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095B330"
+ },
+ {
+  "signature": "SetForceWorkerAsPetrified(MACharacterBase, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095BE10"
+ },
+ {
+  "signature": "SetGameFlowDialogClick(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095BF70"
+ },
+ {
+  "signature": "SetHeadTrackerTargetPortraitCamera(MAFlowCharacter)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095C960"
+ },
+ {
+  "signature": "SetMusicName()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095D800"
+ },
+ {
+  "signature": "SetMusicState()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095D860"
+ },
+ {
+  "signature": "SetMusicState(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095D8C0"
+ },
+ {
+  "signature": "SetNightLength(Int, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095DA70"
+ },
+ {
+  "signature": "SetOneOffTrigger(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095DBA0"
+ },
+ {
+  "signature": "SetOverrideAudioPosition(String, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095DDB0"
+ },
+ {
+  "signature": "SetQuestReward(NGBusinessGift)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095DF30"
+ },
+ {
+  "signature": "SetQuestReward(NGCarriableResource, Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095E030"
+ },
+ {
+  "signature": "SetQuestReward(String, MANightCardInfo)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095E260"
+ },
+ {
+  "signature": "SetTimeOfDay(Float, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095EE60"
+ },
+ {
+  "signature": "SetTimeOfDayFade(String, String, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095ED80"
+ },
+ {
+  "signature": "SetTimeOfDayFadeThenContinue(String, String, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095ECA0"
+ },
+ {
+  "signature": "SetUseRunSpeed(MACharacterBase)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095EF60"
+ },
+ {
+  "signature": "SetUseWalkSpeed(MACharacterBase)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095F040"
+ },
+ {
+  "signature": "ShowChapterDialog(String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095F3F0"
+ },
+ {
+  "signature": "ShowHelper(Block, String, String, Float, Float, Float, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095FF70"
+ },
+ {
+  "signature": "ShowHelper(MAWorker, String, String, Float, Float, Float, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009600B0"
+ },
+ {
+  "signature": "ShowHelper(MAWorker, String, String, Float, Float, Float, String, Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009603E0"
+ },
+ {
+  "signature": "ShowHelper(NGMovingObject, String, String, Float, Float, Float, String, Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00960660"
+ },
+ {
+  "signature": "ShowHelper(Path, String, String, Float, Float, Float, String, Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095FB30"
+ },
+ {
+  "signature": "ShowHelper(String, String, Float, Float, Float, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x0095FD60"
+ },
+ {
+  "signature": "ShowLandDeed(ReactDistrictTable)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00960740"
+ },
+ {
+  "signature": "ShowMessage(String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009609D0"
+ },
+ {
+  "signature": "ShowMessageDialog(MAMessageType, String, String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00960750"
+ },
+ {
+  "signature": "ShowMessageFromFile(String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00960820"
+ },
+ {
+  "signature": "ShowWallHelper(Vector3, String, String, Float, Float, Float, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00960B90"
+ },
+ {
+  "signature": "ShowWaveText(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00960CB0"
+ },
+ {
+  "signature": "SpawnAcceptQuest(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009610A0"
+ },
+ {
+  "signature": "SpawnAnimal(String, MACreatureInfo, Vector3, Quaternion)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009611A0"
+ },
+ {
+  "signature": "SpawnCreature(String, MACreatureInfo, MABuilding, Vector3)",
+  "returns": "MACharacterBase",
+  "waits": false,
+  "rva": "0x009614C0"
+ },
+ {
+  "signature": "SpawnCreature(String, MACreatureInfo, NamedPoint, Vector3)",
+  "returns": "MACharacterBase",
+  "waits": false,
+  "rva": "0x00961670"
+ },
+ {
+  "signature": "SpawnCreature(String, MACreatureInfo, Vector3, Vector3, Quaternion)",
+  "returns": "MACharacterBase",
+  "waits": false,
+  "rva": "0x00961870"
+ },
+ {
+  "signature": "SpawnCreatures(Int, String, MACreatureInfo, MABuilding, Vector3)",
+  "returns": "List<MACharacterBase>",
+  "waits": false,
+  "rva": "0x00962110"
+ },
+ {
+  "signature": "SpawnCreatures(Int, String, MACreatureInfo, NamedPoint, Vector3)",
+  "returns": "List<MACharacterBase>",
+  "waits": false,
+  "rva": "0x00961C60"
+ },
+ {
+  "signature": "SpawnCreatures(Int, String, MACreatureInfo, Vector3, Vector3, Quaternion)",
+  "returns": "List<MACharacterBase>",
+  "waits": false,
+  "rva": "0x00961F60"
+ },
+ {
+  "signature": "SpawnDog(String, Vector3)",
+  "returns": "MADog",
+  "waits": false,
+  "rva": "0x00962440"
+ },
+ {
+  "signature": "SpawnDog(String, Vector3, MACharacterBase)",
+  "returns": "MADog",
+  "waits": false,
+  "rva": "0x009623B0"
+ },
+ {
+  "signature": "SpawnDog(String, Vector3, MACharacterBase, MABuilding)",
+  "returns": "MADog",
+  "waits": false,
+  "rva": "0x009624C0"
+ },
+ {
+  "signature": "SpawnFlow(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00962720"
+ },
+ {
+  "signature": "SpawnFlow(String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00962850"
+ },
+ {
+  "signature": "SpawnHorde(MACreatureInfo, Vector3, Float, Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00962C20"
+ },
+ {
+  "signature": "SpawnQuest(MAQuestInfo, MABuilding)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "SpawnQuest(MAQuestInfo, MAWorker)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "SpawnQuest(MAQuestInfo, NGMovingObject)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "SpawnQuest(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009634F0"
+ },
+ {
+  "signature": "SpawnWaggonTrain(String, MABuilding, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009635D0"
+ },
+ {
+  "signature": "SpawnWaggonTrain(String, Vector3, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009636D0"
+ },
+ {
+  "signature": "StartCameraFade(Vector3, Quaternion)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00963850"
+ },
+ {
+  "signature": "StartCameraTransition(Vector3, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00963EA0"
+ },
+ {
+  "signature": "StartCameraTransition(Vector3, Float, Float, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00963FC0"
+ },
+ {
+  "signature": "StartCameraTransition(Vector3, Vector3)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00964470"
+ },
+ {
+  "signature": "StartQuestOrder(MABuilding, MAOrderInfo)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00964BD0"
+ },
+ {
+  "signature": "StartValmeyArrivesByWaggon()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "TakeScreenshot(Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00964DF0"
+ },
+ {
+  "signature": "ToggleFleeing(Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009651B0"
+ },
+ {
+  "signature": "ToggleGate(Vector3, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00965260"
+ },
+ {
+  "signature": "ToggleKeyboardHelper(String, String, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009652D0"
+ },
+ {
+  "signature": "ToggleNightChallenge(Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00965490"
+ },
+ {
+  "signature": "TogglePublisherCheats(Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "ToggleTourists(Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00965F10"
+ },
+ {
+  "signature": "ToggleWorkersToTavern(Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00966030"
+ },
+ {
+  "signature": "TrackNightReward(String, String, Float, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x006043B0"
+ },
+ {
+  "signature": "True()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x005F3990"
+ },
+ {
+  "signature": "UnblockSideQuests(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00966560"
+ },
+ {
+  "signature": "UnloadDispatchOrders(String, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00966620"
+ },
+ {
+  "signature": "UnlockArcadiumCard(MANightCardInfo, Bool)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00966750"
+ },
+ {
+  "signature": "UnlockBlock(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009668A0"
+ },
+ {
+  "signature": "UnlockBuildingBlocks()",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00966AA0"
+ },
+ {
+  "signature": "UnlockProductLine(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009671A0"
+ },
+ {
+  "signature": "UnlockProductPack(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00967420"
+ },
+ {
+  "signature": "UnlockRegion(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00967930"
+ },
+ {
+  "signature": "UnlockRegionDrawers(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00967760"
+ },
+ {
+  "signature": "UnlockResearchItems(String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x009679A0"
+ },
+ {
+  "signature": "Unpossess(Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00967B10"
+ },
+ {
+  "signature": "WaitForAcceptQuest()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009680D0"
+ },
+ {
+  "signature": "WaitForAnyArmourOnAnyHero()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009681A0"
+ },
+ {
+  "signature": "WaitForAudioComplete(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00968700"
+ },
+ {
+  "signature": "WaitForAudioCompleteOrClick(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00968390"
+ },
+ {
+  "signature": "WaitForAudioTriggered(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009689C0"
+ },
+ {
+  "signature": "WaitForBlockPlacedOnPad(MABuilding, MAComponentInfo, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00968D40"
+ },
+ {
+  "signature": "WaitForBuildingFull(MABuilding)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009691D0"
+ },
+ {
+  "signature": "WaitForBuildingToBeClean(MABuilding)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009691F0"
+ },
+ {
+  "signature": "WaitForCameraPanPoint(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00969210"
+ },
+ {
+  "signature": "WaitForCameraSequence(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00969390"
+ },
+ {
+  "signature": "WaitForCaveEnter(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00969550"
+ },
+ {
+  "signature": "WaitForCharacterIdle(MAFlowCharacter)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00969700"
+ },
+ {
+  "signature": "WaitForCharacterPatrol(NGMovingObject)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00969930"
+ },
+ {
+  "signature": "WaitForChoice()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096A060"
+ },
+ {
+  "signature": "WaitForClick(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096A480"
+ },
+ {
+  "signature": "WaitForConditions(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096A8F0"
+ },
+ {
+  "signature": "WaitForConstructBeacon()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096AA30"
+ },
+ {
+  "signature": "WaitForContextMenu()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096AA80"
+ },
+ {
+  "signature": "WaitForDay(Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B010"
+ },
+ {
+  "signature": "WaitForDesignTablePart(Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B2A0"
+ },
+ {
+  "signature": "WaitForDesignTableReaction()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B450"
+ },
+ {
+  "signature": "WaitForDistrictUnlockFlybyFinish()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B4A0"
+ },
+ {
+  "signature": "WaitForDrag(MABuilding)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B4F0"
+ },
+ {
+  "signature": "WaitForDusk()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B5D0"
+ },
+ {
+  "signature": "WaitForElement(MAGUIBase)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B620"
+ },
+ {
+  "signature": "WaitForForever()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0060B380"
+ },
+ {
+  "signature": "WaitForGUIClick(MAGUIBase)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B940"
+ },
+ {
+  "signature": "WaitForGUIGone(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096B9B0"
+ },
+ {
+  "signature": "WaitForGameStateInfoValue(String, Int, Float, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096BEF0"
+ },
+ {
+  "signature": "WaitForGameStateInfoValueChange(String, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096BE10"
+ },
+ {
+  "signature": "WaitForGameStateInfoValueChange(String, Int, Float, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096BA10"
+ },
+ {
+  "signature": "WaitForHeroEjected()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096C4C0"
+ },
+ {
+  "signature": "WaitForHeroInBuilding()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096C660"
+ },
+ {
+  "signature": "WaitForInOrderChoice()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096CD30"
+ },
+ {
+  "signature": "WaitForIndexedOrderAtDispatch(MABuilding, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096D260"
+ },
+ {
+  "signature": "WaitForIndexedOrderAtDispatch(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096CDE0"
+ },
+ {
+  "signature": "WaitForItemsDropped(MABuilding, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096D980"
+ },
+ {
+  "signature": "WaitForLastAudioComplete()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x005F3990"
+ },
+ {
+  "signature": "WaitForLookAt(NGMovingObject, Vector3, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096DB00"
+ },
+ {
+  "signature": "WaitForMakeProduct(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096DCE0"
+ },
+ {
+  "signature": "WaitForMoney(Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096DDA0"
+ },
+ {
+  "signature": "WaitForOrderArriveAtDispatch(MABuilding)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096E1E0"
+ },
+ {
+  "signature": "WaitForOrderAssignedFromGiver(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096E430"
+ },
+ {
+  "signature": "WaitForOrderComplete(MABuilding)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096E810"
+ },
+ {
+  "signature": "WaitForOrderTo(MABuilding)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096E8E0"
+ },
+ {
+  "signature": "WaitForPartAdded(NGBlockInfo, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096E990"
+ },
+ {
+  "signature": "WaitForPickup(NGMovingObject)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096EBC0"
+ },
+ {
+  "signature": "WaitForQuestActivate(GameObject, Float)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00970010"
+ },
+ {
+  "signature": "WaitForQuestActivate(GameObject, Float, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096FC80"
+ },
+ {
+  "signature": "WaitForQuestActivate(GameObject, Float, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096F640"
+ },
+ {
+  "signature": "WaitForQuestActivate(MABuilding, Float, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096FF30"
+ },
+ {
+  "signature": "WaitForQuestActivate(MABuilding, Float, String, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0096FA30"
+ },
+ {
+  "signature": "WaitForQuestTrigger(String, Vector3, Float, String, Bool)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009707F0"
+ },
+ {
+  "signature": "WaitForStockInCount(MABuilding, NGCarriableResource, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00970990"
+ },
+ {
+  "signature": "WaitForStockOutCount(MABuilding, NGCarriableResource, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00970DE0"
+ },
+ {
+  "signature": "WaitForStockOutCount(NGCarriableResource, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00970B10"
+ },
+ {
+  "signature": "WaitForStockOutInBuilding(MABuilding, NGCarriableResource, Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00970F60"
+ },
+ {
+  "signature": "WaitForSubSceneGrotesqueDestroyed(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009711B0"
+ },
+ {
+  "signature": "WaitForTapHold(MABuilding)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00971350"
+ },
+ {
+  "signature": "WaitForTournamentStart()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00971930"
+ },
+ {
+  "signature": "WaitForTrigger(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009719B0"
+ },
+ {
+  "signature": "WaitForUniqueDressedResidentsInRegion(Int, String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00971C80"
+ },
+ {
+  "signature": "WaitForValmeyToArrive()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x0060B380"
+ },
+ {
+  "signature": "WaitForWaggonTrain(String)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00971F90"
+ },
+ {
+  "signature": "WaitForWorkerAttack()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00971FE0"
+ },
+ {
+  "signature": "WaitForWorkerCount(Int)",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x009724A0"
+ },
+ {
+  "signature": "WaitForZombieAttack()",
+  "returns": "Boolean",
+  "waits": true,
+  "rva": "0x00972650"
+ },
+ {
+  "signature": "WaveCompletion(String, String, Float, Int)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00972AE0"
+ },
+ {
+  "signature": "WaveEndFlow(Int, String)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00972BF0"
+ },
+ {
+  "signature": "WavePauseDuration(Int, Float)",
+  "returns": "Void",
+  "waits": false,
+  "rva": "0x00972CF0"
+ },
+ {
+  "signature": "Waypoint(MABuilding, String)",
+  "returns": "WaypointItem",
+  "waits": false,
+  "rva": "0x00972F50"
+ },
+ {
+  "signature": "Waypoint(NGDecoration, String)",
+  "returns": "WaypointItem",
+  "waits": false,
+  "rva": "0x00973000"
+ },
+ {
+  "signature": "Waypoint(NamedPoint)",
+  "returns": "WaypointItem",
+  "waits": false,
+  "rva": "0x009730B0"
+ },
+ {
+  "signature": "Waypoint(NamedPoint, String)",
+  "returns": "WaypointItem",
+  "waits": false,
+  "rva": "0x00972EE0"
+ },
+ {
+  "signature": "Waypoint(Vector3)",
+  "returns": "WaypointItem",
+  "waits": false,
+  "rva": "0x00972E70"
+ },
+ {
+  "signature": "Waypoint(Vector3, String)",
+  "returns": "WaypointItem",
+  "waits": false,
+  "rva": "0x00972DF0"
+ },
+ {
+  "signature": "Waypoint(Vector3, String>)",
+  "returns": "WaypointItem",
+  "waits": false,
+  "rva": "0x00973120"
+ }
+]

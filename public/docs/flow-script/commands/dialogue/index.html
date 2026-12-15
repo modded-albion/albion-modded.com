@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Dialogue and messages – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion flow script commands for dialogue and messages: what each one does, its arguments, whether it waits, and a real example.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Command reference</p>
+        <h1>Dialogue and messages</h1>
+        <p class="lead">Make characters speak, show messages, and play voice lines.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <p>22 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <ul class="command-names"><li><a href="#addgesture-string-string-string"><code>AddGesture</code></a></li><li><a href="#addlipsyncer-string-macharacterbase-float"><code>AddLipSyncer</code></a></li><li><a href="#message-string-string-string"><code>Message</code></a></li><li><a href="#messagehold-string-string-string"><code>MessageHold</code></a></li><li><a href="#messageinterrupted-string-string-string-float"><code>MessageInterrupted</code></a></li><li><a href="#setgestureset-string-string"><code>SetGestureSet</code></a></li><li><a href="#setuseunmaskedlayer-string-bool"><code>SetUseUnmaskedLayer</code></a></li><li><a href="#showadvisor-string-string-float"><code>ShowAdvisor</code></a></li><li><a href="#unsetgestureset-string"><code>UnsetGestureSet</code></a></li></ul>
+        <section class="command">
+        <h3 id="addgesture-string-string-string"><code>AddGesture(String, String, String)</code><a class="heading-anchor" href="#addgesture-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Adds a body gesture animation to a speaking character. The character can play it while it talks.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The speaker name that the lip sync uses, for example &quot;Thomas Cotter&quot;. It must match the name given to AddLipSyncer.</td></tr>
+        <tr><td>2. <code>gestureSet</code></td><td>String</td><td>The name of the gesture set (a group of body animations) of that character model.</td></tr>
+        <tr><td>3. <code>animation</code></td><td>String</td><td>The name of one animation in the gesture set.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The game calls LipSyncManager.AddGesture(advisor, set, animation, false). LipSyncManager finds or adds the lip sync component of that speaker and adds the gesture to it. Head tracking (the head turns to look at the camera) stays on. Call AddLipSyncer for the character first. Gesture set and animation names come from the character model; there is no table for them in the mod files.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:48"><pre><code>AddGesture(&quot;Thomas Cotter&quot;, &quot;CotterGesture&quot;, &quot;CotterGesture1&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="addgesture-string-string-string-bool"><code>AddGesture(String, String, String, Bool)</code><a class="heading-anchor" href="#addgesture-string-string-string-bool" aria-label="Link to this section">#</a></h3>
+        <p>Adds a body gesture animation to a speaking character, and sets if head tracking stops for it.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The speaker name, as given to AddLipSyncer.</td></tr>
+        <tr><td>2. <code>gestureSet</code></td><td>String</td><td>The name of the gesture set of the character model.</td></tr>
+        <tr><td>3. <code>animation</code></td><td>String</td><td>The name of one animation in the set.</td></tr>
+        <tr><td>4. <code>disableHeadTracking</code></td><td>Bool</td><td>true: the head does not turn to the camera while this gesture plays. false: head tracking stays on.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Same as AddGesture with three arguments, but you choose the head tracking flag. Vanilla uses true for a seated character (Garrick).</p>
+        <am-code label="From Flows/Quests/QuestGarricksHideout.MOA:23"><pre><code>AddGesture(&quot;Garrick&quot;, &quot;GarrickSitting&quot;, &quot;GarrickVOCrew&quot;, true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="addlipsyncer-string-macharacterbase-float"><code>AddLipSyncer(String, MACharacterBase, Float)</code><a class="heading-anchor" href="#addlipsyncer-string-macharacterbase-float" aria-label="Link to this section">#</a></h3>
+        <p>Links a speaker name to a character in the world, so that the character moves its mouth when that speaker talks.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The speaker name. Message commands with this speaker name make this character move its mouth. Use the same text as in Message/MessageHold, for example &quot;Edith Cotter&quot;.</td></tr>
+        <tr><td>2. <code>character</code></td><td>MACharacterBase</td><td>The character in the world, for example Character[EdithCotter].</td></tr>
+        <tr><td>3. <code>deltaRot</code></td><td>Float</td><td>A rotation value in degrees for the lip sync animation. Vanilla uses -10 to -16. The exact use is not known ((not tested): how far the jaw or head turns with the voice).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The game calls LipSyncManager.AddLipSyncer(advisor, character, deltaRot, 0, 0, false), which makes a lip syncer and calls MACharacterBase.SetLipSync. The two other voice values are 0. If the character is not found, the game logs the error &#x27;No such character&#x27; and does nothing.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:60"><pre><code>AddLipSyncer(&quot;Edith Cotter&quot;, Character[EdithCotter], -16.0)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="addlipsyncer-string-macharacterbase-float-float-float"><code>AddLipSyncer(String, MACharacterBase, Float, Float, Float)</code><a class="heading-anchor" href="#addlipsyncer-string-macharacterbase-float-float-float" aria-label="Link to this section">#</a></h3>
+        <p>Links a speaker name to a character in the world for lip sync, with extra voice settings.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The speaker name used in Message commands.</td></tr>
+        <tr><td>2. <code>character</code></td><td>MACharacterBase</td><td>The character in the world, for example Character[Grimshaw].</td></tr>
+        <tr><td>3. <code>deltaRot</code></td><td>Float</td><td>A rotation value in degrees for the lip sync (vanilla: -13 to -16).</td></tr>
+        <tr><td>4. <code>minVOValue</code></td><td>Float</td><td>A lower limit for the voice level (vanilla: -16 to -18). (not tested): the voice level in decibels under which the mouth stays closed.</td></tr>
+        <tr><td>5. <code>VOCompression</code></td><td>Float</td><td>A compression factor for the voice level (vanilla: 2). (not tested): makes small voice changes move the mouth more.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Same as the three-argument form, but it also gives the minimum voice value and the compression to LipSyncManager.AddLipSyncer. If the character is not found, the game logs &#x27;No such character&#x27;.</p>
+        <am-code label="From Flows/Chapter1V2/Day11_Inspection.MOA:50"><pre><code>AddLipSyncer(&quot;Grimshaw&quot;, Character[Grimshaw], -16.0, -16.0, 2)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="message-string-string-string"><code>Message(String, String, String)</code><a class="heading-anchor" href="#message-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message from a known speaker, with the portrait and box position from the speaker table, and plays its voice. The box closes when the message ends.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>3. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished (the voice ends or the reading time passes) and the box closes.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives the portrait and the position of the message box. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:42"><pre><code>Message(Valmey, &quot;You&#x27;re getting the hang of these monsters now, eh?&quot;, Defence_getting_hung)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="message-string-string-string-float-float"><code>Message(String, String, String, Float, Float)</code><a class="heading-anchor" href="#message-string-string-string-float-float" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message from a known speaker, with an extra wait time and a delay before it shows.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>3. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        <tr><td>4. <code>waitTime</code></td><td>Float</td><td>Seconds. With a voice clip: extra time after the voice ends. With no clip: how long the box stays (0 = use the reading time).</td></tr>
+        <tr><td>5. <code>delay</code></td><td>Float</td><td>Seconds to wait before the message shows. 0 = no wait.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished (the voice ends or the reading time passes) and the box closes.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives the portrait and the position of the message box. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Before the message shows, the line waits _delay seconds. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log. Overload choice: with a number as the 4th argument this call can also match Message(String, String, String, String, Float), because a number is also a valid text. Both get the same score. Vanilla relies on this form, so the game picks it ((not tested): the overload defined first wins a tie).</p>
+        <am-code label="From Flows/Chapter1V2/Day17_ANewPlan__v2.4.MOA:39"><pre><code>Message(Keeper, &quot;And you, Oswald?&quot;, ANewPlan_you_oswald, 0, 7.2)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="message-string-string-string-string"><code>Message(String, String, String, String)</code><a class="heading-anchor" href="#message-string-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message from a known speaker with a portrait (pose) that you choose.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>4. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished (the voice ends or the reading time passes) and the box closes.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives only the position of the message box; _pose gives the portrait. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:15"><pre><code>Message(Valmey, Valmey_Happy, &quot;Closer it is to the factory, faster yer product gets into the balloon.&quot;, Equipment_faster_product)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="message-string-string-string-string-float"><code>Message(String, String, String, String, Float)</code><a class="heading-anchor" href="#message-string-string-string-string-float" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message from a known speaker with a chosen portrait and an extra wait time.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>4. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        <tr><td>5. <code>waitTime</code></td><td>Float</td><td>Seconds. With a voice clip: extra time after the voice ends. With no clip: how long the box stays (0 = use the reading time).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished (the voice ends or the reading time passes) and the box closes.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives only the position of the message box; _pose gives the portrait. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="Example (written by us)"><pre><code>Message(Valmey, Valmey_Happy, &quot;Done!&quot;, Valmey_done, 2)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="message-string-string-string-string-float-float"><code>Message(String, String, String, String, Float, Float)</code><a class="heading-anchor" href="#message-string-string-string-string-float-float" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message from a known speaker with a chosen portrait, an extra wait time and a delay.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>4. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        <tr><td>5. <code>waitTime</code></td><td>Float</td><td>Seconds. With a voice clip: extra time after the voice ends. With no clip: how long the box stays (0 = use the reading time).</td></tr>
+        <tr><td>6. <code>delay</code></td><td>Float</td><td>Seconds to wait before the message shows. 0 = no wait.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished (the voice ends or the reading time passes) and the box closes.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives only the position of the message box; _pose gives the portrait. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Before the message shows, the line waits _delay seconds. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log. Overload choice: 6 arguments with two numbers at the end can also match Message(String, String, String, String, String, Float). Both get the same score. Vanilla relies on this form, so the game picks it ((not tested): the overload defined first wins a tie).</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:401"><pre><code>Check(WaitForCreatureDeathByLightning(1), Message(Cricket, OswaldCricket_Happy, &quot;Take that! You accursed corpse.&quot;, Growth_accursed_corpse, 0,1))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="message-string-string-string-string-string"><code>Message(String, String, String, String, String)</code><a class="heading-anchor" href="#message-string-string-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message with a message type and a portrait that you choose. Use it for any speaker, also one that is not in the speaker table.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The message type: Name:Type from MAMessageType.json, for example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft, Popup:TopRight, Popup:TopRightTextOnly, Audio:JustAudio, Special:Banner, Special:QuestDialog.</td></tr>
+        <tr><td>3. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>4. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>5. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished (the voice ends or the reading time passes) and the box closes.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>This form does not use the speaker table. You give the message type and the portrait yourself, so any speaker name works. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:36"><pre><code>Message(Keeper, Popup:TopLeft, Alwen_Neutral, &quot;This is Valmey, your greatest ally in the town of Oakridge.&quot;, Awakening_this_valmey)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="message-string-string-string-string-string-float"><code>Message(String, String, String, String, String, Float)</code><a class="heading-anchor" href="#message-string-string-string-string-string-float" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message with a chosen type and portrait, and an extra wait time.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The message type: Name:Type from MAMessageType.json, for example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft, Popup:TopRight, Popup:TopRightTextOnly, Audio:JustAudio, Special:Banner, Special:QuestDialog.</td></tr>
+        <tr><td>3. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>4. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>5. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        <tr><td>6. <code>waitTime</code></td><td>Float</td><td>Seconds. With a voice clip: extra time after the voice ends. With no clip: how long the box stays (0 = use the reading time).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished (the voice ends or the reading time passes) and the box closes.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        </dl>
+        <p>This form does not use the speaker table. You give the message type and the portrait yourself, so any speaker name works. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="Example (written by us)"><pre><code>Message(Keeper, Popup:TopLeft, Alwen_Neutral, &quot;Look to the sky.&quot;, Keeper_look_sky, 2)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="messagehold-string-string-string"><code>MessageHold(String, String, String)</code><a class="heading-anchor" href="#messagehold-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message from a known speaker and keeps the box on screen after the message ends, so the next message continues in the same box.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>3. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished. The box then stays on screen for the next message.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives the portrait and the position of the message box. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Hold means: the box stays on screen after the message finishes. The next Message, MessageHold or MessageInterrupted reuses the same box and changes its text, portrait and voice. Use a different message type in the next line and you get the error &quot;Hold message is being used between two different types of messages&quot;. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:44"><pre><code>MessageHold(Valmey, &quot;I got a couple of very different monsters I want you to meet, the Cotters.&quot;, Defence_meet_cotters)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="messagehold-string-string-string-string"><code>MessageHold(String, String, String, String)</code><a class="heading-anchor" href="#messagehold-string-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a held message from a known speaker with a chosen portrait.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>4. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished. The box then stays on screen for the next message.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives only the position of the message box; _pose gives the portrait. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Hold means: the box stays on screen after the message finishes. The next Message, MessageHold or MessageInterrupted reuses the same box and changes its text, portrait and voice. Use a different message type in the next line and you get the error &quot;Hold message is being used between two different types of messages&quot;. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:9"><pre><code>MessageHold(Valmey, Valmey_Happy, &quot;You ain&#x27;t gonna be selling much without a dispatch…&quot;, Equipment_without_dispatch)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="messagehold-string-string-string-string-float"><code>MessageHold(String, String, String, String, Float)</code><a class="heading-anchor" href="#messagehold-string-string-string-string-float" aria-label="Link to this section">#</a></h3>
+        <p>Shows a held message from a known speaker with a chosen portrait and an extra wait time.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>4. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        <tr><td>5. <code>waitTime</code></td><td>Float</td><td>Seconds. With a voice clip: extra time after the voice ends. With no clip: how long the box stays (0 = use the reading time).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished. The box then stays on screen for the next message.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives only the position of the message box; _pose gives the portrait. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Hold means: the box stays on screen after the message finishes. The next Message, MessageHold or MessageInterrupted reuses the same box and changes its text, portrait and voice. Use a different message type in the next line and you get the error &quot;Hold message is being used between two different types of messages&quot;. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log. Overload choice: with a number as the 5th argument this call can also match MessageHold(String, String, String, String, String). Both get the same score; vanilla relies on this form ((not tested): the overload defined first wins a tie).</p>
+        <am-code label="From Flows/Quests/QuestCaveBlockerMetal__v2.1.MOA:150"><pre><code>MessageHold(CaveBlockerMetal, Cave_Explorer_Heroic, &quot;Right time to get back in. If you want to come in here behind me, you better get some armour.&quot;, QuestCaveBlockerMetal_word_warning_GPVid, 0.15)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="messagehold-string-string-string-string-string"><code>MessageHold(String, String, String, String, String)</code><a class="heading-anchor" href="#messagehold-string-string-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a held message with a message type and portrait that you choose. Use it for any speaker.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The message type: Name:Type from MAMessageType.json, for example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft, Popup:TopRight, Popup:TopRightTextOnly, Audio:JustAudio, Special:Banner, Special:QuestDialog.</td></tr>
+        <tr><td>3. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>4. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>5. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the message has finished. The box then stays on screen for the next message.</dd>
+        <dt>Result</dt><dd>true when the message has finished (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>This form does not use the speaker table. You give the message type and the portrait yourself, so any speaker name works. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Hold means: the box stays on screen after the message finishes. The next Message, MessageHold or MessageInterrupted reuses the same box and changes its text, portrait and voice. Use a different message type in the next line and you get the error &quot;Hold message is being used between two different types of messages&quot;. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:21"><pre><code>MessageHold(Keeper, Popup:TopLeft, Alwen_Neutral, &quot;The Mask of the Masters called and you have answered, Chosen One.&quot;, Awakening_mask_called)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="messageinterrupted-string-string-string-float"><code>MessageInterrupted(String, String, String, Float)</code><a class="heading-anchor" href="#messageinterrupted-string-string-string-float" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message from a known speaker and continues the script at once, so that the next message can cut it off.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>3. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        <tr><td>4. <code>waitTime</code></td><td>Float</td><td>Seconds. With a voice clip: extra time after the voice ends. With no clip: how long the box stays (0 = use the reading time).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No: the line is done as soon as the message shows. The next message interrupts it.</dd>
+        <dt>Result</dt><dd>true at once after the message shows.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives the portrait and the position of the message box. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Interrupt means: the line does not wait for the end of the message. The next message pushes this one aside and shows at once. Use it for a line that another speaker cuts off; vanilla texts end with a dash. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="From Flows/Quests/QuestPirateCloth__v2.1.MOA:77"><pre><code>MessageInterrupted(PirateFirstMate, &quot;Tis a truth that st—&quot;, QuestPirateCloth_tis_truth, 0)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="messageinterrupted-string-string-string-string-float"><code>MessageInterrupted(String, String, String, String, Float)</code><a class="heading-anchor" href="#messageinterrupted-string-string-string-string-float" aria-label="Link to this section">#</a></h3>
+        <p>Shows a message from a known speaker with a chosen portrait, and continues the script at once so that the next message can cut it off.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>4. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        <tr><td>5. <code>waitTime</code></td><td>Float</td><td>Seconds. With a voice clip: extra time after the voice ends. With no clip: how long the box stays (0 = use the reading time).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No: the line is done as soon as the message shows. The next message interrupts it.</dd>
+        <dt>Result</dt><dd>true at once after the message shows.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The speaker name goes through a fixed table in the code (MAParser.GetAdvisorInfo, see speakers.json). The table gives only the position of the message box; _pose gives the portrait. The name is made lower case and trimmed, then it must match exactly, for example valmey, keeper, cricket, malmus, garrick, grimshaw, messagebottlehusband. An unknown name writes the error &quot;Default Message - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;, shows nothing and the line is done. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Interrupt means: the line does not wait for the end of the message. The next message pushes this one aside and shows at once. Use it for a line that another speaker cuts off; vanilla texts end with a dash. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="From Flows/Chapter1V2/Day17_ANewPlan__v2.4.MOA:38"><pre><code>MessageInterrupted(Valmey, Valmey_Confident, &quot;Well, I was throwing a stick up a conker tree one day when I heard this voice telling me that I ought to hot foot it over to Oakridge an—&quot;, ANewPlan_conker_tree, 0)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="messageinterrupted-string-string-string-string-string"><code>MessageInterrupted(String, String, String, String, String)</code><a class="heading-anchor" href="#messageinterrupted-string-string-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows an interruptible message with a chosen type and portrait, and continues the script at once.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisorName</code></td><td>String</td><td>The speaker name. In the forms with no _type it must be a name of the speaker table (speakers.json), for example Valmey, Keeper, Cricket. In the forms with _type any name works; the game uses it for lip sync and for hold checks.</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The message type: Name:Type from MAMessageType.json, for example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft, Popup:TopRight, Popup:TopRightTextOnly, Audio:JustAudio, Special:Banner, Special:QuestDialog.</td></tr>
+        <tr><td>3. <code>pose</code></td><td>String</td><td>The portrait sprite name, from the folder _Art/Characters/Advisors/, for example Valmey_Happy, Alwen_Neutral, OswaldCricket_Thoughtful.</td></tr>
+        <tr><td>4. <code>message</code></td><td>String</td><td>The text that shows in the box. Put it in quotes when it holds a comma or a bracket.</td></tr>
+        <tr><td>5. <code>audioID</code></td><td>String</td><td>The voice clip or Wwise event to play, for example Defence_getting_hung. A name with no clip gives a silent message that stays for a reading time.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No: the line is done as soon as the message shows. The next message interrupts it.</dd>
+        <dt>Result</dt><dd>true at once after the message shows.</dd>
+        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        </dl>
+        <p>This form does not use the speaker table. You give the message type and the portrait yourself, so any speaker name works. The text is trimmed. Each &lt;Name&gt; in the text (but not &lt;b&gt;, &lt;voffset&gt; or &lt;sprite&gt;) becomes the icon of that input, for example &quot;&lt;WASD&gt; to move&quot;. There is no escape for a quote: a text cannot hold the character &quot;. The audio ID names a voice clip: a mod VO .wav file of that name, or a Wwise sound event of the game. With a clip, the box stays until the voice ends, then _waitTime seconds more and a fixed 0.5 seconds ((not tested) sum). With no clip, the box stays for _waitTime seconds when that is more than 0; else for a reading time (word count / 220 x 60 seconds, minimum 3 seconds). Interrupt means: the line does not wait for the end of the message. The next message pushes this one aside and shows at once. Use it for a line that another speaker cuts off; vanilla texts end with a dash. When the player is inside the design table or in a full-screen dialog, the game plays only the voice (type Audio:JustAudio) and shows no box. Each new message text goes into the in-game message log.</p>
+        <am-code label="Example (written by us)"><pre><code>MessageInterrupted(Keeper, Popup:TopLeft, Alwen_Neutral, &quot;Wait, I—&quot;, Keeper_wait)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setgestureset-string-string"><code>SetGestureSet(String, String)</code><a class="heading-anchor" href="#setgestureset-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Sets the gesture set of a speaking character. A gesture set is the group of body animations that the character plays while it talks.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The name of the speaking character (the same name that Message uses), for example &quot;Thomas Cotter&quot; or &quot;Valmey&quot;.</td></tr>
+        <tr><td>2. <code>gestureSet</code></td><td>String</td><td>The name of the gesture set, for example &quot;Default&quot; or &quot;CotterGesture&quot;.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command trims the set name and calls LipSyncManager.SetGestureSet. The lip sync manager finds or adds the lip sync data for the character name. The valid set names come from the game assets; they are not in a JSON table (not tested).</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:52"><pre><code>SetGestureSet(&quot;Thomas Cotter&quot;, &quot;CotterGesture&quot;);</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setuseunmaskedlayer-string-bool"><code>SetUseUnmaskedLayer(String, Bool)</code><a class="heading-anchor" href="#setuseunmaskedlayer-string-bool" aria-label="Link to this section">#</a></h3>
+        <p>Changes the lip sync animation layer of a speaking character.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The name of the speaking character, for example &quot;CaveBlockerMetal&quot;.</td></tr>
+        <tr><td>2. <code>useUnmaskedLayer</code></td><td>Bool</td><td>true = use the unmasked animation layer. false = use the normal layer.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        </dl>
+        <p>The command calls LipSyncManager.SetUseUnmaskedLayer, which finds or adds the lip sync data for the name and sets the flag. What the unmasked layer looks like is not known ((not tested): the face animation can use the whole head).</p>
+        <am-code label="From Flows/Quests/QuestCaveBlockerMetal__v2.1.MOA:116"><pre><code>SetUseUnmaskedLayer(&quot;CaveBlockerMetal&quot;, true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showadvisor-string-string-float"><code>ShowAdvisor(String, String, Float)</code><a class="heading-anchor" href="#showadvisor-string-string-float" aria-label="Link to this section">#</a></h3>
+        <p>Shows the portrait of an advisor in a corner of the screen for some seconds. No text shows.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The advisor name: a row of NGBusinessAdvisor.json, for example Valmey or Cricket.</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>Where the portrait shows, for example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft.</td></tr>
+        <tr><td>3. <code>time</code></td><td>Float</td><td>How long the portrait shows, in seconds.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>An advisor is a character with a portrait in NGBusinessAdvisor.json. The command finds the advisor with NGBusinessAdvisor.GetInfo, takes its portrait sprite and calls NGTutorialMessageSubtitle.Create(sprite, _type, _time). The line does not wait. If the advisor is missing, the error is &quot;ShowAdvisor - Could not find advisor &#x27;&lt;name&gt;&#x27;&quot;.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:34"><pre><code>ShowAdvisor(Valmey, Popup:BottomLeft, 5)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="unsetgestureset-string"><code>UnsetGestureSet(String)</code><a class="heading-anchor" href="#unsetgestureset-string" aria-label="Link to this section">#</a></h3>
+        <p>Removes the gesture set of a speaker, so the speaker stops using those gestures when it talks.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>advisor</code></td><td>String</td><td>The speaker name, for example Valmey or PirateCaptain.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls LipSyncManager.UnsetGestureSet with the name. A gesture set is a group of body movements that play with lip sync (see AddGesture).</p>
+        <am-code label="From Flows/Quests/QuestValmeysInterlude.MOA:94"><pre><code>UnsetGestureSet(&quot;Valmey&quot;)</code></pre></am-code>
+        </section>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

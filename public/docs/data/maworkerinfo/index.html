@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>MAWorkerInfo – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion data table MAWorkerInfo (REACTXLS/NGBalance/NGKnack/MAWorkerInfo.json): every field, its type, an example and what it does.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Data tables</p>
+        <h1>MAWorkerInfo</h1>
+        <p class="lead">Every person: workers, tourists, worshippers, quest givers and story characters. Flow scripts get a row with WorkerInfo[&lt;m_name&gt;].</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <dl class="facts">
+        <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/MAWorkerInfo.json</code></dd>
+        <dt>Rows</dt><dd>61 in the base game</dd>
+        <dt>Key</dt><dd><code>m_name (case ignored)</code> (the name that other tables and scripts use)</dd>
+        </dl>
+        <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
+        <p>MAWorkerInfo.LoadInfo -&gt; ImportKnackInto -&gt; PostImport. Rows go into a dictionary with a case-insensitive key.</p>
+        <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
+        <ul>
+        <li>PostImport loads &quot;_Prefabs/Workers/&quot; + m_prefabName into m_prefab and &quot;_Prefabs/Characters/&quot; + m_characterPrefabName into m_characterPrefab. Both must name prefabs that exist in the game: a mod can reuse them but cannot add new ones.</li>
+        <li>m_workerType is parsed into WorkerTypeEnum: Worker, Craftsman, Tourist, QuestGiver, Valmey, Player, Worshipper.</li>
+        <li>m_deathDropFavour is split on &quot;&lt;br /&gt;&quot; into m_deathDropOptions.</li>
+        <li>RecoverWorkerInfo maps old saves to CommonWorker, CommonWorkerFemale, CommonWorkerBase, CommonWorkerBaseFemale. Keep these rows.</li>
+        </ul>
+        <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
+        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <am-filter for="fields-maworkerinfo" placeholder="Find a field"></am-filter>
+        <div class="table-scroll"><table class="fields" id="fields-maworkerinfo"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
+        <tr><td><code>id</code></td><td>text</td><td><code>6797a0f114e23f02f6031df3, 6915c2bdecad984cec78ae6d</code></td><td>Record id from the developer database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_name</code></td><td>text</td><td><code>AccusedMale, BrianEastbane</code></td><td>Key. The name in WorkerInfo[...] of flows, in MAQuestCharacterInfo and in saves. Refers to: flows WorkerInfo[Name]; MAQuestCharacterInfo.m_workerInfo; MAQuestSpawnInfo.m_character; MACreatureInfo.m_workerTargets.</td><td>with care</td><td>tested</td></tr>
+        <tr><td><code>m_workerType</code></td><td>text</td><td><code>QuestGiver, Worker</code></td><td>Kind of person (WorkerTypeEnum). Decides the AI and where the person can go.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_subType</code></td><td>text</td><td><code>Commoner, Lords</code></td><td>Group: Commoner, Lords, Royal, Good, Evil. Refers to: MAFactionInfo names.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_level</code></td><td>whole number</td><td><code>0, 1</code></td><td>Level of the worker (0 to 4).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_gender</code></td><td>text</td><td><code>Male, Female</code></td><td>Male or Female.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_prefabName</code></td><td>text</td><td><code>AccusedMale, BrianEastbane</code></td><td>Worker prefab: &quot;_Prefabs/Workers/&quot; + value. Refers to: prefab.</td><td>with care</td><td>tested</td></tr>
+        <tr><td><code>m_characterPrefabName</code></td><td>text</td><td><code>SK_Kengo_Joshua_Redgrave_Ragdoll, SK_Marcos_Male_Ragdoll</code></td><td>Body/ragdoll prefab: &quot;_Prefabs/Characters/&quot; + value. Refers to: prefab.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_deathAlignment</code></td><td>decimal number</td><td><code>-0.01000, 0.00000</code></td><td>Alignment change when this person dies (negative = evil).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_positiveInteractionAlignment</code></td><td>decimal number</td><td><code>0.00100, -0.00100</code></td><td>Alignment change for a kind act (pick up gently, etc.).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_negativeInteractionAlignment</code></td><td>decimal number</td><td><code>-0.00100, 0.00100</code></td><td>Alignment change for a cruel act (throw, etc.).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_healthDayRegeneration</code></td><td>decimal number</td><td><code>0.00, 0.15</code></td><td>Health back each day (fraction).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_energy</code></td><td>decimal number</td><td><code>10.00, 90.00</code></td><td>Energy pool; work spends it, rest refills it. Refers to: NGSettings m_energy* thresholds.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_productionPower</code></td><td>decimal number</td><td><code>0.250, 0.000</code></td><td>Work done per tick at a workplace.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_attack</code></td><td>decimal number</td><td><code>0.08, 0.10</code></td><td>Attack strength of the person.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_lowWalkSpeed</code></td><td>decimal number</td><td><code>10.00000, 9.00000</code></td><td>Lowest walk speed; each person gets a random speed between low and high (GetNewWalkingSpeed).</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_highWalkSpeed</code></td><td>decimal number</td><td><code>14.00000, 9.00000</code></td><td>Highest walk speed.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_possessWalkSpeed</code></td><td>decimal number</td><td><code>2.00, 3.00</code></td><td>Walk speed when the player possesses the person.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_possessRunSpeed</code></td><td>decimal number</td><td><code>3.00, 6.00</code></td><td>Run speed when possessed.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_autoFindJob</code></td><td>true/false</td><td><code>False, True</code></td><td>True: the person looks for a job by itself.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_autoFindHome</code></td><td>true/false</td><td><code>False, True</code></td><td>True: the person looks for a home by itself.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_lowSkinColor</code></td><td>decimal number</td><td><code>1.00, 0.40</code></td><td>Low end of the random skin tint (0 to 1).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_highSkinColor</code></td><td>decimal number</td><td><code>0.00, 0.40</code></td><td>High end of the random skin tint.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_lowBodyColor</code></td><td>decimal number</td><td><code>1.00, 0.20</code></td><td>Low end of the random clothes tint.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_highBodyColor</code></td><td>decimal number</td><td><code>0.00, 0.20</code></td><td>High end of the random clothes tint.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_lowHairColor</code></td><td>decimal number</td><td><code>1.00, 0.90</code></td><td>Low end of the random hair tint.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_highHairColor</code></td><td>decimal number</td><td><code>0.00, 1.00</code></td><td>High end of the random hair tint.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_lowScale</code></td><td>decimal number</td><td><code>1.00, 0.90</code></td><td>Smallest random size multiplier.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_highScale</code></td><td>decimal number</td><td><code>1.00, 1.10</code></td><td>Largest random size multiplier.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_bloodColour</code></td><td>none (ignored)</td><td><code></code></td><td>Not a field of the class: JsonUtility ignores this column.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_bloodAmount</code></td><td>none (ignored)</td><td><code></code></td><td>Not a field of the class: JsonUtility ignores this column.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_mana</code></td><td>decimal number</td><td><code>40.00, 50.00</code></td><td>Mana that the person gives or holds.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_health</code></td><td>decimal number</td><td><code>60.00, 20.00</code></td><td>Maximum health.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_tavernCost</code></td><td>decimal number</td><td><code>3333, 1000</code></td><td>Money cost to hire the person at the tavern.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_tavernCostMultiplier</code></td><td>decimal number</td><td><code>0.10, 0.15</code></td><td>Cost increase for each extra hire.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_description</code></td><td>text</td><td><code>A skilled metal worker with a keen eye for design, Joshua wi</code></td><td>Text in the person panel.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_likes</code></td><td>text</td><td><code>Stone skipping and the smell of bullrushes in spring., Them </code></td><td>Flavour text.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_dislikes</code></td><td>text</td><td><code>Cheeses you can&#x27;t roll downhill., Roger Filliputter. He&#x27;s a </code></td><td>Flavour text.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_persona</code></td><td>text</td><td><code>Methodical, Stuffy</code></td><td>Flavour text.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_spritePath</code></td><td>text</td><td><code>male_worker, female_worker</code></td><td>Portrait sprite name.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_displayName</code></td><td>text</td><td><code>Joshua Redgrave , Brain Stackwell</code></td><td>Name shown to the player.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_deathDropFavour</code></td><td>text</td><td><code>PeoplesFavour, RoyalFavour</code></td><td>Resources that can drop at death, separated by &quot;&lt;br /&gt;&quot;. Refers to: NGCarriableResources.m_name.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_deathDropChance</code></td><td>decimal number</td><td><code>0.01000, 0.00000</code></td><td>Chance (0 to 1) of a drop at death.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_defaultArmour</code></td><td>text</td><td><code>6|MA_Male_Clothes_Mannequin@|MA_Clothes_Worker_B_Male_Pants@</code></td><td>Default clothes or armour: a design text of NGBlockInfo blocks (count|Block@|...|links|). Refers to: NGBlockInfo.m_prefabName.</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_sideBiasRange</code></td><td>decimal number</td><td><code>1.00</code></td><td>Side offset when walking in groups.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_currencyHeld</code></td><td>text</td><td><code>Cash=2, Cash=4</code></td><td>Money or favour that the person carries, &quot;Cash=N&quot; (parsed by GetHeldCurrency).</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_maxRangedTokens</code></td><td>whole number</td><td><code>2, 1</code></td><td>How many ranged attackers can target this person at once.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_maxMeleeTokens</code></td><td>whole number</td><td><code>2, 1</code></td><td>How many melee attackers can target this person at once.</td><td>yes</td><td>name only</td></tr>
+        </tbody></table></div>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

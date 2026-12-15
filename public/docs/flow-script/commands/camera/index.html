@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Camera – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion flow script commands for camera: what each one does, its arguments, whether it waits, and a real example.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Command reference</p>
+        <h1>Camera</h1>
+        <p class="lead">Move the camera and control the view.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <p>11 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <ul class="command-names"><li><a href="#fadeindof-float"><code>FadeInDOF</code></a></li><li><a href="#fadeoutdof-float"><code>FadeOutDOF</code></a></li><li><a href="#movecamera-mabuilding-float"><code>MoveCamera</code></a></li><li><a href="#setinitialcamera-vector3-float-float"><code>SetInitialCamera</code></a></li><li><a href="#setmiddleclickcamera-vector3-float-float"><code>SetMiddleClickCamera</code></a></li><li><a href="#startcameratransition-mabuilding-float"><code>StartCameraTransition</code></a></li><li><a href="#startcameratransitiontohero-float"><code>StartCameraTransitionToHero</code></a></li><li><a href="#startcrossfadein"><code>StartCrossfadeIn</code></a></li><li><a href="#waitforcamerapan-float"><code>WaitForCameraPan</code></a></li></ul>
+        <section class="command">
+        <h3 id="fadeindof-float"><code>FadeInDOF(Float)</code><a class="heading-anchor" href="#fadeindof-float" aria-label="Link to this section">#</a></h3>
+        <p>Fades in the depth of field effect (the background goes out of focus).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>time</code></td><td>Float</td><td>The fade time in seconds.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls GameManager.FadeInDOF with the time. The fade runs in the background; the script does not wait. Use FadeOutDOF() to remove the effect. The vanilla judgement quest uses both around a close-up scene.</p>
+        <am-code label="From Flows/Quests/QuestJudgementDefault__v2.4.MOA:173"><pre><code>FadeInDOF(0.2)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="fadeoutdof-float"><code>FadeOutDOF(Float)</code><a class="heading-anchor" href="#fadeoutdof-float" aria-label="Link to this section">#</a></h3>
+        <p>Fades out the depth of field effect (the background comes back into focus).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>time</code></td><td>Float</td><td>The fade time in seconds.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls GameManager.FadeOutDOF with the time. The script does not wait for the fade.</p>
+        <am-code label="From Flows/Quests/QuestJudgementDefault__v2.4.MOA:26"><pre><code>FadeOutDOF(0.2)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="movecamera-mabuilding-float"><code>MoveCamera(MABuilding, Float)</code><a class="heading-anchor" href="#movecamera-mabuilding-float" aria-label="Link to this section">#</a></h3>
+        <p>Moves the camera smoothly so that it looks at a building from a given distance.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building to look at. Use Building[name or id].</td></tr>
+        <tr><td>2. <code>distance</code></td><td>Float</td><td>Camera distance from the point, in metres.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The code takes a position of the building (a virtual method of the building; which point is not known) and calls MoveCamera(Vector3, Float). That calls GameManager.CameraTransition(position, 1 second, distance) and sets the MoveCamera flag of the parser; the flag clears when the move ends. The command does not wait. A missing building stops the command with an exception and the section aborts.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:106"><pre><code>MoveCamera(Building[Factory], 25)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setinitialcamera-vector3-float-float"><code>SetInitialCamera(Vector3, Float, Float)</code><a class="heading-anchor" href="#setinitialcamera-vector3-float-float" aria-label="Link to this section">#</a></h3>
+        <p>Sets the default camera reset position and angle. The camera goes there when the game resets the camera to its default.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>pos</code></td><td>Vector3</td><td>Camera position in metres. Write Pos[x;y;z]; the y value is the camera height.</td></tr>
+        <tr><td>2. <code>incline</code></td><td>Float</td><td>Pitch angle in degrees.</td></tr>
+        <tr><td>3. <code>heading</code></td><td>Float</td><td>Heading (yaw) angle in degrees.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command writes GameManager.m_defaultCameraResetPosition and m_defaultCameraResetRotation (incline, heading, 0). _incline is the camera pitch in degrees (vanilla 25). _heading is the camera yaw in degrees (vanilla -90.4). The roll is 0. These GameManager values are not saved with the game, so vanilla scripts put the command in Save(...): the game then runs it again after a load.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:8"><pre><code>Save(InitialCamera, SetInitialCamera(Pos[13.1;133.4;82.98], 25, -90.4))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setmiddleclickcamera-vector3-float-float"><code>SetMiddleClickCamera(Vector3, Float, Float)</code><a class="heading-anchor" href="#setmiddleclickcamera-vector3-float-float" aria-label="Link to this section">#</a></h3>
+        <p>Sets the camera reset point. The camera goes to this point when the player resets the camera (for example with the middle mouse button).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>pos</code></td><td>Vector3</td><td>Camera position in metres. Write Pos[x;y;z].</td></tr>
+        <tr><td>2. <code>incline</code></td><td>Float</td><td>Pitch angle in degrees.</td></tr>
+        <tr><td>3. <code>heading</code></td><td>Float</td><td>Heading (yaw) angle in degrees.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command writes GameManager.m_cameraResetPosition and m_cameraResetRotation (incline, heading, 0), and sets m_cameraResetDisableSnapPoints to true. _incline is the camera pitch in degrees (vanilla 25). _heading is the camera yaw in degrees (vanilla -90.4). The roll is 0. The values are not saved with the game; put the command in Save(...) so that it runs again after a load. That the middle mouse button uses this point is (not tested) from the name.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:9"><pre><code>Save(MiddleClick, SetMiddleClickCamera(Pos[13.1;133.4;82.98], 25, -90.4))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="startcameratransition-mabuilding-float"><code>StartCameraTransition(MABuilding, Float)</code><a class="heading-anchor" href="#startcameratransition-mabuilding-float" aria-label="Link to this section">#</a></h3>
+        <p>Moves the camera smoothly to look at a building.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building to look at: Building[name or id].</td></tr>
+        <tr><td>2. <code>distance</code></td><td>Float</td><td>The distance of the camera from the building, in metres.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The focus point is the position of the building. The move takes 1 second (fixed in code). The command does not wait for the end of the move; use WaitForTime or another wait after it. The command sets the MoveCamera trigger of the parser while the move runs (the flag is cleared by the end callback, (not tested)).</p>
+        <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:12"><pre><code>StartCameraTransition(Building[Dispatch], 40)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="startcameratransition-ngmovingobject-vector3"><code>StartCameraTransition(NGMovingObject, Vector3)</code><a class="heading-anchor" href="#startcameratransition-ngmovingobject-vector3" aria-label="Link to this section">#</a></h3>
+        <p>Moves the camera smoothly to a position and points it at a character.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>focusCharacter</code></td><td>NGMovingObject</td><td>The character to look at: Character[...] or FlowCharacter[...].</td></tr>
+        <tr><td>2. <code>pos</code></td><td>Vector3</td><td>Where the camera goes: Pos[x;y;z] in metres (world space).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        </dl>
+        <p>The focus point is 70 percent of the way from the feet of the character to its head bone (Head_Attach). If the character has no head bone, the focus is its position. The move takes 1 second. The command does not wait. If the character is not found, the error is &quot;StartCameraTransition - could not find focus character &quot;.</p>
+        <am-code label="Example (written by us)"><pre><code>StartCameraTransition(FlowCharacter[Valmey], Pos[-90.5;131.2;88.0])</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="startcameratransition-vector3-quaternion"><code>StartCameraTransition(Vector3, Quaternion)</code><a class="heading-anchor" href="#startcameratransition-vector3-quaternion" aria-label="Link to this section">#</a></h3>
+        <p>Moves the camera smoothly to an exact position and direction.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>pos</code></td><td>Vector3</td><td>Where the camera goes: Pos[x;y;z], in metres (world space).</td></tr>
+        <tr><td>2. <code>rot</code></td><td>Quaternion</td><td>The camera direction: Rot[pitch;yaw;roll] in degrees.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The move takes 1 second. The command does not wait; vanilla scripts put WaitForTime after it. Copy the position and rotation from the game camera to set up a shot.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:375"><pre><code>StartCameraTransition(Pos[-91.3155136;131.255112;90.4938812], Rot[24.343;-163.791;0])</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="startcameratransitiontohero-float"><code>StartCameraTransitionToHero(Float)</code><a class="heading-anchor" href="#startcameratransitiontohero-float" aria-label="Link to this section">#</a></h3>
+        <p>Moves the camera smoothly to look at a hero.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>distance</code></td><td>Float</td><td>The distance of the camera from the hero, in metres.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command takes a hero from the hero list of the game (NGManager.m_MAHeroList). The focus is 70 percent of the way from the feet of the hero to its head bone. The move takes 1 second and the command does not wait. If there is no hero, nothing happens ((not tested) from the list loop).</p>
+        <am-code label="From Flows/Chapter1V2/Day04_Heroes.MOA:82"><pre><code>StartCameraTransitionToHero(4)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="startcrossfadein"><code>StartCrossfadeIn()</code><a class="heading-anchor" href="#startcrossfadein" aria-label="Link to this section">#</a></h3>
+        <p>Asks the screen to fade back in after a crossfade (a fade to black and back).</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command only sets the parser flag s_shouldCrossfadeIn to true. The fade itself runs elsewhere. Use WaitForCrossfadeIn after it to wait until the screen is visible again.</p>
+        <am-code label="From Flows/Quests/QuestChickenHerding.MOA:183"><pre><code>StartCrossfadeIn()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforcamerapan-float"><code>WaitForCameraPan(Float)</code><a class="heading-anchor" href="#waitforcamerapan-float" aria-label="Link to this section">#</a></h3>
+        <p>Waits a number of seconds, and then also until a camera pan sequence ends.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>time</code></td><td>Float</td><td>The minimum wait, in seconds.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: for at least _time seconds and until no camera pan sequence runs.</dd>
+        <dt>Result</dt><dd>true when the time is over and GameManager.CameraPanSequenceInProgress is false.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>On the first run the command sets the parser timer to the current time plus _time. When that time is over, it checks if a camera pan sequence runs. When none runs, it resets the timer to -1 and returns true.</p>
+        <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:70"><pre><code>WaitForCameraPan(5)</code></pre></am-code>
+        </section>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

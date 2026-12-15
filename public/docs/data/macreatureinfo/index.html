@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>MACreatureInfo – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion data table MACreatureInfo (REACTXLS/NGBalance/NGKnack/MACreatureInfo.json): every field, its type, an example and what it does.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Data tables</p>
+        <h1>MACreatureInfo</h1>
+        <p class="lead">Every creature, hero and animal: bandits, zombies, undead, trolls, heroes, chickens, escortees. Night spawns, tournaments and quests name these rows.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <dl class="facts">
+        <dt>File</dt><dd><code>REACTXLS/NGBalance/NGKnack/MACreatureInfo.json</code></dd>
+        <dt>Rows</dt><dd>79 in the base game</dd>
+        <dt>Key</dt><dd><code>m_name</code> (the name that other tables and scripts use)</dd>
+        </dl>
+        <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
+        <p>MACreatureInfo.LoadInfo -&gt; ImportKnackInto -&gt; PostImport.</p>
+        <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
+        <ul>
+        <li>PostImport finds the creature prefab with MACreatureControl.GetCreaturePrefabByName(m_prefabName). A mod cannot add a new prefab.</li>
+        <li>m_attackRate must be more than 0, else an error &quot;Attack rate is {1}. Must be greater than 0&quot;.</li>
+        <li>m_attackCombo, m_rangedCombo and m_runeCombo name MAAttackCombo rows.</li>
+        <li>m_deathDropFavour is split on &quot;&lt;br /&gt;&quot;.</li>
+        <li>m_dayNightSpawn: &quot;Anytime&quot;, &quot;DayOnly&quot; or &quot;NightOnly&quot; (case ignored).</li>
+        <li>m_behaviour &quot;Attack&quot; makes IsAttack true.</li>
+        </ul>
+        <h2 id="fields">Fields<a class="heading-anchor" href="#fields" aria-label="Link to this section">#</a></h2>
+        <p>The column <strong>Source</strong> tells how we know the meaning: <em>tested</em> in the game, read in the <em>game code</em>, or from the <em>name only</em> (and the values of the base game).</p>
+        <am-filter for="fields-macreatureinfo" placeholder="Find a field"></am-filter>
+        <div class="table-scroll"><table class="fields" id="fields-macreatureinfo"><thead><tr><th>Field</th><th>Type</th><th>Example</th><th>Meaning</th><th>Safe to change</th><th>Source</th></tr></thead><tbody>
+        <tr><td><code>id</code></td><td>text</td><td><code>691b0d5db99f5ff56267a333, 691b0d5db99f5ff56267a350</code></td><td>Record id from the developer database (24 hex digits). Keep it unique in a new row.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_name</code></td><td>text</td><td><code>ArenaBanditMelee, ArenaBanditMeleeLevel2</code></td><td>Key. Refers to: MASpawnByDayInfo.m_creature, MACreatureSpawnInfo.m_creature, MATargetGroupsInfo, MATournamentWaveInfo, MAHeroLevelInfo.m_heroName, flows.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_displayName</code></td><td>text</td><td><code>Footpad, Cutpurse</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_creatureType</code></td><td>text</td><td><code>Bandit, Animal</code></td><td>Family: Bandit, Zombie, Undead, Animal, Escortee, Hero, ... (GetInfoByType).</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_behaviour</code></td><td>text</td><td><code>Attack, Passive</code></td><td>Attack, Passive, Escorted, Hero, Harvest.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_prefabName</code></td><td>text</td><td><code>MABanditMelee, MABanditRanged</code></td><td>Creature prefab name. Refers to: prefab.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_forceBodyType</code></td><td>whole number</td><td><code>-1, 0</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_tavernCost</code></td><td>decimal number</td><td><code>0, 250</code></td><td>Hire cost for heroes.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_tavernCostMultiplier</code></td><td>decimal number</td><td><code>2.00, 0.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_description</code></td><td>text</td><td><code>They give themselves airs and graces, these crooks. Don&#x27;t li</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_likes</code></td><td>text</td><td><code>Your stuff, Stabbing</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_dislikes</code></td><td>text</td><td><code>You, Not stabbing</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_persona</code></td><td>text</td><td><code>Greedy, One dimensional</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_deathAlignment</code></td><td>decimal number</td><td><code>0.00010, -0.00100</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_positiveInteractionAlignment</code></td><td>decimal number</td><td><code>-0.00100, 0.00100</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_negativeInteractionAlignment</code></td><td>decimal number</td><td><code>0.00100, -0.00100</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_spritePath</code></td><td>text</td><td><code>BanditLvl1, BanditLvl2</code></td><td>Portrait sprite name.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_visionRadius</code></td><td>decimal number</td><td><code>30.00, 60.00</code></td><td>Sight distance (metres).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_proximityRadius</code></td><td>decimal number</td><td><code>40.00, 75.00</code></td><td>Search radius for targets.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_lowWalkSpeed</code></td><td>decimal number</td><td><code>9.00000, 1.50000</code></td><td>Lowest walk speed.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_highWalkSpeed</code></td><td>decimal number</td><td><code>10.50000, 3.50000</code></td><td>Highest walk speed.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_lowAttackSpeed</code></td><td>decimal number</td><td><code>16.00000, 18.00000</code></td><td>Lowest move speed in an attack (GetNewAttackSpeed picks a random value).</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_highAttackSpeed</code></td><td>decimal number</td><td><code>20.00000, 24.00000</code></td><td>Highest move speed in an attack.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_possessWalkSpeed</code></td><td>decimal number</td><td><code>2.00, 2.20</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_possessRunSpeed</code></td><td>decimal number</td><td><code>4.00, 4.40</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_health</code></td><td>decimal number</td><td><code>75.0000, 100.0000</code></td><td>Maximum health.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_attackRate</code></td><td>decimal number</td><td><code>1.00, 0.75</code></td><td>Attack rate multiplier; must be more than 0.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_workerTargets</code></td><td>text</td><td><code>CommonWorker|CommonWorkerFemale|EpicWorker|EpicWorkerFemale|</code></td><td>MAWorkerInfo names that this creature attacks, &quot;|&quot; between. Refers to: MAWorkerInfo.m_name.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_creatureTargets</code></td><td>text</td><td><code>Giant|GiantFemale|HeroBarbarianFemale|HeroBarbarianMale|Hero</code></td><td>MACreatureInfo names that this creature attacks, &quot;|&quot; between. Refers to: MACreatureInfo.m_name.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_componentTargets</code></td><td>text</td><td><code>ActionArenaCrypt, TardisCrypt</code></td><td>Building component names that it attacks (crypt, turrets), &quot;|&quot; between. Refers to: MAComponentInfo.m_name.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_despawnTime</code></td><td>decimal number</td><td><code>0</code></td><td>Seconds before it despawns (0 = never).</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_dayNightSpawn</code></td><td>text</td><td><code>Anytime, DayOnly</code></td><td>Anytime, DayOnly or NightOnly.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_bloodColour</code></td><td>whole number</td><td><code>0</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_bloodAmount</code></td><td>whole number</td><td><code>0.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_mana</code></td><td>decimal number</td><td><code>5.00, 8.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_wallAttack</code></td><td>none (ignored)</td><td><code>0.00, 400.00</code></td><td>Not a field of the class: JsonUtility ignores this column.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_takesWallDamage</code></td><td>decimal number</td><td><code>0.00, 1.50</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_scale</code></td><td>decimal number</td><td><code>1.20, 1.00</code></td><td>Size multiplier of the model.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_deathDropFavour</code></td><td>text</td><td><code>$5, $10</code></td><td>Drop at death, &quot;$N&quot; form or resource names, &quot;&lt;br /&gt;&quot; between.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_deathDropChance</code></td><td>decimal number</td><td><code>0.3000, 0.2500</code></td><td>Chance of the drop (0 to 1).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_walkingExp</code></td><td>decimal number</td><td><code>0.00</code></td><td>Hero experience per second of walking.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_inCombatExp</code></td><td>decimal number</td><td><code>0.00, 0.15</code></td><td>Hero experience per second in combat.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_killExp</code></td><td>decimal number</td><td><code>0.00, 2.00</code></td><td>Hero experience for a kill.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_healthDayRegeneration</code></td><td>decimal number</td><td><code>0.10, 0.28</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_deadHealthRecoveryRate</code></td><td>decimal number</td><td><code>0.10, 0.30</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_attackCombo</code></td><td>text</td><td><code>BanditMelee_Combo, BanditMelee_ComboLevel2</code></td><td>MAAttackCombo id for melee. Refers to: MAAttackCombo.m_id.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_runeCombo</code></td><td>text</td><td><code>FireRuneCombo</code></td><td>MAAttackCombo id when a rune is used. Refers to: MAAttackCombo.m_id.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_rangedCombo</code></td><td>text</td><td><code>BanditRanged_RangedCombo, BanditRanged_RangedComboLevel2</code></td><td>MAAttackCombo id for ranged attacks. Refers to: MAAttackCombo.m_id.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_isGroup</code></td><td>true/false</td><td><code>True, False</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_defaultArmour</code></td><td>text</td><td><code>6|MA_Armour_Mannequin@|MA_Armour_Hero_Default_Male_Chest@|MA</code></td><td>Default armour design text (heroes). Refers to: NGBlockInfo blocks.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_groupPatrolRadius</code></td><td>decimal number</td><td><code>15.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_level</code></td><td>whole number</td><td><code>1, 2</code></td><td>Creature level (1 to 6).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_thownObjectDamageMultiplier</code></td><td>decimal number</td><td><code>1.0000, 0.9000</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_nightSprite</code></td><td>text</td><td><code>Creature_Icon_Exploding_Zombie, Creature_Icon_Undead_Level_1</code></td><td>Icon &quot;_Art/Icons/Creatures/&quot; + value in the night panel. Refers to: sprite.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_introDescription</code></td><td>text</td><td><code>Favours attacking Heroes over common folk. A melee fighter w</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_showNewCreatureFlag</code></td><td>true/false</td><td><code>True, False</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_gender</code></td><td>text</td><td><code>Male, Female</code></td><td>See name and values (no reader traced).</td><td>with care</td><td>name only</td></tr>
+        <tr><td><code>m_sideBiasRange</code></td><td>decimal number</td><td><code>1.00, 0.20</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_mATargetGroup</code></td><td>text</td><td><code>Heroes, Escortees|Heroes|Hobbes|Undead|Zombies</code></td><td>MATargetGroupsInfo group names that it targets, &quot;|&quot; between. Refers to: MATargetGroupsInfo.m_name.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_manaPool</code></td><td>none (ignored)</td><td><code>100.00</code></td><td>Not a field of the class: JsonUtility ignores this column.</td><td>yes</td><td>game code</td></tr>
+        <tr><td><code>m_chargeCooldown</code></td><td>decimal number</td><td><code>3.00</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_maxMeleeTokens</code></td><td>whole number</td><td><code>3, 2</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_maxRangedTokens</code></td><td>whole number</td><td><code>2, 1</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_visionWidth</code></td><td>decimal number</td><td><code>1.00, 0.40</code></td><td>See name and values (no reader traced).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_killScore</code></td><td>whole number</td><td><code>40, 50</code></td><td>Score for a kill (night results).</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_happyRangeMin</code></td><td>decimal number</td><td><code>8.0, 7.0</code></td><td>Lower end of the preferred distance to the target.</td><td>yes</td><td>name only</td></tr>
+        <tr><td><code>m_happyRangeMax</code></td><td>decimal number</td><td><code>11.0, 10.0</code></td><td>Upper end of the preferred distance to the target.</td><td>yes</td><td>name only</td></tr>
+        </tbody></table></div>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

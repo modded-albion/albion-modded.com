@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Command reference – Modded Albion docs</title>
+  <meta name="description" content="Every command of the Masters of Albion flow script language, by topic and from A to Z, with arguments, waits and examples.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/" aria-current="page">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Flow scripts</p>
+        <h1>Command reference</h1>
+        <p class="lead">Every command of the official command list: what it does, its arguments, and an example.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <h2 id="by-topic">By topic<a class="heading-anchor" href="#by-topic" aria-label="Link to this section">#</a></h2>
+        <div class="cards">
+        <a class="card" href="/docs/flow-script/commands/dialogue/"><h3>Dialogue and messages</h3><p>Make characters speak, show messages, and play voice lines. 22 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/characters/"><h3>Characters</h3><p>Make, find, change and remove characters. 38 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/movement-animation/"><h3>Movement and animation</h3><p>Move characters, turn them, and play animations. 25 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/camera/"><h3>Camera</h3><p>Move the camera and control the view. 11 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/quests/"><h3>Quests</h3><p>Start, control and complete quests and their triggers. 28 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/day-tasks/"><h3>Day tasks</h3><p>Add, highlight and complete the tasks of a day. 10 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/decisions-choices/"><h3>Decisions and choices</h3><p>Give the player goals and choices, and wait for them. 20 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/memory-variables/"><h3>Memory (variables)</h3><p>Remember values and compare them. 8 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/buildings-stock-orders/"><h3>Buildings, stock and orders</h3><p>Read and change buildings, their stock, and orders. 21 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/night-combat-crypt/"><h3>Night, combat and the crypt</h3><p>Control the night, fights, heroes and the crypt. 25 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/tournaments/"><h3>Tournaments</h3><p>Control the tournaments of the arena. 12 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/ui-hud-helpers/"><h3>Interface, HUD and helpers</h3><p>Show helpers, highlights and parts of the interface. 40 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/time-audio-video/"><h3>Time, audio and video</h3><p>Change the time of day, music, sounds and videos. 16 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/control-flow/"><h3>Control flow</h3><p>Start, stop, wait for and jump between sections. 19 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/saving/"><h3>Saving</h3><p>Allow and stop saves, and keep effects after a load. 6 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/world-objects/"><h3>World objects</h3><p>Change gates, blockers, decorations, walls and other objects. 29 commands.</p></a>
+        <a class="card" href="/docs/flow-script/commands/rewards-unlocks/"><h3>Rewards and unlocks</h3><p>Give gifts and rewards, and unlock parts of the game. 13 commands.</p></a>
+        </div>
+        <h2 id="from-a-to-z">From A to Z<a class="heading-anchor" href="#from-a-to-z" aria-label="Link to this section">#</a></h2>
+        <am-filter for="all-commands" placeholder="Find a command, for example Message"></am-filter>
+        <ul class="command-index" id="all-commands">
+        <li><a href="/docs/flow-script/commands/control-flow/#abort"><code>Abort()</code></a> <span>Stops the section that runs this line. The lines after it in the section do not run.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#abort-string"><code>Abort(String)</code></a> <span>Stops another active section by its name. The section is removed from the list of running sections.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#adddaytask-string-string"><code>AddDayTask(String, String)</code></a> <span>Adds a task icon to the day task bar (the list of goals for the current day).</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#adddaytask-string-string-string"><code>AddDayTask(String, String, String)</code></a> <span>Adds a task icon to the day task bar, with a description text.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#addgesture-string-string-string"><code>AddGesture(String, String, String)</code></a> <span>Adds a body gesture animation to a speaking character. The character can play it while it talks.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#addgesture-string-string-string-bool"><code>AddGesture(String, String, String, Bool)</code></a> <span>Adds a body gesture animation to a speaking character, and sets if head tracking stops for it.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#addlipsyncer-string-macharacterbase-float"><code>AddLipSyncer(String, MACharacterBase, Float)</code></a> <span>Links a speaker name to a character in the world, so that the character moves its mouth when that speaker talks.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#addlipsyncer-string-macharacterbase-float-float-float"><code>AddLipSyncer(String, MACharacterBase, Float, Float, Float)</code></a> <span>Links a speaker name to a character in the world for lip sync, with extra voice settings.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#animatedecoration-ngdecoration"><code>AnimateDecoration(NGDecoration)</code></a> <span>Plays the click animation of a decoration, as if the player clicked it.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#applymarketforce-string"><code>ApplyMarketForce(String)</code></a> <span>Turns on market forces and applies one market force group. Market forces change the sales prices of product parts that the player uses most or least.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#blockpossession-ngmovingobject-bool"><code>BlockPossession(NGMovingObject, Bool)</code></a> <span>Stops or allows possession of one character or animal. Possession is when the player takes direct control of a creature.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#branchchoice-string-string-string"><code>BranchChoice(String, String, String)</code></a> <span>Shows a choice dialog with two choices and waits until the chosen branch is complete.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#branchchoice-string-string-string-string"><code>BranchChoice(String, String, String, String)</code></a> <span>Shows a choice dialog with three choices and waits until the chosen branch is complete.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#branchchoicedialog-string-string-string-string-string-string"><code>BranchChoiceDialog(String, String, String, String, String, String)</code></a> <span>Shows a large choice dialog with a title, a description text and up to four choices. It waits until the chosen branch is complete.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#branchchoicedialog2-string-string-string-string-string-string"><code>BranchChoiceDialog2(String, String, String, String, String, String)</code></a> <span>Shows the second style of choice dialog with a title and up to five choices. It waits until the chosen branch is complete.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#branchchoicenowait-string-string-string"><code>BranchChoiceNoWait(String, String, String)</code></a> <span>Shows a choice dialog with two choices. The line continues as soon as the player picks, and does not wait for the branch section to end.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#buildinghasstock-mabuilding-ngcarriableresource-int"><code>BuildingHasStock(MABuilding, NGCarriableResource, Int)</code></a> <span>Checks if a building has an amount of a resource in its output stock. Use it in Where for a test, or alone to wait.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#call-string"><code>Call(String)</code></a> <span>Runs another section and waits until it ends. Use it like a sub-routine.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#changealignment-string-float-string"><code>ChangeAlignment(String, Float, String)</code></a> <span>Changes the alignment of the player (how good or evil the player is).</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#changealignment-string-float-string-macharacterbase"><code>ChangeAlignment(String, Float, String, MACharacterBase)</code></a> <span>Changes the alignment of the player and shows the alignment effect at a character.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#changeallreputations-float"><code>ChangeAllReputations(Float)</code></a> <span>Multiplies the reputation of every order giver by one factor. Order givers are the clients who give the player orders.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#characterexists-string"><code>CharacterExists(String)</code></a> <span>Checks if a character of one type exists in the world. Use it in Where.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#characterimmortal-ngmovingobject-bool"><code>CharacterImmortal(NGMovingObject, Bool)</code></a> <span>Makes a character immortal (it cannot die), or mortal again.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#characterisalive-string"><code>CharacterIsAlive(String)</code></a> <span>Checks if a character of one type is alive. Use it in Where.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#check-string-string"><code>Check(String, String)</code></a> <span>Adds a background check to the current section. When the condition becomes true, the section jumps to a label or runs a statement.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#checkbusinessdec-string"><code>CheckBusinessDec(String)</code></a> <span>Checks if the goal of a decision is met, without showing the decision to the player. A decision is a goal from NGBusinessDecision.json.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#cladtournamentarena"><code>CladTournamentArena()</code></a> <span>Starts the cladding of the tournament arena. Cladding covers the arena building with the material in its stock.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#cleardaytasks"><code>ClearDayTasks()</code></a> <span>Removes all tasks from the day task bar.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#cleardecisionhelper"><code>ClearDecisionHelper()</code></a> <span>Removes the decision helper text. SetDecisionHelper sets this text.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#clearquestrewards"><code>ClearQuestRewards()</code></a> <span>Removes all rewards of the current quest. The current quest is the quest that belongs to the running section.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#clearsection-string"><code>ClearSection(String)</code></a> <span>Stops an active section and cleans up after it: its message, dialog and saved statements go away.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#clearstock-mabuilding"><code>ClearStock(MABuilding)</code></a> <span>Removes all stock from a building.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#completedaytask-string"><code>CompleteDayTask(String)</code></a> <span>Marks a day task as done. The task icon gets a tick.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#createcharacter-string-maworkerinfo-mabuilding"><code>CreateCharacter(String, MAWorkerInfo, MABuilding)</code></a> <span>Makes a named character at a building.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#createcharacter-string-maworkerinfo-vector3"><code>CreateCharacter(String, MAWorkerInfo, Vector3)</code></a> <span>Makes a named character at a position.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#createcharacter-string-maworkerinfo-vector3-quaternion"><code>CreateCharacter(String, MAWorkerInfo, Vector3, Quaternion)</code></a> <span>Makes a named character at a position, facing a direction.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#createcharacterinbuilding-string-maworkerinfo-mabuilding"><code>CreateCharacterInBuilding(String, MAWorkerInfo, MABuilding)</code></a> <span>Makes a named character that belongs to a building, for example a person inside a house.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#creategodbeam-gameobject-string-string-vector3-string"><code>CreateGodBeam(GameObject, String, String, Vector3, String)</code></a> <span>Shows a god beam over any scene object, with an offset and a minimap icon.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#creategodbeam-mabuilding-string-string"><code>CreateGodBeam(MABuilding, String, String)</code></a> <span>Shows a god beam over a building, with the default minimap icon.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#creategodbeam-mabuilding-string-string-vector3-string"><code>CreateGodBeam(MABuilding, String, String, Vector3, String)</code></a> <span>Shows a god beam over a building, with an offset and a minimap icon.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#creategodbeam-maflowcharacter-string-string-vector3-string"><code>CreateGodBeam(MAFlowCharacter, String, String, Vector3, String)</code></a> <span>Shows a god beam over a flow character, with an offset and a minimap icon.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#creategodbeam-ngdecoration-string-string-vector3"><code>CreateGodBeam(NGDecoration, String, String, Vector3)</code></a> <span>Shows a god beam over a decoration, with the default minimap icon.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#creategodbeam-vector3-string-string-vector3"><code>CreateGodBeam(Vector3, String, String, Vector3)</code></a> <span>Shows a god beam at a world position, with the default minimap icon.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#creategodbeam-vector3-string-string-vector3-string"><code>CreateGodBeam(Vector3, String, String, Vector3, String)</code></a> <span>Shows a god beam at a world position, with a minimap icon.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#crypthashealth"><code>CryptHasHealth()</code></a> <span>Checks if the crypt still has health. The crypt is the special building (TardisCrypt) that the player must defend at night.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#deactivatehandpower"><code>DeactivateHandPower()</code></a> <span>Turns off the hand power that the player has selected. A hand power is a spell of the hand, such as Lightning or Fireball.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#decision-string-int"><code>Decision(String, Int)</code></a> <span>Shows a goal (decision) to the player, with no advisor picture, and waits until the goal is met.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#decision-string-string"><code>Decision(String, String)</code></a> <span>Shows a goal (decision) from an advisor and waits until the goal is met. No reminder is set.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#decision-string-string-int"><code>Decision(String, String, Int)</code></a> <span>Shows a goal (decision) from an advisor, with a reminder, and waits until the goal is met. This is the most common form.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#decisionwaitforquestscroll-string-string"><code>DecisionWaitForQuestScroll(String, String)</code></a> <span>Shows a goal (decision) and waits until the goal is met or the player activates the quest scroll of a character.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#derestrictwallbuildhandles"><code>DerestrictWallBuildHandles()</code></a> <span>Shows all wall and path build handles again. It undoes RestrictWallBuildHandles.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#despawncharacter-macharacterbase-string-float-bool"><code>DespawnCharacter(MACharacterBase, String, Float, Bool)</code></a> <span>Sends a character to the nearest building with a given component. The character leaves the world there.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#destroycharacter-macharacterbase"><code>DestroyCharacter(MACharacterBase)</code></a> <span>Removes a character from the world at once.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#destroycharacter-maflowcharacter"><code>DestroyCharacter(MAFlowCharacter)</code></a> <span>Removes a flow character from the world at once.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#destroycharacter-string"><code>DestroyCharacter(String)</code></a> <span>Removes a flow character from the world by its name.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#destroycheck-string-string"><code>DestroyCheck(String, String)</code></a> <span>Removes a background check that Check added.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#destroygodbeam-string"><code>DestroyGodBeam(String)</code></a> <span>Removes a god beam and its minimap marker.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#disablehandstillness"><code>DisableHandStillness()</code></a> <span>Turns off the hand stillness feature that the flow controls.</span></li>
+        <li><a href="/docs/flow-script/commands/saving/#disablesaves"><code>DisableSaves()</code></a> <span>Stops the game from saving.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#dispatchexistsfororder-string"><code>DispatchExistsForOrder(String)</code></a> <span>Checks if the town has a dispatch (the building that sends orders away) for one type of order.</span></li>
+        <li><a href="/docs/flow-script/commands/memory-variables/#dividememoryobjects-string-string"><code>DivideMemoryObjects(String, String)</code></a> <span>Divides one stored memory value by another and gives the result as text.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#doesdecorationclearcorruptionpercentage-ngdecoration-float"><code>DoesDecorationClearCorruptionPercentage(NGDecoration, Float)</code></a> <span>Checks how much corruption (the dark ground that spreads in the land) a decoration clears.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#else"><code>Else()</code></a> <span>Marks the start of the block that runs when the Where() condition before it is false.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#enableblockers-string-bool"><code>EnableBlockers(String, Bool)</code></a> <span>Turns on or off the movement blockers (invisible walls that stop characters) whose names start with a text.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#enablehandstillness"><code>EnableHandStillness()</code></a> <span>Turns on the hand stillness feature that the flow controls.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#enableheadtracking-maflowcharacter-bool"><code>EnableHeadTracking(MAFlowCharacter, Bool)</code></a> <span>Turns on or off head tracking (the head turns to look at a target) for a story character.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#enableintro3rdperson"><code>EnableIntro3rdPerson()</code></a> <span>Starts the third-person part of the intro, where the player controls the hooded character.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#enablenighttimegame-bool"><code>EnableNighttimeGame(Bool)</code></a> <span>Turns on or off the night challenge screens: the night HUD, the night dialog and the night results.</span></li>
+        <li><a href="/docs/flow-script/commands/saving/#enablesaves"><code>EnableSaves()</code></a> <span>Lets the game save again.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#execute-string"><code>Execute(String)</code></a> <span>Starts another section. The new section runs at the same time as the current one.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#exitfailsection"><code>ExitFailSection()</code></a> <span>Tells the game that the night fail section has ended, so the fail sequence can continue.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#exitsuccesssection"><code>ExitSuccessSection()</code></a> <span>Tells the game that the night success section has ended.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#fadeindof-float"><code>FadeInDOF(Float)</code></a> <span>Fades in the depth of field effect (the background goes out of focus).</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#fadeoutdof-float"><code>FadeOutDOF(Float)</code></a> <span>Fades out the depth of field effect (the background comes back into focus).</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#fadetimeofday-string-float"><code>FadeTimeOfDay(String, Float)</code></a> <span>Moves the time of day smoothly to a clock time.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#false"><code>False()</code></a> <span>A condition that is always false.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#forcebuildinglightsonatnight-mabuilding-bool"><code>ForceBuildingLightsOnAtNight(MABuilding, Bool)</code></a> <span>Makes the lights of a building stay on at night ((not tested) from the name).</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#forcegateopen-bool-vector3"><code>ForceGateOpen(Bool, Vector3)</code></a> <span>Opens or closes the town gate that is nearest to a position, and keeps it in that state.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#forcenextdaybutton"><code>ForceNextDayButton()</code></a> <span>Shows the next day button, as if all day tasks are complete.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#givebuffcard-string"><code>GiveBuffCard(String)</code></a> <span>Gives the player one night card (a buff card) without the shop.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#givegift-string"><code>GiveGift(String)</code></a> <span>Gives one or more gifts (rewards such as items, money or unlocks) to the player, with the gift panel.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#givequestrewards"><code>GiveQuestRewards()</code></a> <span>Gives the rewards of the current quest and completes the quest.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#givequestrewardsonly"><code>GiveQuestRewardsOnly()</code></a> <span>Gives the rewards of the current quest but does not complete the quest.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#gotolabel-string"><code>GotoLabel(String)</code></a> <span>Jumps to a label line in the current section and continues from the line after it.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#gotolabel-string-string"><code>GotoLabel(String, String)</code></a> <span>Makes another running section (or the current one) jump to a label.</span></li>
+        <li><a href="/docs/flow-script/commands/memory-variables/#greater-string-string"><code>Greater(String, String)</code></a> <span>Compares two numbers: true when the first is greater.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#hasbuildingmoved-mabuilding-float"><code>HasBuildingMoved(MABuilding, Float)</code></a> <span>Checks if the player moved a building away from its start position.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#hasfailednightcryptcount-int"><code>HasFailedNightCryptCount(Int)</code></a> <span>Checks how many times the player failed a night because the crypt was destroyed.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#hasfailednighttaskscount-int"><code>HasFailedNightTasksCount(Int)</code></a> <span>Checks how many times the player failed a day because the tasks were not complete.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#highlight-maguibase-bool"><code>Highlight(MAGUIBase, Bool)</code></a> <span>Highlights a part of the user interface (for example a button) to show it to the player.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#highlight-manightcardinfo-bool"><code>Highlight(MANightCardInfo, Bool)</code></a> <span>Highlights a card in the Arcadium (the night card shop).</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#highlight-maorderinfo-bool"><code>Highlight(MAOrderInfo, Bool)</code></a> <span>Highlights an order card in the order choice dialog.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#highlightarcadiumexit"><code>HighlightArcadiumExit()</code></a> <span>Selects the exit button of the Arcadium, to guide the player out.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#highlightdaytask-string-bool"><code>HighlightDayTask(String, Bool)</code></a> <span>Highlights a task in the day task list.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#insertcharacterintotavernsequence-string-int"><code>InsertCharacterIntoTavernSequence(String, Int)</code></a> <span>Adds characters to the queue of characters that come from the tavern.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#isacquired-manightcardinfo"><code>IsAcquired(MANightCardInfo)</code></a> <span>Checks if the player has bought a card in the Arcadium.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#isbeaconcomplete-string"><code>IsBeaconComplete(String)</code></a> <span>Checks if a beacon (a tower that the player repairs to claim a region) is complete.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#iscompletedordercontainstags-maorderinfo-string"><code>IsCompletedOrderContainsTags(MAOrderInfo, String)</code></a> <span>Checks if a completed order was made with a design that has the given tags (for example Poultry or Blade).</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#iscompletedorderpercentgreater-maorderinfo-float"><code>IsCompletedOrderPercentGreater(MAOrderInfo, Float)</code></a> <span>Checks if a completed order reached a score (for example the quality of the delivered products).</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#isdead-maflowcharacter"><code>IsDead(MAFlowCharacter)</code></a> <span>Checks if a story character is dead.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#isdrawerunlockedforblock-string"><code>IsDrawerUnlockedForBlock(String)</code></a> <span>Checks if the player can use a block (a part for product design) because its drawer is unlocked.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#ishotspotdepleted-string-string"><code>IsHotspotDepleted(String, String)</code></a> <span>Checks if the resource spots (for example wheat fields or trees) of one type in a district are all used up.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#isinarcadium"><code>IsInArcadium()</code></a> <span>Checks if the player has the Arcadium open.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#isincrypt"><code>IsInCrypt()</code></a> <span>Checks if the player character is inside the crypt during the intro.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#isnotcompleted-string"><code>IsNotCompleted(String)</code></a> <span>Checks if a goal (a business decision) is not complete yet.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#ispossessed"><code>IsPossessed()</code></a> <span>Checks if the player is now possessing (directly controlling) a character.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#ispossessedtype-string"><code>IsPossessedType(String)</code></a> <span>Checks which kind of character the player is possessing.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#isquestnoton-mabuilding"><code>IsQuestNotOn(MABuilding)</code></a> <span>Checks that a building has no quest on it.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#isqueston-mabuilding"><code>IsQuestOn(MABuilding)</code></a> <span>Checks that a building has a quest on it.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#istournamentinprogress"><code>IsTournamentInProgress()</code></a> <span>Checks if an arena tournament is running now.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#killhelper-string"><code>KillHelper(String)</code></a> <span>Removes a helper (an on-screen pointer or tip) by its name.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#killquesttrigger-string"><code>KillQuestTrigger(String)</code></a> <span>Removes a quest trigger (an area that starts a section when the player comes near).</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#label-string"><code>Label(String)</code></a> <span>Marks a place in a section. GotoLabel() and Check() can jump to it.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#lasttournamentresultwas-int"><code>LastTournamentResultWas(Int)</code></a> <span>Checks the result of the latest arena tournament.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#loaddispatchorders-string-string"><code>LoadDispatchOrders(String, String)</code></a> <span>Loads a block of orders into a dispatch order sequence. The orders then show at the dispatch (the building that sends products away).</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#lookat-ngmovingobject-ngmovingobject-float"><code>LookAt(NGMovingObject, NGMovingObject, Float)</code></a> <span>Turns a character so that it faces another character.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#lookat-ngmovingobject-vector3-float"><code>LookAt(NGMovingObject, Vector3, Float)</code></a> <span>Turns a character so that it faces a point in the world.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#lookatcamera-ngmovingobject-float"><code>LookAtCamera(NGMovingObject, Float)</code></a> <span>Turns a character so that it faces the game camera.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#lookatpossessed-ngmovingobject-float"><code>LookAtPossessed(NGMovingObject, Float)</code></a> <span>Turns a character so that it faces the character that the player possesses (controls).</span></li>
+        <li><a href="/docs/flow-script/commands/memory-variables/#memory-string"><code>Memory(String)</code></a> <span>Gives the text that is stored in a memory key. Use it inside a comparison command.</span></li>
+        <li><a href="/docs/flow-script/commands/memory-variables/#memoryis-string-string"><code>MemoryIs(String, String)</code></a> <span>Checks if a memory key holds a given value. Use it as a condition, for example in Where.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#message-string-string-string"><code>Message(String, String, String)</code></a> <span>Shows a message from a known speaker, with the portrait and box position from the speaker table, and plays its voice. The box closes when the message ends.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#message-string-string-string-float-float"><code>Message(String, String, String, Float, Float)</code></a> <span>Shows a message from a known speaker, with an extra wait time and a delay before it shows.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#message-string-string-string-string"><code>Message(String, String, String, String)</code></a> <span>Shows a message from a known speaker with a portrait (pose) that you choose.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#message-string-string-string-string-float"><code>Message(String, String, String, String, Float)</code></a> <span>Shows a message from a known speaker with a chosen portrait and an extra wait time.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#message-string-string-string-string-float-float"><code>Message(String, String, String, String, Float, Float)</code></a> <span>Shows a message from a known speaker with a chosen portrait, an extra wait time and a delay.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#message-string-string-string-string-string"><code>Message(String, String, String, String, String)</code></a> <span>Shows a message with a message type and a portrait that you choose. Use it for any speaker, also one that is not in the speaker table.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#message-string-string-string-string-string-float"><code>Message(String, String, String, String, String, Float)</code></a> <span>Shows a message with a chosen type and portrait, and an extra wait time.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#messagehold-string-string-string"><code>MessageHold(String, String, String)</code></a> <span>Shows a message from a known speaker and keeps the box on screen after the message ends, so the next message continues in the same box.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#messagehold-string-string-string-string"><code>MessageHold(String, String, String, String)</code></a> <span>Shows a held message from a known speaker with a chosen portrait.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#messagehold-string-string-string-string-float"><code>MessageHold(String, String, String, String, Float)</code></a> <span>Shows a held message from a known speaker with a chosen portrait and an extra wait time.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#messagehold-string-string-string-string-string"><code>MessageHold(String, String, String, String, String)</code></a> <span>Shows a held message with a message type and portrait that you choose. Use it for any speaker.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#messageinterrupted-string-string-string-float"><code>MessageInterrupted(String, String, String, Float)</code></a> <span>Shows a message from a known speaker and continues the script at once, so that the next message can cut it off.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#messageinterrupted-string-string-string-string-float"><code>MessageInterrupted(String, String, String, String, Float)</code></a> <span>Shows a message from a known speaker with a chosen portrait, and continues the script at once so that the next message can cut it off.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#messageinterrupted-string-string-string-string-string"><code>MessageInterrupted(String, String, String, String, String)</code></a> <span>Shows an interruptible message with a chosen type and portrait, and continues the script at once.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#movecamera-mabuilding-float"><code>MoveCamera(MABuilding, Float)</code></a> <span>Moves the camera smoothly so that it looks at a building from a given distance.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#movetobuilding-macharacterbase-mabuilding-string"><code>MoveToBuilding(MACharacterBase, MABuilding, String)</code></a> <span>Makes a character walk to a building and then do an action there, for example Despawn (go inside and disappear).</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#movetoposition-macharacterbase-vector3"><code>MoveToPosition(MACharacterBase, Vector3)</code></a> <span>Makes a character walk to a point in the world.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#movetoposition-macharacterbase-vector3-string"><code>MoveToPosition(MACharacterBase, Vector3, String)</code></a> <span>Makes a character walk to a point and then do an action there.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#movetopositionandlookat-macharacterbase-vector3-string"><code>MoveToPositionAndLookAt(MACharacterBase, Vector3, String)</code></a> <span>Makes a character walk to a point and then look at a second point.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#nop"><code>Nop()</code></a> <span>Does nothing. Use it as a placeholder line.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#not-string"><code>Not(String)</code></a> <span>Runs a condition and gives the opposite result. Use it inside Where or alone to wait until something is false.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#opendrawset-string-string-string"><code>OpenDrawSet(String, String, String)</code></a> <span>Opens a drawer set of the design table (the build menu), for example the Entrances drawer of the Dispatch building set.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#overridedaynightcontrol-mabuilding-string"><code>OverrideDayNightControl(MABuilding, String)</code></a> <span>Forces the day/night lights and animations of a building on or off, or gives control back to the day/night cycle.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#playaudioevent-string"><code>PlayAudioEvent(String)</code></a> <span>Plays a sound event once.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#playfloatanimation-macharacterbase-string"><code>PlayFloatAnimation(MACharacterBase, String)</code></a> <span>Listed in the official command list, but the game has no such command.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#playloopanimation-macharacterbase-string"><code>PlayLoopAnimation(MACharacterBase, String)</code></a> <span>Makes a character play an animation clip in a loop.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#playvideo-string-string"><code>PlayVideo(String, String)</code></a> <span>Opens the video player window and plays a video from the game Video folder, with a title text.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#populatedistrictworkers-string"><code>PopulateDistrictWorkers(String)</code></a> <span>Fills the buildings of a district (a region of the map) with new workers.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#positioncharacter-macharacterbase-vector3-quaternion"><code>PositionCharacter(MACharacterBase, Vector3, Quaternion)</code></a> <span>Puts a character at once at a position with a rotation (no walking).</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#questobjectivecomplete-string"><code>QuestObjectiveComplete(String)</code></a> <span>Checks if an objective of the current quest is complete. Use it as a condition.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#questtrigger-string-mabuilding-float-string-string-string-bool"><code>QuestTrigger(String, MABuilding, Float, String, String, String, Bool)</code></a> <span>Makes an invisible trigger sphere around a building. When a named character comes into it, the game starts a flow section.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#reincarnateheroes"><code>ReincarnateHeroes()</code></a> <span>Brings dead heroes back to life.</span></li>
+        <li><a href="/docs/flow-script/commands/memory-variables/#remember-string-string"><code>Remember(String, String)</code></a> <span>Stores a text value under a memory key. The game saves memory keys with the game.</span></li>
+        <li><a href="/docs/flow-script/commands/memory-variables/#rememberadd-string-float"><code>RememberAdd(String, Float)</code></a> <span>Adds a number to the number stored in a memory key.</span></li>
+        <li><a href="/docs/flow-script/commands/memory-variables/#rememberwalllength-vector3"><code>RememberWallLength(Vector3)</code></a> <span>Measures the wall nearest to a point and stores its length in a memory key.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#resetquest-string"><code>ResetQuest(String)</code></a> <span>Resets a running quest to its start state.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#resetspeed-macharacterbase"><code>ResetSpeed(MACharacterBase)</code></a> <span>Removes a speed override from a character, so it moves at its normal speed again.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#restrictwallbuildhandles-vector3-float"><code>RestrictWallBuildHandles(Vector3, Float)</code></a> <span>Limits the wall build handles (the drag points to build walls) to an area around a point. Use it in a wall tutorial.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#resumetournament"><code>ResumeTournament()</code></a> <span>Lets a paused tournament continue to its win results.</span></li>
+        <li><a href="/docs/flow-script/commands/saving/#save-string-string"><code>Save(String, String)</code></a> <span>Runs a command now and saves it under a tag, so that the game runs it again after a save is loaded.</span></li>
+        <li><a href="/docs/flow-script/commands/saving/#saveday"><code>SaveDay()</code></a> <span>Does nothing in this build.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setanimalstate-maanimal-string"><code>SetAnimalState(MAAnimal, String)</code></a> <span>Puts an animal in a behaviour state, for example Idle.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#setarcadiumcategory-string"><code>SetArcadiumCategory(String)</code></a> <span>Sets the category tab that the Arcadium (the night card shop) shows first.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#setarcadiumprice-manightcardinfo-int-int"><code>SetArcadiumPrice(MANightCardInfo, Int, Int)</code></a> <span>Changes the price of a card in the Arcadium.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#setbridgepassable-string"><code>SetBridgePassable(String)</code></a> <span>Makes a named bridge passable, so characters can walk over it.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#setcurrentquest-string"><code>SetCurrentQuest(String)</code></a> <span>Links the running section to a quest, so the quest commands of the section act on that quest.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#setcurrentquest-string-bool"><code>SetCurrentQuest(String, Bool)</code></a> <span>Links the running section to a quest and says if it is the main section of the quest.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#setcutscenehide-bool"><code>SetCutsceneHide(Bool)</code></a> <span>Hides or shows all quest cutscene objects.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#setdaytaskvisuals"><code>SetDayTaskVisuals()</code></a> <span>An old helper for day task visuals. It has no visible effect in this build (not tested). Do not use it in new scripts.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#setdecisionclick-string-mabuilding-float"><code>SetDecisionClick(String, MABuilding, Float)</code></a> <span>Sets the building that the camera shows when the player clicks the zoom button of a decision or day task.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#setdecisionclick-string-maflowcharacter-float"><code>SetDecisionClick(String, MAFlowCharacter, Float)</code></a> <span>Sets the flow character that the camera shows when the player clicks the zoom button of a decision or day task.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#setdecisionclick-string-vector3-float"><code>SetDecisionClick(String, Vector3, Float)</code></a> <span>Sets the point that the camera shows when the player clicks the zoom button of a decision or day task.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#setdecisionhelper-string-float"><code>SetDecisionHelper(String, Float)</code></a> <span>Sets the text and the delay of the decision helper. The decision helper is the reminder that tells the player how to get help with the current decision.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#setdecorationlockedinplace-ngdecoration-bool"><code>SetDecorationLockedInPlace(NGDecoration, Bool)</code></a> <span>Locks a decoration in its place, or unlocks it. A decoration is a placed object such as a scarecrow or a statue.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#setenterinteraction-string-bool"><code>SetEnterInteraction(String, Bool)</code></a> <span>Locks or unlocks the entrance to a sub-scene. A sub-scene is a separate place, such as a cave, that the player enters through an entrance.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#setgestureset-string-string"><code>SetGestureSet(String, String)</code></a> <span>Sets the gesture set of a speaking character. A gesture set is the group of body animations that the character plays while it talks.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setheadpossessedtrackertarget-maflowcharacter"><code>SetHeadPossessedTrackerTarget(MAFlowCharacter)</code></a> <span>Makes the character that the player possesses turn its head to look at another character.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setheadtrackertarget-maflowcharacter-maflowcharacter"><code>SetHeadTrackerTarget(MAFlowCharacter, MAFlowCharacter)</code></a> <span>Makes one character turn its head to look at another character or object.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setheadtrackertarget-maflowcharacter-ngmovingobject"><code>SetHeadTrackerTarget(MAFlowCharacter, NGMovingObject)</code></a> <span>Makes one character turn its head to look at another character or object.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setheadtrackertargetcamera-maflowcharacter"><code>SetHeadTrackerTargetCamera(MAFlowCharacter)</code></a> <span>Makes a character turn its head to look at the camera (at the player).</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setheadtrackertargetcamera-ngmovingobject"><code>SetHeadTrackerTargetCamera(NGMovingObject)</code></a> <span>Makes a character turn its head to look at the camera (at the player).</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setheadtrackertargetpossessed-maflowcharacter"><code>SetHeadTrackerTargetPossessed(MAFlowCharacter)</code></a> <span>Makes a character turn its head to look at the character that the player possesses.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setheadtrackertargetpossessed-ngmovingobject"><code>SetHeadTrackerTargetPossessed(NGMovingObject)</code></a> <span>Makes a character turn its head to look at the character that the player possesses.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#sethealth-maflowcharacter-float"><code>SetHealth(MAFlowCharacter, Float)</code></a> <span>Sets the health of a flow character to a value.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#setinitialcamera-vector3-float-float"><code>SetInitialCamera(Vector3, Float, Float)</code></a> <span>Sets the default camera reset position and angle. The camera goes there when the game resets the camera to its default.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#setintrodefaultweapon"><code>SetIntroDefaultWeapon()</code></a> <span>Gives the hero of the intro its default weapon.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#setmiddleclickcamera-vector3-float-float"><code>SetMiddleClickCamera(Vector3, Float, Float)</code></a> <span>Sets the camera reset point. The camera goes to this point when the player resets the camera (for example with the middle mouse button).</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#setmusicname-string"><code>SetMusicName(String)</code></a> <span>Starts a story music state. The music system plays the music that has this name.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#setnexttournamentlevel-int"><code>SetNextTournamentLevel(Int)</code></a> <span>Sets the level of the next tournament.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#setnightfailscript-string"><code>SetNightFailScript(String)</code></a> <span>Sets the section that the game runs when the player fails a night.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#setnightfailspecial-string-string"><code>SetNightFailSpecial(String, String)</code></a> <span>Sets two special sections for a failed night: one for a destroyed crypt and one for failed night tasks.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#setnightsuccessspecial-string"><code>SetNightSuccessSpecial(String)</code></a> <span>Sets a special section that runs when the player wins the night.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#setquestchallengedetails-string-string"><code>SetQuestChallengeDetails(String, String)</code></a> <span>Sets the challenge text and picture of the current quest.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#setquestreward-manightcardinfo"><code>SetQuestReward(MANightCardInfo)</code></a> <span>Adds a card to the rewards of the current quest.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#setquestreward-string-ngbusinessgift"><code>SetQuestReward(String, NGBusinessGift)</code></a> <span>Adds a gift to the rewards of a named quest.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#setqueststatus-string-string"><code>SetQuestStatus(String, String)</code></a> <span>Changes the status of a quest.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#setresearchfaction-string"><code>SetResearchFaction(String)</code></a> <span>Selects the faction page in the research screen.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#setskipmode-bool"><code>SetSkipMode(Bool)</code></a> <span>Turns the debug step mode of the running section on or off. All vanilla quest scripts start with SetSkipMode(false).</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#setspawnmarkercolour-string"><code>SetSpawnMarkerColour(String)</code></a> <span>Sets the colour of the enemy spawn markers on the ground.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#setspeed-macharacterbase-float"><code>SetSpeed(MACharacterBase, Float)</code></a> <span>Sets a fixed movement speed for a character.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#setspeedtonight-bool"><code>SetSpeedToNight(Bool)</code></a> <span>Allows or blocks the button that skips the rest of the day to the night.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#settavernworkerlevel-int"><code>SetTavernWorkerLevel(Int)</code></a> <span>Sets the level of the workers that the tavern offers.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#settempflowdisableeditpaths-bool"><code>SetTempFlowDisableEditPaths(Bool)</code></a> <span>Blocks or allows the editing of paths for a short part of a script.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#settimeofday-string"><code>SetTimeOfDay(String)</code></a> <span>Sets the clock to a time of day at once.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#settournamentstockpileenabled-bool"><code>SetTournamentStockpileEnabled(Bool)</code></a> <span>Turns the stockpile of the tournament arena on or off.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#setuseunmaskedlayer-string-bool"><code>SetUseUnmaskedLayer(String, Bool)</code></a> <span>Changes the lip sync animation layer of a speaking character.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#showadvisor-string-string-float"><code>ShowAdvisor(String, String, Float)</code></a> <span>Shows the portrait of an advisor in a corner of the screen for some seconds. No text shows.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#showandwaitdayreminder"><code>ShowAndWaitDayReminder()</code></a> <span>Shows the start-of-day reminder (the list of tasks for the day) and waits until the player closes it.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showendgame"><code>ShowEndGame()</code></a> <span>Shows the end-game screen.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#showfresco-string"><code>ShowFresco(String)</code></a> <span>Starts a fresco. A fresco is a painted story scene with subtitles and sound, shown in the crypt style.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#showgenderchoice"><code>ShowGenderChoice()</code></a> <span>Opens the screen where the player chooses the look (gender) of the hero.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-block-string-string-float-float-float-string-int"><code>ShowHelper(Block, String, String, Float, Float, Float, String, Int)</code></a> <span>Shows a helper box with an arrow over a building block.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-buildingcardholder-string-string-float-float-float-string"><code>ShowHelper(BuildingCardHolder, String, String, Float, Float, Float, String)</code></a> <span>Shows a helper box with an arrow over the card holder of a building.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-gameobject-string-string-float-float-float-string"><code>ShowHelper(GameObject, String, String, Float, Float, Float, String)</code></a> <span>Shows a helper box with an arrow over a scene object.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-gameobject-string-string-float-float-float-string-int"><code>ShowHelper(GameObject, String, String, Float, Float, Float, String, Int)</code></a> <span>Shows a helper box with an arrow over a scene object.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-maanimal-string-string-float-float-float-string"><code>ShowHelper(MAAnimal, String, String, Float, Float, Float, String)</code></a> <span>Shows a helper box with an arrow over an animal.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-mabuilding-string-string-float-float-float-string"><code>ShowHelper(MABuilding, String, String, Float, Float, Float, String)</code></a> <span>Shows a helper box with an arrow over a building.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-mabuilding-string-string-float-float-float-string-int"><code>ShowHelper(MABuilding, String, String, Float, Float, Float, String, Int)</code></a> <span>Shows a helper box with an arrow over a building.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-ngmovingobject-string-string-float-float-float-string"><code>ShowHelper(NGMovingObject, String, String, Float, Float, Float, String)</code></a> <span>Shows a helper box with an arrow over a character or creature.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-path-string-string-float-float-float-string"><code>ShowHelper(Path, String, String, Float, Float, Float, String)</code></a> <span>Shows a helper box with an arrow over a handle of a player path or wall.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelper-string-string-float-float-float-string-int"><code>ShowHelper(String, String, Float, Float, Float, String, Int)</code></a> <span>Shows a helper box that is not attached to an object.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelpercomponent-bcbase-string-string-float-float-float-string-int-bool"><code>ShowHelperComponent(BCBase, String, String, Float, Float, Float, String, Int, Bool)</code></a> <span>Shows a helper box with an arrow over a building component, or over its building.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#showhelpergui-string-string-string-float-float-float-string-string"><code>ShowHelperGUI(String, String, String, Float, Float, Float, String, String)</code></a> <span>Shows a helper box with an arrow next to an element of the user interface.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#shownexttournamententerdialog"><code>ShowNextTournamentEnterDialog()</code></a> <span>Opens the dialog where the player enters the next tournament.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#shownightreminder-bool"><code>ShowNightReminder(Bool)</code></a> <span>Shows or hides the night reminder: the note that tells the player what to do before night.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#spawnanimal-string-macreatureinfo-vector3"><code>SpawnAnimal(String, MACreatureInfo, Vector3)</code></a> <span>Makes a new animal with a name at a position.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#spawnhelpersign-string-vector3-string"><code>SpawnHelperSign(String, Vector3, String)</code></a> <span>Places a help sign. When the player clicks the sign, the game runs a section and removes the sign.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#spawnquestcharacter-string-macreatureinfo-mabuilding-quaternion"><code>SpawnQuestCharacter(String, MACreatureInfo, MABuilding, Quaternion)</code></a> <span>Spawns a creature (for example a dog) at a building and marks it as a quest character.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#spawnquestcharacter-string-macreatureinfo-vector3-quaternion"><code>SpawnQuestCharacter(String, MACreatureInfo, Vector3, Quaternion)</code></a> <span>Spawns a creature at a position and marks it as a quest character.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#spendmoney-float-string"><code>SpendMoney(Float, String)</code></a> <span>Takes money from the player.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#startcameratransition-mabuilding-float"><code>StartCameraTransition(MABuilding, Float)</code></a> <span>Moves the camera smoothly to look at a building.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#startcameratransition-ngmovingobject-vector3"><code>StartCameraTransition(NGMovingObject, Vector3)</code></a> <span>Moves the camera smoothly to a position and points it at a character.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#startcameratransition-vector3-quaternion"><code>StartCameraTransition(Vector3, Quaternion)</code></a> <span>Moves the camera smoothly to an exact position and direction.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#startcameratransitiontohero-float"><code>StartCameraTransitionToHero(Float)</code></a> <span>Moves the camera smoothly to look at a hero.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#startcrossfadein"><code>StartCrossfadeIn()</code></a> <span>Asks the screen to fade back in after a crossfade (a fade to black and back).</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#startnewday-string-int"><code>StartNewDay(String, Int)</code></a> <span>Starts the script of a day, makes a day save, and waits until the day script ends.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#stoploopanimation-macharacterbase"><code>StopLoopAnimation(MACharacterBase)</code></a> <span>Stops a looping animation that PlayLoopAnimation started on a character.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#stopwallbuildingmode"><code>StopWallBuildingMode()</code></a> <span>Ends the wall building mode if the player is in it.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#toggleallgates-bool"><code>ToggleAllGates(Bool)</code></a> <span>Opens or closes all town gates in the unlocked regions.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#togglecurrencydisplay-bool"><code>ToggleCurrencyDisplay(Bool)</code></a> <span>Shows or hides the currency counter in the top-right part of the screen.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#toggledaynightcycle-bool"><code>ToggleDayNightCycle(Bool)</code></a> <span>Starts or stops the passing of time of day.</span></li>
+        <li><a href="/docs/flow-script/commands/day-tasks/#toggledaytaskvisuals-bool"><code>ToggleDayTaskVisuals(Bool)</code></a> <span>Shows or hides the day task list (the list of tasks for the day).</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#togglegameinfo-bool"><code>ToggleGameInfo(Bool)</code></a> <span>Turns the game info feature (the in-game help pages) on or off.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#togglemoneyhud-bool"><code>ToggleMoneyHUD(Bool)</code></a> <span>Shows or hides the top-right HUD (heads-up display) that holds the money display.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#togglenighttimegui-string-bool"><code>ToggleNighttimeGUI(String, Bool)</code></a> <span>Turns one of the night screens on or off: the night HUD, the night dialog or the night results.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#togglequicktip-string-bool"><code>ToggleQuickTip(String, Bool)</code></a> <span>Shows or hides a quick tip button (a small help button on the screen).</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#togglereasearchclosebutton-bool"><code>ToggleReasearchCloseButton(Bool)</code></a> <span>Shows or hides the close button of the Arcadium (the card shop) and of the research screen.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#toggletodhud-bool"><code>ToggleTODHUD(Bool)</code></a> <span>Shows or hides the time-of-day display (TOD HUD).</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#toggletourist-bool"><code>ToggleTourist(Bool)</code></a> <span>Turns the tourists (visitors who walk into the town) on or off.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#toggletowntorches-bool"><code>ToggleTownTorches(Bool)</code></a> <span>Lights or puts out all flame torches of the town.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#tournamentlevelis-int"><code>TournamentLevelIs(Int)</code></a> <span>Checks the current tournament level. Use it in Where(...) to choose a branch.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#triggerquestevent-string"><code>TriggerQuestEvent(String)</code></a> <span>Sends an event to the quest of the current section.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#triggerquestevent-string-string"><code>TriggerQuestEvent(String, String)</code></a> <span>Sends an event to a named quest.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#trydestroycharacter-string"><code>TryDestroyCharacter(String)</code></a> <span>Removes the first character of a given type, if one exists.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#unlock-string"><code>Unlock(String)</code></a> <span>Turns on a game feature flag, for example hand powers or moving buildings.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#unlockarcadiumcard-manightcardinfo"><code>UnlockArcadiumCard(MANightCardInfo)</code></a> <span>Makes a card available in the Arcadium (the card shop), so the player can buy it.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#unlockarcadiumcardandpurchase-manightcardinfo"><code>UnlockArcadiumCardAndPurchase(MANightCardInfo)</code></a> <span>Unlocks a card and gives it to the player as if the player bought it.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#unlockdrawer-string-bool"><code>UnlockDrawer(String, Bool)</code></a> <span>Unlocks a drawer (a group of building parts in the design menu).</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#unlockgameinfo-string"><code>UnlockGameInfo(String)</code></a> <span>Unlocks a game info page (an in-game help page).</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#unlockkey-string"><code>UnlockKey(String)</code></a> <span>Unlocks a key (a named switch that unlocks objects in the world).</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#unlockordergiver-string"><code>UnlockOrderGiver(String)</code></a> <span>Unlocks an order giver (a person who gives orders for products).</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#unlockorkenstonedisplay-bool"><code>UnlockOrkenStoneDisplay(Bool)</code></a> <span>Shows or hides the Orken stones in the night dialogs.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#unpossess-bool-float"><code>Unpossess(Bool, Float)</code></a> <span>Makes the player leave the character that the player controls (possesses).</span></li>
+        <li><a href="/docs/flow-script/commands/saving/#unsave-string"><code>Unsave(String)</code></a> <span>Removes a saved command, so the game does not run it again after a load.</span></li>
+        <li><a href="/docs/flow-script/commands/saving/#unsave-string-string"><code>Unsave(String, String)</code></a> <span>Runs a command once, then removes a saved command.</span></li>
+        <li><a href="/docs/flow-script/commands/dialogue/#unsetgestureset-string"><code>UnsetGestureSet(String)</code></a> <span>Removes the gesture set of a speaker, so the speaker stops using those gestures when it talks.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#unsetheadpossessedtrackertarget"><code>UnSetHeadPossessedTrackerTarget()</code></a> <span>Stops the head of the possessed character from following a forced target.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#unsetheadtrackertarget-maflowcharacter"><code>UnsetHeadTrackerTarget(MAFlowCharacter)</code></a> <span>Stops the head of a character from following a forced target.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#unsetheadtrackertarget-ngmovingobject"><code>UnsetHeadTrackerTarget(NGMovingObject)</code></a> <span>Stops the head of a character from following a forced target. This form takes Character[...].</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitfor3rdpersonend"><code>WaitFor3rdPersonEnd()</code></a> <span>Waits until the third-person part of the game intro ends.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitfor3rdpersonentercrypt"><code>WaitFor3rdPersonEnterCrypt()</code></a> <span>Waits until the player walks the intro character into the crypt.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitforbeaconhit-int"><code>WaitForBeaconHit(Int)</code></a> <span>Waits until enemies hit the beacon a number of times.</span></li>
+        <li><a href="/docs/flow-script/commands/camera/#waitforcamerapan-float"><code>WaitForCameraPan(Float)</code></a> <span>Waits a number of seconds, and then also until a camera pan sequence ends.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#waitforcaveexit-string"><code>WaitForCaveExit(String)</code></a> <span>Waits until the player leaves or enters a cave through a given exit.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitforcharacterdamagecount-maflowcharacter-int"><code>WaitForCharacterDamageCount(MAFlowCharacter, Int)</code></a> <span>Waits until a character was hit a number of times.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#waitforcharacternotinrange-maflowcharacter-vector3-float"><code>WaitForCharacterNotInRange(MAFlowCharacter, Vector3, Float)</code></a> <span>Waits until a character moves away from a point.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#waitforcharacterstate-maflowcharacter-string"><code>WaitForCharacterState(MAFlowCharacter, String)</code></a> <span>Waits until a character reaches a state, for example Idle after it walks.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#waitforcharacterstate-ngmovingobject-string"><code>WaitForCharacterState(NGMovingObject, String)</code></a> <span>Waits until a character reaches a state. This form takes Character[...].</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#waitforcheckscomplete"><code>WaitForChecksComplete()</code></a> <span>Waits until all checks of the section have fired.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#waitforchoice-string"><code>WaitForChoice(String)</code></a> <span>Adds the current section as an option of the open choice dialog, and waits until the player chooses.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#waitforchoice-string-string"><code>WaitForChoice(String, String)</code></a> <span>Adds the current section as an option with a picture, and waits until the player chooses.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#waitforchoice-string-string-string"><code>WaitForChoice(String, String, String)</code></a> <span>Adds the current section as an option with a speaker, a text and a video, and waits until the player chooses.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#waitforcompletebeacon-string"><code>WaitForCompleteBeacon(String)</code></a> <span>Waits until a beacon building is complete (repaired).</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforcompletequest-string"><code>WaitForCompleteQuest(String)</code></a> <span>Waits until a quest is complete.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitforcreaturedeath-int"><code>WaitForCreatureDeath(Int)</code></a> <span>Waits until the player kills a number of night creatures. The count starts when the line starts.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitforcreaturedeathbylightning-int"><code>WaitForCreatureDeathByLightning(Int)</code></a> <span>Waits until the player kills a number of creatures with the lightning hand power. The count starts when the line starts.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#waitforcrossfadein"><code>WaitForCrossfadeIn()</code></a> <span>Waits until the screen has faded back in after a crossfade (a fade to black and back).</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#waitforcrossfadeout"><code>WaitForCrossfadeOut()</code></a> <span>Starts a screen crossfade and waits until the screen is black. The screen stays black until StartCrossfadeIn().</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#waitfordawn"><code>WaitForDawn()</code></a> <span>Waits until dawn, the start of a new day after the night.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#waitfordaytime"><code>WaitForDaytime()</code></a> <span>Waits until it is full day.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#waitfordead-maflowcharacter"><code>WaitForDead(MAFlowCharacter)</code></a> <span>Waits until a story character dies.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#waitfordecisiontargetlessorequal-string-float"><code>WaitForDecisionTargetLessOrEqual(String, Float)</code></a> <span>Waits until the value that a decision tracks drops to a number or less, for example until few bandits are left.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#waitforendgame"><code>WaitForEndGame()</code></a> <span>Waits until the end-game sequence that ShowEndGame() opened has closed.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#waitforexpansioncomplete"><code>WaitForExpansionComplete()</code></a> <span>Waits until a region expansion (a new region that the player unlocks) has finished, including its dialog.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#waitforexpansioncompleteexcludingdialogue"><code>WaitForExpansionCompleteExcludingDialogue()</code></a> <span>Waits until a region expansion has finished, but does not wait for the region unlock dialog to close.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#waitforfresco"><code>WaitForFresco()</code></a> <span>Waits until the player closes the fresco (a full-screen story picture).</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#waitforfullday"><code>WaitForFullDay()</code></a> <span>Waits until it is full day.</span></li>
+        <li><a href="/docs/flow-script/commands/memory-variables/#waitforgamestateinfovalue-string-int"><code>WaitForGameStateInfoValue(String, Int)</code></a> <span>Waits until a game statistic (a counter that the game keeps, for example the number of weapons made) reaches a value.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#waitforgenderchoice"><code>WaitForGenderChoice()</code></a> <span>Waits until the player has chosen the gender of the player character and the selection screen has closed.</span></li>
+        <li><a href="/docs/flow-script/commands/rewards-unlocks/#waitforgiftreceived-string"><code>WaitForGiftReceived(String)</code></a> <span>Waits until the player has taken a gift (a reward card) from the gifts panel.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitforherodeath"><code>WaitForHeroDeath()</code></a> <span>Waits until a hero (a fighter character) dies.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#waitforheroinrange-vector3-float"><code>WaitForHeroInRange(Vector3, Float)</code></a> <span>Waits until any hero walks to a place.</span></li>
+        <li><a href="/docs/flow-script/commands/characters/#waitforheropossessed"><code>WaitForHeroPossessed()</code></a> <span>Waits until the player possesses a hero (takes direct control of the hero).</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#waitforhotspotdepleted-string-string"><code>WaitForHotspotDepleted(String, String)</code></a> <span>Waits until the resource hotspots (places where a resource grows, for example a wheat field) of one type in a region are used up.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#waitforindesignbuilding"><code>WaitForInDesignBuilding()</code></a> <span>Waits until the player opens the design mode (the screen where the player designs a building or product).</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitforinnighttimedialogue"><code>WaitForInNighttimeDialogue()</code></a> <span>Waits until the night dialog (the screen that the game shows before the night starts) is open.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#waitforinspectbuildings-macomponentinfo-maflowcharacter-float-string-string-string-string"><code>WaitForInspectBuildings(MAComponentInfo, MAFlowCharacter, Float, String, String, String, String)</code></a> <span>Starts an inspection: a character walks to the buildings with one building part and grades them. Then the line waits until the inspection ends.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#waitforinsubscene-string"><code>WaitForInSubscene(String)</code></a> <span>Waits until the player enters a sub-scene (a separate inside area, for example a cave).</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#waitforintrocaveexit"><code>WaitForIntroCaveExit()</code></a> <span>Waits until the player leaves the cave at the start of the game.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#waitforisindesigntable"><code>WaitForIsInDesignTable()</code></a> <span>Waits until the player is at the design table (the place where the player designs products).</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#waitfornight"><code>WaitForNight()</code></a> <span>Waits until it is full night.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitfornighttimeresultsdialog"><code>WaitForNighttimeResultsDialog()</code></a> <span>Waits until the player has closed the results of the night and the new day has started.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#waitfornotinarcadium"><code>WaitForNotInArcadium()</code></a> <span>Waits until the player closes the Arcadium (the shop of night cards and upgrades).</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#waitfornotindesignbuilding"><code>WaitForNotInDesignBuilding()</code></a> <span>Waits until the player leaves the design mode.</span></li>
+        <li><a href="/docs/flow-script/commands/night-combat-crypt/#waitfornotinnighttimedialogue"><code>WaitForNotInNighttimeDialogue()</code></a> <span>Waits until the night dialog is closed.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#waitfornotinorderchoice"><code>WaitForNotInOrderChoice()</code></a> <span>Waits until the player closes the order choice dialog (the screen where the player picks an order to make).</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#waitfornotinsubscene-string"><code>WaitForNotInSubscene(String)</code></a> <span>Waits until the player leaves a sub-scene.</span></li>
+        <li><a href="/docs/flow-script/commands/ui-hud-helpers/#waitfornotisindesigntable"><code>WaitForNotIsInDesignTable()</code></a> <span>Waits until the player leaves the design table.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#waitforpossessedincharacterrange-maflowcharacter-float"><code>WaitForPossessedInCharacterRange(MAFlowCharacter, Float)</code></a> <span>Waits until the player, in possession (direct control of a character), walks near a story character.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#waitforpossessedincharacterrange-string-float"><code>WaitForPossessedInCharacterRange(String, Float)</code></a> <span>Waits until the player, in possession, walks near a character that is found by its worker info name.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#waitforpossessedinrange-vector3-float"><code>WaitForPossessedInRange(Vector3, Float)</code></a> <span>Waits until the player, in possession, walks to a place.</span></li>
+        <li><a href="/docs/flow-script/commands/movement-animation/#waitforpossessednotinrange-vector3-float"><code>WaitForPossessedNotInRange(Vector3, Float)</code></a> <span>Waits until the player, in possession, walks away from a place.</span></li>
+        <li><a href="/docs/flow-script/commands/world-objects/#waitforpossessedonbeacon-string"><code>WaitForPossessedOnBeacon(String)</code></a> <span>Waits until the player, in possession, reaches a beacon (a building that the player repairs to unlock a region).</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquestactivate-mabuilding-float"><code>WaitForQuestActivate(MABuilding, Float)</code></a> <span>Shows a quest scroll over a building and waits until the player clicks it.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquestactivate-maflowcharacter-float"><code>WaitForQuestActivate(MAFlowCharacter, Float)</code></a> <span>Shows a quest scroll over a story character and waits until the player clicks it.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquestactivate-maflowcharacter-float-string"><code>WaitForQuestActivate(MAFlowCharacter, Float, String)</code></a> <span>Shows a quest scroll over a story character, with a choice of who can activate it, and waits.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquestactivate-maflowcharacter-float-string-string"><code>WaitForQuestActivate(MAFlowCharacter, Float, String, String)</code></a> <span>Shows a quest scroll over a story character, with a choice of who can activate it and of the quest kind, and waits.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquestactivate-ngdecoration-float"><code>WaitForQuestActivate(NGDecoration, Float)</code></a> <span>Shows a quest scroll over a decoration (a placed object, for example a scarecrow) and waits until the player clicks it.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquestcomplete-string"><code>WaitForQuestComplete(String)</code></a> <span>Waits until a quest is completed.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquestevent-string"><code>WaitForQuestEvent(String)</code></a> <span>Waits for an event of the quest that runs this section.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquestevent-string-string"><code>WaitForQuestEvent(String, String)</code></a> <span>Waits for an event of a named quest, for example &#x27;the key was found&#x27;.</span></li>
+        <li><a href="/docs/flow-script/commands/quests/#waitforquesttrigger-string-mabuilding-float-string-bool"><code>WaitForQuestTrigger(String, MABuilding, Float, String, Bool)</code></a> <span>Makes a trigger area (an invisible circle) around a building and waits until one of the listed characters enters it.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#waitfortime-float"><code>WaitForTime(Float)</code></a> <span>Pauses the section for a number of seconds.</span></li>
+        <li><a href="/docs/flow-script/commands/time-audio-video/#waitfortimeofday-string"><code>WaitForTimeOfDay(String)</code></a> <span>Waits until the in-game clock reaches a time of day.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#waitfortournamentarenacladding"><code>WaitForTournamentArenaCladding()</code></a> <span>Waits until the tournament arena has its cladding (the walls and decoration of the arena) in place.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#waitfortournamentdialoguechoice"><code>WaitForTournamentDialogueChoice()</code></a> <span>Waits until the player has made a choice in the tournament dialog.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#waitfortournamentend"><code>WaitForTournamentEnd()</code></a> <span>Waits until the current tournament (an arena fight event) ends.</span></li>
+        <li><a href="/docs/flow-script/commands/tournaments/#waitfortournamentlatestresult"><code>WaitForTournamentLatestResult()</code></a> <span>Waits until the latest tournament has a result. It also holds the win results so that the script can show something first.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#wallnotsnappedtopath-vector3"><code>WallNotSnappedToPath(Vector3)</code></a> <span>Tests whether a wall that the player built is not yet joined to another wall or path.</span></li>
+        <li><a href="/docs/flow-script/commands/buildings-stock-orders/#wallnotsnappedtopathordragging-vector3"><code>WallNotSnappedToPathOrDragging(Vector3)</code></a> <span>Tests whether a wall that the player built is not joined to another path and is not being dragged now.</span></li>
+        <li><a href="/docs/flow-script/commands/decisions-choices/#waschoicenotme"><code>WasChoiceNotMe()</code></a> <span>Tests whether the player picked a different option than the one that this section belongs to.</span></li>
+        <li><a href="/docs/flow-script/commands/control-flow/#where-string"><code>Where(String)</code></a> <span>Runs a block of lines only if a condition is true. This is the &#x27;if&#x27; of the flow language.</span></li>
+        </ul>
+        <p>The game also accepts commands that are not in the official list. See <a href="/docs/flow-script/commands/more/">More commands</a>.</p>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/flow-script/control-flow/"><span>Previous</span>Conditions, waits and parallel sections</a>
+        <a class="next" href="/docs/flow-script/commands/more/"><span>Next</span>More commands</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

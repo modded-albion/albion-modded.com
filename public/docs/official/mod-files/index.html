@@ -48,6 +48,40 @@
         </ul>
       </details>
       <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
         <summary>Official modding</summary>
         <ul>
           <li><a href="/docs/official/play-mods/">Play mods</a></li>
@@ -88,25 +122,25 @@
         </table>
         </div>
         <am-code label="MOA folder"><pre><code>MOA/
-          save.dat, Day1.dat, ...                 the saves of the base game (profile Default)
-          prefs.txt                               settings; the line ActiveProfile= names the active profile
-          LocalMods/
-            &lt;ModName&gt;/
-              .modinfo                            the Workshop title, description and item number
-              VerificationResults/
-                Script verification.txt           the result of Verify Scripts
-              Content/                            "Open content folder" opens this folder
-                mod.json                          information about the mod
-                thumbnail.png                     the picture of the mod (794 × 794)
-                Flows/Chapter1V2/*.MOA            the day scripts
-                Flows/Quests/*.MOA                the quest scripts
-                REACTXLS/NGBalance/NGKnack/*.json the data tables
-                VO/*.wav                          voice over
-          Profiles/
-            [Local] &lt;ModName&gt;/
-              .profile                            the profile of the mod
-              save.dat, Day1.dat, ...             the saves of the mod
-              ParserErrors.log                    the script errors of the last session</code></pre></am-code>
+  save.dat, Day1.dat, ...                 the saves of the base game (profile Default)
+  prefs.txt                               settings; the line ActiveProfile= names the active profile
+  LocalMods/
+    &lt;ModName&gt;/
+      .modinfo                            the Workshop title, description and item number
+      VerificationResults/
+        Script verification.txt           the result of Verify Scripts
+      Content/                            "Open content folder" opens this folder
+        mod.json                          information about the mod
+        thumbnail.png                     the picture of the mod (794 × 794)
+        Flows/Chapter1V2/*.MOA            the day scripts
+        Flows/Quests/*.MOA                the quest scripts
+        REACTXLS/NGBalance/NGKnack/*.json the data tables
+        VO/*.wav                          voice over
+  Profiles/
+    [Local] &lt;ModName&gt;/
+      .profile                            the profile of the mod
+      save.dat, Day1.dat, ...             the saves of the mod
+      ParserErrors.log                    the script errors of the last session</code></pre></am-code>
         <p>The text files of the game use Windows line ends (CRLF) and no byte order mark. Most editors keep this when you save.</p>
 
         <h2 id="how-the-game-uses-your-files">How the game uses your files<a class="heading-anchor" href="#how-the-game-uses-your-files" aria-label="Link to this section">#</a></h2>
@@ -134,21 +168,21 @@
         <h2 id="mod-json">mod.json<a class="heading-anchor" href="#mod-json" aria-label="Link to this section">#</a></h2>
         <p>The game makes this file when it creates the mod. Change it only for the advanced options below.</p>
         <am-code label="mod.json"><pre><code>{
-            "schemaVersion": 1,
-            "id": "371d8fa63d01441a882ef61be613222b",
-            "version": "1.0",
-            "runtimeId": "base",
-            "minimumRuntimeVersion": "1.0",
-            "gameVersion": "",
-            "overrideFlowEntryPoint": false,
-            "flowEntryPoint": "ModFlow",
-            "overrideSeedSave": false,
-            "seedSave": "seedmoa",
-            "overrideSpawnPoints": false,
-            "spawnPoints": "SpawnPoints",
-            "overrideDaySpawnPositions": false,
-            "daySpawnPositions": "DaySpawnPositions"
-        }</code></pre></am-code>
+    "schemaVersion": 1,
+    "id": "371d8fa63d01441a882ef61be613222b",
+    "version": "1.0",
+    "runtimeId": "base",
+    "minimumRuntimeVersion": "1.0",
+    "gameVersion": "",
+    "overrideFlowEntryPoint": false,
+    "flowEntryPoint": "ModFlow",
+    "overrideSeedSave": false,
+    "seedSave": "seedmoa",
+    "overrideSpawnPoints": false,
+    "spawnPoints": "SpawnPoints",
+    "overrideDaySpawnPositions": false,
+    "daySpawnPositions": "DaySpawnPositions"
+}</code></pre></am-code>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Key</th><th>What it does</th></tr></thead>
@@ -190,7 +224,7 @@
 
         <div class="callout">
           <strong>How we know</strong>
-          The folders, files and messages on this page come from a mod that the game made, and from the code of the game (build of December 2026). We have checked the replace, patch and fall-back rules with Verify Scripts. We will add more tests in a running game.
+          The folders, files and messages on this page come from a mod that the game made, and from the code of the game (build of December 2026). We tested the replace, patch and fall-back rules with Verify Scripts, and in a running game with a mod that changes tables and adds a flow script.
         </div>
       </div>
       <!-- part:page-nav -->

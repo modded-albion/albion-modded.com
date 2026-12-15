@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Rewards and unlocks – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion flow script commands for rewards and unlocks: what each one does, its arguments, whether it waits, and a real example.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Command reference</p>
+        <h1>Rewards and unlocks</h1>
+        <p class="lead">Give gifts and rewards, and unlock parts of the game.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <p>13 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <ul class="command-names"><li><a href="#changealignment-string-float-string"><code>ChangeAlignment</code></a></li><li><a href="#givebuffcard-string"><code>GiveBuffCard</code></a></li><li><a href="#givegift-string"><code>GiveGift</code></a></li><li><a href="#isacquired-manightcardinfo"><code>IsAcquired</code></a></li><li><a href="#isdrawerunlockedforblock-string"><code>IsDrawerUnlockedForBlock</code></a></li><li><a href="#setarcadiumprice-manightcardinfo-int-int"><code>SetArcadiumPrice</code></a></li><li><a href="#unlock-string"><code>Unlock</code></a></li><li><a href="#unlockarcadiumcard-manightcardinfo"><code>UnlockArcadiumCard</code></a></li><li><a href="#unlockarcadiumcardandpurchase-manightcardinfo"><code>UnlockArcadiumCardAndPurchase</code></a></li><li><a href="#unlockdrawer-string-bool"><code>UnlockDrawer</code></a></li><li><a href="#unlockkey-string"><code>UnlockKey</code></a></li><li><a href="#waitforgiftreceived-string"><code>WaitForGiftReceived</code></a></li></ul>
+        <section class="command">
+        <h3 id="changealignment-string-float-string"><code>ChangeAlignment(String, Float, String)</code><a class="heading-anchor" href="#changealignment-string-float-string" aria-label="Link to this section">#</a></h3>
+        <p>Changes the alignment of the player (how good or evil the player is).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>action</code></td><td>String</td><td>The alignment action name. If MAAlignmentAction.json has a row with this m_action, its multiplier and decay apply. Vanilla also uses names that are not in the table (for example &quot;GarricksChoice&quot;).</td></tr>
+        <tr><td>2. <code>value</code></td><td>Float</td><td>The change of alignment. A positive value moves the player to good, a negative value to evil. Vanilla uses -0.03 to 0.05.</td></tr>
+        <tr><td>3. <code>context</code></td><td>String</td><td>A second name that the game joins to the action as &#x27;action:context&#x27;. The game counts repeats of each pair for the decay.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The game calls AlignmentManager.ApplyAction(action, value, context, no position). If the action is in MAAlignmentAction.json, the change is value x m_multiplier, and it gets smaller when the same action and context repeat (m_decayThreshold, m_decayRate). If the action is not in the table, the change is the value. The game adds the change to the alignment and can unlock the most-good or most-evil achievement. No visual effect shows at a position.</p>
+        <am-code label="From Flows/Quests/QuestGarricksHideout.MOA:156"><pre><code>ChangeAlignment(&quot;GarricksChoice&quot;, 0.05, &quot;Currency&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="changealignment-string-float-string-macharacterbase"><code>ChangeAlignment(String, Float, String, MACharacterBase)</code><a class="heading-anchor" href="#changealignment-string-float-string-macharacterbase" aria-label="Link to this section">#</a></h3>
+        <p>Changes the alignment of the player and shows the alignment effect at a character.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>action</code></td><td>String</td><td>The alignment action name (see the three-argument form).</td></tr>
+        <tr><td>2. <code>value</code></td><td>Float</td><td>The change of alignment: positive is good, negative is evil.</td></tr>
+        <tr><td>3. <code>context</code></td><td>String</td><td>A second name joined to the action for repeat counting.</td></tr>
+        <tr><td>4. <code>character</code></td><td>MACharacterBase</td><td>The character where the alignment effect shows, for example Character[DrunkBandit].</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Same as the three-argument form, but the game finds the child object &#x27;Head_Attach&#x27; of the character (or uses the character position) and gives that position to AlignmentManager.ApplyAction. The world effect (AlignmentManager.PlayAlignmentWorldVFX) shows there. If the character is not found, the game logs &#x27;ChangeAlignment - Could not find character&#x27; and makes no change.</p>
+        <am-code label="From Flows/Chapter1V2/Day17_ANewPlan__v2.4.MOA:139"><pre><code>ChangeAlignment(&quot;DrunkBandit&quot;, 0.02, &quot;Paid&quot;, Character[DrunkBandit])</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="givebuffcard-string"><code>GiveBuffCard(String)</code><a class="heading-anchor" href="#givebuffcard-string" aria-label="Link to this section">#</a></h3>
+        <p>Gives the player one night card (a buff card) without the shop.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>cardString</code></td><td>String</td><td>The name of the night card (a buff card from the Arcadium shop), as in MANightCardInfo.json, for example Products_Condiments_Common.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command trims the name and finds the card with MANightCardInfo.GetInfo. It then adds one to the count of this card in the saved list of bought cards (m_cardsPurchasedDict of the night challenge state). If the card is not in the list yet, the count becomes 1. If the card does not exist, the flow log gets &quot;GiveBuffCard: no such card as &#x27;&lt;name&gt;&#x27;&quot;. This code does not run the card&#x27;s unlock commands itself ((not tested): other systems read the bought list).</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:101"><pre><code>GiveBuffCard(&quot;Products_Condiments_Common&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="givegift-string"><code>GiveGift(String)</code><a class="heading-anchor" href="#givegift-string" aria-label="Link to this section">#</a></h3>
+        <p>Gives one or more gifts (rewards such as items, money or unlocks) to the player, with the gift panel.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>gift</code></td><td>String</td><td>One or more gift names from NGBusinessGift.json. Separate names with ; or |.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command splits the text at ; and |, trims each name, and finds each gift with NGBusinessGift.GetInfo. Empty parts are skipped. For a name that does not exist, the flow log gets &quot;[ Trying to GiveGift but &#x27;&lt;name&gt;&#x27; not found&quot;. When at least one gift is found, the command opens the gift panel with NGBusinessGiftsPanel.CreateOrCall and the gifts. The script does not wait for the panel.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:162"><pre><code>GiveGift(CottersMealDeal)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="isacquired-manightcardinfo"><code>IsAcquired(MANightCardInfo)</code><a class="heading-anchor" href="#isacquired-manightcardinfo" aria-label="Link to this section">#</a></h3>
+        <p>Checks if the player has bought a card in the Arcadium.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>what</code></td><td>MANightCardInfo</td><td>The night card, for example Card[Base_BuildTurret].</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the player has bought the card</dd>
+        <dt>Result</dt><dd>true when the player has bought the card (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command reads MANightCardInfo.IsCardPurchased. If the card is not found, the flow log gets &quot;No such research info&quot; and the result is false.</p>
+        <am-code label="From Flows/Chapter1V2/Day13_Turrets.MOA:49"><pre><code>Where(IsAcquired(Card[Base_BuildTurret]))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="isdrawerunlockedforblock-string"><code>IsDrawerUnlockedForBlock(String)</code><a class="heading-anchor" href="#isdrawerunlockedforblock-string" aria-label="Link to this section">#</a></h3>
+        <p>Checks if the player can use a block (a part for product design) because its drawer is unlocked.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>blockID</code></td><td>String</td><td>The block ID from NGBlockInfo.json, for example Weapon_AxeHead_F.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the drawer is unlocked</dd>
+        <dt>Result</dt><dd>true when a design table drawer that holds this block is unlocked (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls GameManager.IsDrawerUnlockedForBlock, which reads the block from NGBlockInfo and the drawers from MADrawerInfo.</p>
+        <am-code label="From Flows/Quests/QuestWaspProblem.MOA:83"><pre><code>Where(IsDrawerUnlockedForBlock(&quot;Weapon_AxeHead_F&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setarcadiumprice-manightcardinfo-int-int"><code>SetArcadiumPrice(MANightCardInfo, Int, Int)</code><a class="heading-anchor" href="#setarcadiumprice-manightcardinfo-int-int" aria-label="Link to this section">#</a></h3>
+        <p>Changes the price of a card in the Arcadium.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>what</code></td><td>MANightCardInfo</td><td>The card. Use Card[name] (MANightCardInfo.json).</td></tr>
+        <tr><td>2. <code>cash</code></td><td>Int</td><td>The new money price.</td></tr>
+        <tr><td>3. <code>favour</code></td><td>Int</td><td>Favour price. Only 0 has an effect: it removes the favour cost.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The code sets the m_price of the card to _cash. When _favour is 0 it clears the favour cost text of the card (m_favourCostString). A _favour that is not 0 is ignored. The change is not saved with the game, so vanilla wraps it in Save(...). A missing card writes &quot;SetArcadiumPrice - ResearchInfo is null&quot;.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:258"><pre><code>Save(ArcadiumPrice, SetArcadiumPrice(Card[Base_BuildLumberMill], 0, 0))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="unlock-string"><code>Unlock(String)</code><a class="heading-anchor" href="#unlock-string" aria-label="Link to this section">#</a></h3>
+        <p>Turns on a game feature flag, for example hand powers or moving buildings.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>what</code></td><td>String</td><td>An unlock text: Name=true (or Name:true) for a flag of NGUnlocks, Name(arg) for a method of NGUnlocks, or Name=Value, Name+Value, Name-Value for a member of MAUnlocks.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command trims the text and calls NGUnlocks.Change. If that does not know the name, it calls MAUnlocks.Change, which sets a member by reflection (Name=Value sets, Name+Value adds, Name-Value takes away). Other text does nothing and logs no error. Unlock does not unlock a region: use UnlockRegion for that.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:17"><pre><code>Unlock(m_handPowers=true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="unlockarcadiumcard-manightcardinfo"><code>UnlockArcadiumCard(MANightCardInfo)</code><a class="heading-anchor" href="#unlockarcadiumcard-manightcardinfo" aria-label="Link to this section">#</a></h3>
+        <p>Makes a card available in the Arcadium (the card shop), so the player can buy it.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>card</code></td><td>MANightCardInfo</td><td>The card: Card[name], a row of MANightCardInfo.json.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command sets the unlock status of the card to Available. The player still has to buy it. If the card is not found, the error is &quot;UnlockArcadiumCard no such card&quot;.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:246"><pre><code>UnlockArcadiumCard(Card[Base_BuildTurret])</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="unlockarcadiumcardandpurchase-manightcardinfo"><code>UnlockArcadiumCardAndPurchase(MANightCardInfo)</code><a class="heading-anchor" href="#unlockarcadiumcardandpurchase-manightcardinfo" aria-label="Link to this section">#</a></h3>
+        <p>Unlocks a card and gives it to the player as if the player bought it.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>card</code></td><td>MANightCardInfo</td><td>The card: Card[name], a row of MANightCardInfo.json.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command sets the card to Available, runs the purchase effects of the card (MANightCardInfo.UnlockWhenPurchased, with the gifts cached), and marks the card as purchased. The player pays nothing. If the card is not found, the error is &quot;UnlockArcadiumCard no such card&quot;.</p>
+        <am-code label="From Flows/Chapter1V2/Day08_RebuildWyrmscar__v2.2.MOA:87"><pre><code>UnlockArcadiumCardAndPurchase(Card[Base_BuildMine])</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="unlockdrawer-string-bool"><code>UnlockDrawer(String, Bool)</code><a class="heading-anchor" href="#unlockdrawer-string-bool" aria-label="Link to this section">#</a></h3>
+        <p>Unlocks a drawer (a group of building parts in the design menu).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The drawer name from MADrawerInfo.json (m_drawerName), for example Farm or Mill Produce. A name with a colon picks one drawer entry.</td></tr>
+        <tr><td>2. <code>flag</code></td><td>Bool</td><td>true unlocks the drawer, false locks it ((not tested): the flag goes to GameManager.UnlockDraw).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>If the name has a colon, the command finds one entry with MADrawerInfo.GetInfo and calls GameManager.UnlockDraw for it. If not found, the error is &quot;No such drawer as &lt;name&gt;&quot;. If the name has no colon, the command finds all entries with that drawer name and calls GameManager.UnlockDraw for each. If there are none, the error is &quot;Can&#x27;t find Drawer &lt;name&gt;.&quot;.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:33"><pre><code>UnlockDrawer(Mill Produce, true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="unlockkey-string"><code>UnlockKey(String)</code><a class="heading-anchor" href="#unlockkey-string" aria-label="Link to this section">#</a></h3>
+        <p>Unlocks a key (a named switch that unlocks objects in the world).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>key</code></td><td>String</td><td>The key name, for example BanditCampBackup.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls KeyUnlocker.UnlockKey with the text. The objects that listen to that key decide what happens (not tested).</p>
+        <am-code label="From Flows/Chapter1V2/Day26_MercyGarrick__v2.1.MOA:132"><pre><code>UnlockKey(&quot;BanditCampBackup&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforgiftreceived-string"><code>WaitForGiftReceived(String)</code><a class="heading-anchor" href="#waitforgiftreceived-string" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player has taken a gift (a reward card) from the gifts panel.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>gift</code></td><td>String</td><td>The name of a gift in NGBusinessGift.json (m_name).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the gift is no longer waiting in the gifts panel</dd>
+        <dt>Result</dt><dd>true when the gifts panel does not hold the gift. Also true at once (with an error) if the name is empty.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls NGBusinessGiftsPanel.ContainsBusinessGift(name) and is done when that returns false. So it is also done at once if the gift was never given. Give the gift first with GiveGift. An empty name logs &quot;WaitForGiftRecived - Could not find gift &#x27;&#x27;&quot; and the line is done. The name is not trimmed before the check ((not tested) from the code order: Trim is called but its result is not used).</p>
+        <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:21"><pre><code>WaitForGiftReceived(OrkenStoneFresco)</code></pre></am-code>
+        </section>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

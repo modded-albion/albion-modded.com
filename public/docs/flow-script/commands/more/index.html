@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>More commands – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion flow script commands that the game accepts but the official command list does not document.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/" aria-current="page">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Command reference</p>
+        <h1>More commands</h1>
+        <p class="lead">The game accepts these commands too, but the official list does not have them. We have not described them yet.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <div class="callout warning"><strong>Use with care</strong>These commands work in scripts, because the game accepts every command of its script class. 22cans does not document them, and a game update can change them. Test each one before you use it in a published mod.</div>
+        <am-filter for="more-commands" placeholder="Find a command"></am-filter>
+        <div class="table-scroll"><table id="more-commands"><thead><tr><th>Command</th><th>Result</th><th>Waits</th></tr></thead><tbody>
+        <tr><td><code>ActivateGUI(MAGUIBase, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>AddInsult(String, String, String, String, String, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>AddLipSyncer(String, MACharacterBase)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>AddMoney(Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>AddRewardToRegionUnlockDialog(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>And(String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>BlockSideQuests(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>BranchChoice(String, String, String, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>BranchChoiceDialog(String, String, String, String, String, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>BranchChoiceDialog(String, String, String, String, String, String, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>BranchChoiceNoWait(String, String, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>BranchChoiceNoWait(String, String, String, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>BranchChoiceWaitFor(String, String, String, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>CanBeTargeted(MAFlowCharacter, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CancelFollowCamera()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Change(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ChangeAlignment(String, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ChangeAlignment(String, Float, String, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ClearBanners()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ClearChecks()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ClearDispatchOrderSequence()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ClearDispatchOrderSequence(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ClearMarketForce()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ClearSaves()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ClearTavernSequence()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateCharacter(String, MAWorkerInfo, MABuilding, Bool, Float, Vector3, Quaternion)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateDecision(String, String, String, String, Float, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>CreateDistrictUnlockSphere(Vector3, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateGodBeam(GameObject, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateGodBeam(GameObject, String, String, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateGodBeam(MABuilding, String, String, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateGodBeam(MAFlowCharacter, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateGodBeam(MAFlowCharacter, String, String, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateGodBeam(Vector3, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreateSpawnPoint(String, MACreatureSpawnInfo, MABuilding, Vector3, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>CreatureDestination(MABuilding)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>CreatureDestination(NGDecoration)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>CreatureDestination(NGMovingObject)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>CreatureDestination(Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Decision(String, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>DecisionInternal(String, String, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>DesignTableReaction(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>DespawnCharacter(MACharacterBase, String, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>DestroyDistrictUnlockSphere(Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>DisablePlotExcluder(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>DisableStudioMode()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>DoesCharacterExist(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>DoTeleportEffect(Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>EnableStudioMode()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>EndCharacterSelection()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>Equals(String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>Execute(String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FadeTimeOfDayThenContinue(String, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FeedbackAllowBlock(String, String, String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FeedbackAllowBuildLocation(String, String, String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FeedbackAllowDesignScore(Float, Float, String, String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FeedbackDenyBlock(String, String, String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FeedbackDenyBuildLocation(String, String, String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FeedbackDenyDesignScore(Float, Float, String, String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FeedbackOnlyBlocks(String, String, String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FeedbackRequiredComponentsInDesign(String, Int, String, String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FlowAudioMessage(String, String, String, String, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FlowBannerMessage(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FlowMessage(String, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FollowCamera(BCBase, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FollowCamera(MABuilding, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FollowCamera(MAWorker, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FollowCamera(ReactPickup, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>FollowMovingObject(MACharacterBase, NGMovingObject)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ForceEODGUI(Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Forget(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GestureDrag(MABuilding, MABuilding, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GestureDrag(String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GetLatestTournamentState()</code></td><td>Int32</td><td>no</td></tr>
+        <tr><td><code>GetPosition(MABuilding)</code></td><td>Vector3</td><td>no</td></tr>
+        <tr><td><code>GetPosition(MAWorker)</code></td><td>Vector3</td><td>no</td></tr>
+        <tr><td><code>GetPosition(NGMovingObject)</code></td><td>Vector3</td><td>no</td></tr>
+        <tr><td><code>GetPosition(Vector3)</code></td><td>Vector3</td><td>no</td></tr>
+        <tr><td><code>GetRememberWallID(Vector3)</code></td><td>String</td><td>no</td></tr>
+        <tr><td><code>GetTournamentLevel()</code></td><td>Int32</td><td>no</td></tr>
+        <tr><td><code>GetTournamentWave()</code></td><td>Int32</td><td>no</td></tr>
+        <tr><td><code>GiveChoiceGift(String, Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GiveGift(String, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GiveGiftNow(String, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GiveKey(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GiveQuestRewardsOnly(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GiveRing(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GiveSpecialGifts()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>GreaterOrEquals(String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>HandGesture(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>HasResourcesNotBeenDragged()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>Highlight(BCBase, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Highlight(Block, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Highlight(MABuilding, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Highlight(MABuilding, Int, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Highlight(MAResearchInfo, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Highlight(MAWorker, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Highlight(ReactPickup, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>IsAcquired(MAResearchInfo)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsEvil()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsGood()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsHarvestGreaterThan(MABuilding, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsNeutral()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsNotAcquired(MAResearchInfo)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsOrderCompleted(MAOrderInfo)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsOrderHistoryGreaterThan(Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsRegionNotUnlocked(Vector3)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsRegionUnlocked(Vector3)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsTournamentEnterDialogShowing()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>IsUnlocked(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>KillGestures()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Less(String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>LessOrEquals(String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>LoadDispatchOrder(String, MAOrderInfo)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>LoadOrderPack(MAOrderPack, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>LockBuildingBlocks()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MAPauseAllSpawnPoints(Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MAPauseSpawnPoint(Int, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Message(Bool, String, String, String, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>Message(Bool, String, String, String, String, String, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>Message(Bool, String, String, String, String, String, Float, Bool, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>Message(Bool, String, String, String, String, String, Float, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>Message(String, String, String, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>Message(String, String, String, String, String, Float, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageHold(String, String, String, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageHold(String, String, String, Float, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageHold(String, String, String, String, Float, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageHold(String, String, String, String, String, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageHold(String, String, String, String, String, Float, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageInterrupted(String, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageInterrupted(String, String, String, Float, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageInterrupted(String, String, String, String, Float, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageInterrupted(String, String, String, String, String, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MessageInterrupted(String, String, String, String, String, Float, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>MoveCamera(Block, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MoveCamera(MAWorker, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MoveCamera(ReactPickup, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MoveCamera(Vector3, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MoveCamera(Vector3, Float, Float, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MoveCharacterToBuilding(MAFlowCharacter, MABuilding)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MoveCharacterToPosition(MAFlowCharacter, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>MoveToBuilding(MACharacterBase, MABuilding)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Nop(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>NotEquals(String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>NotIt(Bool)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>OnPlayedDesignTableReaction()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Or(String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>OrderAtDispatch(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>ParserError(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>PlayAudio(String, MABuilding)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>PlayGesture(MACharacterBase, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>PlaySingleAnimation(MACharacterBase, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>QuestObjectiveComplete(String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>QuestTrigger(String, NGDecoration, Float, String, String, String, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>QuestTrigger(String, Vector3, Float, String, String, String, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>RegrowAllResources()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>RemoveNextDayButton()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ReplaceChoice(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>ResetGameFlowDialogClick()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Screenshot(Int)</code></td><td>IEnumerator</td><td>no</td></tr>
+        <tr><td><code>SetAcquired(MAResearchInfo, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetAsQuestCharacter(MACharacterBase, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetBeaconLocked(String, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetBuildingLocked(MABuilding, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCalenderTasks(String, Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCanPickup(MAFlowCharacter, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCharacterDespawnPosition(String, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCharacterState(MACharacterBase, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCharacterToGoHome(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCreatureDestination(MACharacterBase, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCreatureDestination(MACharacterBase, Vector3, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCreatureDestination(String, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetCreatureDestination(String, Vector3, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetDayNightCycleDayLength(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetDayNightCycleFractions(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetForceWorkerAsPetrified(MACharacterBase, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetGameFlowDialogClick(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetHeadTrackerTargetPortraitCamera(MAFlowCharacter)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetMusicName()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetMusicState()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetMusicState(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetNightLength(Int, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetOneOffTrigger(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetOverrideAudioPosition(String, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetQuestReward(NGBusinessGift)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetQuestReward(NGCarriableResource, Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetQuestReward(String, MANightCardInfo)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetTimeOfDay(Float, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetTimeOfDayFade(String, String, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetTimeOfDayFadeThenContinue(String, String, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetUseRunSpeed(MACharacterBase)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SetUseWalkSpeed(MACharacterBase)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowChapterDialog(String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowHelper(Block, String, String, Float, Float, Float, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowHelper(MAWorker, String, String, Float, Float, Float, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowHelper(MAWorker, String, String, Float, Float, Float, String, Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowHelper(NGMovingObject, String, String, Float, Float, Float, String, Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowHelper(Path, String, String, Float, Float, Float, String, Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowHelper(String, String, Float, Float, Float, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowLandDeed(ReactDistrictTable)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowMessage(String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowMessageDialog(MAMessageType, String, String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowMessageFromFile(String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowWallHelper(Vector3, String, String, Float, Float, Float, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ShowWaveText(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnAcceptQuest(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnAnimal(String, MACreatureInfo, Vector3, Quaternion)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnCreature(String, MACreatureInfo, MABuilding, Vector3)</code></td><td>MACharacterBase</td><td>no</td></tr>
+        <tr><td><code>SpawnCreature(String, MACreatureInfo, NamedPoint, Vector3)</code></td><td>MACharacterBase</td><td>no</td></tr>
+        <tr><td><code>SpawnCreature(String, MACreatureInfo, Vector3, Vector3, Quaternion)</code></td><td>MACharacterBase</td><td>no</td></tr>
+        <tr><td><code>SpawnCreatures(Int, String, MACreatureInfo, MABuilding, Vector3)</code></td><td>List&lt;MACharacterBase&gt;</td><td>no</td></tr>
+        <tr><td><code>SpawnCreatures(Int, String, MACreatureInfo, NamedPoint, Vector3)</code></td><td>List&lt;MACharacterBase&gt;</td><td>no</td></tr>
+        <tr><td><code>SpawnCreatures(Int, String, MACreatureInfo, Vector3, Vector3, Quaternion)</code></td><td>List&lt;MACharacterBase&gt;</td><td>no</td></tr>
+        <tr><td><code>SpawnDog(String, Vector3)</code></td><td>MADog</td><td>no</td></tr>
+        <tr><td><code>SpawnDog(String, Vector3, MACharacterBase)</code></td><td>MADog</td><td>no</td></tr>
+        <tr><td><code>SpawnDog(String, Vector3, MACharacterBase, MABuilding)</code></td><td>MADog</td><td>no</td></tr>
+        <tr><td><code>SpawnFlow(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnFlow(String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnHorde(MACreatureInfo, Vector3, Float, Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnQuest(MAQuestInfo, MABuilding)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnQuest(MAQuestInfo, MAWorker)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnQuest(MAQuestInfo, NGMovingObject)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnQuest(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnWaggonTrain(String, MABuilding, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>SpawnWaggonTrain(String, Vector3, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>StartCameraFade(Vector3, Quaternion)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>StartCameraTransition(Vector3, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>StartCameraTransition(Vector3, Float, Float, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>StartCameraTransition(Vector3, Vector3)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>StartQuestOrder(MABuilding, MAOrderInfo)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>StartValmeyArrivesByWaggon()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>TakeScreenshot(Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ToggleFleeing(Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ToggleGate(Vector3, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ToggleKeyboardHelper(String, String, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ToggleNightChallenge(Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>TogglePublisherCheats(Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ToggleTourists(Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>ToggleWorkersToTavern(Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>TrackNightReward(String, String, Float, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>True()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>UnblockSideQuests(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnloadDispatchOrders(String, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnlockArcadiumCard(MANightCardInfo, Bool)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnlockBlock(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnlockBuildingBlocks()</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnlockProductLine(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnlockProductPack(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnlockRegion(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnlockRegionDrawers(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>UnlockResearchItems(String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Unpossess(Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>WaitForAcceptQuest()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForAnyArmourOnAnyHero()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForAudioComplete(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForAudioCompleteOrClick(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForAudioTriggered(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForBlockPlacedOnPad(MABuilding, MAComponentInfo, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForBuildingFull(MABuilding)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForBuildingToBeClean(MABuilding)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForCameraPanPoint(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForCameraSequence(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForCaveEnter(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForCharacterIdle(MAFlowCharacter)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForCharacterPatrol(NGMovingObject)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForChoice()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForClick(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForConditions(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForConstructBeacon()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForContextMenu()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForDay(Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForDesignTablePart(Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForDesignTableReaction()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForDistrictUnlockFlybyFinish()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForDrag(MABuilding)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForDusk()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForElement(MAGUIBase)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForForever()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForGameStateInfoValue(String, Int, Float, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForGameStateInfoValueChange(String, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForGameStateInfoValueChange(String, Int, Float, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForGUIClick(MAGUIBase)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForGUIGone(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForHeroEjected()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForHeroInBuilding()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForIndexedOrderAtDispatch(MABuilding, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForIndexedOrderAtDispatch(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForInOrderChoice()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForItemsDropped(MABuilding, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForLastAudioComplete()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForLookAt(NGMovingObject, Vector3, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForMakeProduct(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForMoney(Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForOrderArriveAtDispatch(MABuilding)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForOrderAssignedFromGiver(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForOrderComplete(MABuilding)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForOrderTo(MABuilding)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForPartAdded(NGBlockInfo, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForPickup(NGMovingObject)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForQuestActivate(GameObject, Float)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForQuestActivate(GameObject, Float, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForQuestActivate(GameObject, Float, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForQuestActivate(MABuilding, Float, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForQuestActivate(MABuilding, Float, String, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForQuestTrigger(String, Vector3, Float, String, Bool)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForStockInCount(MABuilding, NGCarriableResource, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForStockOutCount(MABuilding, NGCarriableResource, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForStockOutCount(NGCarriableResource, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForStockOutInBuilding(MABuilding, NGCarriableResource, Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForSubSceneGrotesqueDestroyed(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForTapHold(MABuilding)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForTournamentStart()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForTrigger(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForUniqueDressedResidentsInRegion(Int, String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForValmeyToArrive()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForWaggonTrain(String)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForWorkerAttack()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForWorkerCount(Int)</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaitForZombieAttack()</code></td><td>Boolean</td><td>yes (true or false)</td></tr>
+        <tr><td><code>WaveCompletion(String, String, Float, Int)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>WaveEndFlow(Int, String)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>WavePauseDuration(Int, Float)</code></td><td>Void</td><td>no</td></tr>
+        <tr><td><code>Waypoint(MABuilding, String)</code></td><td>WaypointItem</td><td>no</td></tr>
+        <tr><td><code>Waypoint(NamedPoint)</code></td><td>WaypointItem</td><td>no</td></tr>
+        <tr><td><code>Waypoint(NamedPoint, String)</code></td><td>WaypointItem</td><td>no</td></tr>
+        <tr><td><code>Waypoint(NGDecoration, String)</code></td><td>WaypointItem</td><td>no</td></tr>
+        <tr><td><code>Waypoint(Vector3)</code></td><td>WaypointItem</td><td>no</td></tr>
+        <tr><td><code>Waypoint(Vector3, String)</code></td><td>WaypointItem</td><td>no</td></tr>
+        <tr><td><code>Waypoint(Vector3, String&gt;)</code></td><td>WaypointItem</td><td>no</td></tr>
+        </tbody></table></div>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/flow-script/commands/"><span>Previous</span>Command reference</a>
+        <a class="next" href="/docs/data/"><span>Next</span>Data tables and all 49 tables</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>World objects – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion flow script commands for world objects: what each one does, its arguments, whether it waits, and a real example.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Command reference</p>
+        <h1>World objects</h1>
+        <p class="lead">Change gates, blockers, decorations, walls and other objects.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <p>29 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <ul class="command-names"><li><a href="#animatedecoration-ngdecoration"><code>AnimateDecoration</code></a></li><li><a href="#creategodbeam-gameobject-string-string-vector3-string"><code>CreateGodBeam</code></a></li><li><a href="#derestrictwallbuildhandles"><code>DerestrictWallBuildHandles</code></a></li><li><a href="#destroygodbeam-string"><code>DestroyGodBeam</code></a></li><li><a href="#doesdecorationclearcorruptionpercentage-ngdecoration-float"><code>DoesDecorationClearCorruptionPercentage</code></a></li><li><a href="#enableblockers-string-bool"><code>EnableBlockers</code></a></li><li><a href="#forcegateopen-bool-vector3"><code>ForceGateOpen</code></a></li><li><a href="#isbeaconcomplete-string"><code>IsBeaconComplete</code></a></li><li><a href="#ishotspotdepleted-string-string"><code>IsHotspotDepleted</code></a></li><li><a href="#overridedaynightcontrol-mabuilding-string"><code>OverrideDayNightControl</code></a></li><li><a href="#setbridgepassable-string"><code>SetBridgePassable</code></a></li><li><a href="#setdecorationlockedinplace-ngdecoration-bool"><code>SetDecorationLockedInPlace</code></a></li><li><a href="#setenterinteraction-string-bool"><code>SetEnterInteraction</code></a></li><li><a href="#settempflowdisableeditpaths-bool"><code>SetTempFlowDisableEditPaths</code></a></li><li><a href="#toggleallgates-bool"><code>ToggleAllGates</code></a></li><li><a href="#toggletowntorches-bool"><code>ToggleTownTorches</code></a></li><li><a href="#waitforcaveexit-string"><code>WaitForCaveExit</code></a></li><li><a href="#waitforexpansioncomplete"><code>WaitForExpansionComplete</code></a></li><li><a href="#waitforexpansioncompleteexcludingdialogue"><code>WaitForExpansionCompleteExcludingDialogue</code></a></li><li><a href="#waitforinsubscene-string"><code>WaitForInSubscene</code></a></li><li><a href="#waitforintrocaveexit"><code>WaitForIntroCaveExit</code></a></li><li><a href="#waitfornotinsubscene-string"><code>WaitForNotInSubscene</code></a></li><li><a href="#waitforpossessedonbeacon-string"><code>WaitForPossessedOnBeacon</code></a></li></ul>
+        <section class="command">
+        <h3 id="animatedecoration-ngdecoration"><code>AnimateDecoration(NGDecoration)</code><a class="heading-anchor" href="#animatedecoration-ngdecoration" aria-label="Link to this section">#</a></h3>
+        <p>Plays the click animation of a decoration, as if the player clicked it.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>decoration</code></td><td>NGDecoration</td><td>The decoration, for example Decoration[MA_Scarecrow]. The name comes from the decoration objects in the map (NGDecorationInfo.json lists the types).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The game finds the ClickToAnimate component of the decoration and calls its Click method. Click sets the animator trigger or flag and plays the sound of the decoration. If the decoration has no such component, nothing happens.</p>
+        <am-code label="From Flows/Chapter1V2/WaterPump.MOA:30"><pre><code>AnimateDecoration(Decoration[MA_Scarecrow])</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="creategodbeam-gameobject-string-string-vector3-string"><code>CreateGodBeam(GameObject, String, String, Vector3, String)</code><a class="heading-anchor" href="#creategodbeam-gameobject-string-string-vector3-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a god beam over any scene object, with an offset and a minimap icon.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>object</code></td><td>GameObject</td><td>A scene object, written GameObject[Folder&gt;Child] or GameObject[Path/To:Object], for example GameObject[Town/QuestSpawnHolder:LostBoy].</td></tr>
+        <tr><td>2. <code>name</code></td><td>String</td><td>Your name for the beam.</td></tr>
+        <tr><td>3. <code>type</code></td><td>String</td><td>The beam style: Gold or Silver.</td></tr>
+        <tr><td>4. <code>offset</code></td><td>Vector3</td><td>A shift from the object position in metres, Pos[x;y;z].</td></tr>
+        <tr><td>5. <code>markerImage</code></td><td>String</td><td>The sprite name of the minimap icon.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>A god beam is a column of light that marks a place for the player. _type selects the prefab _Prefabs/Effects/GodBeam&lt;type&gt;; vanilla uses Gold and Silver. The beam also puts a marker on the minimap. Remove it with DestroyGodBeam(name). Vanilla wraps the command in Save(key, ...) so that the beam comes back after a load, and removes it with Unsave(key, DestroyGodBeam(name)). If the object is not found, the game logs &#x27;CreateGodBeam - Object is null&#x27;.</p>
+        <am-code label="From Flows/Chapter1V2/Day05_VentureForth__v2.2.MOA:30"><pre><code>Save(LostBoyGodbeam, CreateGodBeam(GameObject[Town/QuestSpawnHolder:LostBoy], &quot;LostBoy&quot;, &quot;Gold&quot;, Pos[0.0;-3.5;0.0], &quot;LostBoy_Tiny&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="creategodbeam-mabuilding-string-string"><code>CreateGodBeam(MABuilding, String, String)</code><a class="heading-anchor" href="#creategodbeam-mabuilding-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a god beam over a building, with the default minimap icon.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building to mark, for example Building[TardisCrypt].</td></tr>
+        <tr><td>2. <code>name</code></td><td>String</td><td>Your name for the beam. DestroyGodBeam uses it.</td></tr>
+        <tr><td>3. <code>type</code></td><td>String</td><td>The beam style: Gold or Silver.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>A god beam is a column of light that marks a place for the player. _type selects the prefab _Prefabs/Effects/GodBeam&lt;type&gt;; vanilla uses Gold and Silver. The beam also puts a marker on the minimap. Remove it with DestroyGodBeam(name). Vanilla wraps the command in Save(key, ...) so that the beam comes back after a load, and removes it with Unsave(key, DestroyGodBeam(name)). This form uses no offset and the icon Minimap_default_icon. If the building is not found, the game logs &#x27;CreateGodBeam - Building is null&#x27;.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:53"><pre><code>Save(TardisCryptGodBeam, CreateGodBeam(Building[TardisCrypt], &quot;TardisCrypt&quot;, &quot;Gold&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="creategodbeam-mabuilding-string-string-vector3-string"><code>CreateGodBeam(MABuilding, String, String, Vector3, String)</code><a class="heading-anchor" href="#creategodbeam-mabuilding-string-string-vector3-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a god beam over a building, with an offset and a minimap icon.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building to mark.</td></tr>
+        <tr><td>2. <code>name</code></td><td>String</td><td>Your name for the beam.</td></tr>
+        <tr><td>3. <code>type</code></td><td>String</td><td>The beam style: Gold or Silver.</td></tr>
+        <tr><td>4. <code>offset</code></td><td>Vector3</td><td>A shift from the building position in metres, written Pos[x;y;z].</td></tr>
+        <tr><td>5. <code>markerImage</code></td><td>String</td><td>The sprite name of the minimap icon, for example Minimap_Beacon_Icon.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>A god beam is a column of light that marks a place for the player. _type selects the prefab _Prefabs/Effects/GodBeam&lt;type&gt;; vanilla uses Gold and Silver. The beam also puts a marker on the minimap. Remove it with DestroyGodBeam(name). Vanilla wraps the command in Save(key, ...) so that the beam comes back after a load, and removes it with Unsave(key, DestroyGodBeam(name)). If the building is not found, the game logs &#x27;CreateGodBeam - Building is null&#x27;.</p>
+        <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:38"><pre><code>Save(RoadToWyrmscarGodBeam, CreateGodBeam(Building[RoadToWyrmscarBeacon], &quot;RoadToWyrmscarBeacon&quot;, &quot;Gold&quot;, Pos[9.0;-10.0;0.0], &quot;Minimap_Beacon_Icon&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="creategodbeam-maflowcharacter-string-string-vector3-string"><code>CreateGodBeam(MAFlowCharacter, String, String, Vector3, String)</code><a class="heading-anchor" href="#creategodbeam-maflowcharacter-string-string-vector3-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a god beam over a flow character, with an offset and a minimap icon.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>character</code></td><td>MAFlowCharacter</td><td>The flow character to mark, for example FlowCharacter[ThomasCotter].</td></tr>
+        <tr><td>2. <code>name</code></td><td>String</td><td>Your name for the beam.</td></tr>
+        <tr><td>3. <code>type</code></td><td>String</td><td>The beam style: Gold or Silver.</td></tr>
+        <tr><td>4. <code>offset</code></td><td>Vector3</td><td>A shift from the character position in metres, Pos[x;y;z].</td></tr>
+        <tr><td>5. <code>markerImage</code></td><td>String</td><td>The sprite name of the minimap icon, for example Thomas_Cotter_Tiny.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>A god beam is a column of light that marks a place for the player. _type selects the prefab _Prefabs/Effects/GodBeam&lt;type&gt;; vanilla uses Gold and Silver. The beam also puts a marker on the minimap. Remove it with DestroyGodBeam(name). Vanilla wraps the command in Save(key, ...) so that the beam comes back after a load, and removes it with Unsave(key, DestroyGodBeam(name)). The beam is attached to the character object. If the character is not found, the game writes the warning &#x27;CreateGodBeam - Can&#x27;t find character.&#x27; and makes no beam.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:53"><pre><code>Save(ThomasCotterGodBeam, CreateGodBeam(FlowCharacter[ThomasCotter], &quot;ThomasCotter&quot;, &quot;Gold&quot;, Pos[0.0;-4;0.0], &quot;Thomas_Cotter_Tiny&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="creategodbeam-ngdecoration-string-string-vector3"><code>CreateGodBeam(NGDecoration, String, String, Vector3)</code><a class="heading-anchor" href="#creategodbeam-ngdecoration-string-string-vector3" aria-label="Link to this section">#</a></h3>
+        <p>Shows a god beam over a decoration, with the default minimap icon.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>decoration</code></td><td>NGDecoration</td><td>The decoration to mark, for example Decoration[MA_Scarecrow].</td></tr>
+        <tr><td>2. <code>name</code></td><td>String</td><td>Your name for the beam.</td></tr>
+        <tr><td>3. <code>type</code></td><td>String</td><td>The beam style: Gold or Silver.</td></tr>
+        <tr><td>4. <code>offset</code></td><td>Vector3</td><td>A shift from the decoration position in metres, Pos[x;y;z].</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>A god beam is a column of light that marks a place for the player. _type selects the prefab _Prefabs/Effects/GodBeam&lt;type&gt;; vanilla uses Gold and Silver. The beam also puts a marker on the minimap. Remove it with DestroyGodBeam(name). Vanilla wraps the command in Save(key, ...) so that the beam comes back after a load, and removes it with Unsave(key, DestroyGodBeam(name)). This form uses the icon Minimap_default_icon. If the decoration is not found, the game logs &#x27;CreateGodBeam - Object is null&#x27; ((not tested): a missing decoration can also stop the section with a null error).</p>
+        <am-code label="From Flows/Chapter1V2/WaterPump.MOA:12"><pre><code>Save(ScarecrowGodBeam, CreateGodBeam(Decoration[MA_Scarecrow], &quot;ScarecrowGodBeam&quot;, &quot;Silver&quot;, Pos[0.0;-0.8;0.0]))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="creategodbeam-vector3-string-string-vector3"><code>CreateGodBeam(Vector3, String, String, Vector3)</code><a class="heading-anchor" href="#creategodbeam-vector3-string-string-vector3" aria-label="Link to this section">#</a></h3>
+        <p>Shows a god beam at a world position, with the default minimap icon.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>pos</code></td><td>Vector3</td><td>The world position in metres. Pos[x;z] uses the ground height.</td></tr>
+        <tr><td>2. <code>name</code></td><td>String</td><td>Your name for the beam.</td></tr>
+        <tr><td>3. <code>type</code></td><td>String</td><td>The beam style: Gold or Silver.</td></tr>
+        <tr><td>4. <code>offset</code></td><td>Vector3</td><td>A shift that the game adds to the position, Pos[x;y;z].</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>A god beam is a column of light that marks a place for the player. _type selects the prefab _Prefabs/Effects/GodBeam&lt;type&gt;; vanilla uses Gold and Silver. The beam also puts a marker on the minimap. Remove it with DestroyGodBeam(name). Vanilla wraps the command in Save(key, ...) so that the beam comes back after a load, and removes it with Unsave(key, DestroyGodBeam(name)). The beam stands at position + offset. This form uses the icon Minimap_default_icon.</p>
+        <am-code label="From Flows/Chapter1V2/Day08_RebuildWyrmscar__v2.2.MOA:45"><pre><code>Save(HeroHUDTagGodbeam, CreateGodBeam(Pos[-262.82;-155.27], &quot;HeroHUDTagGodbeam&quot;, &quot;Gold&quot;, Pos[0.0;-14;0.0]))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="creategodbeam-vector3-string-string-vector3-string"><code>CreateGodBeam(Vector3, String, String, Vector3, String)</code><a class="heading-anchor" href="#creategodbeam-vector3-string-string-vector3-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a god beam at a world position, with a minimap icon.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>pos</code></td><td>Vector3</td><td>The world position in metres. Pos[x;z] uses the ground height.</td></tr>
+        <tr><td>2. <code>name</code></td><td>String</td><td>Your name for the beam.</td></tr>
+        <tr><td>3. <code>type</code></td><td>String</td><td>The beam style: Gold or Silver.</td></tr>
+        <tr><td>4. <code>offset</code></td><td>Vector3</td><td>A shift that the game adds to the position, Pos[x;y;z].</td></tr>
+        <tr><td>5. <code>markerImage</code></td><td>String</td><td>The sprite name of the minimap icon, for example Minimap_Stigmata_Icon.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>A god beam is a column of light that marks a place for the player. _type selects the prefab _Prefabs/Effects/GodBeam&lt;type&gt;; vanilla uses Gold and Silver. The beam also puts a marker on the minimap. Remove it with DestroyGodBeam(name). Vanilla wraps the command in Save(key, ...) so that the beam comes back after a load, and removes it with Unsave(key, DestroyGodBeam(name)). The beam stands at position + offset.</p>
+        <am-code label="From Flows/Chapter1V2/Day17_ANewPlan__v2.4.MOA:22"><pre><code>Save(SimonStonesGodBeam, CreateGodBeam(Pos[-590.6075;105.29;638.7615], &quot;SimonStones&quot;, &quot;Gold&quot;, Pos[0.0;0.0;0.0], &quot;StonnedHippyTiny&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="derestrictwallbuildhandles"><code>DerestrictWallBuildHandles()</code><a class="heading-anchor" href="#derestrictwallbuildhandles" aria-label="Link to this section">#</a></h3>
+        <p>Shows all wall and path build handles again. It undoes RestrictWallBuildHandles.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The game calls RoadManager.DerestrictPathHandles, which calls PathManager.PathSet.ShowHandles. Handles are the points that the player drags to build walls and paths.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:206"><pre><code>DerestrictWallBuildHandles()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="destroygodbeam-string"><code>DestroyGodBeam(String)</code><a class="heading-anchor" href="#destroygodbeam-string" aria-label="Link to this section">#</a></h3>
+        <p>Removes a god beam and its minimap marker.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The name that you gave to CreateGodBeam.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The game trims the name and finds the god beam with that name in the list of beams that scripts made (MAParserManager.m_godBeams). It calls MAGodBeam.DestroyMe, which removes the minimap marker and destroys the beam. If no beam has the name, nothing happens. Vanilla calls it inside Unsave(key, DestroyGodBeam(name)) to stop the beam coming back after a load.</p>
+        <am-code label="From Flows/Chapter1V2/CheckForMetalDispatch.MOA:20"><pre><code>Unsave(MetalDispatchGodBeam, DestroyGodBeam(&quot;MetalDispatchGodBeam&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="doesdecorationclearcorruptionpercentage-ngdecoration-float"><code>DoesDecorationClearCorruptionPercentage(NGDecoration, Float)</code><a class="heading-anchor" href="#doesdecorationclearcorruptionpercentage-ngdecoration-float" aria-label="Link to this section">#</a></h3>
+        <p>Checks how much corruption (the dark ground that spreads in the land) a decoration clears.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>decoration</code></td><td>NGDecoration</td><td>The decoration to test, for example Decoration[MA_StatueOfGodHand].</td></tr>
+        <tr><td>2. <code>percentage</code></td><td>Float</td><td>The part of the corruption to clear, from 0 to 1 (0.2 = 20 percent).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the decoration clears at least that part of the corruption</dd>
+        <dt>Result</dt><dd>true when the corruption clear percentage of the decoration is equal to or more than the value (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command finds the corruption component (CorruptionInstance) on the decoration and calls GetClearPercentage. It returns true when that value is equal to or more than the given value. If the decoration is not found, the flow log gets &quot;DecorationClearsCorruption - could not find decoration&quot; and the result is false. If the decoration has no corruption component, the log gets &quot;DecorationClearsCorruption - decoration does not have a corruption instance&quot; and the result is false. The current vanilla scripts do not use this command; an older build used it in the anti-corruption quest.</p>
+        <am-code label="From old-build flows/quests/questanticorruption.txt:73"><pre><code>Where(DoesDecorationClearCorruptionPercentage(Decoration[MA_StatueOfGodHand], 0.2))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="enableblockers-string-bool"><code>EnableBlockers(String, Bool)</code><a class="heading-anchor" href="#enableblockers-string-bool" aria-label="Link to this section">#</a></h3>
+        <p>Turns on or off the movement blockers (invisible walls that stop characters) whose names start with a text.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>prefix</code></td><td>String</td><td>The start of the names of the movement blockers to change. The compare ignores case.</td></tr>
+        <tr><td>2. <code>flag</code></td><td>Bool</td><td>true to turn the blockers on, false to turn them off.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls GameState_MovementBlocker.Enable. It changes each saved movement blocker whose name starts with the given text (StartsWith, case ignored), and then updates the blockers. The blocker names come from the map, not from a JSON table. Vanilla scripts turn on the blockers that start with &quot;initial&quot; at the start of the game, and turn them off on day 1.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:11"><pre><code>EnableBlockers(initial, true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="forcegateopen-bool-vector3"><code>ForceGateOpen(Bool, Vector3)</code><a class="heading-anchor" href="#forcegateopen-bool-vector3" aria-label="Link to this section">#</a></h3>
+        <p>Opens or closes the town gate that is nearest to a position, and keeps it in that state.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>open</code></td><td>Bool</td><td>true to open the gate, false to close it.</td></tr>
+        <tr><td>2. <code>gatePos</code></td><td>Vector3</td><td>A position near the gate, for example Pos[-25.52;264.56].</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls GateOpener.NearestToPoint with the position, then GateOpener.ForceOpenState. The gate plays its open or close sound. If no gate is found, the flow log gets the warning &quot;Unable to find a gate&quot;.</p>
+        <am-code label="From Flows/Quests/QuestWoodChopping.MOA:41"><pre><code>ForceGateOpen(true, Pos[-25.52;264.56])</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="isbeaconcomplete-string"><code>IsBeaconComplete(String)</code><a class="heading-anchor" href="#isbeaconcomplete-string" aria-label="Link to this section">#</a></h3>
+        <p>Checks if a beacon (a tower that the player repairs to claim a region) is complete.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The name of the beacon building, for example EckoBeachBeacon.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the beacon is complete</dd>
+        <dt>Result</dt><dd>true when the beacon is complete (the line waits until then). false when the building or its beacon part is not found.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command finds the building with MABuilding.FindBuilding(name), gets its beacon component (BCBeacon) and reads m_isComplete. If the building is not found, the flow log gets &quot;No such building as &lt;name&gt;&quot;. A building with no beacon component gives false with no error.</p>
+        <am-code label="From Flows/Chapter1V2/Day14_Pirates__v2.1.MOA:89"><pre><code>Where(IsBeaconComplete(&quot;EckoBeachBeacon&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="ishotspotdepleted-string-string"><code>IsHotspotDepleted(String, String)</code><a class="heading-anchor" href="#ishotspotdepleted-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Checks if the resource spots (for example wheat fields or trees) of one type in a district are all used up.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>type</code></td><td>String</td><td>The resource type, for example Wheat.</td></tr>
+        <tr><td>2. <code>districtID</code></td><td>String</td><td>The district ID, for example district1.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the hotspot is used up</dd>
+        <dt>Result</dt><dd>true when the resource spots of that type in the district are used up (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls BCResourceNeededRegrow.GetResourcesInRegion(type, district), which gives two counts. It returns true when the second count is equal to or more than the first ((not tested): used-up spots against all spots).</p>
+        <am-code label="From Flows/Chapter1V2/WaterPump.MOA:17"><pre><code>Where(IsHotspotDepleted(&quot;Wheat&quot;,&quot;district1&quot;))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="overridedaynightcontrol-mabuilding-string"><code>OverrideDayNightControl(MABuilding, String)</code><a class="heading-anchor" href="#overridedaynightcontrol-mabuilding-string" aria-label="Link to this section">#</a></h3>
+        <p>Forces the day/night lights and animations of a building on or off, or gives control back to the day/night cycle.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>building</code></td><td>MABuilding</td><td>The building. Use Building[name or id].</td></tr>
+        <tr><td>2. <code>s</code></td><td>String</td><td>Auto, On or Off (case-sensitive).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The state text is parsed as the enum DayNightControl.EOverrideState: Auto, On or Off. The parse is case-sensitive. A wrong value throws an exception, so the section aborts. The code calls DayNightControl.SetStateOverride(building game object, state). Auto gives control back to the normal cycle.</p>
+        <am-code label="From Flows/Chapter1V2/PlayerNearCottersHouse.MOA:3"><pre><code>OverrideDayNightControl(Building[CottersHouse],On)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setbridgepassable-string"><code>SetBridgePassable(String)</code><a class="heading-anchor" href="#setbridgepassable-string" aria-label="Link to this section">#</a></h3>
+        <p>Makes a named bridge passable, so characters can walk over it.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The bridge name, for example BriarLakeDrawbridge.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The name is trimmed and passed to MABridgeController.SetBridgeState(name, Passable). There is no command in this list to make it impassable again.</p>
+        <am-code label="From Flows/Chapter1V2/Day15_CrystalCaves__v2.4.MOA:85"><pre><code>SetBridgePassable(BriarLakeDrawbridge)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setdecorationlockedinplace-ngdecoration-bool"><code>SetDecorationLockedInPlace(NGDecoration, Bool)</code><a class="heading-anchor" href="#setdecorationlockedinplace-ngdecoration-bool" aria-label="Link to this section">#</a></h3>
+        <p>Locks a decoration in its place, or unlocks it. A decoration is a placed object such as a scarecrow or a statue.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>decoration</code></td><td>NGDecoration</td><td>The decoration. Write Decoration[name] (the name of the decoration object in the scene).</td></tr>
+        <tr><td>2. <code>isLockedInPlace</code></td><td>Bool</td><td>true = the player cannot move it. false = the player can move it again.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls NGDecoration.SetLockedInPlace. If the game cannot find the decoration, the command does nothing and writes no error.</p>
+        <am-code label="From Flows/Chapter1V2/WaterPump.MOA:96"><pre><code>SetDecorationLockedInPlace(Decoration[MA_Scarecrow], false)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setenterinteraction-string-bool"><code>SetEnterInteraction(String, Bool)</code><a class="heading-anchor" href="#setenterinteraction-string-bool" aria-label="Link to this section">#</a></h3>
+        <p>Locks or unlocks the entrance to a sub-scene. A sub-scene is a separate place, such as a cave, that the player enters through an entrance.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>id</code></td><td>String</td><td>The ID of a sub-scene entrance (a cave or room that the player can enter), for example Cave1, Cave_MineShaft_A, Cave_EastbaneTunnel, BanditRoom. Case is ignored.</td></tr>
+        <tr><td>2. <code>flag</code></td><td>Bool</td><td>true = lock the entrance. false = unlock it.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command trims the ID and calls GenericSubSceneEnterInteraction.LockByID. The ID is changed to lower case. true adds the ID to GameState.m_lockedGenericSubScenes; false removes it. The lock list is saved with the game. After the change, the game updates the navigation links (NavStrutUnlocker.UpdateNavStrutUnlockers).</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:35"><pre><code>SetEnterInteraction(Cave1, true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="settempflowdisableeditpaths-bool"><code>SetTempFlowDisableEditPaths(Bool)</code><a class="heading-anchor" href="#settempflowdisableeditpaths-bool" aria-label="Link to this section">#</a></h3>
+        <p>Blocks or allows the editing of paths for a short part of a script.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>isDisabled</code></td><td>Bool</td><td>true = the player cannot edit paths and walls. false = editing is allowed again.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command writes the static flag PathManager.PathSet.s_tempFlowDisableEditPaths. A static flag is not saved with the game. Always set it back to false. Paths here include roads and walls that the player draws (not tested).</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:203"><pre><code>SetTempFlowDisableEditPaths(true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="toggleallgates-bool"><code>ToggleAllGates(Bool)</code><a class="heading-anchor" href="#toggleallgates-bool" aria-label="Link to this section">#</a></h3>
+        <p>Opens or closes all town gates in the unlocked regions.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>open</code></td><td>Bool</td><td>true opens the gates, false closes them.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls GateOpener.ToggleAllGatesInUnlockedRegions. Gates in regions that the player has not unlocked do not change.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:28"><pre><code>ToggleAllGates(false)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="toggletowntorches-bool"><code>ToggleTownTorches(Bool)</code><a class="heading-anchor" href="#toggletowntorches-bool" aria-label="Link to this section">#</a></h3>
+        <p>Lights or puts out all flame torches of the town.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>flag</code></td><td>Bool</td><td>true lights the torches, false puts them out.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command gets every MAFlameTorch component under a town object of NGManager and calls Toggle with the flag on each.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:27"><pre><code>ToggleTownTorches(false)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforcaveexit-string"><code>WaitForCaveExit(String)</code><a class="heading-anchor" href="#waitforcaveexit-string" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player leaves or enters a cave through a given exit.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>exitID</code></td><td>String</td><td>The id of the cave exit or entrance, for example CaveOakridge_Exit.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the last exit that the player used has this id.</dd>
+        <dt>Result</dt><dd>true when GameState.m_subSceneState.m_lastExitUsed is equal to the id (case is ignored).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command compares the last exit used (saved in the sub-scene state of the game) with the id. The compare ignores case. Caves are sub-scenes (separate small scenes). The value stays until the player uses another exit, so the line can be done at once if the player used that exit before.</p>
+        <am-code label="From Flows/Quests/QuestWoodChopping.MOA:85"><pre><code>WaitForCaveExit(&quot;CaveOakridge_Exit&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforexpansioncomplete"><code>WaitForExpansionComplete()</code><a class="heading-anchor" href="#waitforexpansioncomplete" aria-label="Link to this section">#</a></h3>
+        <p>Waits until a region expansion (a new region that the player unlocks) has finished, including its dialog.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the region unlock sequence and its dialog are done</dd>
+        <dt>Result</dt><dd>true when no camera pan sequence runs, the design table does not show the unlock shelf, a static busy flag is off and no region unlock dialog is open.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command returns false while GameManager.CameraPanSequenceInProgress is true, while DesignTableManager.IsShowingUnlockShelf is true, or while a static flag is set ((not tested): an unlock in progress). Then it waits until MARegionUnlockDialog.GetActive() returns nothing. Use WaitForExpansionCompleteExcludingDialogue to ignore the dialog.</p>
+        <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:71"><pre><code>WaitForExpansionComplete()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforexpansioncompleteexcludingdialogue"><code>WaitForExpansionCompleteExcludingDialogue()</code><a class="heading-anchor" href="#waitforexpansioncompleteexcludingdialogue" aria-label="Link to this section">#</a></h3>
+        <p>Waits until a region expansion has finished, but does not wait for the region unlock dialog to close.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the region unlock sequence is done</dd>
+        <dt>Result</dt><dd>true when no camera pan sequence runs, the unlock shelf is not shown and the static busy flag is off.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Same checks as WaitForExpansionComplete, without the MARegionUnlockDialog check.</p>
+        <am-code label="From Flows/Chapter1V2/Day15_CrystalCaves__v2.4.MOA:81"><pre><code>WaitForExpansionCompleteExcludingDialogue()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforinsubscene-string"><code>WaitForInSubscene(String)</code><a class="heading-anchor" href="#waitforinsubscene-string" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player enters a sub-scene (a separate inside area, for example a cave).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>subscene</code></td><td>String</td><td>The name of a sub-scene, for example Cave1, BanditRoom, CaveOakridge. Case is ignored.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the player is in that sub-scene</dd>
+        <dt>Result</dt><dd>true when the current sub-scene name (GameState.m_subSceneState.m_current) equals _subscene, case ignored.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command compares the text with String.Equals and OrdinalIgnoreCase.</p>
+        <am-code label="From Flows/Quests/QuestCaveExplorerDeath.MOA:8"><pre><code>WaitForInSubscene(Cave1)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforintrocaveexit"><code>WaitForIntroCaveExit()</code><a class="heading-anchor" href="#waitforintrocaveexit" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player leaves the cave at the start of the game.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the player leaves the intro cave</dd>
+        <dt>Result</dt><dd>true when the last sub-scene exit used is &quot;CaveOakridge_Exit&quot;, or when the intro was skipped.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command compares GameState.m_subSceneState.m_lastExitUsed with &quot;CaveOakridge_Exit&quot; (case ignored). If that fails, it returns the &#x27;intro skipped&#x27; flag ((not tested): IntroControl.m_haveSkippedIntro). It is made for the vanilla start of the game.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:48"><pre><code>WaitForIntroCaveExit()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitfornotinsubscene-string"><code>WaitForNotInSubscene(String)</code><a class="heading-anchor" href="#waitfornotinsubscene-string" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player leaves a sub-scene.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>subscene</code></td><td>String</td><td>The name of a sub-scene, for example Cave1 or BanditRoom. Case is ignored.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the player is not in that sub-scene</dd>
+        <dt>Result</dt><dd>true when the current sub-scene name is not _subscene (case ignored).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Opposite of WaitForInSubscene.</p>
+        <am-code label="From Flows/Chapter1V2/Day24_VisitGarrick__v2.4.MOA:38"><pre><code>WaitForNotInSubscene(BanditRoom)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforpossessedonbeacon-string"><code>WaitForPossessedOnBeacon(String)</code><a class="heading-anchor" href="#waitforpossessedonbeacon-string" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player, in possession, reaches a beacon (a building that the player repairs to unlock a region).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>beaconName</code></td><td>String</td><td>The name of the beacon building (MABuilding.FindBuilding), for example &quot;WyrmscarBeacon&quot;.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until a possessed character has stood in range of the beacon</dd>
+        <dt>Result</dt><dd>true when the beacon component of the building reports that a character was in range (BCBeacon.m_wasCharacterInRange). false with an error if the building is not found.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command finds the building by name, takes its BCBeacon component and returns m_wasCharacterInRange. If the building has no beacon component, the line waits. If the name is not found, it logs &quot;No such building as &lt;name&gt;&quot;. Vanilla puts it in a saved Check that removes a god beam.</p>
+        <am-code label="From Flows/Chapter1V2/Day08_RebuildWyrmscar__v2.2.MOA:16"><pre><code>Save(WyrmscarBeaconGodBeamCheck, Check(WaitForPossessedOnBeacon(&quot;WyrmscarBeacon&quot;), Unsave(WyrmscarBeaconGodBeam, DestroyGodBeam(&quot;WyrmscarBeacon&quot;))))</code></pre></am-code>
+        </section>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

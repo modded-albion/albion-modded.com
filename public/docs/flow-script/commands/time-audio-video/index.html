@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Time, audio and video – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion flow script commands for time, audio and video: what each one does, its arguments, whether it waits, and a real example.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Command reference</p>
+        <h1>Time, audio and video</h1>
+        <p class="lead">Change the time of day, music, sounds and videos.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <p>16 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <ul class="command-names"><li><a href="#fadetimeofday-string-float"><code>FadeTimeOfDay</code></a></li><li><a href="#playaudioevent-string"><code>PlayAudioEvent</code></a></li><li><a href="#playvideo-string-string"><code>PlayVideo</code></a></li><li><a href="#setmusicname-string"><code>SetMusicName</code></a></li><li><a href="#setspeedtonight-bool"><code>SetSpeedToNight</code></a></li><li><a href="#settimeofday-string"><code>SetTimeOfDay</code></a></li><li><a href="#showfresco-string"><code>ShowFresco</code></a></li><li><a href="#toggledaynightcycle-bool"><code>ToggleDayNightCycle</code></a></li><li><a href="#waitforcrossfadein"><code>WaitForCrossfadeIn</code></a></li><li><a href="#waitforcrossfadeout"><code>WaitForCrossfadeOut</code></a></li><li><a href="#waitfordawn"><code>WaitForDawn</code></a></li><li><a href="#waitfordaytime"><code>WaitForDaytime</code></a></li><li><a href="#waitforfresco"><code>WaitForFresco</code></a></li><li><a href="#waitforfullday"><code>WaitForFullDay</code></a></li><li><a href="#waitfornight"><code>WaitForNight</code></a></li><li><a href="#waitfortimeofday-string"><code>WaitForTimeOfDay</code></a></li></ul>
+        <section class="command">
+        <h3 id="fadetimeofday-string-float"><code>FadeTimeOfDay(String, Float)</code><a class="heading-anchor" href="#fadetimeofday-string-float" aria-label="Link to this section">#</a></h3>
+        <p>Moves the time of day smoothly to a clock time.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>endValue</code></td><td>String</td><td>The time of day to go to, as clock text, for example 7.45pm or 11am.</td></tr>
+        <tr><td>2. <code>time</code></td><td>Float</td><td>The blend time in seconds ((not tested) unit).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls DayNight.StartBlend(endValue, time, false). DayNight.ClockToFraction reads the clock text. The script does not wait for the blend. To wait, use FadeTimeOfDayThenContinue or a wait command. Vanilla day scripts keep it in a saved statement, so that the game runs it again after a load: Save(TimeFade, FadeTimeOfDay(7.45pm, 60)).</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:16"><pre><code>Save(TimeFade, FadeTimeOfDay(7.45pm, 60))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="playaudioevent-string"><code>PlayAudioEvent(String)</code><a class="heading-anchor" href="#playaudioevent-string" aria-label="Link to this section">#</a></h3>
+        <p>Plays a sound event once.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>eventID</code></td><td>String</td><td>The sound event name, for example PlaySound_BuildingComplete or PlaySound_MalmusLaugh.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The code calls AudioClipManager.PlaySound(name, game manager object). The name is a Wwise event name of the game, for example PlaySound_BuildingComplete. The sound plays at the game manager object, not at a building. The command does not wait for the sound to end.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:80"><pre><code>PlayAudioEvent(&quot;PlaySound_BuildingComplete&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="playvideo-string-string"><code>PlayVideo(String, String)</code><a class="heading-anchor" href="#playvideo-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Opens the video player window and plays a video from the game Video folder, with a title text.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The video file name with no extension, relative to StreamingAssets/Video.</td></tr>
+        <tr><td>2. <code>message</code></td><td>String</td><td>The title text of the video window.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        </dl>
+        <p>The code calls MAVideoPlayer.Create(video, message). It loads the prefab Videos/MAVideoPlayer and plays StreamingAssets/Video/&lt;name&gt; plus the video extension of the platform (.mp4 or .webm). The name must be relative to the Video folder (&quot;Video names must be relative to the game&#x27;s Video folder.&quot;). Files there include AdvancedComboBuildings, AdvancedDesignTable, AdvancedIncreaseWorkforce, CreatingAProduct, FenceMaking, IntroDesignTable, MakingChickenPie, SpeedUpProductionMov, LumberMillConstruction, TurretConstruction, HarvestingMysticRunes. Old vanilla helpers used names like ComboBuildings that are not file names ((not tested): they may not play). The command does not wait for the video to end.</p>
+        <am-code label="Example (written by us)"><pre><code>PlayVideo(&quot;FenceMaking&quot;, &quot;Making a fence&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setmusicname-string"><code>SetMusicName(String)</code><a class="heading-anchor" href="#setmusicname-string" aria-label="Link to this section">#</a></h3>
+        <p>Starts a story music state. The music system plays the music that has this name.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>state</code></td><td>String</td><td>The music state name, for example &quot;CottersPieIntro&quot; or &quot;ArenaCladdingBuild&quot;. A name that contains _loop plays as a loop (not tested).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls GameManager.SetFlowMusicState. An empty name does nothing. The game stores the name and a timer: the time now plus 2 seconds, or a very long time if the name contains &quot;_loop&quot;. The music names come from the audio banks (Audio/GeneratedSoundBanks), not from a JSON table.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:86"><pre><code>SetMusicName(&quot;CottersPieIntro&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setspeedtonight-bool"><code>SetSpeedToNight(Bool)</code><a class="heading-anchor" href="#setspeedtonight-bool" aria-label="Link to this section">#</a></h3>
+        <p>Allows or blocks the button that skips the rest of the day to the night.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>flag</code></td><td>Bool</td><td>true = the player can end the day now. false = the player cannot end the day.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>true calls CalendarUIManager.ReadyForEndOfDay(-1). false calls CalendarUIManager.NotReadyForEndOfDay. In Day02 the script shows a helper on the speed-up button and then calls SetSpeedToNight(true).</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:365"><pre><code>SetSpeedToNight(true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="settimeofday-string"><code>SetTimeOfDay(String)</code><a class="heading-anchor" href="#settimeofday-string" aria-label="Link to this section">#</a></h3>
+        <p>Sets the clock to a time of day at once.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>time</code></td><td>String</td><td>A clock time such as 11am, 11.00am, 5.15pm or 8.58pm. The part after the dot is minutes.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls DayNight.SetClock, which turns the text into a day fraction (DayNight.ClockToFraction) and sets the time with no fade. Use FadeTimeOfDay or SetTimeOfDayFade for a smooth change. A leading - sign is accepted by SetClock (meaning not known).</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:15"><pre><code>SetTimeOfDay(11am)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showfresco-string"><code>ShowFresco(String)</code><a class="heading-anchor" href="#showfresco-string" aria-label="Link to this section">#</a></h3>
+        <p>Starts a fresco. A fresco is a painted story scene with subtitles and sound, shown in the crypt style.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The fresco name, for example Chapter_1_Intro, Bandit_Intro, Valmey_Captured. Curly quotes around the name are removed.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls CryptManager.StartFresco. That method removes the curly quotes “ and ” from the name, so ShowFresco(“Bandit_Intro”) works. A wrong name writes &quot;Fresco not found: &lt;name&gt;&quot; to the Unity log (not the flow error overlay). The fresco plays the sound PlaySound_Fresco_&lt;name&gt;. The line does not wait; use WaitForFresco() to wait until the fresco ends.</p>
+        <am-code label="From Flows/Quests/QuestGarricksHideout.MOA:46"><pre><code>ShowFresco(“Bandit_Intro”)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="toggledaynightcycle-bool"><code>ToggleDayNightCycle(Bool)</code><a class="heading-anchor" href="#toggledaynightcycle-bool" aria-label="Link to this section">#</a></h3>
+        <p>Starts or stops the passing of time of day.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>flag</code></td><td>Bool</td><td>true lets time pass, false stops the clock.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>false calls DayNight.PauseTime. true calls DayNight.UnpauseTime. While time is paused, the time of day does not change, so the night does not come.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:50"><pre><code>ToggleDayNightCycle(true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforcrossfadein"><code>WaitForCrossfadeIn()</code><a class="heading-anchor" href="#waitforcrossfadein" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the screen has faded back in after a crossfade (a fade to black and back).</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the screen crossfade has ended</dd>
+        <dt>Result</dt><dd>true when no screen crossfade is running (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command reads the parser flag s_isCrossfading. The flag goes off when the fade-in part of the crossfade ends. Use it after StartCrossfadeIn(). If no crossfade runs, the line is done at once.</p>
+        <am-code label="From Flows/Quests/QuestChickenHerding.MOA:184"><pre><code>WaitForCrossfadeIn()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforcrossfadeout"><code>WaitForCrossfadeOut()</code><a class="heading-anchor" href="#waitforcrossfadeout" aria-label="Link to this section">#</a></h3>
+        <p>Starts a screen crossfade and waits until the screen is black. The screen stays black until StartCrossfadeIn().</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the screen is fully black</dd>
+        <dt>Result</dt><dd>true when the screen has faded out to black (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>On the first frame, if no crossfade runs, the command sets the crossfade flags and calls Crossfade.Fade with two callbacks. The first callback marks the screen as faded out and holds the black screen until StartCrossfadeIn() sets its flag. The second callback clears all flags at the end. While the screen is black, move the camera or characters. Then call StartCrossfadeIn() and WaitForCrossfadeIn().</p>
+        <am-code label="From Flows/Quests/QuestChickenHerding.MOA:176"><pre><code>WaitForCrossfadeOut()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitfordawn"><code>WaitForDawn()</code><a class="heading-anchor" href="#waitfordawn" aria-label="Link to this section">#</a></h3>
+        <p>Waits until dawn, the start of a new day after the night.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until dawn</dd>
+        <dt>Result</dt><dd>true when it is dawn, no night challenge is running and time is not rewinding.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command is true when DayNight.m_isDawn is true, the night challenge state is not &#x27;in night&#x27; (GameState.m_nightChallegeState.m_inNight is false) and DayNight.m_isTimeRewinding is false. Use it in a Check to jump to a label when the night ends.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:53"><pre><code>Check(WaitForDawn(), Label(AfterDawn))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitfordaytime"><code>WaitForDaytime()</code><a class="heading-anchor" href="#waitfordaytime" aria-label="Link to this section">#</a></h3>
+        <p>Waits until it is full day.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until full day</dd>
+        <dt>Result</dt><dd>true when it is full day (DayNight.m_isFullDay).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command returns DayNight.m_isFullDay. Its code is the same as WaitForFullDay.</p>
+        <am-code label="From Flows/Chapter1V2/Day13_Turrets.MOA:139"><pre><code>WaitForDaytime()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforfresco"><code>WaitForFresco()</code><a class="heading-anchor" href="#waitforfresco" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player closes the fresco (a full-screen story picture).</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until no fresco is shown</dd>
+        <dt>Result</dt><dd>true when CryptManager.IsFrescoActive() is false.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Use it after ShowFresco(...). If no fresco shows, the line is done at once.</p>
+        <am-code label="From Flows/Chapter1V2/Day06_Revelation.MOA:22"><pre><code>WaitForFresco()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforfullday"><code>WaitForFullDay()</code><a class="heading-anchor" href="#waitforfullday" aria-label="Link to this section">#</a></h3>
+        <p>Waits until it is full day.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until full day</dd>
+        <dt>Result</dt><dd>true when it is full day (DayNight.m_isFullDay).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command returns DayNight.m_isFullDay. Its code is the same as WaitForDaytime. The night fail section uses it to wait for the next day.</p>
+        <am-code label="From Flows/Chapter1V2/NightFail.MOA:4"><pre><code>WaitForFullDay();</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitfornight"><code>WaitForNight()</code><a class="heading-anchor" href="#waitfornight" aria-label="Link to this section">#</a></h3>
+        <p>Waits until it is full night.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until full night</dd>
+        <dt>Result</dt><dd>true when it is full night (DayNight.m_isFullNight).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command returns DayNight.m_isFullNight. Inside Not(...) it gives a test for &#x27;not night yet&#x27;, as in Where(Not(WaitForNight())).</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:51"><pre><code>WaitForNight()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitfortimeofday-string"><code>WaitForTimeOfDay(String)</code><a class="heading-anchor" href="#waitfortimeofday-string" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the in-game clock reaches a time of day.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>time</code></td><td>String</td><td>The clock time as &quot;HH:MM&quot; or &quot;HH.MM&quot; in 24-hour form, for example &quot;12.00&quot;. Quote it.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the clock reaches the time</dd>
+        <dt>Result</dt><dd>true when the in-game hour is equal to or more than HH and the minute is equal to or more than MM.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command reads the clock with DayNight.GetDHM (day, hour, minute) and splits the text at &#x27;:&#x27; and &#x27;.&#x27;. The text must give exactly two parts, else it logs &quot;Invalid time format &#x27;&lt;text&gt;&#x27; expected HH:MM or HH.MM&quot; and the line waits. Both parts must be whole numbers: &quot;7.45pm&quot; makes Int32.Parse fail and the section aborts ((not tested): an exception aborts the section). Quirk: the minute is compared on its own. For &quot;9.30&quot; at 10:10 the result is false until 10:30. Use &quot;:00&quot; or &quot;.00&quot; minutes to avoid this.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:13"><pre><code>Check(WaitForTimeOfDay(&quot;12.00&quot;), ToggleDayNightCycle(false))</code></pre></am-code>
+        </section>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

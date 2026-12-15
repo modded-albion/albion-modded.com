@@ -48,6 +48,40 @@
         </ul>
       </details>
       <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
         <summary>Official modding</summary>
         <ul>
           <li><a href="/docs/official/play-mods/">Play mods</a></li>
@@ -153,7 +187,7 @@
           <dt><code>"..."</code></dt>
           <dd>The text on the screen.</dd>
           <dt><code>Awakening_me_alwen</code></dt>
-          <dd>The name of the voice-over sound. The game still plays the original voice. To change the voice too, add your own sound (see <a href="#next-steps">Next steps</a>).</dd>
+          <dd>The name of the voice-over sound. The game still plays the original voice. The game can play voice files from the folder <code>VO</code> of your mod, but we have not yet found which file name each line of dialogue uses.</dd>
         </dl>
         <div class="callout">
           <strong>Lines that start with //</strong>
@@ -168,7 +202,7 @@
         </ol>
         <p>The game also writes the result to a file: <code>LocalMods/MyFirstMod/VerificationResults/Script verification.txt</code>. Each problem names the file, the line and the column, for example:</p>
         <am-code label="Script verification.txt"><pre><code>Warning: Flows/Chapter1V2/SetupChapter1:5:5 [SetupChapter1] — 'DisableSaves' doesn't take 3 arguments
-              DisableSaves(1, 2, 3)</code></pre></am-code>
+      DisableSaves(1, 2, 3)</code></pre></am-code>
         <p>Here, <code>5:5</code> means line 5, column 5. The check finds errors such as a command that does not exist, the wrong number of arguments, a bracket that does not close, and a script file that does not exist. Some errors show only when the game runs the line.</p>
 
         <h2 id="5-see-it-in-the-game">5. See it in the game<a class="heading-anchor" href="#5-see-it-in-the-game" aria-label="Link to this section">#</a></h2>
@@ -194,6 +228,8 @@
 
         <h2 id="next-steps">Next steps<a class="heading-anchor" href="#next-steps" aria-label="Link to this section">#</a></h2>
         <ul>
+          <li><a href="/docs/how-to/">How-to guides</a>: add items and characters, change prices, settings and night spawns.</li>
+          <li><a href="/docs/flow-script/">How flow scripts work</a>, and the <a href="/docs/flow-script/commands/">command reference</a>.</li>
           <li><a href="/docs/official/publish/">Publish your mod</a> on the Steam Workshop.</li>
           <li><a href="/docs/official/play-mods/">Play mods</a>: activate and turn off mods.</li>
         </ul>
@@ -201,7 +237,7 @@
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
         <a class="previous" href="/docs/"><span>Previous</span>Docs home</a>
-        <a class="next" href="/docs/official/play-mods/"><span>Next</span>Play mods</a>
+        <a class="next" href="/docs/how-to/"><span>Next</span>All guides and rules</a>
       </nav>
       <!-- /part:page-nav -->
     </article>

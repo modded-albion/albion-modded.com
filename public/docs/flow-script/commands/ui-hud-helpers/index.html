@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Interface, HUD and helpers – Modded Albion docs</title>
+  <meta name="description" content="The Masters of Albion flow script commands for interface, hud and helpers: what each one does, its arguments, whether it waits, and a real example.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>How-to guides</summary>
+        <ul>
+          <li><a href="/docs/how-to/">All guides and rules</a></li>
+          <li><a href="/docs/how-to/make-a-character-speak/">Make a character speak</a></li>
+          <li><a href="/docs/how-to/add-an-item/">Add a new item</a></li>
+          <li><a href="/docs/how-to/change-an-item-value/">Change the price or a value of an item</a></li>
+          <li><a href="/docs/how-to/change-starting-money/">Change the starting money and other settings</a></li>
+          <li><a href="/docs/how-to/add-a-character/">Add a character and spawn it</a></li>
+          <li><a href="/docs/how-to/change-a-creature/">Change a creature</a></li>
+          <li><a href="/docs/how-to/change-night-spawns/">Change what spawns at night</a></li>
+          <li><a href="/docs/how-to/change-a-building/">Change a building</a></li>
+          <li><a href="/docs/how-to/change-a-hand-power-or-research/">Change a hand power or a research cost</a></li>
+          <li><a href="/docs/how-to/add-an-order/">Add an order</a></li>
+          <li><a href="/docs/how-to/add-a-decoration/">Add a decoration</a></li>
+          <li><a href="/docs/how-to/change-one-value/">Change one value of a table</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Flow scripts</summary>
+        <ul>
+          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
+          <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
+          <li><a href="/docs/flow-script/commands/">Command reference</a></li>
+          <li><a href="/docs/flow-script/commands/more/">More commands</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Data tables</summary>
+        <ul>
+          <li><a href="/docs/data/">Data tables and all 49 tables</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/errors/">Find and fix errors</a></li>
+          <li><a href="/docs/official/mod-files/">Mod files and folders</a></li>
+          <li><a href="/docs/official/override-patches/">Change part of a file with .override</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Command reference</p>
+        <h1>Interface, HUD and helpers</h1>
+        <p class="lead">Show helpers, highlights and parts of the interface.</p>
+      </header>
+      <div class="prose">
+        <!-- generated:body -->
+        <p>40 commands. Each entry gives the arguments in order, whether the line waits, and an example from the scripts of the game where there is one.</p>
+        <ul class="command-names"><li><a href="#cleardecisionhelper"><code>ClearDecisionHelper</code></a></li><li><a href="#disablehandstillness"><code>DisableHandStillness</code></a></li><li><a href="#enablehandstillness"><code>EnableHandStillness</code></a></li><li><a href="#highlight-maguibase-bool"><code>Highlight</code></a></li><li><a href="#highlightarcadiumexit"><code>HighlightArcadiumExit</code></a></li><li><a href="#isinarcadium"><code>IsInArcadium</code></a></li><li><a href="#killhelper-string"><code>KillHelper</code></a></li><li><a href="#opendrawset-string-string-string"><code>OpenDrawSet</code></a></li><li><a href="#setarcadiumcategory-string"><code>SetArcadiumCategory</code></a></li><li><a href="#setresearchfaction-string"><code>SetResearchFaction</code></a></li><li><a href="#showendgame"><code>ShowEndGame</code></a></li><li><a href="#showhelper-block-string-string-float-float-float-string-int"><code>ShowHelper</code></a></li><li><a href="#showhelpercomponent-bcbase-string-string-float-float-float-string-int-bool"><code>ShowHelperComponent</code></a></li><li><a href="#showhelpergui-string-string-string-float-float-float-string-string"><code>ShowHelperGUI</code></a></li><li><a href="#spawnhelpersign-string-vector3-string"><code>SpawnHelperSign</code></a></li><li><a href="#togglecurrencydisplay-bool"><code>ToggleCurrencyDisplay</code></a></li><li><a href="#togglegameinfo-bool"><code>ToggleGameInfo</code></a></li><li><a href="#togglemoneyhud-bool"><code>ToggleMoneyHUD</code></a></li><li><a href="#togglequicktip-string-bool"><code>ToggleQuickTip</code></a></li><li><a href="#togglereasearchclosebutton-bool"><code>ToggleReasearchCloseButton</code></a></li><li><a href="#toggletodhud-bool"><code>ToggleTODHUD</code></a></li><li><a href="#unlockgameinfo-string"><code>UnlockGameInfo</code></a></li><li><a href="#waitforendgame"><code>WaitForEndGame</code></a></li><li><a href="#waitforgenderchoice"><code>WaitForGenderChoice</code></a></li><li><a href="#waitforindesignbuilding"><code>WaitForInDesignBuilding</code></a></li><li><a href="#waitforisindesigntable"><code>WaitForIsInDesignTable</code></a></li><li><a href="#waitfornotinarcadium"><code>WaitForNotInArcadium</code></a></li><li><a href="#waitfornotindesignbuilding"><code>WaitForNotInDesignBuilding</code></a></li><li><a href="#waitfornotisindesigntable"><code>WaitForNotIsInDesignTable</code></a></li></ul>
+        <section class="command">
+        <h3 id="cleardecisionhelper"><code>ClearDecisionHelper()</code><a class="heading-anchor" href="#cleardecisionhelper" aria-label="Link to this section">#</a></h3>
+        <p>Removes the decision helper text. SetDecisionHelper sets this text.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The game sets GameState.m_gameInfoState.m_decisionHelperText to an empty text. The value is part of the saved game state.</p>
+        <am-code label="From Flows/Chapter1V2/Day05_VentureForth__v2.2.MOA:8"><pre><code>ClearDecisionHelper()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="disablehandstillness"><code>DisableHandStillness()</code><a class="heading-anchor" href="#disablehandstillness" aria-label="Link to this section">#</a></h3>
+        <p>Turns off the hand stillness feature that the flow controls.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command sets the saved game state flag m_flowHandStillnessEnabled to false. The flag is part of the saved game. What hand stillness does in play is not known from this code ((not tested): the hand must stay still for some interactions). Use EnableHandStillness() to turn it on again.</p>
+        <am-code label="From Flows/Quests/QuestStigmata__v2.4.MOA:41"><pre><code>DisableHandStillness()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="enablehandstillness"><code>EnableHandStillness()</code><a class="heading-anchor" href="#enablehandstillness" aria-label="Link to this section">#</a></h3>
+        <p>Turns on the hand stillness feature that the flow controls.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command sets the saved game state flag m_flowHandStillnessEnabled to true. The flag is part of the saved game. What hand stillness does in play is not known from this code (not tested). Use DisableHandStillness() to turn it off.</p>
+        <am-code label="From Flows/Quests/QuestStigmata__v2.4.MOA:75"><pre><code>EnableHandStillness()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="highlight-maguibase-bool"><code>Highlight(MAGUIBase, Bool)</code><a class="heading-anchor" href="#highlight-maguibase-bool" aria-label="Link to this section">#</a></h3>
+        <p>Highlights a part of the user interface (for example a button) to show it to the player.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>gui</code></td><td>MAGUIBase</td><td>The interface element, for example GUI[Arcadium].</td></tr>
+        <tr><td>2. <code>toggle</code></td><td>Bool</td><td>true to highlight it, false to stop.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls the virtual method Highlight(bool) of the interface element (MAGUIBase). GUI[Name] finds the element with MAGUIBase.Find. If the element is not found, the argument does not convert and the game logs that no overload fits. Vanilla scripts keep the highlight in a saved statement, so it comes back after a load, and remove it with Unsave.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:298"><pre><code>Save(GetLightning, Highlight(GUI[Arcadium], true))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="highlight-manightcardinfo-bool"><code>Highlight(MANightCardInfo, Bool)</code><a class="heading-anchor" href="#highlight-manightcardinfo-bool" aria-label="Link to this section">#</a></h3>
+        <p>Highlights a card in the Arcadium (the night card shop).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>info</code></td><td>MANightCardInfo</td><td>The night card, for example Card[Base_HandPowerDig].</td></tr>
+        <tr><td>2. <code>toggle</code></td><td>Bool</td><td>true to highlight it, false to stop.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command sets the m_highlight flag of the card info and refreshes the Arcadium dialog (MAArcadiumnDialog.Refresh). If the card is not found, the flow log gets &quot;Highlight - Could not find night card info&quot;.</p>
+        <am-code label="From Flows/Quests/QuestPirateCloth__v2.1.MOA:142"><pre><code>Save(HighlightHandPowerDig, Highlight(Card[Base_HandPowerDig], true))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="highlight-maorderinfo-bool"><code>Highlight(MAOrderInfo, Bool)</code><a class="heading-anchor" href="#highlight-maorderinfo-bool" aria-label="Link to this section">#</a></h3>
+        <p>Highlights an order card in the order choice dialog.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>info</code></td><td>MAOrderInfo</td><td>The order, for example OrderInfo[&quot;Save&#x27;emfromStarvation&quot;].</td></tr>
+        <tr><td>2. <code>toggle</code></td><td>Bool</td><td>true to highlight it, false to stop.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command sets the m_highlight flag of the order info and refreshes the order choice dialog (MAOrderChoiceDialog.Refresh). If the order is not found, the flow log gets &quot;Highlight - Could not find order card info&quot;. Quote an order name that holds an apostrophe or other special characters.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:204"><pre><code>Save(BracketsOrderHighlight, Highlight(OrderInfo[&quot;Save&#x27;emfromStarvation&quot;], true))</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="highlightarcadiumexit"><code>HighlightArcadiumExit()</code><a class="heading-anchor" href="#highlightarcadiumexit" aria-label="Link to this section">#</a></h3>
+        <p>Selects the exit button of the Arcadium, to guide the player out.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command gets the current UI event system and selects one game object of a UI singleton (EventSystem.SetSelectedGameObject). Vanilla scripts use it after Where(IsInArcadium()). With a mouse the visible effect can be small (not tested).</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:334"><pre><code>HighlightArcadiumExit()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="isinarcadium"><code>IsInArcadium()</code><a class="heading-anchor" href="#isinarcadium" aria-label="Link to this section">#</a></h3>
+        <p>Checks if the player has the Arcadium open.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the Arcadium is open</dd>
+        <dt>Result</dt><dd>true when the Arcadium (the night card shop) is open (the line waits until then).</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command reads the static flag MAArcadiumnDialog.m_isActive.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:329"><pre><code>Where(IsInArcadium())</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="killhelper-string"><code>KillHelper(String)</code><a class="heading-anchor" href="#killhelper-string" aria-label="Link to this section">#</a></h3>
+        <p>Removes a helper (an on-screen pointer or tip) by its name.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The name of the helper, as given when the script made it (for example with ShowHelper or Save(Name, ShowHelper(...))).</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command finds the first helper in NGManager.m_helpers whose name is the text and calls MAHelper.DestroyMe. If no helper has the name, nothing happens and no error is logged.</p>
+        <am-code label="From Flows/Chapter1V2/Day08_RebuildWyrmscar__v2.2.MOA:62"><pre><code>KillHelper(HeroTagDrag)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="opendrawset-string-string-string"><code>OpenDrawSet(String, String, String)</code><a class="heading-anchor" href="#opendrawset-string-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Opens a drawer set of the design table (the build menu), for example the Entrances drawer of the Dispatch building set.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>topDrawName</code></td><td>String</td><td>The top-level drawer, for example Building.</td></tr>
+        <tr><td>2. <code>partSet</code></td><td>String</td><td>The set inside it, for example Dispatch, Lumber Mill, Turret.</td></tr>
+        <tr><td>3. <code>subSet</code></td><td>String</td><td>The sub set, for example Entrances or Scaffolds.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>All three texts are trimmed and passed to DesignTableManager.OpenDrawerSet(top level drawer, type set, sub set). If the design table manager is not present, nothing happens.</p>
+        <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:29"><pre><code>OpenDrawSet(Building, Dispatch, Entrances)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setarcadiumcategory-string"><code>SetArcadiumCategory(String)</code><a class="heading-anchor" href="#setarcadiumcategory-string" aria-label="Link to this section">#</a></h3>
+        <p>Sets the category tab that the Arcadium (the night card shop) shows first.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>faction</code></td><td>String</td><td>The category name, for example God Powers.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The code stores the text in a static field (probably MAArcadiumnDialog.m_firstCategory, (not tested)). The next time the Arcadium opens, it uses that category.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:295"><pre><code>SetArcadiumCategory(&quot;God Powers&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="setresearchfaction-string"><code>SetResearchFaction(String)</code><a class="heading-anchor" href="#setresearchfaction-string" aria-label="Link to this section">#</a></h3>
+        <p>Selects the faction page in the research screen.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>faction</code></td><td>String</td><td>The faction name: Royal, Lords, Commoners, Mystic or Dark (also None). Write the name exactly.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command parses the name as MAFactionInfo.FactionType and calls MAResearchManagerUI.SetFaction. A bad name gives the error &quot;SetResearchFaction - Could not parse faction &#x27;&lt;name&gt;&#x27;&quot;. The research screen is where the player buys new items; each faction has its own items (not tested).</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:263"><pre><code>SetResearchFaction(Commoners)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showendgame"><code>ShowEndGame()</code><a class="heading-anchor" href="#showendgame" aria-label="Link to this section">#</a></h3>
+        <p>Shows the end-game screen.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls MAEndGame.Create, which loads the prefab _Prefabs/UI/EndGameScreen and pushes it on the user interface input stack. The vanilla game calls it at the end of the Garrick&#x27;s Hideout quest.</p>
+        <am-code label="From Flows/Quests/QuestGarricksHideout.MOA:139"><pre><code>ShowEndGame()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-block-string-string-float-float-float-string-int"><code>ShowHelper(Block, String, String, Float, Float, Float, String, Int)</code><a class="heading-anchor" href="#showhelper-block-string-string-float-float-float-string-int" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over a building block.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObjectName</code></td><td>Block</td><td>The building block to point at. Write Block[name], for example Block[MA_Farm_Action] (a block of a building, found by its name).</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        <tr><td>8. <code>count</code></td><td>Int</td><td>Repeat count of the helper (stored as the repeat count of MAHelper). Vanilla scripts use 1 or 3.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. If the block is missing, the command does nothing and writes no error.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:70"><pre><code>ShowHelper(Block[MA_Farm_Action], ClearVinesBlock, &quot;&lt;LMB&gt; To Clean&quot;, -1, -1, 3, &quot;Down&quot;, 1)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-buildingcardholder-string-string-float-float-float-string"><code>ShowHelper(BuildingCardHolder, String, String, Float, Float, Float, String)</code><a class="heading-anchor" href="#showhelper-buildingcardholder-string-string-float-float-float-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over the card holder of a building.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObjectName</code></td><td>BuildingCardHolder</td><td>The card holder of a building (the slot where the building shows its cards). Write CardHolder[building name or id], for example CardHolder[Tavern].</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. The command calls MAHelper.CreateCardHolder. If the card holder is missing, the error is &quot;ShowHelper - could not find building or cardholder &#x27;&lt;message&gt;&#x27;&quot;.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:178"><pre><code>ShowHelper(CardHolder[Tavern], DragWorkerFromTavern, &quot;&lt;LMB&gt;Drag&quot;, 2, -1, 7, &quot;Down&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-gameobject-string-string-float-float-float-string"><code>ShowHelper(GameObject, String, String, Float, Float, Float, String)</code><a class="heading-anchor" href="#showhelper-gameobject-string-string-float-float-float-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over a scene object.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObjectName</code></td><td>GameObject</td><td>A scene object. Write GameObject[Path/To/Folder:ObjectName], for example GameObject[Town/Managers/NGManagers/PlayerHandManager:Hand].</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. This overload calls the 8-argument GameObject overload with a repeat count of 1.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:6"><pre><code>ShowHelper(GameObject[Town/Managers/NGManagers/PlayerHandManager:Hand], GodHandMove, &quot;&lt;MOVE&gt;: Move\n&lt;ZOOM&gt;: Zoom\n&lt;ROTATE&gt;: Rotate&quot;, 10, 70, 0, &quot;None&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-gameobject-string-string-float-float-float-string-int"><code>ShowHelper(GameObject, String, String, Float, Float, Float, String, Int)</code><a class="heading-anchor" href="#showhelper-gameobject-string-string-float-float-float-string-int" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over a scene object.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObjectName</code></td><td>GameObject</td><td>A scene object. Write GameObject[Path/To/Folder:ObjectName].</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        <tr><td>8. <code>count</code></td><td>Int</td><td>Repeat count of the helper (stored as the repeat count of MAHelper). Vanilla scripts use 1 or 3.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. If the object is missing, the command does nothing and writes no error.</p>
+        <am-code label="From Flows/Chapter1V2/Day18_DesignArena__v2.4.MOA:60"><pre><code>ShowHelper(GameObject[Town/QuestSpawnHolder/MAMalmusCutscene:ArenaScrollHolder], OpenBuildingMenu, &quot;&lt;RMB&gt; To open building menu.&quot;, -1, -1, 3, &quot;Down&quot;, 1)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-maanimal-string-string-float-float-float-string"><code>ShowHelper(MAAnimal, String, String, Float, Float, Float, String)</code><a class="heading-anchor" href="#showhelper-maanimal-string-string-float-float-float-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over an animal.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObjectName</code></td><td>MAAnimal</td><td>The animal. Write Animal[name or id], for example Animal[QuestDog].</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. The repeat count is 1.</p>
+        <am-code label="From Flows/Quests/QuestChickenHerding.MOA:78"><pre><code>ShowHelper(Animal[QuestDog], PossessDog, &quot;Possess Dog&quot;, -1, -1, 4, &quot;Down&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-mabuilding-string-string-float-float-float-string"><code>ShowHelper(MABuilding, String, String, Float, Float, Float, String)</code><a class="heading-anchor" href="#showhelper-mabuilding-string-string-float-float-float-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over a building.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObjectName</code></td><td>MABuilding</td><td>The building. Write Building[name or id].</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. This overload calls the 8-argument building overload with a repeat count of 1.</p>
+        <am-code label="From Flows/Quests/QuestWyrmscarBridge.MOA:36"><pre><code>ShowHelper(Building[QuestWyrmscarBridgeStockpile], TimedSmall, &quot;Wood Cart&quot;, 1.5, 4, 2, &quot;Down&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-mabuilding-string-string-float-float-float-string-int"><code>ShowHelper(MABuilding, String, String, Float, Float, Float, String, Int)</code><a class="heading-anchor" href="#showhelper-mabuilding-string-string-float-float-float-string-int" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over a building.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObjectName</code></td><td>MABuilding</td><td>The building. Write Building[name or id], for example Building[Mill].</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        <tr><td>8. <code>count</code></td><td>Int</td><td>Repeat count of the helper (stored as the repeat count of MAHelper). Vanilla scripts use 1 or 3.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. The command calls MAHelper.CreateBuildingHelper. If the building is missing, the error is &quot;ShowHelper - could not find building &#x27;&lt;message&gt;&#x27;&quot;. Vanilla scripts often put the command in Save(...) so the helper comes back after a load.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:93"><pre><code>ShowHelper(Building[Mill], Timed, &quot;Mill&quot;, -1, 7, 2, &quot;Down&quot;, 1)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-ngmovingobject-string-string-float-float-float-string"><code>ShowHelper(NGMovingObject, String, String, Float, Float, Float, String)</code><a class="heading-anchor" href="#showhelper-ngmovingobject-string-string-float-float-float-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over a character or creature.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObjectName</code></td><td>NGMovingObject</td><td>The character or creature. Write Character[name or id], for example Character[Giant].</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. The repeat count is 1. If the object is missing, the command fails with no clear message (not tested).</p>
+        <am-code label="From Flows/Chapter1V2/Day04_Heroes.MOA:97"><pre><code>ShowHelper(Character[Giant], PickupCharacter, &quot;Pickup: &lt;LMB&gt; &amp; Hold&quot;, -1, -1, 7, &quot;Down&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-path-string-string-float-float-float-string"><code>ShowHelper(Path, String, String, Float, Float, Float, String)</code><a class="heading-anchor" href="#showhelper-path-string-string-float-float-float-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over a handle of a player path or wall.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>overObject</code></td><td>Path</td><td>A path or wall that the player built. Write Path[x;z]: the game uses the player path nearest to that ground point (metres).</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. The box shows over the handle of the path (PathManager.Path.GetHandle). The repeat count is 1.</p>
+        <am-code label="From Flows/Chapter1V2/ReminderDragWall.MOA:6"><pre><code>ShowHelper(Path[-68;10], DragWall, &quot;&lt;LMB&gt;Drag. For Wall&quot;, -1, -1, 3, &quot;Down&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelper-string-string-float-float-float-string-int"><code>ShowHelper(String, String, Float, Float, Float, String, Int)</code><a class="heading-anchor" href="#showhelper-string-string-float-float-float-string-int" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box that is not attached to an object.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>2. <code>message</code></td><td>String</td><td>The text in the box.</td></tr>
+        <tr><td>3. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>4. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>5. <code>heightAdjust</code></td><td>Float</td><td>Height adjustment in metres.</td></tr>
+        <tr><td>6. <code>arrow</code></td><td>String</td><td>Arrow direction, or &quot;&quot; for no arrow.</td></tr>
+        <tr><td>7. <code>count</code></td><td>Int</td><td>Repeat count of the helper.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. With no target object, the type decides where the box shows (for example PickupInGrey).</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:7"><pre><code>ShowHelper(PickupInGrey, &quot;Your hand is practically powerless in the mist.\nAny rock thrown into the miasma will remain in there.&quot;, -1, 10, 5, &quot;&quot;, 3)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelpercomponent-bcbase-string-string-float-float-float-string-int-bool"><code>ShowHelperComponent(BCBase, String, String, Float, Float, Float, String, Int, Bool)</code><a class="heading-anchor" href="#showhelpercomponent-bcbase-string-string-float-float-float-string-int-bool" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow over a building component, or over its building.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>component</code></td><td>BCBase</td><td>A building component. Write BuildingComponent[ComponentType], for example BuildingComponent[BCOrderInfo].</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box. Put it in quotes if it holds a comma.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>lastForTimer</code></td><td>Float</td><td>Seconds that the box stays. -1 = no time limit.</td></tr>
+        <tr><td>6. <code>heightAdjust</code></td><td>Float</td><td>Height of the box above the target, in metres.</td></tr>
+        <tr><td>7. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right. Other text = no arrow.</td></tr>
+        <tr><td>8. <code>count</code></td><td>Int</td><td>Repeat count of the helper (stored as the repeat count of MAHelper). Vanilla scripts use 1 or 3. Optional: the default is 1.</td></tr>
+        <tr><td>9. <code>getComponentExplicitly</code></td><td>Bool</td><td>true = point at the component object itself. false = point at the building that holds the component. Optional: the default is false.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>A building component is one part of a building with its own job (for example the order board or a guild bedroom). The helper is a small text box with an arrow (a tutorial hint). It shows over the target. _startAfterTimer is the wait in seconds before the box shows. Use -1 to show it at once. _lastForTimer is the time in seconds that the box stays. Use -1 to keep it until the player does the action of its type (not tested). _heightAdjust moves the box up, in metres, above the top of the target. _arrow is Up, Down, Left or Right (case is ignored); any other text shows no arrow. The message text can hold input tokens such as &lt;LMB&gt;, &lt;RMB&gt;, &lt;MOVE&gt;, &lt;CARDDRAG&gt;; the game replaces them with button icons. MAHelper.Create makes the box from the prefab _Prefabs/Dialogs/MAHelperV2. With _getComponentExplicitly false, the command calls the building overload of ShowHelper for the building of the component. With true, it calls the GameObject overload for the component. If the component is missing, the error is &quot;ShowHelper - could not find building component &#x27;&lt;message&gt;&#x27;&quot;. Vanilla Day04 calls it with 8 arguments, so the last parameter is optional (default not known; (not tested) false). The last two parameters are optional (default values 1 and false). Vanilla Day04 calls the command with 8 arguments.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:205"><pre><code>ShowHelperComponent(BuildingComponent[BCOrderInfo], ClickOrderBoard, &quot;&lt;LMB&gt;Click&quot;, 3, -1, 10, &quot;Down&quot;, 1, true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="showhelpergui-string-string-string-float-float-float-string-string"><code>ShowHelperGUI(String, String, String, Float, Float, Float, String, String)</code><a class="heading-anchor" href="#showhelpergui-string-string-string-float-float-float-string-string" aria-label="Link to this section">#</a></h3>
+        <p>Shows a helper box with an arrow next to an element of the user interface.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>GUIType</code></td><td>String</td><td>The interface element to point at: a GUI name or path, for example MAQuickTipResearchButton, NGBusinessGiftsPanel, HeroHUDTag, CalendarUIManager/buttonholder.</td></tr>
+        <tr><td>2. <code>type</code></td><td>String</td><td>The helper type: a name of the HelperTypes list (for example Timed, TimedSmall, DragBlock, ClearVinesBlock, DragWall, PickupCharacter, PossessDog, OpenBuildingMenu, DragWorkerFromTavern, HealHeroAtGuild, ClickOrderBoard). The type also names the helper, so KillHelper(type) removes it. The type sets when the helper closes. For interface helpers vanilla uses GUIElement, GUIReseachButton, SpeedupToNight, HeroTagDrag, HeroTagClick, HeroTagPossess.</td></tr>
+        <tr><td>3. <code>message</code></td><td>String</td><td>The text in the box.</td></tr>
+        <tr><td>4. <code>startAfterTimer</code></td><td>Float</td><td>Seconds before the box shows. -1 = at once.</td></tr>
+        <tr><td>5. <code>xOffset</code></td><td>Float</td><td>Horizontal offset from the anchor, in screen units (pixels, (not tested)).</td></tr>
+        <tr><td>6. <code>yOffset</code></td><td>Float</td><td>Vertical offset from the anchor, in screen units.</td></tr>
+        <tr><td>7. <code>position</code></td><td>String</td><td>The anchor on the element: TopLeft, TopMiddle, TopRight, MiddleLeft, BottomMiddle and so on.</td></tr>
+        <tr><td>8. <code>arrow</code></td><td>String</td><td>Arrow direction: Up, Down, Left or Right.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls MAHelper.CreateGUI with _type as the helper name. The box has no time limit parameter; it closes when the player does the action of its type, or when a script calls KillHelper(type) (not tested). Input tokens such as &lt;LMB&gt; and &lt;CARDDRAG&gt; show as button icons.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:299"><pre><code>ShowHelperGUI(MAQuickTipResearchButton, GUIReseachButton, &quot;&lt;LMB&gt;&quot;, 10, 20, 50, TopRight, &quot;Down&quot;)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="spawnhelpersign-string-vector3-string"><code>SpawnHelperSign(String, Vector3, String)</code><a class="heading-anchor" href="#spawnhelpersign-string-vector3-string" aria-label="Link to this section">#</a></h3>
+        <p>Places a help sign. When the player clicks the sign, the game runs a section and removes the sign.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>type</code></td><td>String</td><td>The kind of sign: DesignTable (a sign at the design table) or World (a sign in the world). Case is ignored.</td></tr>
+        <tr><td>2. <code>pos</code></td><td>Vector3</td><td>The position of the sign. Write Pos[x;z] or Pos[x;y;z], in metres. For DesignTable vanilla uses small local values such as Pos[-0.176;0;0.406].</td></tr>
+        <tr><td>3. <code>section</code></td><td>String</td><td>The section that runs when the player clicks the sign, for example Helpers/IntroDesignTable.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command lowers the type text and calls MAHelperSign.Create(type, section, pos, scale 1). The sign uses the prefab Videos/MAHelperSign. On click, MAHelperSign.OnPointerClick runs the section with MAParserManager.ExecuteSection and destroys the sign. The vanilla help sections are in Flows/Helpers (not in the starter template).</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:198"><pre><code>SpawnHelperSign(World, Pos[-105;30],Helpers/MakeFence)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="togglecurrencydisplay-bool"><code>ToggleCurrencyDisplay(Bool)</code><a class="heading-anchor" href="#togglecurrencydisplay-bool" aria-label="Link to this section">#</a></h3>
+        <p>Shows or hides the currency counter in the top-right part of the screen.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>flag</code></td><td>Bool</td><td>true shows the currency counter, false hides it.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command searches the top-right HUD holder (NGManager.m_topRightHolder) for the currency display component and sets its object active or inactive. Use ToggleMoneyHUD to hide the whole top-right holder.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:25"><pre><code>ToggleCurrencyDisplay(false)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="togglegameinfo-bool"><code>ToggleGameInfo(Bool)</code><a class="heading-anchor" href="#togglegameinfo-bool" aria-label="Link to this section">#</a></h3>
+        <p>Turns the game info feature (the in-game help pages) on or off.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>toggle</code></td><td>Bool</td><td>true turns the game info on, false turns it off.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command sets GameState.m_gameInfoState.m_gameInfoEnabled. The value is part of the game state, so it is saved with the game.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:350"><pre><code>ToggleGameInfo(true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="togglemoneyhud-bool"><code>ToggleMoneyHUD(Bool)</code><a class="heading-anchor" href="#togglemoneyhud-bool" aria-label="Link to this section">#</a></h3>
+        <p>Shows or hides the top-right HUD (heads-up display) that holds the money display.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>flag</code></td><td>Bool</td><td>true shows the top-right HUD, false hides it.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command sets the object of NGManager.m_topRightHolder active or inactive. All elements in that holder show or hide together.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:29"><pre><code>ToggleMoneyHUD(false)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="togglequicktip-string-bool"><code>ToggleQuickTip(String, Bool)</code><a class="heading-anchor" href="#togglequicktip-string-bool" aria-label="Link to this section">#</a></h3>
+        <p>Shows or hides a quick tip button (a small help button on the screen).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>name</code></td><td>String</td><td>The quick tip button name, for example Arcadium, Powers, Settings, Walls. all changes every quick tip button.</td></tr>
+        <tr><td>2. <code>flag</code></td><td>Bool</td><td>true shows the button, false hides it.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command finds the MAQuickTipButton components under the HUD. With all, it changes every button. With a name, it changes the button of that name. It stores the visibility in the game state (a list keyed by name), so the setting is saved. It then sets the button visible or not (MAQuickTipButton.SetVisible).</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:296"><pre><code>ToggleQuickTip(Arcadium, true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="togglereasearchclosebutton-bool"><code>ToggleReasearchCloseButton(Bool)</code><a class="heading-anchor" href="#togglereasearchclosebutton-bool" aria-label="Link to this section">#</a></h3>
+        <p>Shows or hides the close button of the Arcadium (the card shop) and of the research screen.</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>toggle</code></td><td>Bool</td><td>true shows the close button, false hides it.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command calls MAArcadiumnDialog.ToggleCloseButton. If the research screen exists, it also calls MAResearchManagerUI.ToggleCloseButton. Hide the button to keep the player in the screen during a tutorial. Note the spelling of the command name: Reasearch.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:303"><pre><code>ToggleReasearchCloseButton(false)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="toggletodhud-bool"><code>ToggleTODHUD(Bool)</code><a class="heading-anchor" href="#toggletodhud-bool" aria-label="Link to this section">#</a></h3>
+        <p>Shows or hides the time-of-day display (TOD HUD).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>flag</code></td><td>Bool</td><td>true shows the time-of-day display, false hides it.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command finds the time-of-day GUI object and calls its Activate method with the flag.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:56"><pre><code>ToggleTODHUD(true)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="unlockgameinfo-string"><code>UnlockGameInfo(String)</code><a class="heading-anchor" href="#unlockgameinfo-string" aria-label="Link to this section">#</a></h3>
+        <p>Unlocks a game info page (an in-game help page).</p>
+        <div class="table-scroll"><table class="params">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>1. <code>key</code></td><td>String</td><td>The key of a game info page, from MAGameInfo.json (m_key), for example HandNavigation.</td></tr>
+        </tbody></table></div>
+        <dl class="facts">
+        <dt>Waits</dt><dd>No</dd>
+        <dt>Result</dt><dd>Nothing. The line is done at once.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command finds the page with MAGameInfo.GetInfo and adds its key to the unlocked list of the game info state, if it is not there yet. The list is saved with the game. If the key is not found, the error is &quot;UnlockGameInfo - could not find info &#x27;&lt;key&gt;&#x27;&quot;.</p>
+        <am-code label="From Flows/Chapter1V2/Day01_Awakening.MOA:12"><pre><code>UnlockGameInfo(HandNavigation)</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforendgame"><code>WaitForEndGame()</code><a class="heading-anchor" href="#waitforendgame" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the end-game sequence that ShowEndGame() opened has closed.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the end-game screen is closed</dd>
+        <dt>Result</dt><dd>true when the end-game object (a static instance) is gone.</dd>
+        <dt>Source</dt><dd>Read in the game code. No script of the game uses this form.</dd>
+        </dl>
+        <p>The command checks that a static object reference is null ((not tested): the end-game screen that ShowEndGame() shows). Vanilla uses it right after ShowEndGame().</p>
+        <am-code label="From Flows/Quests/QuestGarricksHideout.MOA:140"><pre><code>WaitForEndGame()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforgenderchoice"><code>WaitForGenderChoice()</code><a class="heading-anchor" href="#waitforgenderchoice" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player has chosen the gender of the player character and the selection screen has closed.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the character selection screen is closed</dd>
+        <dt>Result</dt><dd>true when CharacterSelectionSubscene.IsOpen() is false.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Use it after ShowGenderChoice(). The new game setup section uses it.</p>
+        <am-code label="From Flows/Chapter1V2/SetupChapter1.MOA:6"><pre><code>WaitForGenderChoice()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforindesignbuilding"><code>WaitForInDesignBuilding()</code><a class="heading-anchor" href="#waitforindesignbuilding" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player opens the design mode (the screen where the player designs a building or product).</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the player is in design mode</dd>
+        <dt>Result</dt><dd>true when DesignTableManager.m_isInDesignGlobally is true.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command returns DesignTableManager.m_isInDesignGlobally.</p>
+        <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:28"><pre><code>WaitForInDesignBuilding()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitforisindesigntable"><code>WaitForIsInDesignTable()</code><a class="heading-anchor" href="#waitforisindesigntable" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player is at the design table (the place where the player designs products).</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the player is in the design table room</dd>
+        <dt>Result</dt><dd>true when DesignTableManager.IsInDesignInPlaceRoom is true.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command returns DesignTableManager.get_IsInDesignInPlaceRoom.</p>
+        <am-code label="From Flows/Chapter1V2/Day03_Defence__v2.4.1.MOA:369"><pre><code>WaitForIsInDesignTable()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitfornotinarcadium"><code>WaitForNotInArcadium()</code><a class="heading-anchor" href="#waitfornotinarcadium" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player closes the Arcadium (the shop of night cards and upgrades).</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the Arcadium is closed</dd>
+        <dt>Result</dt><dd>true when the static active flag of the Arcadium dialog is false.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>The command reads a static flag ((not tested): MAArcadiumnDialog.m_isActive).</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:336"><pre><code>WaitForNotInArcadium()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitfornotindesignbuilding"><code>WaitForNotInDesignBuilding()</code><a class="heading-anchor" href="#waitfornotindesignbuilding" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player leaves the design mode.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the player leaves design mode</dd>
+        <dt>Result</dt><dd>true when DesignTableManager.m_isInDesignGlobally is false.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Opposite of WaitForInDesignBuilding.</p>
+        <am-code label="From Flows/Chapter1V2/CheckForFoodDispatch.MOA:19"><pre><code>WaitForNotInDesignBuilding()</code></pre></am-code>
+        </section>
+        <section class="command">
+        <h3 id="waitfornotisindesigntable"><code>WaitForNotIsInDesignTable()</code><a class="heading-anchor" href="#waitfornotisindesigntable" aria-label="Link to this section">#</a></h3>
+        <p>Waits until the player leaves the design table.</p>
+        <dl class="facts">
+        <dt>Waits</dt><dd>Yes: until the player leaves the design table room</dd>
+        <dt>Result</dt><dd>true when DesignTableManager.IsInDesignInPlaceRoom is false.</dd>
+        <dt>Source</dt><dd>Read in the game code, and used in this way by the scripts of the game.</dd>
+        </dl>
+        <p>Opposite of WaitForIsInDesignTable.</p>
+        <am-code label="From Flows/Chapter1V2/Day02_Growth__v2.4.MOA:228"><pre><code>WaitForNotIsInDesignTable()</code></pre></am-code>
+        </section>
+        <!-- /generated:body -->
+      </div>
+      <!-- part:page-nav -->
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>
