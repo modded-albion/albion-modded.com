@@ -1,0 +1,40 @@
+am-toc {
+  display: block;
+  font-size: var(--step--1);
+
+  & .am-toc-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-xs);
+  }
+
+  & ol {
+    list-style: none;
+    padding: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  & li.h3 a {
+    padding-left: 1.6em;
+  }
+
+  & a {
+    display: block;
+    padding: 0.25em 0 0.25em 0.8em;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &[aria-current] {
+      color: var(--gold);
+      border-left-color: var(--gold);
+    }
+  }
+}

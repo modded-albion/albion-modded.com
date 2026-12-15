@@ -1,0 +1,149 @@
+/* The toolbar at the top of each page. It works with no JavaScript: the nav is a popover that is always shown on wide
+   screens and opens from the menu button on narrow screens. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background: color-mix(in oklch, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+
+  & .wrap {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+  }
+
+  & .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    white-space: nowrap;
+
+    & img {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--line-strong), 0 0 18px oklch(95% 0.02 260 / 0.25);
+    }
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  & nav ol {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--space-2xs);
+  }
+
+  & nav a {
+    display: block;
+    padding: 0.4em 0.9em;
+    border-radius: 999px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s ease, background 0.15s ease;
+
+    &:hover {
+      color: var(--text);
+      background: var(--bg-sunken);
+    }
+
+    &[aria-current] {
+      color: var(--gold);
+      background: color-mix(in oklch, var(--gold) 14%, transparent);
+    }
+  }
+
+  & .header-end {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  & .icon-link {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: var(--text-muted);
+
+    &:hover {
+      color: var(--text);
+      background: var(--bg-sunken);
+    }
+
+    & svg {
+      width: 1.3rem;
+      height: 1.3rem;
+      fill: currentColor;
+    }
+  }
+
+  & .menu-button {
+    display: none;
+    background: none;
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    border-radius: var(--radius-s);
+    padding: 0.25em 0.6em;
+    font-size: var(--step-1);
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+@media (width > 44rem) {
+  .site-header nav[popover] {
+    display: block;
+    position: static;
+    inset: auto;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+}
+
+@media (width <= 44rem) {
+  .site-header {
+    & .menu-button {
+      display: block;
+    }
+
+    & nav[popover] {
+      inset: calc(var(--header-height) + var(--space-xs)) var(--space-m) auto auto;
+      margin: 0;
+      min-width: 13rem;
+      padding: var(--space-s);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-m);
+      background: var(--bg-raised);
+      color: var(--text);
+      box-shadow: var(--shadow);
+
+      & ol {
+        flex-direction: column;
+      }
+
+      & a {
+        font-size: var(--step-1);
+        border-radius: var(--radius-s);
+      }
+    }
+  }
+}

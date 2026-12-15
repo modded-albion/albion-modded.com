@@ -1,0 +1,436 @@
+/* Element styles for every page, and the layouts that pages share. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-m));
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--step-4);
+}
+
+h2 {
+  font-size: var(--step-3);
+}
+
+h3 {
+  font-size: var(--step-2);
+}
+
+h4 {
+  font-size: var(--step-1);
+}
+
+a {
+  color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--gold-strong);
+    text-decoration-thickness: 2px;
+  }
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: var(--radius-s);
+}
+
+::selection {
+  background: oklch(83% 0.13 85 / 0.35);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-code);
+  font-size: 0.92em;
+}
+
+:not(pre) > code {
+  background: var(--bg-code);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: 0.05em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+kbd {
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-s);
+  padding: 0 0.4em;
+  background: var(--bg-raised);
+}
+
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: var(--space-m) var(--space-l);
+  overflow-x: auto;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin-block: var(--space-xl);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--step--1);
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-xs) var(--space-s);
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom-color: var(--line-strong);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-m);
+  top: -10rem;
+  z-index: 100;
+  background: var(--gold);
+  color: var(--on-gold);
+  padding: var(--space-xs) var(--space-m);
+  border-radius: var(--radius-s);
+
+  &:focus {
+    top: var(--space-xs);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The width of the content of a page. */
+.wrap {
+  width: min(100% - 2 * var(--space-l), var(--width-page));
+  margin-inline: auto;
+}
+
+/* Buttons are links or buttons with this class. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.7em 1.3em;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.2;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: var(--text);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  &.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--on-gold);
+
+    &:hover {
+      background: var(--gold-strong);
+      color: var(--on-gold);
+    }
+  }
+}
+
+/* A page heading band, for the pages that are not the home page. */
+.page-intro {
+  padding-block: var(--space-2xl) var(--space-xl);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(60rem 18rem at 85% -4rem, oklch(55% 0.12 175 / 0.16), transparent 70%),
+    radial-gradient(40rem 16rem at 10% -6rem, oklch(70% 0.12 85 / 0.12), transparent 70%);
+
+  & .eyebrow {
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: var(--step--1);
+    margin-bottom: var(--space-xs);
+  }
+
+  & p.lead {
+    color: var(--text-muted);
+    font-size: var(--step-1);
+    max-width: 60ch;
+    margin-top: var(--space-s);
+  }
+}
+
+/* Cards in a grid. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-l);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+
+  & h3 {
+    font-size: var(--step-1);
+  }
+
+  & p {
+    color: var(--text-muted);
+  }
+
+  & .card-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-top: var(--space-s);
+  }
+}
+
+a.card {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  & h3 {
+    color: var(--gold);
+  }
+}
+
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: var(--step--1);
+  font-weight: 600;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--text-muted);
+
+  &.official {
+    border-color: var(--aurora);
+    color: var(--aurora);
+  }
+
+  &.dll {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+}
+
+/* Notes in the text: a tip, a warning or a note. */
+.callout {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--note);
+  background: var(--bg-sunken);
+  border-radius: var(--radius-m);
+  padding: var(--space-m) var(--space-l);
+
+  & > strong:first-child {
+    display: block;
+    color: var(--note);
+    margin-bottom: var(--space-2xs);
+  }
+
+  &.warning {
+    border-left-color: var(--ember);
+
+    & > strong:first-child {
+      color: var(--ember);
+    }
+  }
+
+  &.tip {
+    border-left-color: var(--aurora);
+
+    & > strong:first-child {
+      color: var(--aurora);
+    }
+  }
+}
+
+/* Text in a docs page and in other long pages. */
+.prose {
+  max-width: var(--width-text);
+
+  & > * + * {
+    margin-top: var(--space-m);
+  }
+
+  & h2 {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-s);
+    font-size: var(--step-3);
+  }
+
+  & h3 {
+    margin-top: var(--space-xl);
+    font-size: var(--step-1);
+  }
+
+  & h4 {
+    margin-top: var(--space-l);
+    font-size: var(--step-0);
+    font-family: var(--font-text);
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.4em;
+
+    & li + li {
+      margin-top: var(--space-2xs);
+    }
+  }
+
+  & ol.steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+
+    & > li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 2.6em;
+      min-height: 2em;
+
+      &::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0.05em;
+        width: 1.8em;
+        height: 1.8em;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--bg-sunken);
+        border: 1px solid var(--line-strong);
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 0.85em;
+      }
+    }
+
+    & > li + li {
+      margin-top: var(--space-s);
+    }
+  }
+
+  & dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-xs) var(--space-l);
+
+    & dt {
+      font-weight: 600;
+    }
+
+    & dd {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    @media (width <= 40rem) {
+      grid-template-columns: 1fr;
+      gap: 0;
+
+      & dd {
+        margin-bottom: var(--space-s);
+      }
+    }
+  }
+
+  & figure img {
+    border-radius: var(--radius-m);
+    border: 1px solid var(--line);
+  }
+
+  & figcaption {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    margin-top: var(--space-xs);
+  }
+
+  & .table-scroll {
+    overflow-x: auto;
+  }
+}
+
+/* The anchor link after a heading. */
+.heading-anchor {
+  margin-left: 0.35em;
+  opacity: 0;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 400;
+
+  :is(h2, h3, h4):hover > &,
+  &:focus-visible {
+    opacity: 1;
+  }
+}

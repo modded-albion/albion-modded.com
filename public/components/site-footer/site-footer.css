@@ -1,0 +1,46 @@
+.site-footer {
+  margin-top: var(--space-3xl);
+  border-top: 1px solid var(--line);
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  padding-block: var(--space-xl);
+
+  & .wrap {
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  & h2 {
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    margin-bottom: var(--space-xs);
+  }
+
+  & ul {
+    list-style: none;
+    padding: 0;
+
+    & li + li {
+      margin-top: var(--space-2xs);
+    }
+  }
+
+  & a {
+    color: var(--text-muted);
+
+    &:hover {
+      color: var(--gold);
+    }
+  }
+
+  & .disclaimer {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-m);
+  }
+}

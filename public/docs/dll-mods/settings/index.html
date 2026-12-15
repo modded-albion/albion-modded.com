@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Settings and hotkeys – Modded Albion docs</title>
+  <meta name="description" content="The mods.json settings file, the menu bar and the hotkeys of the Modded Albion mod loader and its mods.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/" aria-current="page">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / DLL mods</p>
+        <h1>Settings and hotkeys</h1>
+        <p class="lead">Change the mods with the menu bar while you play, with hotkeys, or in the file mods.json.</p>
+      </header>
+      <div class="prose">
+        <p>There are three ways to change the settings. Use the menu bar first: it shows each setting with its help text and checks each value.</p>
+
+        <h2 id="the-menu-bar">The menu bar<a class="heading-anchor" href="#the-menu-bar" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>In the game, press <kbd>Esc</kbd> to open the game menu. The menu bar shows at the top of the screen.</li>
+          <li>Open the menu of a mod, for example <strong>Camera</strong> or <strong>Sky</strong>.</li>
+          <li>Change a value. The change works at once, and the loader saves it in <code>mods.json</code>.</li>
+        </ol>
+        <p>To keep the menu bar on the screen when the game menu is closed, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>. The menu <strong>Mod list</strong> turns each DLL mod and each mod zip on or off. A change in <strong>Mod list</strong> works after a restart of the game.</p>
+        <figure>
+          <img src="/img/menu-bar.webp" alt="The menu bar of the mod loader at the top of the game" width="800" height="450" loading="lazy">
+          <figcaption>The menu bar, pinned in the town.</figcaption>
+        </figure>
+
+        <h2 id="hotkeys">Hotkeys<a class="heading-anchor" href="#hotkeys" aria-label="Link to this section">#</a></h2>
+        <p>The hotkeys work while you play. A short message in the game tells you what changed.</p>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Keys</th><th>Mod</th><th>What it does</th><th>Name in mods.json</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd></td><td>Loader</td><td>Pin the menu bar on the screen</td><td><code>toggleOverlay</code></td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F10</kbd></td><td>Loader</td><td>Read <code>mods.json</code> again</td><td><code>reloadSettings</code></td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F11</kbd></td><td>Loader</td><td>Show the current settings</td><td><code>showSettings</code></td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F5</kbd></td><td>Camera</td><td>Turn the camera mod on or off</td><td><code>toggleCamera</code></td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F7</kbd></td><td>Camera</td><td>Change the pitch mode</td><td><code>cyclePitchMode</code></td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F8</kbd></td><td>Camera</td><td>Lock or free the cursor during a turn</td><td><code>toggleCursorLock</code></td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F1</kbd> to <kbd>Ctrl</kbd>+<kbd>F4</kbd></td><td>Camera</td><td>Save the view as spot 1 to 4</td><td><code>saveSpot1</code> … <code>saveSpot4</code></td></tr>
+            <tr><td><kbd>F1</kbd> to <kbd>F4</kbd></td><td>Camera</td><td>Go to spot 1 to 4</td><td><code>goToSpot1</code> … <code>goToSpot4</code></td></tr>
+            <tr><td><kbd>F5</kbd></td><td>Camera</td><td>Reset the view</td><td><code>resetView</code></td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F6</kbd></td><td>Sky</td><td>Turn the moon mod on or off</td><td><code>toggleMoon</code></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>To change a hotkey, add its name to the object <code>hotkeys.keys</code> in <code>mods.json</code>:</p>
+        <am-code label="mods.json"><pre><code>{
+          "hotkeys": {
+            "keys": { "toggleCamera": "Ctrl+Alt+C" }
+          }
+        }</code></pre></am-code>
+
+        <h2 id="the-file-mods-json">The file mods.json<a class="heading-anchor" href="#the-file-mods-json" aria-label="Link to this section">#</a></h2>
+        <p>The loader writes this file when you change a setting in the menu bar. You can also change it in a text editor while the game runs: the loader reads the changed file and uses it. Some settings work only after a restart of the game; the menu bar tells which.</p>
+        <p>The file is one JSON object. The loader reads its own keys. Each mod reads its own object: <code>camera</code>, <code>moon</code>, <code>sky</code>, <code>inspector</code>. A key that is not in the file keeps its default value.</p>
+        <am-code label="mods.json"><pre><code>{
+          "liveReload": true,
+          "overlay": { "enabled": true, "fontScale": 1.0 },
+          "modDlls": { "disabled": [] },
+          "mods": { "disabled": [] },
+          "camera": { "enabled": true, "pitch": true, "smoothZoom": true },
+          "moon": { "enabled": true, "latitude": 51.5, "longitude": -0.1 },
+          "sky": { "enabled": true, "aurora": "alignment" }
+        }</code></pre></am-code>
+
+        <h3 id="keys-of-the-loader">Keys of the loader<a class="heading-anchor" href="#keys-of-the-loader" aria-label="Link to this section">#</a></h3>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>liveReload</code></td><td><code>true</code></td><td>Watch <code>mods.json</code> and use a changed file while the game runs. Also needed for the hotkeys. Works after a restart.</td></tr>
+            <tr><td><code>hotkeys.enabled</code></td><td><code>true</code></td><td>Read the hotkeys.</td></tr>
+            <tr><td><code>hotkeys.messages</code></td><td><code>true</code></td><td>Show a short message when a hotkey changes something.</td></tr>
+            <tr><td><code>hotkeys.messageSeconds</code></td><td><code>2.0</code></td><td>How long the message stays, in seconds.</td></tr>
+            <tr><td><code>hotkeys.keys</code></td><td><code>{}</code></td><td>Your own hotkeys, by the name of the action.</td></tr>
+            <tr><td><code>overlay.enabled</code></td><td><code>true</code></td><td>Install the menu bar. Works after a restart.</td></tr>
+            <tr><td><code>overlay.fontScale</code></td><td><code>1.0</code></td><td>The size of the text of the menu bar.</td></tr>
+            <tr><td><code>modDlls.disabled</code></td><td><code>[]</code></td><td>The file names of the DLL mods that do not load, for example <code>"better_skybox.dll"</code>. Works after a restart.</td></tr>
+            <tr><td><code>mods.disabled</code></td><td><code>[]</code></td><td>The ids of the mod zips that do not load. Works after a restart.</td></tr>
+            <tr><td><code>mods.map</code></td><td>(none)</td><td>The id of the mod zip whose map the game loads. No value: the first mod zip with a map. An empty text: no map from a mod zip.</td></tr>
+            <tr><td><code>frameHook</code></td><td><code>false</code></td><td>Write a line to the log one time in each 3600 frames. For tests.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="callout warning">
+          <strong>A JSON error</strong>
+          If the file is not correct JSON, the loader keeps the settings that it has and writes the error in the log. Check commas and quotes first.
+        </div>
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/dll-mods/install/"><span>Previous</span>Install DLL mods</a>
+        <a class="next" href="/docs/dll-mods/troubleshooting/"><span>Next</span>When a DLL mod does not work</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

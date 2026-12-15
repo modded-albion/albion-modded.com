@@ -1,0 +1,55 @@
+/* All the design values of the site. Each colour has a dark value (the default, a night sky) and a light value. */
+:root {
+  color-scheme: dark light;
+
+  /* Fonts: system stacks from modernfontstacks.com. No web fonts. */
+  --font-text: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+  --font-code: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  /* A fluid type scale: from a 360 px to a 1280 px wide window. */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
+  --step-2: clamp(1.44rem, 1.3rem + 0.7vw, 1.9rem);
+  --step-3: clamp(1.73rem, 1.5rem + 1.15vw, 2.5rem);
+  --step-4: clamp(2.07rem, 1.7rem + 1.9vw, 3.4rem);
+  --step-5: clamp(2.5rem, 1.9rem + 3vw, 4.6rem);
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --radius-l: 1.25rem;
+  --width-text: 72ch;
+  --width-page: 76rem;
+  --header-height: 3.75rem;
+
+  /* Colours */
+  --night: oklch(17% 0.035 275);
+  --bg: light-dark(oklch(98.5% 0.005 270), var(--night));
+  --bg-raised: light-dark(oklch(100% 0 0), oklch(21% 0.04 275));
+  --bg-sunken: light-dark(oklch(95.5% 0.01 270), oklch(14.5% 0.03 275));
+  --bg-code: light-dark(oklch(96% 0.012 270), oklch(13% 0.03 275));
+  --text: light-dark(oklch(25% 0.03 275), oklch(92% 0.012 85));
+  --text-muted: light-dark(oklch(45% 0.03 275), oklch(74% 0.025 270));
+  --line: light-dark(oklch(88% 0.015 270), oklch(31% 0.04 275));
+  --line-strong: light-dark(oklch(78% 0.02 270), oklch(42% 0.05 275));
+  --gold: light-dark(oklch(52% 0.12 75), oklch(83% 0.13 85));
+  --gold-strong: light-dark(oklch(45% 0.12 70), oklch(88% 0.12 88));
+  --on-gold: oklch(20% 0.04 275);
+  --moon: oklch(96% 0.01 260);
+  --aurora: light-dark(oklch(52% 0.11 175), oklch(80% 0.12 170));
+  --ember: light-dark(oklch(52% 0.18 35), oklch(70% 0.17 40));
+  --note: light-dark(oklch(52% 0.13 255), oklch(76% 0.11 255));
+
+  --shadow: 0 1px 2px oklch(0% 0 0 / 0.15), 0 8px 24px oklch(0% 0 0 / 0.18);
+  --focus: 0 0 0 3px light-dark(oklch(60% 0.15 80 / 0.55), oklch(83% 0.13 85 / 0.6));
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>When a DLL mod does not work – Modded Albion docs</title>
+  <meta name="description" content="Find and fix the problems of the mod loader and DLL mods of Masters of Albion: logs, game updates, Proton and start-up problems.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/">Profiles and saves</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/" aria-current="page">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / DLL mods</p>
+        <h1>When a DLL mod does not work</h1>
+        <p class="lead">Start with the log. It tells what each mod did, and why a mod turned off.</p>
+      </header>
+      <div class="prose">
+        <h2 id="read-the-log">Read the log<a class="heading-anchor" href="#read-the-log" aria-label="Link to this section">#</a></h2>
+        <p>Each start of the game makes a new log, for example <code>mod-loader-20261215-185732-312.log</code>, in the folder <code>logs</code> next to <code>mods.json</code> (see <a href="/docs/dll-mods/#where-the-files-are">Where the files are</a>). Open the newest file in a text editor. Each line starts with the time and a level: <code>[info]</code>, <code>[warning]</code> or <code>[error]</code>. Look for <code>[error]</code> first.</p>
+        <p>A normal start has these lines, in this order:</p>
+        <am-code label="mod-loader log (shortened)"><pre><code>[info] start-up: the late start is complete
+        [info] menu bar: the first Present came through the hook ...
+        [info] start-up: the game ran 720 frames and is stable ...</code></pre></am-code>
+
+        <h2 id="there-is-no-log-and-no-menu-bar">There is no log, and no menu bar<a class="heading-anchor" href="#there-is-no-log-and-no-menu-bar" aria-label="Link to this section">#</a></h2>
+        <p>The game did not load the mod loader.</p>
+        <ol class="steps">
+          <li>Check that <code>version.dll</code> is in the game folder, next to <code>moa.exe</code>, and not in <code>mods</code>.</li>
+          <li>On Linux, check the launch option <code>WINEDLLOVERRIDES="version=n,b" %command%</code> (<a href="/docs/dll-mods/install/#install-on-linux-steam-with-proton">Install on Linux</a>). With no launch option, Proton uses its own <code>version.dll</code>, and the mods do not load.</li>
+          <li>Check that you started the game after the copy. Steam can verify the files of the game and remove files that are not from Steam. If <code>version.dll</code> is gone, copy it again.</li>
+        </ol>
+
+        <h2 id="the-log-has-a-new-line-the-last-start-of-the-game-did-not-complete">The log has a new line "THE LAST START OF THE GAME DID NOT COMPLETE"<a class="heading-anchor" href="#the-log-has-a-new-line-the-last-start-of-the-game-did-not-complete" aria-label="Link to this section">#</a></h2>
+        <p>The game stopped (or you stopped it) before the last start was stable. To keep the game safe, the loader turned off the menu bar and each DLL mod that the failed start used.</p>
+        <ol class="steps">
+          <li>Read the lines after it: they name the parts that the loader turned off.</li>
+          <li>Start the game again. If it starts correctly, turn the parts on again one at a time in the menu bar (<strong>Mod list</strong>), or remove their names from <code>modDlls.disabled</code> in <code>mods.json</code>.</li>
+          <li>If the game stops again with one part on, that part is the problem. Keep it off and report it (see below).</li>
+        </ol>
+        <div class="callout">
+          <strong>Do not stop the game while it loads</strong>
+          If you stop the game during a load, the game itself starts in Safe Mode the next time, with low graphics settings. Change the settings back in <strong>Settings &gt; Visuals</strong>.
+        </div>
+
+        <h2 id="a-mod-worked-and-after-a-game-update-it-does-not">A mod worked, and after a game update it does not<a class="heading-anchor" href="#a-mod-worked-and-after-a-game-update-it-does-not" aria-label="Link to this section">#</a></h2>
+        <p>A DLL mod finds parts of the game by name. A game update can change these names. The mod then turns off the part that it cannot find, and writes an <code>[error]</code> line that names it. Wait for a new release of the mod, and check <a href="/downloads/">Downloads</a>.</p>
+        <p>A mod zip names the game builds that it is for. After a game update the loader refuses it, and the log tells why:</p>
+        <am-code label="mod-loader log"><pre><code>[error] mods:   my-mod 1.0.0 (my-mod.zip) is refused: the mod is for the game build 8a91370f..., and the game is the build 240cb493...</code></pre></am-code>
+        <p>The maker of the mod must export it again for the new build.</p>
+
+        <h2 id="the-menu-bar-does-not-show">The menu bar does not show<a class="heading-anchor" href="#the-menu-bar-does-not-show" aria-label="Link to this section">#</a></h2>
+        <ul>
+          <li>The menu bar shows only while the game menu is open. Press <kbd>Esc</kbd>, or pin it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>.</li>
+          <li>Check that <code>overlay.enabled</code> is <code>true</code> in <code>mods.json</code>. The start-up guard can set it to <code>false</code> (see above).</li>
+          <li>Look for lines that start with <code>menu bar:</code> in the log.</li>
+        </ul>
+
+        <h2 id="report-a-problem">Report a problem<a class="heading-anchor" href="#report-a-problem" aria-label="Link to this section">#</a></h2>
+        <p>Open an issue in the GitHub repository of the mod (links on <a href="/mods/">Mods</a>). Attach the newest log, and tell us your system (Windows, or Linux with the Proton version) and what you did before the problem.</p>
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/dll-mods/settings/"><span>Previous</span>Settings and hotkeys</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

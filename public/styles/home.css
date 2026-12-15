@@ -1,0 +1,213 @@
+/* The home page. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-3xl) var(--space-2xl);
+  background: var(--night);
+  color: oklch(94% 0.012 85);
+  border-bottom: 1px solid oklch(31% 0.04 275);
+
+  /* Stars: small radial gradients in a repeated tile. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, oklch(100% 0 0 / 0.9), transparent 60%),
+      radial-gradient(1px 1px at 120px 80px, oklch(100% 0 0 / 0.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 200px 160px, oklch(100% 0 0 / 0.8), transparent 60%),
+      radial-gradient(1px 1px at 280px 40px, oklch(100% 0 0 / 0.5), transparent 60%),
+      radial-gradient(1px 1px at 330px 210px, oklch(100% 0 0 / 0.7), transparent 60%),
+      radial-gradient(1.5px 1.5px at 60px 220px, oklch(100% 0 0 / 0.6), transparent 60%),
+      radial-gradient(1px 1px at 170px 250px, oklch(100% 0 0 / 0.4), transparent 60%);
+    background-size: 360px 280px;
+    animation: twinkle 7s ease-in-out infinite alternate;
+  }
+
+  /* The aurora and a warm glow at the horizon. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 90%;
+    z-index: -1;
+    background:
+      radial-gradient(45% 60% at 25% 30%, oklch(72% 0.14 165 / 0.32), transparent 70%),
+      radial-gradient(35% 50% at 60% 20%, oklch(62% 0.15 300 / 0.28), transparent 70%),
+      radial-gradient(60% 50% at 80% 110%, oklch(70% 0.13 70 / 0.22), transparent 70%);
+    filter: blur(20px);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  & .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+
+  & h1 {
+    font-size: var(--step-5);
+    line-height: 1.02;
+
+    & span {
+      display: block;
+      color: oklch(85% 0.12 85);
+    }
+  }
+
+  & p.lead {
+    margin-top: var(--space-l);
+    font-size: var(--step-1);
+    color: oklch(82% 0.025 270);
+    max-width: 38ch;
+  }
+
+  & .actions {
+    margin-top: var(--space-xl);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  & .button:not(.primary) {
+    background: oklch(100% 0 0 / 0.06);
+    border-color: oklch(100% 0 0 / 0.25);
+    color: oklch(94% 0.012 85);
+  }
+
+  & .moon {
+    justify-self: center;
+    width: min(100%, 24rem);
+    aspect-ratio: 1;
+    /* The logo is a square picture of the sky: fade its edges into the sky of the page. */
+    mask-image: radial-gradient(circle closest-side, black 55%, transparent 100%);
+    animation: float 9s ease-in-out infinite;
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(6%) translateY(4%) scale(1.08);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (width <= 52rem) {
+  .hero .wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .hero .moon {
+    order: -1;
+    width: 9rem;
+    justify-self: start;
+  }
+}
+
+.section {
+  padding-block: var(--space-2xl);
+
+  & > .wrap > h2 {
+    margin-bottom: var(--space-xs);
+  }
+
+  & > .wrap > p.section-lead {
+    color: var(--text-muted);
+    max-width: 60ch;
+    margin-bottom: var(--space-xl);
+  }
+}
+
+/* Two ways to mod: the official system and the DLL mods. */
+.paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--space-l);
+
+  & .card {
+    padding: var(--space-xl);
+  }
+
+  & ul {
+    color: var(--text-muted);
+    padding-left: 1.2em;
+  }
+}
+
+/* Large screenshots with text. */
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-l);
+
+  & figure {
+    margin: 0;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+
+    & img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center 70%;
+    }
+
+    & figcaption {
+      padding: var(--space-m) var(--space-l);
+      color: var(--text-muted);
+
+      & strong {
+        display: block;
+        color: var(--text);
+        font-family: var(--font-display);
+        font-size: var(--step-1);
+      }
+    }
+  }
+}
+
+.how-tos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-s);
+
+  & a {
+    display: block;
+    height: 100%;
+    padding: var(--space-m) var(--space-l);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--bg-raised);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+
+    &::before {
+      content: "→ ";
+      color: var(--gold);
+    }
+
+    &:hover {
+      border-color: var(--gold);
+    }
+  }
+}

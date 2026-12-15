@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Profiles and saves – Modded Albion docs</title>
+  <meta name="description" content="How Masters of Albion keeps the saves of each mod apart, and how to copy saves into a mod or load a day.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/" aria-current="page">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main" class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <!-- part:docs-nav -->
+      <details open>
+        <summary>Start</summary>
+        <ul>
+          <li><a href="/docs/">Docs home</a></li>
+          <li><a href="/docs/getting-started/">Make your first mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Official modding</summary>
+        <ul>
+          <li><a href="/docs/official/play-mods/">Play mods</a></li>
+          <li><a href="/docs/official/profiles-and-saves/" aria-current="page">Profiles and saves</a></li>
+          <li><a href="/docs/official/publish/">Publish a mod</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>DLL mods</summary>
+        <ul>
+          <li><a href="/docs/dll-mods/">What DLL mods are</a></li>
+          <li><a href="/docs/dll-mods/install/">Install DLL mods</a></li>
+          <li><a href="/docs/dll-mods/settings/">Settings and hotkeys</a></li>
+          <li><a href="/docs/dll-mods/troubleshooting/">When a DLL mod does not work</a></li>
+        </ul>
+      </details>
+      <!-- /part:docs-nav -->
+    </nav>
+    <article class="docs-article" id="doc">
+      <header>
+        <p class="breadcrumbs"><a href="/docs/">Docs</a> / Official modding</p>
+        <h1>Profiles and saves</h1>
+        <p class="lead">Each mod has its own saves. You can copy saves into a mod, or start a mod from the start of a day.</p>
+      </header>
+      <div class="prose">
+        <h2 id="what-a-profile-is">What a profile is<a class="heading-anchor" href="#what-a-profile-is" aria-label="Link to this section">#</a></h2>
+        <p>A <strong>profile</strong> is one mod and its own folder of saves. When you activate a mod for the first time, the game makes a new profile for it, with an empty save folder. The game then loads and writes saves only in the folder of the active profile.</p>
+        <ul>
+          <li>The saves of the base game are in the profile <strong>Default</strong>.</li>
+          <li>The game cannot load a save of the base game in a mod, or a save of a mod in the base game. This is by design.</li>
+          <li>If you copy saves between profiles, the mod changes only the copies. The originals stay safe.</li>
+        </ul>
+        <p>22cans made profiles this way so that one mod can have more than one play-through, and for a future version that loads more than one mod.</p>
+
+        <div class="callout warning">
+          <strong>Back up your saves</strong>
+          The tools below copy and replace saves. A wrong selection can replace saves that you want to keep. Make a copy of your save folder before you use them.
+        </div>
+
+        <h2 id="copy-your-saves-into-a-mod">Copy your saves into a mod<a class="heading-anchor" href="#copy-your-saves-into-a-mod" aria-label="Link to this section">#</a></h2>
+        <p>Do this to play a mod from the day that you reached in the base game.</p>
+        <ol class="steps">
+          <li>Open the Modding Menu, then the tab <strong>Advanced Management</strong>.</li>
+          <li>Click <strong>Transfer Saves</strong>.</li>
+          <li>Select the mod that gets the saves.</li>
+          <li>For <strong>Action</strong>, select <strong>Copy or restore saves</strong>.</li>
+          <li>For the source, select <strong>Default</strong> (the base game). You can also select the profile of another mod.</li>
+          <li>Select <strong>Everything</strong>.</li>
+          <li>Click <strong>Copy Save</strong>, then go back to the game.</li>
+        </ol>
+        <div class="callout">
+          <strong>A save in the middle of a day</strong>
+          A mod can change the flow script of the day that you play. Then a save from the middle of that day can go wrong. To be safe, use <strong>Load Day</strong> on the title screen, or <a href="#start-a-mod-from-the-start-of-a-day">start the mod from the start of a day</a>.
+        </div>
+        <p>The game cannot make sure that a copied save works as the mod maker wants: a mod can change anything.</p>
+
+        <h2 id="start-a-mod-from-the-start-of-a-day">Start a mod from the start of a day<a class="heading-anchor" href="#start-a-mod-from-the-start-of-a-day" aria-label="Link to this section">#</a></h2>
+        <p>Each day of the game starts at a save point. You can load the save of one day into the profile of a mod. Use this to test the part of a mod that starts on a later day.</p>
+        <ol class="steps">
+          <li>Open <strong>Advanced Management</strong>, then click <strong>Transfer Saves</strong>.</li>
+          <li>Select the mod.</li>
+          <li>For <strong>Action</strong>, select <strong>Load a day save</strong>.</li>
+          <li>For the source, select <strong>Default</strong>.</li>
+          <li>Select the day, for example <strong>Day 6</strong>.</li>
+          <li>Click <strong>Load Day Save</strong>.</li>
+          <li>Make sure that the mod is the active profile, then go back to the game.</li>
+        </ol>
+
+        <h2 id="select-the-active-profile">Select the active profile<a class="heading-anchor" href="#select-the-active-profile" aria-label="Link to this section">#</a></h2>
+        <p>The tab <strong>Advanced Management</strong> shows the active profile. Select the profile that you want to play, then go back to the title screen. The title screen then shows the saves of that profile.</p>
+      </div>
+      <!-- part:page-nav -->
+      <nav class="page-nav" aria-label="Previous and next page">
+        <a class="previous" href="/docs/official/play-mods/"><span>Previous</span>Play mods</a>
+        <a class="next" href="/docs/official/publish/"><span>Next</span>Publish a mod</a>
+      </nav>
+      <!-- /part:page-nav -->
+    </article>
+    <aside class="docs-aside"><am-toc for="doc"></am-toc></aside>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>

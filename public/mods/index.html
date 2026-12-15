@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- part:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#14122a">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/index.css">
+  <script type="module" src="/index.js" defer></script>
+  <!-- /part:head -->
+  <title>Mods – Modded Albion</title>
+  <meta name="description" content="The DLL mods of Modded Albion for Masters of Albion: the mod loader, the improved camera, the better skybox, the inspector and the map editor.">
+</head>
+<body>
+  <!-- part:header -->
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34">Modded Albion</a>
+      <nav id="site-nav" popover aria-label="Main">
+        <ol>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/" aria-current="page">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ol>
+      </nav>
+      <div class="header-end">
+        <a class="icon-link" href="https://github.com/modded-albion" aria-label="Modded Albion on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+        <button class="menu-button" popovertarget="site-nav" popovertargetaction="toggle" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+  <!-- /part:header -->
+  <main id="main">
+    <div class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">Mods</p>
+        <h1>Our mods</h1>
+        <p class="lead">DLL mods change parts of the game that scripts cannot reach. Each one needs the mod loader. All of them are free and open on GitHub.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cards">
+          <article class="card">
+            <span class="tag dll">Needed by the others</span>
+            <h3 id="mod-loader">Mod loader<a class="heading-anchor" href="#mod-loader" aria-label="Link to this section">#</a></h3>
+            <p>A proxy <code>version.dll</code> next to <code>moa.exe</code>. It loads the mod DLLs and mod zips from the <code>mods</code> folder of the game, and adds a menu bar where you change the settings of each mod while you play.</p>
+            <div class="card-links">
+              <a class="button primary" href="/downloads/#mod-loader">Download</a>
+              <a class="button" href="https://github.com/modded-albion/albion-mod-loader">Source</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="tag dll">DLL mod</span>
+            <h3 id="improved-camera">Improved camera<a class="heading-anchor" href="#improved-camera" aria-label="Link to this section">#</a></h3>
+            <p>The camera turns about the hand, and the zoom and the turn are much smoother. Zoom goes to the hand. Drag with the middle mouse button to tilt the view up to the sky. Objects near the camera become see-through.</p>
+            <div class="card-links">
+              <a class="button primary" href="/downloads/#improved-camera">Download</a>
+              <a class="button" href="https://github.com/modded-albion/albion-improved-camera-mod">Source</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="tag dll">DLL mod</span>
+            <h3 id="better-skybox">Better skybox<a class="heading-anchor" href="#better-skybox" aria-label="Link to this section">#</a></h3>
+            <p>The real moon: its phase, its place in the sky and its light follow your computer clock. A night sky with real stars. Auroras when you are good, a blood-red moon when you are evil.</p>
+            <div class="card-links">
+              <a class="button primary" href="/downloads/#better-skybox">Download</a>
+              <a class="button" href="https://github.com/modded-albion/albion-improved-sky-mod">Source</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="tag">For modders</span>
+            <h3 id="inspector">Inspector<a class="heading-anchor" href="#inspector" aria-label="Link to this section">#</a></h3>
+            <p>A local server (127.0.0.1 only) that answers questions about the running game in JSON: the state of each mod, the objects of the game, and a full dump of the game types. Tools and tests use it.</p>
+            <div class="card-links">
+              <a class="button primary" href="/downloads/#inspector">Download</a>
+              <a class="button" href="https://github.com/modded-albion/albion-inspector-mod">Source</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="tag">Tool</span>
+            <h3 id="albion-editor">Albion Editor<a class="heading-anchor" href="#albion-editor" aria-label="Link to this section">#</a></h3>
+            <p>A map editor with a 3D view: land, objects, districts, regions, paths, quests and flow scripts. It makes new throwables, weapons and spells from glTF models, and exports mod zips for the mod loader.</p>
+            <div class="card-links">
+              <a class="button primary" href="/downloads/#editor">Download</a>
+              <a class="button" href="https://github.com/modded-albion/albion-editor">Source</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2 id="menu-bar">Change settings while you play</h2>
+        <p>The mod loader adds a menu bar at the top of the game. Each mod has a menu with its settings. A change works at once, and the loader saves it in <code>mods.json</code>.</p>
+        <figure>
+          <img src="/img/menu-bar.webp" alt="The menu bar of the mod loader at the top of the game, with the menus Sky, Camera, Inspector, Mod list, Mods and Help" width="800" height="450" loading="lazy">
+          <figcaption>The menu bar of the mod loader in the town.</figcaption>
+        </figure>
+        <h2 id="official-mods">Mods made with the official system</h2>
+        <p>Mods made in the Modding Menu of the game are on the Steam Workshop. Open the Modding Menu from the title screen to find them. 22cans made some official mods, for example <em>Stanley's Quest</em>, <em>Freebuild</em> and <em>Template</em>. To make your own, read <a href="/docs/getting-started/">Getting started</a>.</p>
+        <div class="callout">
+          <strong>Official mods and DLL mods</strong>
+          The official system loads one mod at a time. The mod loader is a separate system: it loads its DLL mods and mod zips next to the game, with or without an official mod. We have not tested yet each DLL mod together with each official mod.
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- part:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <section>
+        <h2>Modded Albion</h2>
+        <p>Mods, tools and guides for Masters of Albion, made by players.</p>
+      </section>
+      <section>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Homepage</a></li>
+          <li><a href="/docs/">Docs</a></li>
+          <li><a href="/mods/">Mods</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source</h2>
+        <ul>
+          <li><a href="https://github.com/modded-albion">GitHub organisation</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com">This website</a></li>
+          <li><a href="https://github.com/modded-albion/albion-modded.com/issues">Report a problem with the docs</a></li>
+        </ul>
+      </section>
+      <p class="disclaimer">Modded Albion is a project by players. It is not made, approved or supported by 22cans. Masters of Albion and its art are the property of 22cans. Screenshots show the game with our mods.</p>
+    </div>
+  </footer>
+  <!-- /part:footer -->
+</body>
+</html>
