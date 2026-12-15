@@ -250,10 +250,181 @@ def check() -> int:
                 problems.append(
                     f"{page.relative_to(ROOT)}: the link {link} goes to no anchor"
                 )
+    for name, text in crawler_files().items():
+        target = PUBLIC / name
+        if not target.exists() or target.read_text(encoding="utf-8") != text:
+            problems.append(f"public/{name} is old (run: python3 tools/site.py sync)")
     for problem in problems:
         print(problem)
     print(f"{len(collected)} pages, {len(problems)} problems")
     return 1 if problems else 0
+
+
+SITE = "https://albion-modded.com"
+SUMMARY = (
+    "Guides, references and mods for Masters of Albion (a game by 22cans). The docs explain the official modding "
+    "system of the game (flow scripts in .MOA files, REACTXLS data tables in JSON, voice over), step by step, with a "
+    "reference of every flow script command and every data table. A separate section covers the unofficial mod "
+    "loader of Modded Albion (DLL mods and mod zips), which 22cans does not support."
+)
+
+
+class TextOf(HTMLParser):
+    """The text of the <article> (or else the <main>) of a page, as Markdown-like plain text for AI agents."""
+
+    SKIP = ("nav", "aside", "script", "style")
+
+    def __init__(self, root: str):
+        super().__init__(convert_charrefs=True)
+        self.out, self.inside, self.skip, self.pre, self.href, self.want = (
+            [],
+            0,
+            [],
+            False,
+            None,
+            root,
+        )
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == self.want:
+            self.inside += 1
+        if not self.inside:
+            return
+        if (
+            self.skip
+            or tag in self.SKIP
+            or "heading-anchor" in (values.get("class") or "")
+        ):
+            if tag not in ("br", "img", "input", "meta", "link"):
+                self.skip.append(tag)
+            return
+        if tag in ("h1", "h2", "h3", "h4"):
+            self.out.append("\n\n" + "#" * int(tag[1]) + " ")
+        elif tag in ("p", "div", "section", "table", "dl", "figure", "ul", "ol"):
+            self.out.append("\n\n")
+        elif tag == "li":
+            self.out.append("\n- ")
+        elif tag in ("tr", "dt"):
+            self.out.append("\n")
+        elif tag in ("td", "th", "dd"):
+            self.out.append(" | ")
+        elif tag == "pre":
+            self.pre = True
+            self.out.append("\n\n```\n")
+        elif tag == "code" and not self.pre:
+            self.out.append("`")
+        elif tag == "a" and (values.get("href") or "").startswith("/"):
+            self.href = SITE + values["href"]
+
+    def handle_endtag(self, tag):
+        if not self.inside:
+            return
+        if self.skip:
+            if tag == self.skip[-1]:
+                self.skip.pop()
+            return
+        if tag == "strong":
+            self.out.append(" ")
+        if tag == "pre":
+            self.pre = False
+            self.out.append("\n```\n")
+        elif tag == "code" and not self.pre:
+            self.out.append("`")
+        elif tag == "a" and self.href:
+            self.out.append(f" ({self.href})")
+            self.href = None
+        if tag == self.want:
+            self.inside -= 1
+
+    def handle_data(self, data):
+        if not self.inside or self.skip:
+            return
+        self.out.append(data if self.pre else re.sub(r"\s+", " ", data))
+
+    def text(self) -> str:
+        text = "".join(self.out)
+        text = re.sub(r"[ \t]+\n", "\n", text)
+        return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def page_info(page: Path):
+    text = page.read_text(encoding="utf-8")
+    title = re.search(r"<title>(.*?)</title>", text, re.DOTALL)
+    description = re.search(r'<meta name="description" content="([^"]*)"', text)
+    title = html.unescape(title[1]).split(" – ")[0].strip() if title else url_of(page)
+    return title, html.unescape(description[1]) if description else ""
+
+
+def crawler_files() -> dict:
+    """robots.txt, sitemap.xml, llms.txt and llms-full.txt, made from the pages."""
+    order = ["/", "/mods/", "/downloads/"] + [url for url, _ in docs_order()]
+    urls = [url_of(p) for p in pages()]
+    order += sorted(u for u in urls if u not in order)
+    info = {url_of(p): page_info(p) for p in pages()}
+    files = {
+        "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n",
+        "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in order)
+        + "</urlset>\n",
+    }
+    # llms.txt (https://llmstxt.org): the groups of the docs navigation, then the reference pages.
+    lines = [
+        f"# Modded Albion\n\n> {SUMMARY}\n",
+        f"The full text of all the docs is in {SITE}/llms-full.txt (one file).\n",
+        "## Site\n",
+    ]
+    lines += [
+        f"- [{info[u][0]}]({SITE}{u}): {info[u][1]}"
+        for u in ("/", "/mods/", "/downloads/")
+    ]
+    nav = (PARTS / "docs-nav.html").read_text(encoding="utf-8")
+    listed = {"/", "/mods/", "/downloads/"}
+    part = ""
+    for group in re.finditer(
+        r'<p class="docs-nav-part[^"]*">(.*?)</p>|<summary>(.*?)</summary>(.*?)</details>',
+        nav,
+        re.DOTALL,
+    ):
+        if group[1]:
+            part = html.unescape(group[1])
+            continue
+        lines.append(
+            f"\n## {part}: {html.unescape(group[2])}\n"
+            if part
+            else f"\n## {html.unescape(group[2])}\n"
+        )
+        for url in re.findall(r'<a href="([^"]+)"', group[3]):
+            lines.append(f"- [{info[url][0]}]({SITE}{url}): {info[url][1]}")
+            listed.add(url)
+    rest = [u for u in order if u not in listed]
+    for name, prefix in (
+        ("Command reference by topic", "/docs/flow-script/commands/"),
+        ("Data tables, one page each", "/docs/data/"),
+    ):
+        group = [u for u in rest if u.startswith(prefix)]
+        if group:
+            lines.append(f"\n## {name}\n")
+            lines += [f"- [{info[u][0]}]({SITE}{u}): {info[u][1]}" for u in group]
+            listed.update(group)
+    others = [u for u in rest if u not in listed]
+    if others:
+        lines.append("\n## Other pages\n")
+        lines += [f"- [{info[u][0]}]({SITE}{u}): {info[u][1]}" for u in others]
+    files["llms.txt"] = "\n".join(lines) + "\n"
+    full = [
+        f"# Modded Albion: the full docs\n\n> {SUMMARY}\n\nSource: {SITE}/ (each page below starts with its URL).\n"
+    ]
+    for u in order:
+        if not u.startswith("/docs/"):
+            continue
+        source = (PUBLIC / u.strip("/") / "index.html").read_text(encoding="utf-8")
+        parser = TextOf("article" if "<article" in source else "main")
+        parser.feed(source)
+        full.append(f"\n\n---\n\nURL: {SITE}{u}\n\n{parser.text()}\n")
+    files["llms-full.txt"] = "".join(full)
+    return files
 
 
 def sync() -> int:
@@ -263,6 +434,11 @@ def sync() -> int:
         if changed != text:
             page.write_text(changed, encoding="utf-8")
             print(f"updated {page.relative_to(ROOT)}")
+    for name, text in crawler_files().items():
+        target = PUBLIC / name
+        if not target.exists() or target.read_text(encoding="utf-8") != text:
+            target.write_text(text, encoding="utf-8")
+            print(f"updated public/{name}")
     return check()
 
 

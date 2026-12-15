@@ -1,0 +1,132 @@
+# Modded Albion
+
+> Guides, references and mods for Masters of Albion (a game by 22cans). The docs explain the official modding system of the game (flow scripts in .MOA files, REACTXLS data tables in JSON, voice over), step by step, with a reference of every flow script command and every data table. A separate section covers the unofficial mod loader of Modded Albion (DLL mods and mod zips), which 22cans does not support.
+
+The full text of all the docs is in https://albion-modded.com/llms-full.txt (one file).
+
+## Site
+
+- [Modded Albion](https://albion-modded.com/): Guides, references and mods for Masters of Albion: learn the game's official modding step by step, and get DLL mods for a better camera and a real night sky.
+- [Mods](https://albion-modded.com/mods/): The DLL mods of Modded Albion for Masters of Albion: the mod loader, the improved camera, the better skybox, the inspector and the map editor.
+- [Downloads](https://albion-modded.com/downloads/): Download the mod loader, the improved camera, the better skybox, the inspector and the Albion Editor for Masters of Albion.
+
+## Official modding: Start
+
+- [Docs](https://albion-modded.com/docs/): The Modded Albion docs: make mods for Masters of Albion with flow scripts and data tables, step by step, and install and use DLL mods.
+- [Make your first mod](https://albion-modded.com/docs/getting-started/): Make your first Masters of Albion mod: create a local mod in the Modding Menu, change a line of dialogue in a flow script, check it, and see it in the game.
+
+## Official modding: How-to guides
+
+- [How-to guides](https://albion-modded.com/docs/how-to/): Step-by-step guides for Masters of Albion mods: add an item, add a character, change prices, settings, creatures, night spawns, buildings and more.
+- [Make a character speak](https://albion-modded.com/docs/how-to/make-a-character-speak/): Write dialogue in a Masters of Albion flow script with Message, MessageHold and MessageInterrupted: speakers, portraits, screen positions, voice-over IDs and the table of built-in speakers.
+- [Add a new item](https://albion-modded.com/docs/how-to/add-an-item/): Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using a model of the game.
+- [Change the price or a value of an item](https://albion-modded.com/docs/how-to/change-an-item-value/): Change the price, value or another field of an item in a Masters of Albion mod.
+- [Change the starting money and other settings](https://albion-modded.com/docs/how-to/change-starting-money/): Change the starting money, the pay interval and the other global settings of Masters of Albion in NGSettings.
+- [Add a character and spawn it](https://albion-modded.com/docs/how-to/add-a-character/): Add a new character to Masters of Albion in MAWorkerInfo and make it appear with a flow script.
+- [Change a creature](https://albion-modded.com/docs/how-to/change-a-creature/): Change the health, speed and damage of a creature in a Masters of Albion mod.
+- [Change what spawns at night](https://albion-modded.com/docs/how-to/change-night-spawns/): Change the creatures that spawn at night, and the night difficulty, in a Masters of Albion mod.
+- [Change a building](https://albion-modded.com/docs/how-to/change-a-building/): Change the production, stock and workers of a building in a Masters of Albion mod.
+- [Change a hand power or a research cost](https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/): Change the levels of a hand power or the cost of a research item in a Masters of Albion mod.
+- [Add an order](https://albion-modded.com/docs/how-to/add-an-order/): Add a new order (a request for goods) in a Masters of Albion mod.
+- [Add a decoration](https://albion-modded.com/docs/how-to/add-a-decoration/): Why an official Masters of Albion mod cannot add a new decoration, and what to do in place of it.
+- [Change one value of a table](https://albion-modded.com/docs/how-to/change-one-value/): Change one value of a big Masters of Albion data table with a small .override patch, and keep the rest of the table.
+
+## Official modding: Flow scripts
+
+- [How flow scripts work](https://albion-modded.com/docs/flow-script/): How Masters of Albion flow scripts (.MOA files) are made: files, sections, how a script starts, the layout of a file, comments, and saved games.
+- [Commands and arguments](https://albion-modded.com/docs/flow-script/statements/): How to write a Masters of Albion flow script statement: the form of a call, quotes and brackets, how the game picks a command, and every kind of argument, with the typed references such as Pos, Building and WorkerInfo.
+- [Conditions, waits and parallel sections](https://albion-modded.com/docs/flow-script/control-flow/): Control flow in Masters of Albion flow scripts: Where and Else, conditions, labels and jumps, memory variables, checks, waits, parallel sections, choices and night results.
+- [Command reference](https://albion-modded.com/docs/flow-script/commands/): Every command of the Masters of Albion flow script language, by topic and from A to Z, with arguments, waits and examples.
+- [More commands](https://albion-modded.com/docs/flow-script/commands/more/): The Masters of Albion flow script commands that the game accepts but the official command list does not document.
+
+## Official modding: Data tables
+
+- [Data tables](https://albion-modded.com/docs/data/): How Masters of Albion mods change the REACTXLS data tables: the JSON format, how the game reads them, how tables refer to each other, and the list of all 49 tables.
+
+## Official modding: Mods in the game
+
+- [Play mods](https://albion-modded.com/docs/official/play-mods/): Find, download, activate and turn off official mods of Masters of Albion in the Modding Menu.
+- [Profiles and saves](https://albion-modded.com/docs/official/profiles-and-saves/): How Masters of Albion keeps the saves of each mod apart, and how to copy saves into a mod or load a day.
+- [Find and fix errors](https://albion-modded.com/docs/official/errors/): Every message of Verify Scripts in the Masters of Albion Modding Menu, what it means and how to fix it, and the error log of the game while it plays.
+- [Mod files and folders](https://albion-modded.com/docs/official/mod-files/): Reference for the files of a Masters of Albion mod: the folders, mod.json, how mod files replace the files of the game, and the allowed file types.
+- [Change part of a file with .override](https://albion-modded.com/docs/official/override-patches/): Use a .override patch file to change some lines or cells of a Masters of Albion flow script or data table without a copy of the whole file.
+- [Publish a mod](https://albion-modded.com/docs/official/publish/): Publish a Masters of Albion mod on the Steam Workshop from the Modding Menu, and update it later.
+
+## Unofficial / Advanced modding: Mod loader and DLL mods
+
+- [Unofficial / Advanced modding](https://albion-modded.com/docs/advanced/): Unofficial and advanced modding of Masters of Albion with the Modded Albion mod loader: DLL mods, mod zips with new 3D models, map overrides and tools. Not made or supported by 22cans.
+- [Install DLL mods](https://albion-modded.com/docs/advanced/install/): Install the mod loader and DLL mods for Masters of Albion on Windows, and on Linux with Steam Proton.
+- [Settings and hotkeys](https://albion-modded.com/docs/advanced/settings/): The mods.json settings file, the menu bar and the hotkeys of the Modded Albion mod loader and its mods.
+- [When a DLL mod does not work](https://albion-modded.com/docs/advanced/troubleshooting/): Find and fix the problems of the mod loader and DLL mods of Masters of Albion: logs, game updates, Proton and start-up problems.
+
+## Command reference by topic
+
+- [Buildings, stock and orders](https://albion-modded.com/docs/flow-script/commands/buildings-stock-orders/): The Masters of Albion flow script commands for buildings, stock and orders: what each one does, its arguments, whether it waits, and a real example.
+- [Camera](https://albion-modded.com/docs/flow-script/commands/camera/): The Masters of Albion flow script commands for camera: what each one does, its arguments, whether it waits, and a real example.
+- [Characters](https://albion-modded.com/docs/flow-script/commands/characters/): The Masters of Albion flow script commands for characters: what each one does, its arguments, whether it waits, and a real example.
+- [Control flow](https://albion-modded.com/docs/flow-script/commands/control-flow/): The Masters of Albion flow script commands for control flow: what each one does, its arguments, whether it waits, and a real example.
+- [Day tasks](https://albion-modded.com/docs/flow-script/commands/day-tasks/): The Masters of Albion flow script commands for day tasks: what each one does, its arguments, whether it waits, and a real example.
+- [Decisions and choices](https://albion-modded.com/docs/flow-script/commands/decisions-choices/): The Masters of Albion flow script commands for decisions and choices: what each one does, its arguments, whether it waits, and a real example.
+- [Dialogue and messages](https://albion-modded.com/docs/flow-script/commands/dialogue/): The Masters of Albion flow script commands for dialogue and messages: what each one does, its arguments, whether it waits, and a real example.
+- [Memory (variables)](https://albion-modded.com/docs/flow-script/commands/memory-variables/): The Masters of Albion flow script commands for memory (variables): what each one does, its arguments, whether it waits, and a real example.
+- [Movement and animation](https://albion-modded.com/docs/flow-script/commands/movement-animation/): The Masters of Albion flow script commands for movement and animation: what each one does, its arguments, whether it waits, and a real example.
+- [Night, combat and the crypt](https://albion-modded.com/docs/flow-script/commands/night-combat-crypt/): The Masters of Albion flow script commands for night, combat and the crypt: what each one does, its arguments, whether it waits, and a real example.
+- [Quests](https://albion-modded.com/docs/flow-script/commands/quests/): The Masters of Albion flow script commands for quests: what each one does, its arguments, whether it waits, and a real example.
+- [Rewards and unlocks](https://albion-modded.com/docs/flow-script/commands/rewards-unlocks/): The Masters of Albion flow script commands for rewards and unlocks: what each one does, its arguments, whether it waits, and a real example.
+- [Saving](https://albion-modded.com/docs/flow-script/commands/saving/): The Masters of Albion flow script commands for saving: what each one does, its arguments, whether it waits, and a real example.
+- [Time, audio and video](https://albion-modded.com/docs/flow-script/commands/time-audio-video/): The Masters of Albion flow script commands for time, audio and video: what each one does, its arguments, whether it waits, and a real example.
+- [Tournaments](https://albion-modded.com/docs/flow-script/commands/tournaments/): The Masters of Albion flow script commands for tournaments: what each one does, its arguments, whether it waits, and a real example.
+- [Interface, HUD and helpers](https://albion-modded.com/docs/flow-script/commands/ui-hud-helpers/): The Masters of Albion flow script commands for interface, hud and helpers: what each one does, its arguments, whether it waits, and a real example.
+- [World objects](https://albion-modded.com/docs/flow-script/commands/world-objects/): The Masters of Albion flow script commands for world objects: what each one does, its arguments, whether it waits, and a real example.
+
+## Data tables, one page each
+
+- [BCCharacterStatsInfo](https://albion-modded.com/docs/data/bccharacterstatsinfo/): The Masters of Albion data table BCCharacterStatsInfo (REACTXLS/NGBalance/NGKnack/BCCharacterStatsInfo.json): every field, its type, an example and what it does.
+- [DropTable](https://albion-modded.com/docs/data/droptable/): The Masters of Albion data table DropTable (REACTXLS/NGBalance/NGKnack/DropTable.json): every field, its type, an example and what it does.
+- [MAAlignmentAction](https://albion-modded.com/docs/data/maalignmentaction/): The Masters of Albion data table MAAlignmentAction (REACTXLS/NGBalance/NGKnack/MAAlignmentAction.json): every field, its type, an example and what it does.
+- [MAAttackCombo](https://albion-modded.com/docs/data/maattackcombo/): The Masters of Albion data table MAAttackCombo (REACTXLS/NGBalance/NGKnack/MAAttackCombo.json): every field, its type, an example and what it does.
+- [MAAttackSkill](https://albion-modded.com/docs/data/maattackskill/): The Masters of Albion data table MAAttackSkill (REACTXLS/NGBalance/NGKnack/MAAttackSkill.json): every field, its type, an example and what it does.
+- [MACalenderInfo](https://albion-modded.com/docs/data/macalenderinfo/): The Masters of Albion data table MACalenderInfo (REACTXLS/NGBalance/NGKnack/MACalenderInfo.json): every field, its type, an example and what it does.
+- [MACameraControl](https://albion-modded.com/docs/data/macameracontrol/): The Masters of Albion data table MACameraControl (REACTXLS/NGBalance/NGKnack/MACameraControl.json): every field, its type, an example and what it does.
+- [MAChestAndDigInfo](https://albion-modded.com/docs/data/machestanddiginfo/): The Masters of Albion data table MAChestAndDigInfo (REACTXLS/NGBalance/NGKnack/MAChestAndDigInfo.json): every field, its type, an example and what it does.
+- [MAComponentInfo](https://albion-modded.com/docs/data/macomponentinfo/): The Masters of Albion data table MAComponentInfo (REACTXLS/NGBalance/NGKnack/MAComponentInfo.json): every field, its type, an example and what it does.
+- [MACreatureInfo](https://albion-modded.com/docs/data/macreatureinfo/): The Masters of Albion data table MACreatureInfo (REACTXLS/NGBalance/NGKnack/MACreatureInfo.json): every field, its type, an example and what it does.
+- [MACreatureSpawnInfo](https://albion-modded.com/docs/data/macreaturespawninfo/): The Masters of Albion data table MACreatureSpawnInfo (REACTXLS/NGBalance/NGKnack/MACreatureSpawnInfo.json): every field, its type, an example and what it does.
+- [MADrawerInfo](https://albion-modded.com/docs/data/madrawerinfo/): The Masters of Albion data table MADrawerInfo (REACTXLS/NGBalance/NGKnack/MADrawerInfo.json): every field, its type, an example and what it does.
+- [MAFactionInfo](https://albion-modded.com/docs/data/mafactioninfo/): The Masters of Albion data table MAFactionInfo (REACTXLS/NGBalance/NGKnack/MAFactionInfo.json): every field, its type, an example and what it does.
+- [MAGameInfo](https://albion-modded.com/docs/data/magameinfo/): The Masters of Albion data table MAGameInfo (REACTXLS/NGBalance/NGKnack/MAGameInfo.json): every field, its type, an example and what it does.
+- [MAHandPowerInfo](https://albion-modded.com/docs/data/mahandpowerinfo/): The Masters of Albion data table MAHandPowerInfo (REACTXLS/NGBalance/NGKnack/MAHandPowerInfo.json): every field, its type, an example and what it does.
+- [MAHarvest](https://albion-modded.com/docs/data/maharvest/): The Masters of Albion data table MAHarvest (REACTXLS/NGBalance/NGKnack/MAHarvest.json): every field, its type, an example and what it does.
+- [MAHeroLevelInfo](https://albion-modded.com/docs/data/maherolevelinfo/): The Masters of Albion data table MAHeroLevelInfo (REACTXLS/NGBalance/NGKnack/MAHeroLevelInfo.json): every field, its type, an example and what it does.
+- [MAMarketForce](https://albion-modded.com/docs/data/mamarketforce/): The Masters of Albion data table MAMarketForce (REACTXLS/NGBalance/NGKnack/MAMarketForce.json): every field, its type, an example and what it does.
+- [MAMessageType](https://albion-modded.com/docs/data/mamessagetype/): The Masters of Albion data table MAMessageType (REACTXLS/NGBalance/NGKnack/MAMessageType.json): every field, its type, an example and what it does.
+- [MANightCardInfo](https://albion-modded.com/docs/data/manightcardinfo/): The Masters of Albion data table MANightCardInfo (REACTXLS/NGBalance/NGKnack/MANightCardInfo.json): every field, its type, an example and what it does.
+- [MAOrderGiver](https://albion-modded.com/docs/data/maordergiver/): The Masters of Albion data table MAOrderGiver (REACTXLS/NGBalance/NGKnack/MAOrderGiver.json): every field, its type, an example and what it does.
+- [MAOrderInfo](https://albion-modded.com/docs/data/maorderinfo/): The Masters of Albion data table MAOrderInfo (REACTXLS/NGBalance/NGKnack/MAOrderInfo.json): every field, its type, an example and what it does.
+- [MAOrderPack](https://albion-modded.com/docs/data/maorderpack/): The Masters of Albion data table MAOrderPack (REACTXLS/NGBalance/NGKnack/MAOrderPack.json): every field, its type, an example and what it does.
+- [MAPopupHelperInfo](https://albion-modded.com/docs/data/mapopuphelperinfo/): The Masters of Albion data table MAPopupHelperInfo (REACTXLS/NGBalance/NGKnack/MAPopupHelperInfo.json): every field, its type, an example and what it does.
+- [MAQuestCharacterInfo](https://albion-modded.com/docs/data/maquestcharacterinfo/): The Masters of Albion data table MAQuestCharacterInfo (REACTXLS/NGBalance/NGKnack/MAQuestCharacterInfo.json): every field, its type, an example and what it does.
+- [MAQuestSpawnInfo](https://albion-modded.com/docs/data/maquestspawninfo/): The Masters of Albion data table MAQuestSpawnInfo (REACTXLS/NGBalance/NGKnack/MAQuestSpawnInfo.json): every field, its type, an example and what it does.
+- [MAResearchInfo](https://albion-modded.com/docs/data/maresearchinfo/): The Masters of Albion data table MAResearchInfo (REACTXLS/NGBalance/NGKnack/MAResearchInfo.json): every field, its type, an example and what it does.
+- [MARewardOrderInfo](https://albion-modded.com/docs/data/marewardorderinfo/): The Masters of Albion data table MARewardOrderInfo (REACTXLS/NGBalance/NGKnack/MARewardOrderInfo.json): every field, its type, an example and what it does.
+- [MASpawnByDayInfo](https://albion-modded.com/docs/data/maspawnbydayinfo/): The Masters of Albion data table MASpawnByDayInfo (REACTXLS/NGBalance/NGKnack/MASpawnByDayInfo.json): every field, its type, an example and what it does.
+- [MATargetGroupsInfo](https://albion-modded.com/docs/data/matargetgroupsinfo/): The Masters of Albion data table MATargetGroupsInfo (REACTXLS/NGBalance/NGKnack/MATargetGroupsInfo.json): every field, its type, an example and what it does.
+- [MATournamentInfo](https://albion-modded.com/docs/data/matournamentinfo/): The Masters of Albion data table MATournamentInfo (REACTXLS/NGBalance/NGKnack/MATournamentInfo.json): every field, its type, an example and what it does.
+- [MATournamentWaveInfo](https://albion-modded.com/docs/data/matournamentwaveinfo/): The Masters of Albion data table MATournamentWaveInfo (REACTXLS/NGBalance/NGKnack/MATournamentWaveInfo.json): every field, its type, an example and what it does.
+- [MAWorkerInfo](https://albion-modded.com/docs/data/maworkerinfo/): The Masters of Albion data table MAWorkerInfo (REACTXLS/NGBalance/NGKnack/MAWorkerInfo.json): every field, its type, an example and what it does.
+- [NGBlockInfo](https://albion-modded.com/docs/data/ngblockinfo/): The Masters of Albion data table NGBlockInfo (REACTXLS/NGBalance/NGKnack/NGBlockInfo.json): every field, its type, an example and what it does.
+- [NGBusinessAdvisor](https://albion-modded.com/docs/data/ngbusinessadvisor/): The Masters of Albion data table NGBusinessAdvisor (REACTXLS/NGBalance/NGKnack/NGBusinessAdvisor.json): every field, its type, an example and what it does.
+- [NGBusinessDecision](https://albion-modded.com/docs/data/ngbusinessdecision/): The Masters of Albion data table NGBusinessDecision (REACTXLS/NGBalance/NGKnack/NGBusinessDecision.json): every field, its type, an example and what it does.
+- [NGBusinessGift](https://albion-modded.com/docs/data/ngbusinessgift/): The Masters of Albion data table NGBusinessGift (REACTXLS/NGBalance/NGKnack/NGBusinessGift.json): every field, its type, an example and what it does.
+- [NGCarriableResources](https://albion-modded.com/docs/data/ngcarriableresources/): The Masters of Albion data table NGCarriableResources (REACTXLS/NGBalance/NGKnack/NGCarriableResources.json): every field, its type, an example and what it does.
+- [NGDecorationInfo](https://albion-modded.com/docs/data/ngdecorationinfo/): The Masters of Albion data table NGDecorationInfo (REACTXLS/NGBalance/NGKnack/NGDecorationInfo.json): every field, its type, an example and what it does.
+- [NGProductInfo](https://albion-modded.com/docs/data/ngproductinfo/): The Masters of Albion data table NGProductInfo (REACTXLS/NGBalance/NGKnack/NGProductInfo.json): every field, its type, an example and what it does.
+- [NGSettings](https://albion-modded.com/docs/data/ngsettings/): The Masters of Albion data table NGSettings (REACTXLS/NGBalance/NGKnack/NGSettings.json): every field, its type, an example and what it does.
+- [PaintPotData](https://albion-modded.com/docs/data/paintpotdata/): The Masters of Albion data table PaintPotData (REACTXLS/NGBalance/NGKnack/PaintPotData.json): every field, its type, an example and what it does.
+- [PatternData](https://albion-modded.com/docs/data/patterndata/): The Masters of Albion data table PatternData (REACTXLS/NGBalance/NGKnack/PatternData.json): every field, its type, an example and what it does.
+- [ProductPacks](https://albion-modded.com/docs/data/productpacks/): The Masters of Albion data table ProductPacks (REACTXLS/NGBalance/NGKnack/ProductPacks.json): every field, its type, an example and what it does.
+- [RarityInfo](https://albion-modded.com/docs/data/rarityinfo/): The Masters of Albion data table RarityInfo (REACTXLS/NGBalance/NGKnack/RarityInfo.json): every field, its type, an example and what it does.
+- [ReactDistrictTable](https://albion-modded.com/docs/data/reactdistricttable/): The Masters of Albion data table ReactDistrictTable (REACTXLS/NGBalance/NGKnack/ReactDistrictTable.json): every field, its type, an example and what it does.
+- [RoadDetails](https://albion-modded.com/docs/data/roaddetails/): The Masters of Albion data table RoadDetails (REACTXLS/NGBalance/NGKnack/RoadDetails.json): every field, its type, an example and what it does.
+- [RoadNames](https://albion-modded.com/docs/data/roadnames/): The Masters of Albion data table RoadNames (REACTXLS/NGBalance/NGKnack/RoadNames.json): every field, its type, an example and what it does.
+- [StickerData](https://albion-modded.com/docs/data/stickerdata/): The Masters of Albion data table StickerData (REACTXLS/NGBalance/NGKnack/StickerData.json): every field, its type, an example and what it does.
