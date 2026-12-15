@@ -211,3 +211,18 @@
     }
   }
 }
+
+/* The showcase in the narrow text column of a docs page. */
+.prose .showcase {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-m);
+
+  & figure img {
+    border: none;
+    border-radius: 0;
+  }
+
+  & figcaption strong {
+    font-size: var(--step-0);
+  }
+}
