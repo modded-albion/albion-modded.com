@@ -79,9 +79,9 @@
         <am-releases repo="modded-albion/albion-editor"><p><a href="https://github.com/modded-albion/albion-editor/releases">See the releases on GitHub</a></p></am-releases>
 
         <h2 id="verify">Checking a download</h2>
-        <p>From 0.1.1 on, GitHub Actions builds every release straight from the source, and each zip and DLL is signed with a GitHub build attestation. If you want to make sure a file really came from our repository and wasn't changed, you need the <a href="https://cli.github.com/">GitHub CLI</a> (2.49 or newer):</p>
+        <p>From 0.1.1 on, GitHub Actions builds every release straight from the source, and each zip and the DLL or program inside it is signed with a GitHub build attestation. If you want to make sure a file really came from our repository and wasn't changed, you need the <a href="https://cli.github.com/">GitHub CLI</a> (2.49 or newer):</p>
         <am-code><pre><code>gh attestation verify albion-mod-loader-0.1.1.zip --repo modded-albion/albion-mod-loader</code></pre></am-code>
-        <p>Use the name of the file you downloaded and the repository it came from. You can check the DLL inside the zip the same way. Each release also has a <code>SHA256SUMS</code> file with the zip's SHA-256, if you'd rather compare the hash yourself.</p>
+        <p>Use the name of the file you downloaded and the repository it came from. You can check the DLL or program inside the zip the same way. Each release also has a <code>SHA256SUMS</code> file with the zip's SHA-256, if you'd rather compare the hash yourself.</p>
 
         <h2 id="source">Building from source</h2>
         <p>Each repository has a README with the build steps for Windows (Visual Studio) and for Linux (clang-cl and Wine). Both give you the same Windows DLL.</p>
