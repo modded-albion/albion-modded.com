@@ -198,11 +198,11 @@ Step-by-step guides for the most common changes. Each one gives you the exact te
 
 ### How to add a new item, step by step
 
-Add a new item step by step, then make the Food Farm produce it. Start here if you are new to modding. (https://albion-modded.com/docs/how-to/add-an-item/) Partly tested
+Add a new item step by step, then make the Food Farm produce it. Start here if you are new to modding. (https://albion-modded.com/docs/how-to/add-an-item/) Tested
 
 ### How to change an item's price or values
 
-Change an item's price, value or any other field in a Masters of Albion mod. (https://albion-modded.com/docs/how-to/change-an-item-value/) Tested
+Make an order pay more for fewer products, step by step. (https://albion-modded.com/docs/how-to/change-an-item-value/) Tested
 
 ### How to change the starting money and other settings
 
@@ -612,40 +612,170 @@ Docs (https://albion-modded.com/docs/) / How-to guides
 
 # How to change an item's price or values
 
-Change an item's price, value or any other field in a Masters of Albion mod.
+Change the price and the quantity of an order step by step, and see the change on the order board.
 
-Partly tested The game loads the changed table without errors but we haven't been able to see the new value in the game yet. You should check the result yourself and let us know what you find.
+Tested We did all the steps in the game, build 0.3785 (December 2026).
 
-Each kind of item keeps its values in its own table:
+In this guide, you change an order. An order is a request from a customer for some products. The customer pays money when you deliver them. You make the order "Swill You Stop That" pay £400 for 2 products, not £40 for 8.
 
- | Item | Table | Price fields | Other useful fields
- | Decoration (barrel, statue, rock) | `NGDecorationInfo.json` | `m_price`, `m_purchaseMultiplier` | `m_isOnDecorationStrip`, `m_starterPack`, throw damage
- | Block (building part, product part) | `NGBlockInfo.json` | `m_price` (cost), `m_sellingPrice` (sale value) | `m_attack`, `m_defence`, `m_beauty`, `m_nutrition`, `m_weight`, `m_starterPack`
- | Order (what a customer pays) | `MAOrderInfo.json` | `m_cashValue` | `m_lowQuantity`, `m_highQuantity`, `m_rewards`
- | Night card (Arcadium card) | `MANightCardInfo.json` | `m_price`, `m_favourCostString` | `m_unlockWhenPurchased`
- | Research | `MAResearchInfo.json` | `m_dollarCost`, `m_factionCost` | `m_additionalFactionCost` (see How to change a hand power or research cost (https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/))
- | Hiring at the tavern | `MAWorkerInfo.json` | `m_tavernCost`, `m_tavernCostMultiplier` |
- | Road and wall tiles | `RoadDetails.json` | `m_costPerRoadTile`, `m_costPerBridgeTile` | taps and clay per tile
+  The result: the order pays £400 for 2 products.
 
-For example, to make the barrel decoration cost 5 and take it off the decoration strip:
+ What do you need
 
-- Open `NGDecorationInfo.json`.
-- Find the row with `"m_name": "MA_Barrel"`.
-- Change `"m_price": 50` to `"m_price": 5`.
-- Change `"m_isOnDecorationStrip": "True"` to `"m_isOnDecorationStrip": "False"`.
+- Masters of Albion
+- Steam, open and signed in
+- A save in which the Factory shows "Need Order". Usually, this is on Day 3 after the tutorial.
+- A text editor that checks JSON, for example Visual Studio Code
+
+## What is an order
+
+The game keeps all the orders in the table `MAOrderInfo.json`. Each order has one row. These fields set what the customer wants and what the customer pays:
+
+ | Field | What does it do
+ | `m_name` | The name that the game uses for the order. Do not change it.
+ | `m_title` | The name on the order card.
+ | `m_lowQuantity`, `m_highQuantity` | The number of products that the customer wants. The card shows it below "Make".
+ | `m_cashValue` | The money that the customer pays. The card shows it below "For".
+ | `m_rewards` | The other rewards, for example Favours.
+
+## 1. Make a mod
+
+If you already have a mod, use that mod. Go to step 2.
+
+- Start the game.
+- On the title screen, click Modding Settings.
+- Read the warning. Then click Proceed.
+- Click the Mod Creation tab.
+- In Enter Name, type `BetterPrices`.
+- Select Create and switch to new profile.
+- Click Create Mod.
+
+  The Mod Creation tab.
+
+## 2. Open the order table
+
+- In Select a local mod, select `BetterPrices`.
+- Click Open content folder.
+- Open the folder `REACTXLS`, then `NGBalance`, then `NGKnack`.
+- Make a copy of `MAOrderInfo.json` outside the game folders.
+- Open `MAOrderInfo.json` in your text editor.
+
+## 3. Find the order
+
+- Search the file for `"m_title": "Swill You Stop That"`.
+- Make sure that the `m_name` line above it is `"m_name": "Brackets1_2"`.
+- Find the lines `m_lowQuantity`, `m_highQuantity` and `m_cashValue` below it.
+
+The row is like this. Some lines are not shown.
+
+```
+	{
+		"id": "6aaa549993f6581a17dad018",
+		"m_indexer": "NewOrderSystem:1555",
+		"m_name": "Brackets1_2",
+		"m_title": "Swill You Stop That",
+		...
+		"m_lowQuantity": 8,
+		"m_highQuantity": 8,
+		...
+		"m_cashValue": 40,
+		"m_rewards": "PeopleFavour1",
+		...
+	}
+```
+
+## 4. Change the price
+
+- Change `"m_cashValue": 40` to `"m_cashValue": 400`.
+- Do not add quote marks. The value is a number.
+
+## 5. Change the quantity
+
+- Change `"m_lowQuantity": 8` to `"m_lowQuantity": 2`.
+- Change `"m_highQuantity": 8` to `"m_highQuantity": 2`.
 - Save the file.
 
-Notes:
+The lines are now like this:
 
-- Block prices change during the game; the market forces (`MAMarketForce.json`) raise and lower `m_price` and `m_sellingPrice` as you use parts, so your value is only the starting value.
-- Don't change a decoration's `m_name`, `m_prefabName` or `m_location`, as saves and the prefab use them.
+```
+		"m_lowQuantity": 2,
+		"m_highQuantity": 2,
+		...
+		"m_cashValue": 400,
+```
 
-## Check
+## 6. Check the file
 
-- Start a game with your mod's profile.
-- Open the decoration strip; the barrel shouldn't be on it.
+- Look at the file in your text editor.
+- If the editor shows a red line, read the error message. Usually, a comma is not there.
+- Repair the error. Then save the file again.
 
-Test result: Partly tested. The changed table loads without errors but we couldn't see the effect: decoration mode isn't unlocked in the test save (day 3), so the strip check (`MAUnlocks.IsDecorationUnlockedAndOnStrip`) is false for every decoration and we couldn't read a price back. The field meanings are guessed from their names.
+## 7. Copy your save into the mod profile
+
+A new mod profile starts at Day 1. On Day 1, the order board is not open. Copy your own save into the mod profile.
+
+- In the game, click the Advanced Management tab.
+- Make sure that Active profile is `[Local] BetterPrices`.
+- Click Transfer Saves.
+- In Action, select Copy or restore saves.
+- In From, select Default.
+- In Copy, select Everything.
+- Click Copy Save.
+- The game asks "Replace existing save?". Click Continue.
+- Click Close. Then click Back to game.
+
+  Copy the save of the Default profile into your mod profile.
+
+This copy does not change the save of the Default profile. The game replaces the save of your mod profile.
+
+## 8. See the change in the game
+
+- On the title screen, click Quit. Then start the game again.
+- On the title screen, make sure that the name of your mod shows below the logo.
+- Click Continue.
+- Make sure that the panel at the top right shows "No parser errors recorded."
+- Find the Factory. Click its sign "Need Order".
+- Find the card "Swill You Stop That" of The Bracket Family.
+
+Before your change, the card shows "Make 8" and "For £40".
+
+  Before: 8 products for £40.
+
+After your change, the card shows "Make 2" and "For £400". The "Value of Remaining Orders" of the family also increases, from £100 to £460.
+
+  The order board after the change.
+
+If you completed this order in your save, the card shows "Completed". Then do the steps again with an order that is not complete. Search the file for the title on its card.
+
+## Other prices and values
+
+Other tables have prices too. Use the same method. We tested only the order fields.
+
+ | What | Table | Price fields | Other fields | Tested
+ | Order | `MAOrderInfo.json` | `m_cashValue` | `m_lowQuantity`, `m_highQuantity`, `m_rewards` | Yes: `m_cashValue`, `m_lowQuantity`, `m_highQuantity`
+ | Decoration (barrel, statue, rock) | `NGDecorationInfo.json` | `m_price`, `m_purchaseMultiplier` | `m_isOnDecorationStrip`, `m_starterPack` | No
+ | Block (part of a building or a product) | `NGBlockInfo.json` | `m_price` (cost), `m_sellingPrice` (sale value) | `m_attack`, `m_defence`, `m_beauty`, `m_nutrition`, `m_weight` | No
+ | Night card (Arcadium card) | `MANightCardInfo.json` | `m_price`, `m_favourCostString` | `m_unlockWhenPurchased` | No
+ | Research | `MAResearchInfo.json` | `m_dollarCost`, `m_factionCost` | See How to change a hand power or research cost (https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/) | No
+ | Workers from the tavern | `MAWorkerInfo.json` | `m_tavernCost`, `m_tavernCostMultiplier` |  | No
+ | Road and wall tiles | `RoadDetails.json` | `m_costPerRoadTile`, `m_costPerBridgeTile` |  | No
+
+The prices of blocks change during the game. The market forces in `MAMarketForce.json` make `m_price` and `m_sellingPrice` go up and down. Thus your value is only the start value.
+
+## If it does not work
+
+ | What do you see | Cause | What to do
+ | The card shows "Make 8" and "For £40" | The game did not use your change | Make sure that you saved the file. Make sure that the name of your mod shows on the title screen. Start the game again.
+ | The Factory does not show "Need Order" | The save is too early in the game | Copy a save from later in the game. Or play until the order board opens.
+ | The card shows "Completed" | You completed this order in your save | Change an order that is not complete.
+ | The panel at the top right shows errors | The file has an error | Read the error. Then do step 6 again.
+ | Nothing changes | The active profile is not your mod | Do step 7 again. Make sure that Steam is open and signed in.
+
+## Good to know
+
+- Do not change `m_name`. The game and the saves use it to find the order.
+- All the fields of the table are in the MAOrderInfo reference (https://albion-modded.com/docs/data/maorderinfo/).
+- To add a new order, see How to add an order (https://albion-modded.com/docs/how-to/add-an-order/).
 
 
 ---

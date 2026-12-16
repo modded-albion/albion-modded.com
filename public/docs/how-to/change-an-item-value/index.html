@@ -110,32 +110,189 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
         <h1>How to change an item's price or values</h1>
-        <p class="lead">Change an item's price, value or any other field in a Masters of Albion mod.</p>
+        <p class="lead">Change the price and the quantity of an order step by step, and see the change on the order board.</p>
       </header>
       <div class="prose">
-        <div class="callout"><strong>Partly tested</strong>The game loads the changed table without errors but we haven't been able to see the new value in the game yet. You should check the result yourself and let us know what you find.</div>
-        <p>Each kind of item keeps its values in its own table:</p>
+        <div class="callout"><strong>Tested</strong>We did all the steps in the game, build 0.3785 (December 2026).</div>
+        <p>In this guide, you change an order. An order is a request from a customer for some products. The customer pays money when you deliver them. You make the order "Swill You Stop That" pay £400 for 2 products, not £40 for 8.</p>
+        <figure>
+          <img src="/img/price-order-after.webp" alt="The order card Swill You Stop That of The Bracket Family. It shows Make 2 For £400" width="730" height="230" loading="lazy">
+          <figcaption>The result: the order pays £400 for 2 products.</figcaption>
+        </figure>
+        <div class="callout tip">
+          <strong>What do you need</strong>
+          <ul>
+            <li>Masters of Albion</li>
+            <li>Steam, open and signed in</li>
+            <li>A save in which the Factory shows "Need Order". Usually, this is on Day 3 after the tutorial.</li>
+            <li>A text editor that checks JSON, for example <a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+          </ul>
+        </div>
+
+        <h2 id="what-is-an-order">What is an order<a class="heading-anchor" href="#what-is-an-order" aria-label="Link to this section">#</a></h2>
+        <p>The game keeps all the orders in the table <code>MAOrderInfo.json</code>. Each order has one row. These fields set what the customer wants and what the customer pays:</p>
         <div class="table-scroll">
         <table>
-          <thead><tr><th>Item</th><th>Table</th><th>Price fields</th><th>Other useful fields</th></tr></thead>
+          <thead><tr><th>Field</th><th>What does it do</th></tr></thead>
           <tbody>
-            <tr><td>Decoration (barrel, statue, rock)</td><td><code>NGDecorationInfo.json</code></td><td><code>m_price</code>, <code>m_purchaseMultiplier</code></td><td><code>m_isOnDecorationStrip</code>, <code>m_starterPack</code>, throw damage</td></tr>
-            <tr><td>Block (building part, product part)</td><td><code>NGBlockInfo.json</code></td><td><code>m_price</code> (cost), <code>m_sellingPrice</code> (sale value)</td><td><code>m_attack</code>, <code>m_defence</code>, <code>m_beauty</code>, <code>m_nutrition</code>, <code>m_weight</code>, <code>m_starterPack</code></td></tr>
-            <tr><td>Order (what a customer pays)</td><td><code>MAOrderInfo.json</code></td><td><code>m_cashValue</code></td><td><code>m_lowQuantity</code>, <code>m_highQuantity</code>, <code>m_rewards</code></td></tr>
-            <tr><td>Night card (Arcadium card)</td><td><code>MANightCardInfo.json</code></td><td><code>m_price</code>, <code>m_favourCostString</code></td><td><code>m_unlockWhenPurchased</code></td></tr>
-            <tr><td>Research</td><td><code>MAResearchInfo.json</code></td><td><code>m_dollarCost</code>, <code>m_factionCost</code></td><td><code>m_additionalFactionCost</code> (see <a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a>)</td></tr>
-            <tr><td>Hiring at the tavern</td><td><code>MAWorkerInfo.json</code></td><td><code>m_tavernCost</code>, <code>m_tavernCostMultiplier</code></td><td></td></tr>
-            <tr><td>Road and wall tiles</td><td><code>RoadDetails.json</code></td><td><code>m_costPerRoadTile</code>, <code>m_costPerBridgeTile</code></td><td>taps and clay per tile</td></tr>
+            <tr><td><code>m_name</code></td><td>The name that the game uses for the order. Do not change it.</td></tr>
+            <tr><td><code>m_title</code></td><td>The name on the order card.</td></tr>
+            <tr><td><code>m_lowQuantity</code>, <code>m_highQuantity</code></td><td>The number of products that the customer wants. The card shows it below "Make".</td></tr>
+            <tr><td><code>m_cashValue</code></td><td>The money that the customer pays. The card shows it below "For".</td></tr>
+            <tr><td><code>m_rewards</code></td><td>The other rewards, for example Favours.</td></tr>
           </tbody>
         </table>
         </div>
-        <p>For example, to make the barrel decoration cost 5 and take it off the decoration strip:</p>
-        <ol><li>Open <code>NGDecorationInfo.json</code>.</li><li>Find the row with <code>"m_name": "MA_Barrel"</code>.</li><li>Change <code>"m_price": 50</code> to <code>"m_price": 5</code>.</li><li>Change <code>"m_isOnDecorationStrip": "True"</code> to <code>"m_isOnDecorationStrip": "False"</code>.</li><li>Save the file.</li></ol>
-        <p>Notes:</p>
-        <ul><li>Block prices change during the game; the market forces (<code>MAMarketForce.json</code>) raise and lower <code>m_price</code> and <code>m_sellingPrice</code> as you use parts, so your value is only the starting value.</li><li>Don't change a decoration's <code>m_name</code>, <code>m_prefabName</code> or <code>m_location</code>, as saves and the prefab use them.</li></ul>
-        <h2 id="check">Check<a class="heading-anchor" href="#check" aria-label="Link to this section">#</a></h2>
-        <ol><li>Start a game with your mod's profile.</li><li>Open the decoration strip; the barrel shouldn't be on it.</li></ol>
-        <p><strong>Test result:</strong> <strong>Partly tested.</strong> The changed table loads without errors but we couldn't see the effect: decoration mode isn't unlocked in the test save (day 3), so the strip check (<code>MAUnlocks.IsDecorationUnlockedAndOnStrip</code>) is false for every decoration and we couldn't read a price back. The field meanings are guessed from their names.</p>
+
+        <h2 id="1-make-a-mod">1. Make a mod<a class="heading-anchor" href="#1-make-a-mod" aria-label="Link to this section">#</a></h2>
+        <p>If you already have a mod, use that mod. Go to step 2.</p>
+        <ol class="steps">
+          <li>Start the game.</li>
+          <li>On the title screen, click <strong>Modding Settings</strong>.</li>
+          <li>Read the warning. Then click <strong>Proceed</strong>.</li>
+          <li>Click the <strong>Mod Creation</strong> tab.</li>
+          <li>In <strong>Enter Name</strong>, type <code>BetterPrices</code>.</li>
+          <li>Select <strong>Create and switch to new profile</strong>.</li>
+          <li>Click <strong>Create Mod</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/mod-creation-tab.webp" alt="The Mod Creation tab of the Modding Menu, with the name field, the Create and switch to new profile option and the Create Mod button" width="1280" height="720" loading="lazy">
+          <figcaption>The Mod Creation tab.</figcaption>
+        </figure>
+
+        <h2 id="2-open-the-order-table">2. Open the order table<a class="heading-anchor" href="#2-open-the-order-table" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>In <strong>Select a local mod</strong>, select <code>BetterPrices</code>.</li>
+          <li>Click <strong>Open content folder</strong>.</li>
+          <li>Open the folder <code>REACTXLS</code>, then <code>NGBalance</code>, then <code>NGKnack</code>.</li>
+          <li>Make a copy of <code>MAOrderInfo.json</code> outside the game folders.</li>
+          <li>Open <code>MAOrderInfo.json</code> in your text editor.</li>
+        </ol>
+
+        <h2 id="3-find-the-order">3. Find the order<a class="heading-anchor" href="#3-find-the-order" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Search the file for <code>"m_title": "Swill You Stop That"</code>.</li>
+          <li>Make sure that the <code>m_name</code> line above it is <code>"m_name": "Brackets1_2"</code>.</li>
+          <li>Find the lines <code>m_lowQuantity</code>, <code>m_highQuantity</code> and <code>m_cashValue</code> below it.</li>
+        </ol>
+        <p>The row is like this. Some lines are not shown.</p>
+        <am-code label="MAOrderInfo.json"><pre><code>	{
+		"id": "6aaa549993f6581a17dad018",
+		"m_indexer": "NewOrderSystem:1555",
+		"m_name": "Brackets1_2",
+		"m_title": "Swill You Stop That",
+		...
+		"m_lowQuantity": 8,
+		"m_highQuantity": 8,
+		...
+		"m_cashValue": 40,
+		"m_rewards": "PeopleFavour1",
+		...
+	}</code></pre></am-code>
+
+        <h2 id="4-change-the-price">4. Change the price<a class="heading-anchor" href="#4-change-the-price" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Change <code>"m_cashValue": 40</code> to <code>"m_cashValue": 400</code>.</li>
+          <li>Do not add quote marks. The value is a number.</li>
+        </ol>
+
+        <h2 id="5-change-the-quantity">5. Change the quantity<a class="heading-anchor" href="#5-change-the-quantity" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Change <code>"m_lowQuantity": 8</code> to <code>"m_lowQuantity": 2</code>.</li>
+          <li>Change <code>"m_highQuantity": 8</code> to <code>"m_highQuantity": 2</code>.</li>
+          <li>Save the file.</li>
+        </ol>
+        <p>The lines are now like this:</p>
+        <am-code label="MAOrderInfo.json"><pre><code>		"m_lowQuantity": 2,
+		"m_highQuantity": 2,
+		...
+		"m_cashValue": 400,</code></pre></am-code>
+
+        <h2 id="6-check-the-file">6. Check the file<a class="heading-anchor" href="#6-check-the-file" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Look at the file in your text editor.</li>
+          <li>If the editor shows a red line, read the error message. Usually, a comma is not there.</li>
+          <li>Repair the error. Then save the file again.</li>
+        </ol>
+
+        <h2 id="7-copy-your-save-into-the-mod-profile">7. Copy your save into the mod profile<a class="heading-anchor" href="#7-copy-your-save-into-the-mod-profile" aria-label="Link to this section">#</a></h2>
+        <p>A new mod profile starts at Day 1. On Day 1, the order board is not open. Copy your own save into the mod profile.</p>
+        <ol class="steps">
+          <li>In the game, click the <strong>Advanced Management</strong> tab.</li>
+          <li>Make sure that <strong>Active profile</strong> is <code>[Local] BetterPrices</code>.</li>
+          <li>Click <strong>Transfer Saves</strong>.</li>
+          <li>In <strong>Action</strong>, select <strong>Copy or restore saves</strong>.</li>
+          <li>In <strong>From</strong>, select <strong>Default</strong>.</li>
+          <li>In <strong>Copy</strong>, select <strong>Everything</strong>.</li>
+          <li>Click <strong>Copy Save</strong>.</li>
+          <li>The game asks "Replace existing save?". Click <strong>Continue</strong>.</li>
+          <li>Click <strong>Close</strong>. Then click <strong>Back to game</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/price-copy-save.webp" alt="The Save Management panel with Profile [Local] BetterPrices, Action Copy or restore saves, From Default and Copy Everything" width="1280" height="720" loading="lazy">
+          <figcaption>Copy the save of the Default profile into your mod profile.</figcaption>
+        </figure>
+        <p>This copy does not change the save of the Default profile. The game replaces the save of your mod profile.</p>
+
+        <h2 id="8-see-the-change-in-the-game">8. See the change in the game<a class="heading-anchor" href="#8-see-the-change-in-the-game" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>On the title screen, click <strong>Quit</strong>. Then start the game again.</li>
+          <li>On the title screen, make sure that the name of your mod shows below the logo.</li>
+          <li>Click <strong>Continue</strong>.</li>
+          <li>Make sure that the panel at the top right shows "No parser errors recorded."</li>
+          <li>Find the Factory. Click its sign "Need Order".</li>
+          <li>Find the card "Swill You Stop That" of The Bracket Family.</li>
+        </ol>
+        <p>Before your change, the card shows "Make 8" and "For £40".</p>
+        <figure>
+          <img src="/img/price-order-before.webp" alt="The order card Swill You Stop That before the change. It shows Make 8 For £40. The Value of Remaining Orders is £100" width="730" height="230" loading="lazy">
+          <figcaption>Before: 8 products for £40.</figcaption>
+        </figure>
+        <p>After your change, the card shows "Make 2" and "For £400". The "Value of Remaining Orders" of the family also increases, from £100 to £460.</p>
+        <figure>
+          <img src="/img/price-order-board.webp" alt="The Choose Order To Design And Make screen. The card Swill You Stop That shows Make 2 For £400, and Value of Remaining Orders shows £460" width="1280" height="720" loading="lazy">
+          <figcaption>The order board after the change.</figcaption>
+        </figure>
+        <p>If you completed this order in your save, the card shows "Completed". Then do the steps again with an order that is not complete. Search the file for the title on its card.</p>
+
+        <h2 id="other-prices-and-values">Other prices and values<a class="heading-anchor" href="#other-prices-and-values" aria-label="Link to this section">#</a></h2>
+        <p>Other tables have prices too. Use the same method. We tested only the order fields.</p>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>What</th><th>Table</th><th>Price fields</th><th>Other fields</th><th>Tested</th></tr></thead>
+          <tbody>
+            <tr><td>Order</td><td><code>MAOrderInfo.json</code></td><td><code>m_cashValue</code></td><td><code>m_lowQuantity</code>, <code>m_highQuantity</code>, <code>m_rewards</code></td><td>Yes: <code>m_cashValue</code>, <code>m_lowQuantity</code>, <code>m_highQuantity</code></td></tr>
+            <tr><td>Decoration (barrel, statue, rock)</td><td><code>NGDecorationInfo.json</code></td><td><code>m_price</code>, <code>m_purchaseMultiplier</code></td><td><code>m_isOnDecorationStrip</code>, <code>m_starterPack</code></td><td>No</td></tr>
+            <tr><td>Block (part of a building or a product)</td><td><code>NGBlockInfo.json</code></td><td><code>m_price</code> (cost), <code>m_sellingPrice</code> (sale value)</td><td><code>m_attack</code>, <code>m_defence</code>, <code>m_beauty</code>, <code>m_nutrition</code>, <code>m_weight</code></td><td>No</td></tr>
+            <tr><td>Night card (Arcadium card)</td><td><code>MANightCardInfo.json</code></td><td><code>m_price</code>, <code>m_favourCostString</code></td><td><code>m_unlockWhenPurchased</code></td><td>No</td></tr>
+            <tr><td>Research</td><td><code>MAResearchInfo.json</code></td><td><code>m_dollarCost</code>, <code>m_factionCost</code></td><td>See <a href="/docs/how-to/change-a-hand-power-or-research/">How to change a hand power or research cost</a></td><td>No</td></tr>
+            <tr><td>Workers from the tavern</td><td><code>MAWorkerInfo.json</code></td><td><code>m_tavernCost</code>, <code>m_tavernCostMultiplier</code></td><td></td><td>No</td></tr>
+            <tr><td>Road and wall tiles</td><td><code>RoadDetails.json</code></td><td><code>m_costPerRoadTile</code>, <code>m_costPerBridgeTile</code></td><td></td><td>No</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The prices of blocks change during the game. The market forces in <code>MAMarketForce.json</code> make <code>m_price</code> and <code>m_sellingPrice</code> go up and down. Thus your value is only the start value.</p>
+
+        <h2 id="if-it-does-not-work">If it does not work<a class="heading-anchor" href="#if-it-does-not-work" aria-label="Link to this section">#</a></h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>What do you see</th><th>Cause</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>The card shows "Make 8" and "For £40"</td><td>The game did not use your change</td><td>Make sure that you saved the file. Make sure that the name of your mod shows on the title screen. Start the game again.</td></tr>
+            <tr><td>The Factory does not show "Need Order"</td><td>The save is too early in the game</td><td>Copy a save from later in the game. Or play until the order board opens.</td></tr>
+            <tr><td>The card shows "Completed"</td><td>You completed this order in your save</td><td>Change an order that is not complete.</td></tr>
+            <tr><td>The panel at the top right shows errors</td><td>The file has an error</td><td>Read the error. Then do step 6 again.</td></tr>
+            <tr><td>Nothing changes</td><td>The active profile is not your mod</td><td>Do step 7 again. Make sure that Steam is open and signed in.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="good-to-know">Good to know<a class="heading-anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+        <ul>
+          <li>Do not change <code>m_name</code>. The game and the saves use it to find the order.</li>
+          <li>All the fields of the table are in the <a href="/docs/data/maorderinfo/">MAOrderInfo reference</a>.</li>
+          <li>To add a new order, see <a href="/docs/how-to/add-an-order/">How to add an order</a>.</li>
+        </ul>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
