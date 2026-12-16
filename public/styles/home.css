@@ -43,7 +43,7 @@
 
   & .wrap {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-2xl);
   }
@@ -76,33 +76,6 @@
     background: oklch(100% 0 0 / 0.06);
     border-color: oklch(100% 0 0 / 0.25);
     color: oklch(94% 0.012 85);
-  }
-
-  /* Get the game: a panel with the Steam store and the Steam Workshop. */
-  & .game-links {
-    margin-block-start: var(--space-xl);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--space-l);
-    padding: var(--space-l);
-    border: 1px solid oklch(100% 0 0 / 0.18);
-    border-radius: var(--radius-l);
-    background: oklch(100% 0 0 / 0.05);
-    backdrop-filter: blur(6px);
-
-    & > div {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-xs);
-    }
-
-    & p {
-      font-size: var(--step-0);
-      font-weight: 600;
-      color: oklch(90% 0.02 85);
-    }
   }
 
   /* The colours of the buy button of the Steam store. */
@@ -149,6 +122,14 @@
 @keyframes float {
   50% {
     transform: translateY(-10px);
+  }
+}
+
+/* On a wide screen, keep the four buttons on one line. They can go past the text column. */
+@media (width >= 75rem) {
+  .hero .actions {
+    flex-wrap: nowrap;
+    width: max-content;
   }
 }
 
