@@ -19,7 +19,7 @@ The full text of all the docs is in https://albion-modded.com/llms-full.txt (one
 
 - [How-to guides](https://albion-modded.com/docs/how-to/): Step-by-step guides for Masters of Albion mods: add an item, add a character, change prices, settings, creatures, night spawns, buildings and more.
 - [How to make a character speak](https://albion-modded.com/docs/how-to/make-a-character-speak/): Write dialogue in a Masters of Albion flow script with Message, MessageHold and MessageInterrupted: speakers, portraits, screen positions, voice-over IDs and the table of built-in speakers.
-- [How to add a new item](https://albion-modded.com/docs/how-to/add-an-item/): Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using one of the game's models.
+- [How to add a new item](https://albion-modded.com/docs/how-to/add-an-item/): Add a new item to Masters of Albion step by step. Then give the item to the player on Day 1.
 - [How to change an item's price or values](https://albion-modded.com/docs/how-to/change-an-item-value/): Change an item's price, value or any other field in a Masters of Albion mod.
 - [How to change the starting money and other settings](https://albion-modded.com/docs/how-to/change-starting-money/): Change the starting money, the pay interval and Masters of Albion's other global settings in NGSettings.
 - [How to add a character and spawn it](https://albion-modded.com/docs/how-to/add-a-character/): Add a new character to Masters of Albion in MAWorkerInfo and make it appear with a flow script.

@@ -196,9 +196,9 @@ Step-by-step guides for the most common changes. Each one gives you the exact te
 
  Tested
 
-### How to add a new item
+### How to add a new item, step by step
 
-Add a new carried resource (an item) with a new row in NGCarriableResources, using one of the game's models. (https://albion-modded.com/docs/how-to/add-an-item/) Partly tested
+Add a new item step by step, then make the Food Farm produce it. Start here if you are new to modding. (https://albion-modded.com/docs/how-to/add-an-item/) Partly tested
 
 ### How to change an item's price or values
 
@@ -382,63 +382,226 @@ URL: https://albion-modded.com/docs/how-to/add-an-item/
 
 Docs (https://albion-modded.com/docs/) / How-to guides
 
-# How to add a new item
+# How to add a new item, step by step
 
-Add a new carried resource (an item) to Masters of Albion with a new row in NGCarriableResources, using one of the game's models.
+Add a new item to Masters of Albion step by step. Then make a farm produce the item, and see it in the game.
 
-Tested We've tested this guide in the game (December 2026 build).
+Tested We did all the steps in the game, build 0.3785 (December 2026).
 
-A carried resource is anything workers and your hand carry: wood, ore, flour, cotton. Currencies (Money and the Favours) are carried resources too. This guide adds a new item that reuses an existing item's model.
+In this guide, you add a new item with the name Glowstone. Then you make the Food Farm produce Glowstone instead of wheat. You do not write code. You copy text, change some words and save the file.
 
-Table: `NGCarriableResources.json`. Key: `m_name`.
+  The result: the Food Farm produces Glowstone.
 
-- Open `NGCarriableResources.json`.
-- Find the row of an item with the model you want, e.g. the row with `"m_name": "Ore"`.
-- Copy the whole row, from `{` to `},`.
-- Paste it after the last row, before the final `]`, and put a comma after the row before it.
-- Change `m_name` to a new name using only letters, digits and `_`. Don't use `:`, and don't put `Favour` or `Favor` in the name (the game treats those names as currencies).
-- Change `id` to a new id.
-- Change `m_title` and `m_description`; these are the texts the player sees.
-- Leave `m_prefab` as it is. It names the model and the game loads `_Prefabs/RawMaterials/<m_prefab>`.
+ What you need
+
+- Masters of Albion
+- Steam, open and signed in
+- A text editor that checks JSON, for example Visual Studio Code
+
+## What an item is
+
+An item is a thing that your hand and your workers carry. Wood, ore, flour and cotton are items. Money and the Favours are items too.
+
+The game keeps all the items in one table. The table is a file with the name `NGCarriableResources.json`. Each item has one row in the table. A row is a list of fields. Each field has a name and a value.
+
+A mod cannot add a new 3D model. Thus, your new item uses the model of an item that is in the game. Glowstone uses the model of Ore.
+
+## 1. Make a mod
+
+If you already have a mod from Make your first mod (https://albion-modded.com/docs/getting-started/), use that mod. Go to step 2.
+
+- Start the game.
+- On the title screen, click Modding Settings.
+- Read the warning. Then click Proceed.
+- Click the Mod Creation tab.
+- Click New Mod.
+- In Enter Name, type `GlowstoneMod`.
+- Select Create and switch to new profile.
+- Click Create Mod. The game shows "Created GlowstoneMod".
+
+  The Mod Creation tab.
+
+The new mod has a copy of all the tables of the game. You change the copy. You do not change the files of the game.
+
+## 2. Open the item table
+
+- In Select a local mod, select `GlowstoneMod`.
+- Click Open content folder. Your file browser opens the `Content` folder of the mod.
+- Open the folder `REACTXLS`, then `NGBalance`, then `NGKnack`.
+- Make a copy of `NGCarriableResources.json` outside the game folders. If you make an error, you can use this copy again.
+- Open `NGCarriableResources.json` in your text editor.
+
+## 3. Find a row to copy
+
+The fast method to make a new row is to copy a row that is almost correct. Glowstone is a type of stone, so copy the row of Ore.
+
+- Search the file for `"m_name": "Ore"`.
+- Find the `{` above that line. The row starts there.
+- Find the `}` below that line. The row stops there.
+
+Each row has the same fields. This table shows the fields and what they do.
+
+ | Field | What it does
+ | `id` | A code of 24 letters and digits. The game does not use it, but each row must have a different id.
+ | `m_name` | The name that the game, the other tables and the scripts use for the item.
+ | `m_title` | The name that the player sees in the panels.
+ | `m_prefab` | The 3D model of the item.
+ | `m_description` | The text in the information panel.
+ | `m_textSprite`, `m_sprite` | The icons of the item.
+ | `m_spriteColour` | The colour of the icon, as `#RRGGBBAA`.
+
+## 4. Copy the row
+
+- Select the full Ore row, from `{` to `}`.
+- Copy the row.
+- Go to the end of the file. The last line is `]`.
+- Put a comma after the `}` of the last row.
+- Paste the copy on a new line after that comma.
+
+The end of the file now looks like this. The second row is your copy. The rows before it are not shown.
+
+```
+	{
+		...
+	},
+	{
+		"id": "...",
+		"m_name": "Ore",
+		...
+	}
+]
+```
+
+ Commas between rows Each row must have a comma after it. The last row must not have a comma. If a comma is not there, or if there is an extra comma, the game cannot read the table. Then the game has no items.
+
+## 5. Change the new row
+
+Change only your copy. Do not change the original Ore row.
+
+- Change `id` to `"7e57000000000000000000a1"`.
+- Change `m_name` to `"Glowstone"`.
+- Change `m_title` to `"Glowstone"`.
+- Change `m_description` to `"A stone that glows in the dark."`
+- Do not change `m_prefab`. Glowstone uses the model of Ore.
 - Save the file.
 
-Example row:
+Your new row is now like this:
 
 ```
 	{
 		"id": "7e57000000000000000000a1",
-		"m_name": "ModTestOre",
-		"m_title": "Test Ore",
+		"m_name": "Glowstone",
+		"m_title": "Glowstone",
 		"m_prefab": "PickupOre",
-		"m_description": "A test item made by a mod.",
+		"m_description": "A stone that glows in the dark.",
 		"m_textSprite": "Ore",
 		"m_sprite": "Ore",
 		"m_spriteColour": "#378A3FFF"
 	}
 ```
 
-## Make the item useful
+Obey these rules for `m_name`:
 
-A new item doesn't do anything on its own, so you need to give it a place in the economy:
+- Use only letters, digits and `_`
+- Do not use `:`. The game reads a name with `:` as a copy of a product.
+- Do not put `Favour` or `Favor` in the name. The game reads those names as money.
+- Use a name that no other row uses.
 
-- A building makes it: in `MAComponentInfo.json`, set `m_output = ModTestOre` in a producer's `m_field` (see How to change a building (https://albion-modded.com/docs/how-to/change-a-building/)).
-- A building uses it: set `m_input = ModTestOre` in a producer's `m_field`.
-- A reward gives it: use the name in `MARewardOrderInfo.m_currencyReward` or in `MATournamentInfo.m_rewards`.
+To make a new id, take the id of a different row and change the last six digits. Use only `0` to `9` and `a` to `f`.
 
-## What the game does with the row
+## 6. Check the file
 
-- The game reads the rows into a list by `m_name`. If a second row has the same name, it's dropped and Player.log shows `Duplicate entry in the NGCarriableResource table`.
-- Only the built-in names (Wood, Timber, Ore, Metal, Wheat, Flour, Cotton, Fabric, Water and the `Refined...` names) get special behaviour. A new name gets none of it, e.g. a factory won't take it as a top-level material.
-- The label above the item in the world shows `m_name`, not `m_title`.
-- If a save has your item in it and you remove the mod, the game drops the item from the world when it loads the save.
+- Look at the file in your text editor.
+- If the editor shows a red line, read the error message. Usually, the error is a comma or a quote mark that is not there.
+- Repair the error. Then save the file again.
 
-## Check
+## 7. Make the Food Farm produce Glowstone
 
-- Start a game with your mod's profile.
-- Read Player.log; it shouldn't show `Duplicate entry` or `Cannot find CarriableResource 'ModTestOre'`.
-- Give the item to the player, e.g. make it a building's output or a reward.
+The game has the item now, but nothing makes it. The Food Farm usually makes `RefinedWheat` from wheat. You change the farm so that it makes Glowstone.
 
-Test result: With the mod, `NGCarriableResource.GetInfo("ModTestOre")` logs no error; without the mod, the same call logs `Cannot find CarriableResource 'ModTestOre'`. We haven't tested the item in the hand or in a building yet.
+The buildings are in the table `MAComponentInfo.json`. Each part of a building has one row. The row of the Food Farm has the name `ActionWheatFarm`.
+
+- Make a copy of `MAComponentInfo.json` outside the game folders.
+- Open `MAComponentInfo.json` in your text editor. It is in the same folder as the item table.
+- Search the file for `"m_name": "ActionWheatFarm"`.
+- Find the `m_field` line of that row.
+- In that line, find `m_output=RefinedWheat`.
+- Change `RefinedWheat` to `Glowstone`. Do not change the other text in the line.
+- Save the file.
+
+Before your change, the start of the line is like this:
+
+```
+		"m_field": "m_inputQuantity=1\nm_outputQuantity=1\nm_input=Wheat\nm_output=RefinedWheat\nm_treeRadius=50\n...
+```
+
+After your change, the start of the line is like this:
+
+```
+		"m_field": "m_inputQuantity=1\nm_outputQuantity=1\nm_input=Wheat\nm_output=Glowstone\nm_treeRadius=50\n...
+```
+
+The text `\n` is a line break in the value. Do not remove it. The value of `m_output` must be the same as the `m_name` of your item.
+
+ The Mill stops The Mill makes flour from `RefinedWheat`. After this change, the farm makes no `RefinedWheat`. Thus the Mill and the Factory stop. Use this change only to test your item.
+
+## 8. Load Day 3
+
+On Day 3, the Food Farm is built and has a worker. The game has a save of each day that you can load into your mod profile. Thus you do not play Day 1 and Day 2 again.
+
+- In the game, click the Advanced Management tab.
+- Make sure that Active profile is `[Local] GlowstoneMod`.
+- Click Transfer Saves. The Save Management panel opens.
+- In Action, select Load a day save.
+- In From, select Default.
+- In Load Day, select Day 3.
+- Click Load Day Save.
+- The game asks "Use day save?". Click Continue.
+- Click Close. Then click Back to game.
+
+  Load the Day 3 save from Default into your mod profile.
+
+The title screen now shows the name of your mod and "Day 3 - Defence".
+
+  The title screen with your mod profile on Day 3.
+
+If you load a save, the game moves the save of your mod profile to the folder `OldSaves`. The game does not change the saves of your other profiles.
+
+## 9. See the item in the game
+
+- On the title screen, click Continue.
+- Look at the panel at the top right. Make sure that it shows "No parser errors recorded."
+- Click Start Day 3 at the top left.
+- Wait 1 to 2 minutes. The farmer cuts the wheat and the farm makes Glowstone.
+- Move the hand onto the Food Farm. Do not click.
+- Read the label. It shows "Stock Out" and the number of Glowstone.
+
+  Click Start Day 3 at the top left.
+
+The number of Glowstone increases while the farmer works. The label uses `m_title` of your item.
+
+To make the farm make wheat again, change `Glowstone` back to `RefinedWheat` in step 7. Or put back your copy of `MAComponentInfo.json`.
+
+## If it does not work
+
+ | What you see | Cause | What to do
+ | The game has no items | The JSON in the table has an error | Do step 6 again. Make sure that there is a comma between the rows.
+ | The label shows a different item, not Glowstone | The game did not use your change | Make sure that you saved the file. Make sure that the active profile is your mod.
+ | The label shows no "Stock Out" line | The farm has not made an item yet | Wait some minutes more. Make sure that you clicked Start Day 3.
+ | The panel at the top right shows errors | A file of your mod has an error | Read the error. It gives the file and the line.
+ | `Duplicate entry in the NGCarriableResource table` in `Player.log` | Two rows have the same `m_name` | Give the new row a different name.
+ | Nothing changes | The active profile is not your mod | Do step 8 again. Make sure that Steam is open and signed in.
+
+`Player.log` is in `%USERPROFILE%\AppData\LocalLow\22cans\MOA\` on Windows.
+
+## Good to know
+
+- A gift cannot give your item. A gift of the type `Currency` gives only money and Favours. If you try, the log shows `Unknown currency type`.
+- The death drop of a creature, `m_deathDropFavour`, gives only money and Favours. It cannot give your item.
+- Only the items of the game, for example Wood, Ore and Flour, have special behaviour. The Mill and the Factory do not use a new item.
+- If a save has your item and you remove the mod, the game removes the item when it loads the save.
+- To change other buildings, see How to change a building (https://albion-modded.com/docs/how-to/change-a-building/).
+- The fields of the item table are in the NGCarriableResources reference (https://albion-modded.com/docs/data/ngcarriableresources/).
 
 
 ---
