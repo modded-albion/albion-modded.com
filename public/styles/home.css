@@ -78,6 +78,16 @@
     color: oklch(94% 0.012 85);
   }
 
+  & .game-links {
+    margin-block-start: var(--space-m);
+    font-size: 0.95rem;
+    color: oklch(85% 0.02 85);
+
+    & a {
+      color: oklch(94% 0.06 85);
+    }
+  }
+
   & .moon {
     justify-self: center;
     width: min(100%, 24rem);
