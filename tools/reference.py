@@ -340,7 +340,7 @@ def write_tables() -> None:
         ]
         if table.get("howTheGameReadsIt"):
             body += [
-                "<h2>How the game reads it</h2>",
+                "<h2>How does the game read it</h2>",
                 f"<p>{clean(table['howTheGameReadsIt'])}</p>",
             ]
         if table.get("rules"):
@@ -376,7 +376,7 @@ def write_tables() -> None:
         "The data tables hold the game's numbers and names: items, characters, buildings, prices, night spawns and more.",
     )
     loading = data.get("loading", {})
-    body = ["<h2>How the game reads a table</h2>", "<dl>"]
+    body = ["<h2>How does the game read a table</h2>", "<dl>"]
     titles = {
         "format": "Format",
         "parser": "Reading",
@@ -391,7 +391,7 @@ def write_tables() -> None:
         "</dl>",
         "<h2>All tables</h2>",
         '<am-filter for="all-tables" placeholder="Find a table"></am-filter>',
-        '<div class="table-scroll"><table id="all-tables"><thead><tr><th>Table</th><th>Rows</th><th>What it holds</th></tr></thead><tbody>',
+        '<div class="table-scroll"><table id="all-tables"><thead><tr><th>Table</th><th>Rows</th><th>What does it hold</th></tr></thead><tbody>',
     ]
     for name, table in sorted(tables.items()):
         body.append(
@@ -399,7 +399,7 @@ def write_tables() -> None:
         )
     body += [
         "</tbody></table></div>",
-        "<h2>How the tables refer to each other</h2>",
+        "<h2>How do the tables refer to each other</h2>",
         "<p>A field in one table often holds the key of a row in another table. When you add a row, you need to add the rows it refers to as well.</p>",
         '<am-filter for="table-links" placeholder="Find a table or a field"></am-filter>',
         '<ul id="table-links">',

@@ -70,7 +70,7 @@
       <details open>
         <summary>Flow scripts</summary>
         <ul>
-          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/">How do flow scripts work</a></li>
           <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
           <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
           <li><a href="/docs/flow-script/commands/">Command reference</a></li>
@@ -119,7 +119,7 @@
         <dt>Rows</dt><dd>178 in the base game</dd>
         <dt>Key</dt><dd><code>m_key (&quot;Faction::Name&quot;)</code> (the name other tables and scripts use)</dd>
         </dl>
-        <h2 id="how-the-game-reads-it">How the game reads it<a class="heading-anchor" href="#how-the-game-reads-it" aria-label="Link to this section">#</a></h2>
+        <h2 id="how-does-the-game-read-it">How does the game read it<a class="heading-anchor" href="#how-does-the-game-read-it" aria-label="Link to this section">#</a></h2>
         <p>LoadInfo -&gt; ImportKnackInto -&gt; PostImport; LoadInfo splits m_linkToString on &quot;|&quot;.</p>
         <h2 id="rules">Rules<a class="heading-anchor" href="#rules" aria-label="Link to this section">#</a></h2>
         <ul>
@@ -140,7 +140,7 @@
         <tr><td><code>m_factionType</code></td><td>text</td><td><code>Royal, Lords</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         <tr><td><code>m_linkTo</code></td><td>text</td><td><code>&lt;span class=&quot;691c859cb1eafa98e777fe4e&quot; data-kn=&quot;connection-v</code></td><td>Meaning not confirmed; see the name and the example values.</td><td>with care</td><td>name only</td></tr>
         <tr><td><code>m_linkToString</code></td><td>text</td><td><code>Royal::MoreCakes|Royal::BlacksmithSet|Royal::Condiments_Epic</code></td><td>Nodes this node leads to, &quot;|&quot; between. Refers to: MAResearchInfo.m_key.</td><td>with care</td><td>game code</td></tr>
-        <tr><td><code>m_unlock</code></td><td>text</td><td><code>m_handGestureAHole=true, BuildArmorer=true</code></td><td>What the node unlocks (MAUnlocks member=value). Refers to: MAUnlocks.</td><td>with care</td><td>game code</td></tr>
+        <tr><td><code>m_unlock</code></td><td>text</td><td><code>m_handGestureAHole=true, BuildArmorer=true</code></td><td>What does the node unlock? MAUnlocks member=value. Refers to: MAUnlocks.</td><td>with care</td><td>game code</td></tr>
         <tr><td><code>m_giftCard</code></td><td>text</td><td><code>MA_RL_Armoury_Base, RL_MA_Clothes_Blacksmith</code></td><td>Gift given on purchase. Refers to: NGBusinessGift.m_name.</td><td>with care</td><td>game code</td></tr>
         <tr><td><code>m_dollarCost</code></td><td>whole number</td><td><code>0, 500</code></td><td>Money cost.</td><td>yes</td><td>game code</td></tr>
         <tr><td><code>m_factionCost</code></td><td>whole number</td><td><code>0, 15</code></td><td>Favour cost in the node&#x27;s faction.</td><td>yes</td><td>game code</td></tr>

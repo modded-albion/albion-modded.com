@@ -5030,12 +5030,12 @@
    {
     "name": "_type",
     "type": "String",
-    "meaning": "Where the portrait shows, for example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft."
+    "meaning": "Where does the portrait show? For example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft."
    },
    {
     "name": "_time",
     "type": "Float",
-    "meaning": "How long the portrait shows, in seconds."
+    "meaning": "How long does the portrait show, in seconds?"
    }
   ],
   "blocks": "No",
@@ -5791,7 +5791,7 @@
    {
     "name": "_pos",
     "type": "Vector3",
-    "meaning": "Where the animal appears. Write Pos[x;z] (on the ground) or Pos[x;y;z], in metres."
+    "meaning": "Where does the animal appear? Write Pos[x;z] (on the ground) or Pos[x;y;z], in metres."
    }
   ],
   "blocks": "No",
@@ -5886,7 +5886,7 @@
    {
     "name": "_position",
     "type": "Vector3",
-    "meaning": "Where the creature appears: Pos[x;z] (on the ground) or Pos[x;y;z], in metres."
+    "meaning": "Where does the creature appear? Pos[x;z] (on the ground) or Pos[x;y;z], in metres."
    },
    {
     "name": "_rot",
@@ -5966,7 +5966,7 @@
    {
     "name": "_pos",
     "type": "Vector3",
-    "meaning": "Where the camera goes: Pos[x;y;z] in metres (world space)."
+    "meaning": "Where does the camera go? Pos[x;y;z] in metres (world space)."
    }
   ],
   "blocks": "No",
@@ -5986,7 +5986,7 @@
    {
     "name": "_pos",
     "type": "Vector3",
-    "meaning": "Where the camera goes: Pos[x;y;z], in metres (world space)."
+    "meaning": "Where does the camera go? Pos[x;y;z], in metres (world space)."
    },
    {
     "name": "_rot",

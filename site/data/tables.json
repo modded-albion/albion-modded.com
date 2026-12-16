@@ -501,7 +501,7 @@
    ],
    "rows": 27,
    "key": "m_action",
-   "summary": "How much each kind of act moves your good/evil alignment.",
+   "summary": "How much does each kind of act move your good/evil alignment?",
    "howTheGameReadsIt": "LoadInfo.",
    "rules": [],
    "fields": [
@@ -1620,7 +1620,7 @@
       "15.00",
       "20.00"
      ],
-     "meaning": "How much the corrupted land grows this night.",
+     "meaning": "How much does the corrupted land grow this night?",
      "status": "INFERRED",
      "references": "",
      "safeToChange": "yes"
@@ -8275,7 +8275,7 @@
       "m_armourSalesPriceMarkup= 1.15",
       "m_armourSalesPriceMarkup= 1.25"
      ],
-     "meaning": "What the node unlocks (MAUnlocks member=value).",
+     "meaning": "What does the node unlock? MAUnlocks member=value.",
      "status": "FROM CODE",
      "references": "MAUnlocks",
      "safeToChange": "care"
@@ -9029,7 +9029,7 @@
       "NamedPoint[Cave1_SecondRoom]",
       "NamedPoint[Cave1_Deadend1]"
      ],
-     "meaning": "Where they appear.",
+     "meaning": "Where do they appear?",
      "status": "FROM CODE",
      "references": "named points of the map, buildings, decorations",
      "safeToChange": "care"
@@ -9049,7 +9049,7 @@
       "Building[BriarLakeBeacon]",
       "Pos[-367,98,448]"
      ],
-     "meaning": "Where they go (often Building[TardisCrypt], the crypt).",
+     "meaning": "Where do they go? Often Building[TardisCrypt], the crypt.",
      "status": "FROM CODE",
      "references": "",
      "safeToChange": "care",
@@ -11174,7 +11174,7 @@
       2,
       3
      ],
-     "meaning": "How often the part can be used in one design before the overuse penalty.",
+     "meaning": "How often can the part be used in one design before the overuse penalty?",
      "status": "INFERRED",
      "references": "NGSettings m_weaponTipUsageCap",
      "safeToChange": "yes"

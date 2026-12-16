@@ -43,7 +43,7 @@ Official modding is the mod system 22cans built into the game, and it's what mos
  | Active mods | One at a time | Many at a time
  | Supported by 22cans | Yes | No
 
-## How these docs work
+## How do these docs work
 
 - Each guide has numbered steps; do them one at a time.
 - Each guide tells you how to check it worked in the game.
@@ -64,7 +64,7 @@ Docs (https://albion-modded.com/docs/) / Start
 
 Make a mod in the game, change one of Alwen's lines on Day 1, check the script and see your line in the game.
 
- What you need Masters of Albion, Steam (running and logged in) and a text editor. Any editor that saves plain text will do, e.g. Notepad on Windows or gedit on Linux.
+ What do you need Masters of Albion, Steam (running and logged in) and a text editor. Any editor that saves plain text will do, e.g. Notepad on Windows or gedit on Linux.
 
 ## 1. Create the mod
 
@@ -118,11 +118,11 @@ MessageHold(Keeper, Popup:TopLeft, Alwen_Neutral, "I am Alwen. Welcome to your f
 
 - Save the file, keeping its name and folder.
 
-What each part of the line means:
+What does each part of the line mean?
 
 `MessageHold`  | The command: a character speaks and the speech stays on screen until the player continues.
 `Keeper`  | The character who speaks.
-`Popup:TopLeft`  | Where the speech box appears.
+`Popup:TopLeft`  | Where does the speech box appear?
 `Alwen_Neutral`  | The character's portrait in the speech box.
 `"..."`  | The text that shows on screen.
 `Awakening_me_alwen`  | The voice-over sound's name. The game still plays the original voice; it can play voice files from your mod's `VO` folder, but we haven't found out yet which file name each line of dialogue uses.
@@ -164,7 +164,7 @@ Here, `5:5` means line 5, column 5. The check finds errors like a command that d
 ## Next steps
 
 - How-to guides (https://albion-modded.com/docs/how-to/): add items and characters, change prices, settings and night spawns.
-- How flow scripts work (https://albion-modded.com/docs/flow-script/) and the command reference (https://albion-modded.com/docs/flow-script/commands/).
+- How do flow scripts work (https://albion-modded.com/docs/flow-script/) and the command reference (https://albion-modded.com/docs/flow-script/commands/).
 - Publish your mod (https://albion-modded.com/docs/official/publish/) on the Steam Workshop.
 - Play mods (https://albion-modded.com/docs/official/play-mods/): activate and turn off mods.
 
@@ -188,7 +188,7 @@ Step-by-step guides for the most common changes. Each one gives you the exact te
 - Field: one `"name": value` pair in a row.
 - Key: the field that names a row, usually `m_name`. Other tables and scripts use it to find the row.
 - Flow: a script file (`.MOA`) in `Content/Flows/`. Flows tell the story and run events.
-- Prefab: a 3D object built into the game files. A row can point at a prefab by name, but a mod can't add a new one (see "What official mods can't do").
+- Prefab: a 3D object built into the game files. A row can point at a prefab by name, but a mod can't add a new one (see "What can't official mods do").
 - Profile: a separate play-through with its own saves and its own active mod.
 - Player.log: the game's log file. It's in the game's data folder: `%USERPROFILE%\AppData\LocalLow\22cans\MOA\Player.log` on Windows.
 
@@ -230,7 +230,7 @@ Change a hand power's levels or a research item's cost in a Masters of Albion mo
 
 ### How to add a decoration
 
-Why an official Masters of Albion mod can't add a new decoration, and what you can do instead. (https://albion-modded.com/docs/how-to/add-a-decoration/) Not tested yet
+Why can't an official Masters of Albion mod add a new decoration, and what can you do instead? (https://albion-modded.com/docs/how-to/add-a-decoration/) Not tested yet
 
 ### How to add an order
 
@@ -272,7 +272,7 @@ Write dialogue with portraits, screen positions and voice lines. (https://albion
 
 Each row has an `id` of 24 hexadecimal digits (0-9, a-f). The game doesn't use it for most tables but you should keep each id unique. The easy way is to take the id of the row you copied and change the last 6 digits, e.g. `"7e57000000000000000000a1"`.
 
-## What official mods can't do
+## What can't official mods do
 
  | You want | Official mod | Why
  | A new 3D model (item, decoration, block, creature, person) | No | Prefabs are built into the game data and every row points at an existing prefab name.
@@ -288,7 +288,7 @@ Modded Albion's unofficial mod loader (https://albion-modded.com/docs/advanced/)
 
 ## Troubleshooting
 
- | What you see | Cause | What to do
+ | What do you see | Cause | What to do
  | The whole table is gone (e.g. no workers, no items) | A JSON syntax error | Check the file with a JSON validator and look for a missing comma between rows.
  | `Duplicate entry in the NGCarriableResource table` | Two rows with the same `m_name` | Give the new row a new name.
  | `Cannot find CarriableResource 'X'` | A table or flow names an item that has no row | Add the row or fix the name.
@@ -373,7 +373,7 @@ The commands' short forms use this table. The key isn't case-sensitive but space
  | `caveblockermetal` | `Cave_Explorer_Neutral` | `Popup:BottomLeft`
  | `hippy` | `StonnedHippy` | `Popup:BottomLeft`
 
-How we know The rules on this page come from the game's scripts and code (December 2026 build). Where a rule hasn't been tested, the page says so.
+How do we know The rules on this page come from the game's scripts and code (December 2026 build). Where a rule hasn't been tested, the page says so.
 
 
 ---
@@ -392,13 +392,13 @@ In this guide, you add a new item with the name Glowstone. Then you make the Foo
 
   The result: the Food Farm produces Glowstone.
 
- What you need
+ What do you need
 
 - Masters of Albion
 - Steam, open and signed in
 - A text editor that checks JSON, for example Visual Studio Code
 
-## What an item is
+## What is an item
 
 An item is a thing that your hand and your workers carry. Wood, ore, flour and cotton are items. Money and the Favours are items too.
 
@@ -441,7 +441,7 @@ The fast method to make a new row is to copy a row that is almost correct. Glows
 
 Each row has the same fields. This table shows the fields and what they do.
 
- | Field | What it does
+ | Field | What does it do
  | `id` | A code of 24 letters and digits. The game does not use it, but each row must have a different id.
  | `m_name` | The name that the game, the other tables and the scripts use for the item.
  | `m_title` | The name that the player sees in the panels.
@@ -584,7 +584,7 @@ To make the farm make wheat again, change `Glowstone` back to `RefinedWheat` in 
 
 ## If it does not work
 
- | What you see | Cause | What to do
+ | What do you see | Cause | What to do
  | The game has no items | The JSON in the table has an error | Do step 6 again. Make sure that there is a comma between the rows.
  | The label shows a different item, not Glowstone | The game did not use your change | Make sure that you saved the file. Make sure that the active profile is your mod.
  | The label shows no "Stock Out" line | The farm has not made an item yet | Wait some minutes more. Make sure that you clicked Start Day 3.
@@ -669,7 +669,7 @@ Global settings live in `NGSettings.json`. Each row sets one value on the game m
 
 Some useful settings (all 86 are listed in the table reference (https://albion-modded.com/docs/data/)):
 
- | m_variableName | Vanilla | What it does (guessed from the name and not tested, unless marked)
+ | m_variableName | Vanilla | What does it do (guessed from the name and not tested, unless marked)
  | `SetStartingMoney` | 2500 | Money at the start of a new game
  | `PayInterval` | 1200 | Seconds between pay days
  | `m_defaultPowerManaMax` | 500 | The hand's maximum mana
@@ -678,8 +678,8 @@ Some useful settings (all 86 are listed in the table reference (https://albion-m
  | `m_treeRegrowSeconds` | 7200 | Seconds before a cut tree grows back
  | `m_hardcoreMultiplier` | 1.25 | Hardcore mode's difficulty multiplier
  | `m_vanSpeedModifier` | 20 | Delivery cart speed
- | `m_defaultVanCapacity` | 2 | How much a delivery cart carries
- | `m_throwVelocityScaler` | 10 | How fast the hand throws
+ | `m_defaultVanCapacity` | 2 | How much does a delivery cart carry
+ | `m_throwVelocityScaler` | 10 | How fast does the hand throw
  | `m_chickenKillSpawnsCarriableResource` | Flour | The item a killed chicken drops (an `NGCarriableResources` name)
 
 Things to know:
@@ -906,8 +906,8 @@ m_input = RefinedWheat\nm_output = Flour\nm_inputQuantity = 1\nm_energyRequiedTo
 
 More examples:
 
- | Component (`m_name`) | Field in `m_field` | What it changes
- | `StockIn`, `StockOut` | `m_maxStock=999` | How much the stock block holds
+ | Component (`m_name`) | Field in `m_field` | What does it change
+ | `StockIn`, `StockOut` | `m_maxStock=999` | How much does the stock block hold
  | `Bedroom`, `BedroomDouble` | `m_maxWorkers`, `m_restPerSecond` | Beds and rest speed
  | `ActionLumberMill` | `m_treeRadius=44`, `m_workerHarvestRate=0.05` | Tree area and harvest speed
  | `ActionWheatFarm` | `m_harvestRegrowDawns=1`, `m_outputQuantity=1` | Regrow time and output
@@ -1002,7 +1002,7 @@ Docs (https://albion-modded.com/docs/) / How-to guides
 
 # How to add a decoration
 
-Why an official Masters of Albion mod can't add a new decoration, and what you can do instead.
+Why can't an official Masters of Albion mod add a new decoration, and what can you do instead?
 
 Not possible with an official mod We've tested it and the game needs a 3D model with the same name as the row. For new models, you'll need the unofficial tools; see Unofficial / Advanced modding (https://albion-modded.com/docs/advanced/).
 
@@ -1059,7 +1059,7 @@ URL: https://albion-modded.com/docs/flow-script/
 
 Docs (https://albion-modded.com/docs/) / Flow scripts
 
-# How flow scripts work
+# How do flow scripts work
 
 A flow script tells the game what happens: dialogue, tasks, characters and quests. This page covers the parts of a script and how the game runs it.
 
@@ -1084,7 +1084,7 @@ The ten rules
 - Wrap effects that need to survive a load in `Save(...)`, and remove them with `Unsave(...)`.
 - Run Verify Scripts, then read `ParserErrors.log`.
 
-## Where flow scripts live
+## Where do flow scripts live
 
 ### A mod's files
 
@@ -1112,7 +1112,7 @@ Content/
 - `Execute(File, Section)` takes the file and the section as separate arguments, and `GotoLabel(Section, Label)` makes another running section jump to one of its labels.
 - Many vanilla files have a version suffix: `Day02_Growth__v2.4.MOA`. The suffix is part of the file name, so you need to include it when you call it: `StartNewDay(Chapter1V2/Day02_Growth__v2.4, 2)`. The game only strips the suffix (regular expression `__v\d+(\.\d+)*`) when comparing a section with a running or saved section.
 
-## How a script starts
+## How does a script start
 
 ### A new game
 
@@ -1218,7 +1218,7 @@ Errors you can get when a section loads (these go in the flow log):
 - Test an edited day from the start of the day: use Advanced Management > Transfer Saves > Load a day save.
 - `DisableSaves()` and `EnableSaves()` turn saving off and on. `SaveDay()` does nothing in this build (its code is the shared empty body); the day save happens in `StartNewDay`.
 
-How we know The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.
+How do we know The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.
 
 
 ---
@@ -1233,7 +1233,7 @@ Each line of a section calls a command. This page covers how to write the call a
 
 ## Statements
 
-### How a call looks
+### How does a call look
 
 ```
 CommandName(argument1, argument2, ...)
@@ -1245,7 +1245,7 @@ CommandName(argument1, argument2, ...)
 - A `;` at the end of a line does nothing, so `Abort();` works.
 - You can put more than one call on a line: `A() B()`. The game runs all of them each frame and the line is done when every call is done.
 
-### How the game reads a line (tokenizer)
+### How does the game read a line (tokenizer)
 
 The game reads a line one character at a time:
 
@@ -1256,7 +1256,7 @@ The game reads a line one character at a time:
  | `,` | at level 1 it ends an argument | kept as text
  | anything else | kept as text | kept as text
 
-What this means:
+What does this mean?
 
 - Quotes protect commas and brackets: `"Hello, friend"` is one argument.
 - The quotes themselves are removed and there's no escape character, so text can't contain a `"`. Use `'` or the typographic quotes `“ ”` in dialogue.
@@ -1265,7 +1265,7 @@ What this means:
 - An unclosed bracket gives `Mismatched brackets in '<line>'` and an unclosed quote gives `Mismatched quotes in '<line>'`. The line doesn't run and the section moves on to the next line.
 - `[` and `]` count as brackets, so `Pos[1;2]` is one argument and the inside (which has no commas) is safe.
 
-### How the game finds the command
+### How does the game find the command
 
 When a line runs, the game finds the command like this:
 
@@ -1314,7 +1314,7 @@ A typed reference finds a game object or a data record by name or number.
 - The type word also picks the overload. `FlowCharacter[...]` only fits parameters for a script-made character, and `Character[...]` only fits general character parameters, so `SetHeadTrackerTarget(FlowCharacter[A], Character[QuestDog])` and `SetHeadTrackerTarget(FlowCharacter[A], FlowCharacter[B])` run different overloads.
 - If the object isn't found, the conversion fails; then either the overload doesn't fit, or the command gets nothing and logs an error.
 
- | Form | Finds | Where the names come from
+ | Form | Finds | Where do the names come from
  | `Pos[x;z]` | A point on the ground. The game sets the height (y) to the land's height at x, z. | World coordinates in metres.
  | `Pos[x;y;z]` | An exact point or an offset vector (some commands use it as an offset, for example the god beam offset `Pos[9.0;-10.0;0.0]`). |
  | `Rot[y]` | A turn around the vertical axis (yaw), in degrees. |
@@ -1360,7 +1360,7 @@ Many commands take a name as plain text rather than a typed reference, and look 
 
 The command reference lists where each name comes from.
 
-How we know The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.
+How do we know The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.
 
 
 ---
@@ -1436,7 +1436,7 @@ GotoLabel(FarmTestBegin)
 - `Label(name)` marks a place and does nothing when it runs.
 - `GotoLabel(name)` jumps to the label in the same section; the next line to run is the one after the label.
 - `GotoLabel(Section, name)` jumps within another running section.
-- How the game finds the label: the first line that starts with `label` (any case), contains the name and doesn't contain the word `check`.
+- How does the game find the label? It takes the first line that starts with `label` (any case), contains the name and doesn't contain the word `check`.
 
 - Watch out: `Label(Wait)` also matches a search for `Wai`. Use names that aren't part of other label names, or put the longer label first.
 - A jump clears the section's open message, decision and timer.
@@ -1489,7 +1489,7 @@ WaitForChecksComplete()
 
 All running sections run at the same time. Every frame the game runs the current line of each section, in the order the sections started.
 
- | Command | What the caller does
+ | Command | What does the caller do
  | `Execute(Section)` | Starts the section and carries on straight away; both run in parallel.
  | `Execute(File, Section)` | The same, but with the file and section as separate arguments.
  | `Call(Section)` | Starts the section and waits until it ends, like a subroutine. If that section's already running, `Call` waits for the running copy.
@@ -1533,7 +1533,7 @@ section GateKeeperPay
 - `SetNightFailScript(Chapter1V2/NightFail)` sets the general night-fail section.
 - When a night fails, the game picks the crypt section or the tasks section depending on the kind of fail, runs it and adds one to a fail count (`HasFailedNightCryptCount` and `HasFailedNightTasksCount` test that count).
 
-How we know The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.
+How do we know The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.
 
 
 ---
@@ -2319,7 +2319,7 @@ Docs (https://albion-modded.com/docs/) / Data tables
 
 The data tables hold the numbers and names of the game: items, characters, buildings, prices, night spawns and more.
 
-## How the game reads a table
+## How does the game read a table
 
 Format | Each file is a JSON array of objects, one per row. The official template writes it with tabs and line ends, but the game reads both pretty and minified text.
 Reading | NGKnack.ImportKnackInto<T> loads the TextAsset, wraps the text as { "records": <text> } and calls UnityEngine.JsonUtility.FromJson. That means a key that isn't a serialized field of the class is ignored, a missing key keeps the default (0, false, empty), numbers can be JSON numbers or strings such as "25.00", and true/false can be "True"/"False" strings (the vanilla files use all these forms).
@@ -2329,10 +2329,10 @@ notCopiedIntoTemplate | ['NGDeviceID', 'NGIdiom', 'NGPowerLevel', 'NGLanguages',
 
 ## All tables
 
- | Table | Rows | What it holds
+ | Table | Rows | What does it hold
  | `BCCharacterStatsInfo` (https://albion-modded.com/docs/data/bccharacterstatsinfo/) | 1 | Base stats of the non-player character prefab (one row).
  | `DropTable` (https://albion-modded.com/docs/data/droptable/) | 4 | Research lab reward drops: chance by rarity, pity timer and fitness bonus.
- | `MAAlignmentAction` (https://albion-modded.com/docs/data/maalignmentaction/) | 27 | How much each kind of act moves your good/evil alignment.
+ | `MAAlignmentAction` (https://albion-modded.com/docs/data/maalignmentaction/) | 27 | How much does each kind of act move your good/evil alignment?
  | `MAAttackCombo` (https://albion-modded.com/docs/data/maattackcombo/) | 43 | Attack combos: an ordered list of MAAttackSkill ids and a cooldown.
  | `MAAttackSkill` (https://albion-modded.com/docs/data/maattackskill/) | 81 | Single attacks: damage to characters, buildings and walls, knock-back, area, animation, projectile and hit chance.
  | `MACalenderInfo` (https://albion-modded.com/docs/data/macalenderinfo/) | 28 | One row for each day of the campaign: day and night length, the night challenge type, its texts, rewards and the night cards on offer.
@@ -2380,7 +2380,7 @@ notCopiedIntoTemplate | ['NGDeviceID', 'NGIdiom', 'NGPowerLevel', 'NGLanguages',
  | `RoadNames` (https://albion-modded.com/docs/data/roadnames/) | 93 | Random street names and suffixes.
  | `StickerData` (https://albion-modded.com/docs/data/stickerdata/) | 2 | Stickers and runes (Lightning Rune, Fire Rune) for weapons.
 
-## How the tables refer to each other
+## How do the tables refer to each other
 
 A field in one table often holds the key of a row in another table. When you add a row, you need to add the rows it refers to as well.
 
@@ -2521,7 +2521,7 @@ Docs (https://albion-modded.com/docs/) / Official modding
 
 Each mod has its own saves. You can copy saves into a mod or start a mod from the start of a day.
 
-## What a profile is
+## What is a profile
 
 A profile is one mod and its own save folder. The first time you activate a mod, the game makes a new profile for it with an empty save folder, and from then on it only loads and writes saves in the active profile's folder.
 
@@ -2603,7 +2603,7 @@ Warning: Flows/Chapter1V2/SetupChapter1:5:5 [SetupChapter1] — 'DisableSaves' d
       DisableSaves(1, 2, 3)
 ```
 
-`Warning` or `Error`  | How bad the problem is. You should fix both.
+`Warning` or `Error`  | How bad is the problem? You should fix both.
 `Flows/Chapter1V2/SetupChapter1`  | The script, without `.MOA`.
 `5:5`  | The line and column, both counting from 1.
 `[SetupChapter1]`  | The section the line is in.
@@ -2667,7 +2667,7 @@ Docs (https://albion-modded.com/docs/) / Official modding
 
 Where the game keeps a mod, what each file does and how the game uses your files instead of its own.
 
-## Where the game keeps mods
+## Where does the game keep mods
 
 All the mod files are in the game's data folder:
 
@@ -2700,7 +2700,7 @@ MOA/
 
 The game's text files use Windows line endings (CRLF) and no byte order mark; most editors keep this when you save.
 
-## How the game uses your files
+## How does the game use your files
 
 When a mod is active, the game looks in `Content` each time it loads a script or table, for the same folder and file name as the game's file.
 
@@ -2741,7 +2741,7 @@ The game makes this file when it creates the mod. You should only change it for 
 }
 ```
 
- | Key | What it does
+ | Key | What does it do
  | `schemaVersion` | Must be `1`. Any other value gives "Unsupported mod schema".
  | `id` | A random number the game makes, and the profile keeps a copy of it. Don't change it; if it changes, the game says "The mod identity changed. Recreate this profile."
  | `version` | Your mod's version, as numbers with dots, e.g. `1.0` or `1.2.3`.
@@ -2781,7 +2781,7 @@ StartNewDay(Chapter1V2/Day03_Defence__v2.4.1, 3)
 
 If you rename a day script, you need to change this line too.
 
- How we know The folders, files and messages on this page come from a mod the game made and from the game's code (December 2026 build). We tested the replace, patch and fall-back rules with Verify Scripts, and in a running game with a mod that changes tables and adds a flow script.
+ How do we know The folders, files and messages on this page come from a mod the game made and from the game's code (December 2026 build). We tested the replace, patch and fall-back rules with Verify Scripts, and in a running game with a mod that changes tables and adds a flow script.
 
 
 ---
@@ -2858,7 +2858,7 @@ In JSON text, write a quote mark as `\"` and a backslash as `\\`.
 - A patch the game can't read or use gives "Couldn't apply the override patch."
 - A game update can move a file's lines, so you should check your patches' row numbers after each update.
 
- How we know We tested patches with Verify Scripts, which uses them and reports the patched lines, and in a running game, where patching one cell of the `RarityInfo` table changed its value. The format comes from the game's code.
+ How do we know We tested patches with Verify Scripts, which uses them and reports the patched lines, and in a running game, where patching one cell of the `RarityInfo` table changed its value. The format comes from the game's code.
 
 
 ---
@@ -2945,7 +2945,7 @@ Mod zip  | A `.zip` file in the `mods` folder that holds new content: new 3D mod
 Settings file  | `mods.json`, in your local app data. The loader and each mod read their settings from it.
 Menu bar  | A bar at the top of the game with a menu for each mod. It shows when the game menu is open (press Esc).
 
-## Where the files are
+## Where are the files
 
  | File | Windows | Linux (Proton)
  | Mod loader | `<game>\version.dll` | `<game>/version.dll`
@@ -2955,7 +2955,7 @@ Menu bar  | A bar at the top of the game with a menu for each mod. It shows when
 
 `<game>` is the game folder; to find it, right-click Masters of Albion in Steam and select Manage > Browse local files. `<library>` is the Steam library the game is in, and `3165650` is the game's Steam app ID.
 
-## What the loader does when the game starts
+## What does the loader do when the game starts
 
 - Windows loads `version.dll` from the game folder. The loader passes every call meant for the real `version.dll` on to the Windows copy, so the game works as normal.
 - The loader reads `mods.json` and opens a new log file.
@@ -3021,7 +3021,7 @@ If you build the mods from source, the mod loader's `tools/install.py` script do
 
 - Start the game and load a game.
 - Press Esc to open the game menu. A menu bar shows at the top of the screen with a menu for each mod.
-- If there's no menu bar, open the newest file in the `logs` folder next to `mods.json` (see Where the files are (https://albion-modded.com/docs/advanced/#where-the-files-are)). If there's no new log, the game didn't load the mod loader: see When a DLL mod does not work (https://albion-modded.com/docs/advanced/troubleshooting/).
+- If there's no menu bar, open the newest file in the `logs` folder next to `mods.json` (see Where are the files (https://albion-modded.com/docs/advanced/#where-are-the-files)). If there's no new log, the game didn't load the mod loader: see When a DLL mod does not work (https://albion-modded.com/docs/advanced/troubleshooting/).
 
 ## Update a mod
 
@@ -3065,7 +3065,7 @@ To keep the menu bar on screen when the game menu is closed, press Ctrl+Shift+F4
 
 The hotkeys work while you play, and a short message in the game tells you what changed.
 
- | Keys | Mod | What it does | Name in mods.json
+ | Keys | Mod | What does it do | Name in mods.json
  | Ctrl+Shift+F4 | Loader | Pin the menu bar on the screen | `toggleOverlay`
  | Ctrl+Shift+F10 | Loader | Read `mods.json` again | `reloadSettings`
  | Ctrl+Shift+F11 | Loader | Show the current settings | `showSettings`
@@ -3107,11 +3107,11 @@ The file is one JSON object. The loader reads its own keys and each mod reads it
 
 ### The loader's keys
 
- | Key | Default | What it does
+ | Key | Default | What does it do
  | `liveReload` | `true` | Watch `mods.json` and use the changed file while the game runs. The hotkeys need this too. Applies after a restart.
  | `hotkeys.enabled` | `true` | Read the hotkeys.
  | `hotkeys.messages` | `true` | Show a short message when a hotkey changes something.
- | `hotkeys.messageSeconds` | `2.0` | How long the message stays, in seconds.
+ | `hotkeys.messageSeconds` | `2.0` | How long does the message stay, in seconds?
  | `hotkeys.keys` | `{}` | Your own hotkeys, by action name.
  | `overlay.enabled` | `true` | Install the menu bar. Applies after a restart.
  | `overlay.fontScale` | `1.0` | The menu bar's text size.
@@ -3137,7 +3137,7 @@ Unofficial This isn't part of Masters of Albion's official mod system. These too
 
 ## Read the log
 
-Every time the game starts it makes a new log, e.g. `mod-loader-20261215-185732-312.log`, in the `logs` folder next to `mods.json` (see Where the files are (https://albion-modded.com/docs/advanced/#where-the-files-are)). Open the newest one in a text editor. Each line starts with the time and a level: `[info]`, `[warning]` or `[error]`. Look for `[error]` first.
+Every time the game starts it makes a new log, e.g. `mod-loader-20261215-185732-312.log`, in the `logs` folder next to `mods.json` (see Where are the files (https://albion-modded.com/docs/advanced/#where-are-the-files)). Open the newest one in a text editor. Each line starts with the time and a level: `[info]`, `[warning]` or `[error]`. Look for `[error]` first.
 
 A normal start has these lines, in this order:
 
@@ -3202,7 +3202,7 @@ File | `REACTXLS/NGBalance/NGKnack/BCCharacterStatsInfo.json`
 Rows | 1 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport loads "_Prefabs/NCStats/" + ... and the character prefab.
 
@@ -3242,7 +3242,7 @@ File | `REACTXLS/NGBalance/NGKnack/DropTable.json`
 Rows | 4 in the base game
 Key | `m_rarity` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImportARecord adds rows to the research lab's reward tables; the error is "DropTable item has no rarity".
 
@@ -3270,13 +3270,13 @@ Docs (https://albion-modded.com/docs/) / Data tables
 
 # MAAlignmentAction
 
-How much each kind of act moves your good/evil alignment.
+How much does each kind of act move your good/evil alignment?
 
 File | `REACTXLS/NGBalance/NGKnack/MAAlignmentAction.json`
 Rows | 27 in the base game
 Key | `m_action` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo.
 
@@ -3307,7 +3307,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAAttackCombo.json`
 Rows | 43 in the base game
 Key | `m_id` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport splits m_attackIds on "<br />" and links each MAAttackSkill.
 
@@ -3336,7 +3336,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAAttackSkill.json`
 Rows | 81 in the base game
 Key | `m_id` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport (an id that starts with "B:" is handled specially).
 
@@ -3378,7 +3378,7 @@ File | `REACTXLS/NGBalance/NGKnack/MACalenderInfo.json`
 Rows | 28 in the base game
 Key | `m_dayNumber` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 MACalenderInfo.LoadInfo -> ImportKnackInto. GetInfo(day) finds the row by m_dayNumber.
 
@@ -3418,7 +3418,7 @@ The Source column says how we know the meaning: tested in the game, read in the 
  | `m_orkenStonePower` | decimal number | `0.00, 0.07` | The Orken stone's power on this day. | yes | name only
  | `m_nightChallengeMultiplier` | text | `CreatureKillsLightning=1.5, CreatureKillsPossessedHero=1.5 N` | Bonus multipliers for night rewards, "Name=1.5" lines. | with care | game code
  | `m_cardsToShow` | whole number | `3, 5` | How many cards to show. | yes | game code
- | `m_corruptedLandIncrease` | decimal number | `0.00, 5.00` | How much the corrupted land grows this night. | yes | name only
+ | `m_corruptedLandIncrease` | decimal number | `0.00, 5.00` | How much does the corrupted land grow this night? | yes | name only
  | `m_showOrkenstonePower` | true/false | `False, True` | Show the Orken stone power. | yes | name only
 
 
@@ -3436,7 +3436,7 @@ File | `REACTXLS/NGBalance/NGKnack/MACameraControl.json`
 Rows | 5 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo; GetStageIndexFromHeight reads m_height.
 
@@ -3467,7 +3467,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAChestAndDigInfo.json`
 Rows | 60 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo.
 
@@ -3505,7 +3505,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAComponentInfo.json`
 Rows | 77 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport; SetupField splits m_field into "member=value" lines and sets members of the class named in m_class.
 
@@ -3559,7 +3559,7 @@ File | `REACTXLS/NGBalance/NGKnack/MACreatureInfo.json`
 Rows | 79 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 MACreatureInfo.LoadInfo -> ImportKnackInto -> PostImport.
 
@@ -3660,7 +3660,7 @@ File | `REACTXLS/NGBalance/NGKnack/MACreatureSpawnInfo.json`
 Rows | 10 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> ImportKnackInto -> PostImport.
 
@@ -3697,7 +3697,7 @@ File | `REACTXLS/NGBalance/NGKnack/MADrawerInfo.json`
 Rows | 187 in the base game
 Key | `m_drawerIndex ("Building:Drawer")` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> ImportKnackInto.
 
@@ -3736,7 +3736,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAFactionInfo.json`
 Rows | 6 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport loads "_art/Sprites/" + m_iconName.
 
@@ -3770,7 +3770,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAGameInfo.json`
 Rows | 71 in the base game
 Key | `m_key` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo; GetTipOfTheDay picks a random row by type.
 
@@ -3800,7 +3800,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAHandPowerInfo.json`
 Rows | 30 in the base game
 Key | `m_name + m_level` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> ImportKnackInto. GetInfoByLevel(name, level) returns the row with the highest m_level not above the level; GetInfo("Fireball2") matches m_name + m_level.
 
@@ -3855,7 +3855,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAHarvest.json`
 Rows | 65 in the base game
 Key | `m_indexer ("Prefab:level")` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo builds unlock states; m_mAUnlockReference names an MAUnlocks member such as m_cottonUpgradeLevel.
 
@@ -3886,7 +3886,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAHeroLevelInfo.json`
 Rows | 186 in the base game
 Key | `m_indexer ("Hero:NN")` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport.
 
@@ -3925,7 +3925,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAMarketForce.json`
 Rows | 16 in the base game
 Key | `m_groupName + m_condition + m_effect` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImportARecord parses m_condition (MostUsedPart, LeastUsedPart, NeverUsedPart, OtherPart) and m_effect (SalesPrice, BlockCost) with Enum.Parse.
 
@@ -3964,7 +3964,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAMessageType.json`
 Rows | 9 in the base game
 Key | `m_indexer` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImport loads "_Prefabs/MessagePrefabs/" + m_prefabName and finds the holder "Canvas/HUD/ScreenLocations/" + m_holderName.
 
@@ -4000,7 +4000,7 @@ File | `REACTXLS/NGBalance/NGKnack/MANightCardInfo.json`
 Rows | 212 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> ImportKnackInto.
 
@@ -4052,7 +4052,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAOrderGiver.json`
 Rows | 53 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport checks the faction ("does not have a valid faction") and m_lockedBy; LateLoadInfo extracts the bonuses.
 
@@ -4107,7 +4107,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAOrderInfo.json`
 Rows | 214 in the base game
 Key | `m_indexer ("block:index"), m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport links the order giver (MAOrderGiver.Get) and splits the tag fields.
 
@@ -4167,7 +4167,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAOrderPack.json`
 Rows | 1 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImport splits m_orders on "|" (MAOrderInfo indexers).
 
@@ -4200,7 +4200,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAPopupHelperInfo.json`
 Rows | 57 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo.
 
@@ -4231,7 +4231,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAQuestCharacterInfo.json`
 Rows | 20 in the base game
 Key | `m_workerInfo` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImport finds the NGBusinessAdvisor, MAWorkerInfo and ReactDistrictTable rows.
 
@@ -4264,7 +4264,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAQuestSpawnInfo.json`
 Rows | 3 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 Enum.Parse of m_questType (SideQuest, MainQuest, OneShot) and m_activationType (ByDistrict, ByCommand, AlwaysOn).
 
@@ -4295,7 +4295,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAResearchInfo.json`
 Rows | 178 in the base game
 Key | `m_key ("Faction::Name")` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> ImportKnackInto -> PostImport; LoadInfo splits m_linkToString on "|".
 
@@ -4319,7 +4319,7 @@ The Source column says how we know the meaning: tested in the game, read in the 
  | `m_factionType` | text | `Royal, Lords` | Meaning not confirmed; see the name and the example values. | with care | name only
  | `m_linkTo` | text | `<span class="691c859cb1eafa98e777fe4e" data-kn="connection-v` | Meaning not confirmed; see the name and the example values. | with care | name only
  | `m_linkToString` | text | `Royal::MoreCakes|Royal::BlacksmithSet|Royal::Condiments_Epic` | Nodes this node leads to, "|" between. Refers to: MAResearchInfo.m_key. | with care | game code
- | `m_unlock` | text | `m_handGestureAHole=true, BuildArmorer=true` | What the node unlocks (MAUnlocks member=value). Refers to: MAUnlocks. | with care | game code
+ | `m_unlock` | text | `m_handGestureAHole=true, BuildArmorer=true` | What does the node unlock? MAUnlocks member=value. Refers to: MAUnlocks. | with care | game code
  | `m_giftCard` | text | `MA_RL_Armoury_Base, RL_MA_Clothes_Blacksmith` | Gift given on purchase. Refers to: NGBusinessGift.m_name. | with care | game code
  | `m_dollarCost` | whole number | `0, 500` | Money cost. | yes | game code
  | `m_factionCost` | whole number | `0, 15` | Favour cost in the node's faction. | yes | game code
@@ -4357,7 +4357,7 @@ File | `REACTXLS/NGBalance/NGKnack/MARewardOrderInfo.json`
 Rows | 36 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImport finds the NGCarriableResource and the NGBusinessGift.
 
@@ -4388,7 +4388,7 @@ File | `REACTXLS/NGBalance/NGKnack/MASpawnByDayInfo.json`
 Rows | 186 in the base game
 Key | `id (rows are a list; no unique name)` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 MASpawnByDayInfo.LoadInfo -> ImportKnackInto -> PostImport. The spawn point manager reads the list for the current day.
 
@@ -4413,8 +4413,8 @@ The Source column says how we know the meaning: tested in the game, read in the 
  | `m_creature` | text | `BanditMelee, BanditCaveRanged` | Creature to spawn. Refers to: MACreatureInfo.m_name. | with care | game code
  | `m_type` | text | `OneShot, Respawn` | OneShot (once), Respawn (repeats), DailyOneShot (once each day), Nest (from a nest building). | with care | game code
  | `m_cap` | whole number | `4, 5` | Most creatures from this row alive at once. | yes | name only
- | `m_spawnLocation` | text | `NamedPoint[BanditSpawn_WyrmscarTown_1], NamedPoint[Mineshaft` | Where they appear. Refers to: named points of the map, buildings, decorations. | with care | game code
- | `m_destination` | text | `Building[TardisCrypt], Pos[-221.3,82.32]` | Where they go (often Building[TardisCrypt], the crypt). | with care | game code
+ | `m_spawnLocation` | text | `NamedPoint[BanditSpawn_WyrmscarTown_1], NamedPoint[Mineshaft` | Where do they appear? Refers to: named points of the map, buildings, decorations. | with care | game code
+ | `m_destination` | text | `Building[TardisCrypt], Pos[-221.3,82.32]` | Where do they go? Often Building[TardisCrypt], the crypt. | with care | game code
  | `m_numStationary` | whole number | `1` | How many stay at the spawn point. | yes | name only
  | `m_repeatDelaySeconds` | whole number | `120, 60` | Seconds between spawns for Respawn rows. | yes | name only
  | `m_unlockOnDeath` | text | `crystalcavegate1, Cave1Wave1` | Key that unlocks when the spawned group dies (gates, chests). Refers to: KeyUnlocker keys. | with care | name only
@@ -4436,7 +4436,7 @@ File | `REACTXLS/NGBalance/NGKnack/MATargetGroupsInfo.json`
 Rows | 10 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> ImportKnackInto -> PostImport splits m_mACreatureInfo on "|".
 
@@ -4468,7 +4468,7 @@ File | `REACTXLS/NGBalance/NGKnack/MATournamentInfo.json`
 Rows | 15 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImport parses m_entryFee and m_rewards ("Resource=N" lines; an unknown resource logs "No such reward") and sorts the waves.
 
@@ -4502,7 +4502,7 @@ File | `REACTXLS/NGBalance/NGKnack/MATournamentWaveInfo.json`
 Rows | 45 in the base game
 Key | `m_level + m_waveIndex` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImport runs the calls Gate(creature, count) and Arena(offsetX, offsetY, creature); decorations are "Name, x, z" lines.
 
@@ -4543,7 +4543,7 @@ File | `REACTXLS/NGBalance/NGKnack/MAWorkerInfo.json`
 Rows | 61 in the base game
 Key | `m_name (case ignored)` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 MAWorkerInfo.LoadInfo -> ImportKnackInto -> PostImport. Rows go into a dictionary with a case-insensitive key.
 
@@ -4623,7 +4623,7 @@ File | `REACTXLS/NGBalance/NGKnack/NGBlockInfo.json`
 Rows | 771 in the base game
 Key | `m_prefabName` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> ImportKnackInto -> PostImportARecord; then the game's code adds the base blocks MABase<W>x<H>.
 
@@ -4663,7 +4663,7 @@ The Source column says how we know the meaning: tested in the game, read in the 
  | `m_tableScale` | decimal number | `0.00, 4.00` | Meaning not confirmed; see the name and the example values. | yes | name only
  | `m_prefabPath` | text | `_CurrentlyUsed/_MA_Factory/Exchange_OrderBoard, _CurrentlyUs` | Prefab path below _Prefabs/_Blocks/. Refers to: prefab. | no | game code
  | `m_description` | text | `Shows what the exchange is selling , The Stock In allows del` | Meaning not confirmed; see the name and the example values. | with care | name only
- | `m_usageCap` | whole number | `1, 2` | How often the part can be used in one design before the overuse penalty. Refers to: NGSettings m_weaponTipUsageCap. | yes | name only
+ | `m_usageCap` | whole number | `1, 2` | How often can the part be used in one design before the overuse penalty? Refers to: NGSettings m_weaponTipUsageCap. | yes | name only
  | `m_usesModifier` | decimal number | `2.00, 1.50` | Meaning not confirmed; see the name and the example values. | yes | name only
  | `m_buildingPartType` | text | `NGFactory, NGHouse` | The building type the block gives (NGFactory, NGHouse, NGShop, ...). | with care | game code
  | `m_components` | text | `ExchangeOrderBoard, StockIn` | The block's building components, "|" between. Refers to: MAComponentInfo.m_name. | with care | game code
@@ -4695,7 +4695,7 @@ File | `REACTXLS/NGBalance/NGKnack/NGBusinessAdvisor.json`
 Rows | 36 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo loads portraits from "_Art/Characters/Advisors/".
 
@@ -4730,7 +4730,7 @@ File | `REACTXLS/NGBalance/NGKnack/NGBusinessDecision.json`
 Rows | 269 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImport resolves m_type to the methods "<type>Activate", "<type>Display", "<type>Value" by reflection.
 
@@ -4770,7 +4770,7 @@ File | `REACTXLS/NGBalance/NGKnack/NGBusinessGift.json`
 Rows | 240 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImport (splits m_upgradeImports, links components).
 
@@ -4819,7 +4819,7 @@ File | `REACTXLS/NGBalance/NGKnack/NGCarriableResources.json`
 Rows | 33 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 NGCarriableResource.LoadInfo -> NGKnack.ImportKnackInto -> PostImport for each row. Rows go into a list and a dictionary by m_name.
 
@@ -4860,7 +4860,7 @@ File | `REACTXLS/NGBalance/NGKnack/NGDecorationInfo.json`
 Rows | 84 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 NGDecorationInfo.LoadInfo -> ImportKnackInto -> PostImportARecord for each row.
 
@@ -4915,7 +4915,7 @@ File | `REACTXLS/NGBalance/NGKnack/NGProductInfo.json`
 Rows | 8 in the base game
 Key | `m_prefabName` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImportARecord splits m_materialsUsed on "|" and finds each NGCarriableResource.
 
@@ -4946,7 +4946,7 @@ File | `REACTXLS/NGBalance/NGKnack/NGSettings.json`
 Rows | 86 in the base game
 Key | `m_variableName` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 NGSettings.PostImport reads the TextAsset REACTXLS/NGBalance/NGKnack/NGSettings again (checking the gameplay profile first), trims each name and value, and calls ReactReflection.NGDecodeAndSetAny(NGManager, name, value).
 
@@ -4979,7 +4979,7 @@ File | `REACTXLS/NGBalance/NGKnack/PaintPotData.json`
 Rows | 72 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImportARecord: an error when there's no name; "Common" when there's no rarity.
 
@@ -5024,7 +5024,7 @@ File | `REACTXLS/NGBalance/NGKnack/PatternData.json`
 Rows | 10 in the base game
 Key | `m_iD` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImportARecord.
 
@@ -5078,7 +5078,7 @@ File | `REACTXLS/NGBalance/NGKnack/ProductPacks.json`
 Rows | 64 in the base game
 Key | `m_packName` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo -> PostImportARecord; errors for no name, no rarity or no product line.
 
@@ -5116,7 +5116,7 @@ File | `REACTXLS/NGBalance/NGKnack/RarityInfo.json`
 Rows | 6 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo. GetSettings(name) and GetPartScoreMultiplier(name) read rows; an unknown name logs "Rarity lookup error".
 
@@ -5147,7 +5147,7 @@ File | `REACTXLS/NGBalance/NGKnack/ReactDistrictTable.json`
 Rows | 20 in the base game
 Key | `m_districtID` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImportARecord: a blank id drops the row; it loads "_Art/Districts/" + m_imageName and splits m_districtManufactures on ",".
 
@@ -5182,7 +5182,7 @@ File | `REACTXLS/NGBalance/NGKnack/RoadDetails.json`
 Rows | 27 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 LoadInfo; GetInfo logs "couldn't find road set" for an unknown name.
 
@@ -5220,7 +5220,7 @@ File | `REACTXLS/NGBalance/NGKnack/RoadNames.json`
 Rows | 93 in the base game
 Key | `m_name` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImport.
 
@@ -5248,7 +5248,7 @@ File | `REACTXLS/NGBalance/NGKnack/StickerData.json`
 Rows | 2 in the base game
 Key | `m_iD` (the name other tables and scripts use)
 
-## How the game reads it
+## How does the game read it
 
 PostImportARecord.
 
@@ -5829,7 +5829,7 @@ Moves the camera smoothly to a position and points it at a character.
 
  | Parameter | Type | Meaning
  | 1. `focusCharacter` | NGMovingObject | The character to look at: Character[...] or FlowCharacter[...].
- | 2. `pos` | Vector3 | Where the camera goes: Pos[x;y;z] in metres (world space).
+ | 2. `pos` | Vector3 | Where does the camera go? Pos[x;y;z] in metres (world space).
 
 Waits | No
 Result | Nothing. The line is done straight away.
@@ -5846,7 +5846,7 @@ StartCameraTransition(FlowCharacter[Valmey], Pos[-90.5;131.2;88.0])
 Moves the camera smoothly to an exact position and direction.
 
  | Parameter | Type | Meaning
- | 1. `pos` | Vector3 | Where the camera goes: Pos[x;y;z], in metres (world space).
+ | 1. `pos` | Vector3 | Where does the camera go? Pos[x;y;z], in metres (world space).
  | 2. `rot` | Quaternion | The camera direction: Rot[pitch;yaw;roll] in degrees.
 
 Waits | No
@@ -6477,7 +6477,7 @@ Makes a new named animal at a position.
  | Parameter | Type | Meaning
  | 1. `name` | String | A name for the new animal. Use it later with Animal[name].
  | 2. `creatureInfo` | MACreatureInfo | The kind of animal. Write CreatureInfo[name] (a row of MACreatureInfo.json), for example CreatureInfo[Chicken].
- | 3. `pos` | Vector3 | Where the animal appears. Write Pos[x;z] (on the ground) or Pos[x;y;z], in metres.
+ | 3. `pos` | Vector3 | Where does the animal appear? Write Pos[x;z] (on the ground) or Pos[x;y;z], in metres.
 
 Waits | No
 Result | Nothing. The line is done straight away.
@@ -6516,7 +6516,7 @@ Spawns a creature at a position and marks it as a quest character.
  | Parameter | Type | Meaning
  | 1. `name` | String | The name to give the new creature. You use it later to find the creature, e.g. Character[QuestDog].
  | 2. `creatureInfo` | MACreatureInfo | The creature type: CreatureInfo[name], a row of MACreatureInfo.json.
- | 3. `position` | Vector3 | Where the creature appears: Pos[x;z] (on the ground) or Pos[x;y;z], in metres.
+ | 3. `position` | Vector3 | Where does the creature appear? Pos[x;z] (on the ground) or Pos[x;y;z], in metres.
  | 4. `rot` | Quaternion | The direction to face: Rot[degrees] (yaw) or Rot[x;y;z].
 
 Waits | No
@@ -7970,8 +7970,8 @@ Shows an advisor's portrait in a corner of the screen for some seconds, with no 
 
  | Parameter | Type | Meaning
  | 1. `advisor` | String | The advisor's name: a row of NGBusinessAdvisor.json, for example Valmey or Cricket.
- | 2. `type` | String | Where the portrait shows, for example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft.
- | 3. `time` | Float | How long the portrait shows, in seconds.
+ | 2. `type` | String | Where does the portrait show? For example Popup:BottomLeft, Popup:BottomRight, Popup:TopLeft.
+ | 3. `time` | Float | How long does the portrait show, in seconds?
 
 Waits | No
 Result | Nothing. The line is done straight away.

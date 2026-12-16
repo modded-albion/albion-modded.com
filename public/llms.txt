@@ -28,12 +28,12 @@ The full text of all the docs is in https://albion-modded.com/llms-full.txt (one
 - [How to change a building](https://albion-modded.com/docs/how-to/change-a-building/): Change a building's production, stock and workers in a Masters of Albion mod.
 - [How to change a hand power or research cost](https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/): Change a hand power's levels or a research item's cost in a Masters of Albion mod.
 - [How to add an order](https://albion-modded.com/docs/how-to/add-an-order/): Add a new order (a request for goods) in a Masters of Albion mod.
-- [How to add a decoration](https://albion-modded.com/docs/how-to/add-a-decoration/): Why an official Masters of Albion mod can't add a new decoration, and what you can do instead.
+- [How to add a decoration](https://albion-modded.com/docs/how-to/add-a-decoration/): Why can't an official Masters of Albion mod add a new decoration, and what can you do instead?
 - [How to change one value in a table](https://albion-modded.com/docs/how-to/change-one-value/): Change one value in a big Masters of Albion data table with a small .override patch and leave the rest of the table alone.
 
 ## Official modding: Flow scripts
 
-- [How flow scripts work](https://albion-modded.com/docs/flow-script/): How Masters of Albion flow scripts (.MOA files) work: files, sections, how a script starts, file layout, comments and saved games.
+- [How do flow scripts work](https://albion-modded.com/docs/flow-script/): How Masters of Albion flow scripts (.MOA files) work: files, sections, how a script starts, file layout, comments and saved games.
 - [Commands and arguments](https://albion-modded.com/docs/flow-script/statements/): How to write a Masters of Albion flow script statement: the form of a call, quotes and brackets, how the game picks a command, and every kind of argument, including typed references like Pos, Building and WorkerInfo.
 - [Conditions, waits and parallel sections](https://albion-modded.com/docs/flow-script/control-flow/): Control flow in Masters of Albion flow scripts: Where and Else, conditions, labels and jumps, memory variables, checks, waits, parallel sections, choices and night results.
 - [Command reference](https://albion-modded.com/docs/flow-script/commands/): Every command of the Masters of Albion flow script language, by topic and from A to Z, with arguments, waits and examples.

@@ -70,7 +70,7 @@
       <details open>
         <summary>Flow scripts</summary>
         <ul>
-          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/">How do flow scripts work</a></li>
           <li><a href="/docs/flow-script/statements/" aria-current="page">Commands and arguments</a></li>
           <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
           <li><a href="/docs/flow-script/commands/">Command reference</a></li>
@@ -114,10 +114,10 @@
       </header>
       <div class="prose">
         <h2 id="statements">Statements<a class="heading-anchor" href="#statements" aria-label="Link to this section">#</a></h2>
-        <h3 id="the-form-of-a-call">How a call looks<a class="heading-anchor" href="#the-form-of-a-call" aria-label="Link to this section">#</a></h3>
+        <h3 id="the-form-of-a-call">How does a call look<a class="heading-anchor" href="#the-form-of-a-call" aria-label="Link to this section">#</a></h3>
         <am-code label="flow script"><pre><code>CommandName(argument1, argument2, ...)</code></pre></am-code>
         <ul><li>The name is case-sensitive: <code>MessageHold</code>, not <code>messagehold</code>.</li><li>A command with no arguments still needs the brackets: <code>WaitForDawn()</code>.</li><li>Arguments are separated by commas. Spaces around an argument are kept, but most commands trim them.</li><li>A <code>;</code> at the end of a line does nothing, so <code>Abort();</code> works.</li><li>You can put more than one call on a line: <code>A() B()</code>. The game runs all of them each frame and the line is done when every call is done.</li></ul>
-        <h3 id="how-the-game-reads-a-line-tokenizer">How the game reads a line (tokenizer)<a class="heading-anchor" href="#how-the-game-reads-a-line-tokenizer" aria-label="Link to this section">#</a></h3>
+        <h3 id="how-does-the-game-read-a-line-tokenizer">How does the game read a line (tokenizer)<a class="heading-anchor" href="#how-does-the-game-read-a-line-tokenizer" aria-label="Link to this section">#</a></h3>
         <p>The game reads a line one character at a time:</p>
         <div class="table-scroll">
         <table>
@@ -131,9 +131,9 @@
           </tbody>
         </table>
         </div>
-        <p>What this means:</p>
+        <p>What does this mean?</p>
         <ul><li>Quotes protect commas and brackets: <code>"Hello, friend"</code> is one argument.</li><li>The quotes themselves are removed and there's <strong>no escape character</strong>, so text can't contain a <code>"</code>. Use <code>'</code> or the typographic quotes <code>“ ”</code> in dialogue.</li><li><code>""</code> gives <strong>no</strong> argument at all, not an empty one.</li><li><code>Foo()</code> has no argument. <code>Foo( )</code> has one argument (a space).</li><li>An unclosed bracket gives <code>Mismatched brackets in '&lt;line&gt;'</code> and an unclosed quote gives <code>Mismatched quotes in '&lt;line&gt;'</code>. The line doesn't run and the section moves on to the next line.</li><li><code>[</code> and <code>]</code> count as brackets, so <code>Pos[1;2]</code> is one argument and the inside (which has no commas) is safe.</li></ul>
-        <h3 id="how-the-game-finds-the-command">How the game finds the command<a class="heading-anchor" href="#how-the-game-finds-the-command" aria-label="Link to this section">#</a></h3>
+        <h3 id="how-does-the-game-find-the-command">How does the game find the command<a class="heading-anchor" href="#how-does-the-game-find-the-command" aria-label="Link to this section">#</a></h3>
         <p>When a line runs, the game finds the command like this:</p>
         <ol><li>It finds every game command with that exact name.</li><li>For each overload (same name, different parameters), it tries to convert each argument's text to the parameter type and gives it a score: +3 for an exact conversion, +1 for a flexible one, -2 for each missing optional argument.</li><li>It runs the overload with the best score.</li><li>If there are too many arguments, that overload doesn't fit. A missing argument only fits if the parameter is optional.</li></ol>
         <p>Optional parameters are rare. Only these commands have default values: <code>Unpossess(_zoomOut, _zoomDistance = 1.0)</code>, <code>ShowHelperComponent(..., _count = 1, _getComponentExplicitly = false)</code>, and the last position and rotation of <code>SpawnCreature</code> and <code>SpawnCreatures</code>. So in practice you need to give every argument of the overload you want.</p>
@@ -173,7 +173,7 @@
         <ul><li>The text has to split into exactly three parts at <code>[</code> and <code>]</code>: the type word, the value and a tail (often empty).</li><li>The type word isn't case-sensitive: <code>building[Mill]</code> works.</li><li>The value isn't trimmed for every type, so don't put spaces inside the brackets.</li><li>The type word also picks the overload. <code>FlowCharacter[...]</code> only fits parameters for a script-made character, and <code>Character[...]</code> only fits general character parameters, so <code>SetHeadTrackerTarget(FlowCharacter[A], Character[QuestDog])</code> and <code>SetHeadTrackerTarget(FlowCharacter[A], FlowCharacter[B])</code> run different overloads.</li><li>If the object isn't found, the conversion fails; then either the overload doesn't fit, or the command gets nothing and logs an error.</li></ul>
         <div class="table-scroll">
         <table>
-          <thead><tr><th>Form</th><th>Finds</th><th>Where the names come from</th></tr></thead>
+          <thead><tr><th>Form</th><th>Finds</th><th>Where do the names come from</th></tr></thead>
           <tbody>
             <tr><td><code>Pos[x;z]</code></td><td>A point on the ground. The game sets the height (y) to the land's height at x, z.</td><td>World coordinates in metres.</td></tr>
             <tr><td><code>Pos[x;y;z]</code></td><td>An exact point or an offset vector (some commands use it as an offset, for example the god beam offset <code>Pos[9.0;-10.0;0.0]</code>).</td><td></td></tr>
@@ -218,11 +218,11 @@
         <ul><li>The speaker of a message (<code>Keeper</code>, <code>Valmey</code>, <code>Cricket</code>, <code>MessageBottleHusband</code>).</li><li>Decision names (<code>NGBusinessDecision.json</code>), gift names (<code>NGBusinessGift.json</code>), day task names, quest class names (<code>MAQuest6Stones</code>), audio IDs (<code>Revelation_finding_echo</code>), section names.</li></ul>
         <p>The command reference lists where each name comes from.</p>
 
-        <div class="callout"><strong>How we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.</div>
+        <div class="callout"><strong>How do we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.</div>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">
-        <a class="previous" href="/docs/flow-script/"><span>Previous</span>How flow scripts work</a>
+        <a class="previous" href="/docs/flow-script/"><span>Previous</span>How do flow scripts work</a>
         <a class="next" href="/docs/flow-script/control-flow/"><span>Next</span>Conditions, waits and parallel sections</a>
       </nav>
       <!-- /part:page-nav -->

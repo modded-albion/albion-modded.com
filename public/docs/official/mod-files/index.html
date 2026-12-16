@@ -70,7 +70,7 @@
       <details open>
         <summary>Flow scripts</summary>
         <ul>
-          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/">How do flow scripts work</a></li>
           <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
           <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
           <li><a href="/docs/flow-script/commands/">Command reference</a></li>
@@ -113,7 +113,7 @@
         <p class="lead">Where the game keeps a mod, what each file does and how the game uses your files instead of its own.</p>
       </header>
       <div class="prose">
-        <h2 id="where-the-game-keeps-mods">Where the game keeps mods<a class="heading-anchor" href="#where-the-game-keeps-mods" aria-label="Link to this section">#</a></h2>
+        <h2 id="where-does-the-game-keep-mods">Where does the game keep mods<a class="heading-anchor" href="#where-does-the-game-keep-mods" aria-label="Link to this section">#</a></h2>
         <p>All the mod files are in the game's data folder:</p>
         <div class="table-scroll">
         <table>
@@ -146,7 +146,7 @@
       ParserErrors.log                    the script errors of the last session</code></pre></am-code>
         <p>The game's text files use Windows line endings (CRLF) and no byte order mark; most editors keep this when you save.</p>
 
-        <h2 id="how-the-game-uses-your-files">How the game uses your files<a class="heading-anchor" href="#how-the-game-uses-your-files" aria-label="Link to this section">#</a></h2>
+        <h2 id="how-does-the-game-use-your-files">How does the game use your files<a class="heading-anchor" href="#how-does-the-game-use-your-files" aria-label="Link to this section">#</a></h2>
         <p>When a mod is active, the game looks in <code>Content</code> each time it loads a script or table, for the same folder and file name as the game's file.</p>
         <ul>
           <li><strong>Replace:</strong> a file with the same name and the extension <code>.MOA</code>, <code>.json</code>, <code>.txt</code> or <code>.bytes</code> replaces the game's whole file. The game doesn't merge the two.</li>
@@ -188,7 +188,7 @@
 }</code></pre></am-code>
         <div class="table-scroll">
         <table>
-          <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+          <thead><tr><th>Key</th><th>What does it do</th></tr></thead>
           <tbody>
             <tr><td><code>schemaVersion</code></td><td>Must be <code>1</code>. Any other value gives "Unsupported mod schema".</td></tr>
             <tr><td><code>id</code></td><td>A random number the game makes, and the profile keeps a copy of it. Don't change it; if it changes, the game says "The mod identity changed. Recreate this profile."</td></tr>
@@ -226,7 +226,7 @@
         <p>If you rename a day script, you need to change this line too.</p>
 
         <div class="callout">
-          <strong>How we know</strong>
+          <strong>How do we know</strong>
           The folders, files and messages on this page come from a mod the game made and from the game's code (December 2026 build). We tested the replace, patch and fall-back rules with Verify Scripts, and in a running game with a mod that changes tables and adds a flow script.
         </div>
       </div>

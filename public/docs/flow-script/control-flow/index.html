@@ -70,7 +70,7 @@
       <details open>
         <summary>Flow scripts</summary>
         <ul>
-          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/">How do flow scripts work</a></li>
           <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
           <li><a href="/docs/flow-script/control-flow/" aria-current="page">Conditions, waits and parallel sections</a></li>
           <li><a href="/docs/flow-script/commands/">Command reference</a></li>
@@ -148,7 +148,7 @@ Else()
         <am-code label="flow script"><pre><code>Label(FarmTestBegin)
 ...
 GotoLabel(FarmTestBegin)</code></pre></am-code>
-        <ul><li><code>Label(name)</code> marks a place and does nothing when it runs.</li><li><code>GotoLabel(name)</code> jumps to the label in the same section; the next line to run is the one after the label.</li><li><code>GotoLabel(Section, name)</code> jumps within another running section.</li><li>How the game finds the label: the first line that starts with <code>label</code> (any case), <strong>contains</strong> the name and doesn't contain the word <code>check</code>.<ul><li>Watch out: <code>Label(Wait)</code> also matches a search for <code>Wai</code>. Use names that aren't part of other label names, or put the longer label first.</li></ul></li><li>A jump clears the section's open message, decision and timer.</li><li>Error: <code>GotoLabel - Could not find label '&lt;name&gt;'</code>.</li></ul>
+        <ul><li><code>Label(name)</code> marks a place and does nothing when it runs.</li><li><code>GotoLabel(name)</code> jumps to the label in the same section; the next line to run is the one after the label.</li><li><code>GotoLabel(Section, name)</code> jumps within another running section.</li><li>How does the game find the label? It takes the first line that starts with <code>label</code> (any case), <strong>contains</strong> the name and doesn't contain the word <code>check</code>.<ul><li>Watch out: <code>Label(Wait)</code> also matches a search for <code>Wai</code>. Use names that aren't part of other label names, or put the longer label first.</li></ul></li><li>A jump clears the section's open message, decision and timer.</li><li>Error: <code>GotoLabel - Could not find label '&lt;name&gt;'</code>.</li></ul>
         <h3 id="memory-variables">Memory (variables)<a class="heading-anchor" href="#memory-variables" aria-label="Link to this section">#</a></h3>
         <am-code label="flow script"><pre><code>Remember(FirstZombieKilled, false)
 Where(MemoryIs(FirstZombieKilled, false))
@@ -166,7 +166,7 @@ WaitForChecksComplete()</code></pre></am-code>
         <p>All running sections run <strong>at the same time</strong>. Every frame the game runs the current line of each section, in the order the sections started.</p>
         <div class="table-scroll">
         <table>
-          <thead><tr><th>Command</th><th>What the caller does</th></tr></thead>
+          <thead><tr><th>Command</th><th>What does the caller do</th></tr></thead>
           <tbody>
             <tr><td><code>Execute(Section)</code></td><td>Starts the section and carries on straight away; both run in parallel.</td></tr>
             <tr><td><code>Execute(File, Section)</code></td><td>The same, but with the file and section as separate arguments.</td></tr>
@@ -197,7 +197,7 @@ section GateKeeperPay
         <h3 id="night-results">Night results<a class="heading-anchor" href="#night-results" aria-label="Link to this section">#</a></h3>
         <ul><li><code>SetNightFailSpecial(AttackFailSection, TasksFailSection)</code> and <code>SetNightSuccessSpecial(Section)</code> name the sections that run when the night fails or succeeds.</li><li>End those sections with <code>ExitFailSection()</code> or <code>ExitSuccessSection()</code>.</li><li><code>SetNightFailScript(Chapter1V2/NightFail)</code> sets the general night-fail section.</li><li>When a night fails, the game picks the crypt section or the tasks section depending on the kind of fail, runs it and adds one to a fail count (<code>HasFailedNightCryptCount</code> and <code>HasFailedNightTasksCount</code> test that count).</li></ul>
 
-        <div class="callout"><strong>How we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.</div>
+        <div class="callout"><strong>How do we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where we haven't tested a rule, the page says so.</div>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

@@ -70,7 +70,7 @@
       <details open>
         <summary>Flow scripts</summary>
         <ul>
-          <li><a href="/docs/flow-script/">How flow scripts work</a></li>
+          <li><a href="/docs/flow-script/">How do flow scripts work</a></li>
           <li><a href="/docs/flow-script/statements/">Commands and arguments</a></li>
           <li><a href="/docs/flow-script/control-flow/">Conditions, waits and parallel sections</a></li>
           <li><a href="/docs/flow-script/commands/">Command reference</a></li>
@@ -114,7 +114,7 @@
       </header>
       <div class="prose">
         <!-- generated:body -->
-        <h2 id="how-the-game-reads-a-table">How the game reads a table<a class="heading-anchor" href="#how-the-game-reads-a-table" aria-label="Link to this section">#</a></h2>
+        <h2 id="how-does-the-game-read-a-table">How does the game read a table<a class="heading-anchor" href="#how-does-the-game-read-a-table" aria-label="Link to this section">#</a></h2>
         <dl>
         <dt>Format</dt><dd>Each file is a JSON array of objects, one per row. The official template writes it with tabs and line ends, but the game reads both pretty and minified text.</dd>
         <dt>Reading</dt><dd>NGKnack.ImportKnackInto&lt;T&gt; loads the TextAsset, wraps the text as { &quot;records&quot;: &lt;text&gt; } and calls UnityEngine.JsonUtility.FromJson. That means a key that isn&#x27;t a serialized field of the class is ignored, a missing key keeps the default (0, false, empty), numbers can be JSON numbers or strings such as &quot;25.00&quot;, and true/false can be &quot;True&quot;/&quot;False&quot; strings (the vanilla files use all these forms).</dd>
@@ -124,10 +124,10 @@
         </dl>
         <h2 id="all-tables-2">All tables<a class="heading-anchor" href="#all-tables-2" aria-label="Link to this section">#</a></h2>
         <am-filter for="all-tables" placeholder="Find a table"></am-filter>
-        <div class="table-scroll"><table id="all-tables"><thead><tr><th>Table</th><th>Rows</th><th>What it holds</th></tr></thead><tbody>
+        <div class="table-scroll"><table id="all-tables"><thead><tr><th>Table</th><th>Rows</th><th>What does it hold</th></tr></thead><tbody>
         <tr><td><a href="/docs/data/bccharacterstatsinfo/"><code>BCCharacterStatsInfo</code></a></td><td>1</td><td>Base stats of the non-player character prefab (one row).</td></tr>
         <tr><td><a href="/docs/data/droptable/"><code>DropTable</code></a></td><td>4</td><td>Research lab reward drops: chance by rarity, pity timer and fitness bonus.</td></tr>
-        <tr><td><a href="/docs/data/maalignmentaction/"><code>MAAlignmentAction</code></a></td><td>27</td><td>How much each kind of act moves your good/evil alignment.</td></tr>
+        <tr><td><a href="/docs/data/maalignmentaction/"><code>MAAlignmentAction</code></a></td><td>27</td><td>How much does each kind of act move your good/evil alignment?</td></tr>
         <tr><td><a href="/docs/data/maattackcombo/"><code>MAAttackCombo</code></a></td><td>43</td><td>Attack combos: an ordered list of MAAttackSkill ids and a cooldown.</td></tr>
         <tr><td><a href="/docs/data/maattackskill/"><code>MAAttackSkill</code></a></td><td>81</td><td>Single attacks: damage to characters, buildings and walls, knock-back, area, animation, projectile and hit chance.</td></tr>
         <tr><td><a href="/docs/data/macalenderinfo/"><code>MACalenderInfo</code></a></td><td>28</td><td>One row for each day of the campaign: day and night length, the night challenge type, its texts, rewards and the night cards on offer.</td></tr>
@@ -175,7 +175,7 @@
         <tr><td><a href="/docs/data/roadnames/"><code>RoadNames</code></a></td><td>93</td><td>Random street names and suffixes.</td></tr>
         <tr><td><a href="/docs/data/stickerdata/"><code>StickerData</code></a></td><td>2</td><td>Stickers and runes (Lightning Rune, Fire Rune) for weapons.</td></tr>
         </tbody></table></div>
-        <h2 id="how-the-tables-refer-to-each-other">How the tables refer to each other<a class="heading-anchor" href="#how-the-tables-refer-to-each-other" aria-label="Link to this section">#</a></h2>
+        <h2 id="how-do-the-tables-refer-to-each-other">How do the tables refer to each other<a class="heading-anchor" href="#how-do-the-tables-refer-to-each-other" aria-label="Link to this section">#</a></h2>
         <p>A field in one table often holds the key of a row in another table. When you add a row, you need to add the rows it refers to as well.</p>
         <am-filter for="table-links" placeholder="Find a table or a field"></am-filter>
         <ul id="table-links">
