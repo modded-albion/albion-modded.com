@@ -218,11 +218,11 @@ Change a creature's health, speed and damage in a Masters of Albion mod. (https:
 
 ### How to change what spawns at night
 
-Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod. (https://albion-modded.com/docs/how-to/change-night-spawns/) Not tested yet
+Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod. (https://albion-modded.com/docs/how-to/change-night-spawns/) Tested
 
 ### How to change a building
 
-Change a building's production, stock and workers in a Masters of Albion mod. (https://albion-modded.com/docs/how-to/change-a-building/) Not tested yet
+Rename the Food Farm and make it produce more, step by step. (https://albion-modded.com/docs/how-to/change-a-building/) Not tested yet
 
 ### How to change a hand power or research cost
 
@@ -883,44 +883,177 @@ Docs (https://albion-modded.com/docs/) / How-to guides
 
 # How to change a building
 
-Change a building's production, stock and workers in a Masters of Albion mod.
+Change the name and the output of a building step by step, and see the change in the game.
 
-Not tested yet These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.
+Tested We did all the steps in the game, build 0.3785 (December 2026).
 
-A building is a design made of blocks and each block has components (`NGBlockInfo.m_components`). A component is a row in `MAComponentInfo.json`, and its `m_field` sets the component's numbers, one `name=value` per line.
+In this guide, you change the Food Farm. You give it a new name, Bread Farm. Then you make it produce five Wheat Kernels from each bushel of wheat, not one. You do not write code. You change some words and numbers in one file.
 
-For example, to make the flour mill faster and give it two workers:
+  The result: the farm has a new name and keeps a stock of Wheat Kernels.
 
-- Open `MAComponentInfo.json`.
-- Find the row with `"m_name": "ActionFlourMill"`. Its `m_field` is:
+ What do you need
+
+- Masters of Albion
+- Steam, open and signed in
+- A text editor that checks JSON, for example Visual Studio Code
+
+## What is a building
+
+A building is a set of blocks. Each block has one or more components. A component is a part that does one job, for example a bed, a stock area or a workstation.
+
+The game keeps all the components in one table. The table is the file `MAComponentInfo.json`. Each component has one row in the table.
+
+The workstation of the Food Farm is the row `ActionWheatFarm`. Its worker cuts the wheat and makes Wheat Kernels. The Mill then makes flour from the Wheat Kernels.
+
+## 1. Make a mod
+
+If you already have a mod, use that mod. Go to step 2.
+
+- Start the game.
+- On the title screen, click Modding Settings.
+- Read the warning. Then click Proceed.
+- Click the Mod Creation tab.
+- In Enter Name, type `BetterFarm`.
+- Select Create and switch to new profile.
+- Click Create Mod.
+
+  The Mod Creation tab.
+
+## 2. Open the component table
+
+- In Select a local mod, select `BetterFarm`.
+- Click Open content folder.
+- Open the folder `REACTXLS`, then `NGBalance`, then `NGKnack`.
+- Make a copy of `MAComponentInfo.json` outside the game folders.
+- Open `MAComponentInfo.json` in your text editor.
+
+## 3. Find the row of the Food Farm
+
+- Search the file for `"m_name": "ActionWheatFarm"`.
+- Find the `{` above that line. The row starts there.
+
+The start of the row is like this:
 
 ```
-m_input = RefinedWheat\nm_output = Flour\nm_inputQuantity = 1\nm_energyRequiedToMake=1.25\nm_animationSpeedMultiplier=1\nm_maxWorkers=1
+	{
+		"id": "66c375ee5af7ba027f5f7ea7",
+		"m_name": "ActionWheatFarm",
+		"m_title": "Food Farm Workstation",
+		"m_buildingTitle": "Food Farm",
+		"m_jobTitle": "Wheat Farmer",
+		"m_class": "BCActionGatherer",
+		"m_field": "m_inputQuantity=1\nm_outputQuantity=1\nm_input=Wheat\nm_output=RefinedWheat\n...",
+		...
 ```
 
-(`\n` is a line break inside the JSON text.)
+ | Field | What does it do
+ | `m_name` | The name that the game and the other tables use for the component. Do not change it.
+ | `m_buildingTitle` | The name of the building in the label.
+ | `m_jobTitle` | The name of the job of the worker.
+ | `m_field` | The numbers and settings of the component. Each setting is `name=value`.
 
-- Change `m_energyRequiedToMake=1.25` to `m_energyRequiedToMake=0.6`. Less energy per item means it works faster.
-- Change `m_maxWorkers=1` to `m_maxWorkers=2`.
+## 4. Change the name
+
+- Find the line `"m_buildingTitle": "Food Farm",` in the row.
+- Change `Food Farm` to `Bread Farm`. Do not remove the quote marks or the comma.
+
+The line is now like this:
+
+```
+		"m_buildingTitle": "Bread Farm",
+```
+
+## 5. Change the output
+
+The setting `m_outputQuantity` in `m_field` sets how many Wheat Kernels the farm makes from one bushel of wheat.
+
+- Find the `m_field` line in the row.
+- In that line, find `m_outputQuantity=1`.
+- Change `1` to `5`. Do not change the other text in the line.
 - Save the file.
 
-More examples:
+The start of the line is now like this:
 
- | Component (`m_name`) | Field in `m_field` | What does it change
- | `StockIn`, `StockOut` | `m_maxStock=999` | How much does the stock block hold
- | `Bedroom`, `BedroomDouble` | `m_maxWorkers`, `m_restPerSecond` | Beds and rest speed
- | `ActionLumberMill` | `m_treeRadius=44`, `m_workerHarvestRate=0.05` | Tree area and harvest speed
- | `ActionWheatFarm` | `m_harvestRegrowDawns=1`, `m_outputQuantity=1` | Regrow time and output
- | `ActionTurretCannon` | `m_timeBetweenShots=6`, `m_damageMultiplier=98`, `m_explosionRadius=10` | Turret power
- | `Tap` | `m_clickAddsHowMuch = 0.1` | Progress per tap of the hand
+```
+		"m_field": "m_inputQuantity=1\nm_outputQuantity=5\nm_input=Wheat\nm_output=RefinedWheat\n...
+```
 
-Things to know:
+The text `\n` is a line break in the value. Do not remove it. If you remove it, the game reads two settings as one.
 
-- Only use names the component already has, or names from the same component class. A wrong name logs `Field[...] has no equivalent in m_value or '='`.
-- `m_input` and `m_output` need to be `NGCarriableResources` row names.
-- A block's cost comes from its components' `m_basePrice`, `m_finalCostMultiplier` and `m_usageMultiplier`, and `m_price` in `NGBlockInfo.json`.
+## 6. Check the file
 
-Test result: Not tested in the game yet. The `m_field` mechanism comes from the game's code (`MAComponentInfo.SetupField`); the effect of each number is guessed from its name and hasn't been tested.
+- Look at the file in your text editor.
+- If the editor shows a red line, read the error message. Usually, a quote mark or a comma is not there.
+- Repair the error. Then save the file again.
+
+## 7. Load Day 3
+
+On Day 3, the Food Farm is built and has a worker. Load the Day 3 save into your mod profile.
+
+- In the game, click the Advanced Management tab.
+- Make sure that Active profile is `[Local] BetterFarm`.
+- Click Transfer Saves.
+- In Action, select Load a day save.
+- In From, select Default.
+- In Load Day, select Day 3.
+- Click Load Day Save. Then click Continue.
+- Click Close. Then click Back to game.
+
+  Load the Day 3 save from Default. Your profile has the name of your mod.
+
+If you load a save, the game moves the save of your mod profile to the folder `OldSaves`.
+
+## 8. See the change in the game
+
+- On the title screen, click Continue.
+- Make sure that the panel at the top right shows "No parser errors recorded."
+- Click Start Day 3 at the top left.
+- Wait 1 minute. The farmer cuts the wheat.
+- Move the hand onto the farm. Do not click.
+- Read the label.
+
+Before your change, the label shows "Food Farm" and no stock. The Mill takes each Wheat Kernel at once.
+
+  Before: the Food Farm has no stock.
+
+After your change, the label shows "Bread Farm". It also shows "Stock Out" and the number of Wheat Kernels. The farm makes more Wheat Kernels than the Mill can use. Thus the farm keeps a stock.
+
+To undo the changes, put back your copy of `MAComponentInfo.json`.
+
+## Other settings that you can change
+
+Use the same method for other components. Only change settings that the row already has.
+
+ | Component (`m_name`) | Setting | What does it change | Tested
+ | Any workstation | `m_buildingTitle` | The name of the building in the label | Yes
+ | `ActionWheatFarm` | `m_outputQuantity=1` | The number of items from one input | Yes
+ | `ActionWheatFarm` | `m_output=RefinedWheat` | The item that the building makes. See How to add a new item (https://albion-modded.com/docs/how-to/add-an-item/). | Yes
+ | `ActionFlourMill` | `m_energyRequiedToMake=1.25` | The work for one item. We changed it to 0.4 and saw no change in 3 minutes. | No result
+ | `ActionFlourMill` | `m_maxWorkers=1` | The number of workers | No
+ | `StockIn`, `StockOut` | `m_maxStock=999` | The quantity that the stock area holds | No
+ | `Bedroom`, `BedroomDouble` | `m_maxWorkers`, `m_restPerSecond` | The number of beds and the speed of rest | No
+ | `ActionLumberMill` | `m_treeRadius=44`, `m_workerHarvestRate=0.05` | The area of trees and the speed of harvest | No
+ | `ActionTurretCannon` | `m_timeBetweenShots=6`, `m_damageMultiplier=98`, `m_explosionRadius=10` | The power of the turret | No
+ | `Tap` | `m_clickAddsHowMuch = 0.1` | The progress from one tap of the hand | No
+
+The name `m_energyRequiedToMake` has an error in it: "Requied". Write the name as the game does.
+
+## If it does not work
+
+ | What do you see | Cause | What to do
+ | The label shows "Food Farm" | The game did not use your change | Make sure that you saved the file. Make sure that the active profile is your mod.
+ | The panel at the top right shows errors | The file has an error | Read the error. Then do step 6 again.
+ | `Field[...] has no equivalent in m_value or '='` in `Player.log` | A setting in `m_field` has a wrong name, or a `\n` is not there | Compare the line with your copy of the file.
+ | The farm has no stock | The farmer has not cut wheat yet | Wait some minutes more. Make sure that you clicked Start Day 3.
+
+`Player.log` is in `%USERPROFILE%\AppData\LocalLow\22cans\MOA\` on Windows.
+
+## Good to know
+
+- The values of `m_input` and `m_output` must be names of rows in `NGCarriableResources.json`.
+- The cost of a block comes from `m_basePrice`, `m_finalCostMultiplier` and `m_usageMultiplier` of its components, and `m_price` in `NGBlockInfo.json`.
+- The blocks and their components are in `NGBlockInfo.json`, in the field `m_components`.
+- All the fields of the table are in the MAComponentInfo reference (https://albion-modded.com/docs/data/macomponentinfo/).
 
 
 ---
