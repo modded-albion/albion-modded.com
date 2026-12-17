@@ -210,39 +210,39 @@ Change the starting money, the pay interval and the game's other global settings
 
 ### How to add a character and spawn it
 
-Add a new character in MAWorkerInfo and make it appear with a flow script. (https://albion-modded.com/docs/how-to/add-a-character/) Not tested yet
+Add a new character in MAWorkerInfo and make it appear with a flow script. (https://albion-modded.com/docs/how-to/add-a-character/) Tested
 
 ### How to change a creature
 
-Change a creature's health, speed and damage in a Masters of Albion mod. (https://albion-modded.com/docs/how-to/change-a-creature/) Not tested yet
+Rename the zombie and make it 2.5 times as large, step by step. (https://albion-modded.com/docs/how-to/change-a-creature/) Tested
 
 ### How to change what spawns at night
 
-Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod. (https://albion-modded.com/docs/how-to/change-night-spawns/) Tested
+Make Night 3 longer and send more zombies, step by step. (https://albion-modded.com/docs/how-to/change-night-spawns/) Tested
 
 ### How to change a building
 
-Rename the Food Farm and make it produce more, step by step. (https://albion-modded.com/docs/how-to/change-a-building/) Not tested yet
+Rename the Food Farm and make it produce more, step by step. (https://albion-modded.com/docs/how-to/change-a-building/) Tested
 
 ### How to change a hand power or research cost
 
-Change a hand power's levels or a research item's cost in a Masters of Albion mod. (https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/) Not possible
+Make the Fireball card cheaper and the Fireball stronger, step by step. (https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/) Not possible
 
 ### How to add a decoration
 
-Why can't an official Masters of Albion mod add a new decoration, and what can you do instead? (https://albion-modded.com/docs/how-to/add-a-decoration/) Not tested yet
+Why can't an official Masters of Albion mod add a new decoration, and what can you do instead? (https://albion-modded.com/docs/how-to/add-a-decoration/) Tested
 
 ### How to add an order
 
-Add a new order (a request for goods) in a Masters of Albion mod. (https://albion-modded.com/docs/how-to/add-an-order/) Tested
+Add a new order for the Bracket Family, step by step. (https://albion-modded.com/docs/how-to/add-an-order/) Tested
 
 ### How to change one value in a table
 
-Change one value in a big data table with a small .override patch and leave the rest of the table alone. (https://albion-modded.com/docs/how-to/change-one-value/) From the game code
+Change one value in a big data table with a small .override patch and leave the rest of the table alone. (https://albion-modded.com/docs/how-to/change-one-value/) Tested
 
 ### How to make a character speak
 
-Write dialogue with portraits, screen positions and voice lines. (https://albion-modded.com/docs/how-to/make-a-character-speak/)
+Make Valmey and a new speaker say your lines, step by step. (https://albion-modded.com/docs/how-to/make-a-character-speak/)
 
 ## Before you start (you only need to do this once)
 
@@ -311,13 +311,127 @@ Docs (https://albion-modded.com/docs/) / How-to guides
 
 # How to make a character speak
 
-Show a line of dialogue with a portrait, in the right place on the screen, with or without a voice.
+Add two lines of dialogue to Day 3 step by step: one for Valmey and one for a new speaker.
 
-There are three commands for showing dialogue and they all take the same arguments:
+Tested We did all the steps in the game, build 0.3785 (December 2026).
 
-`Message` | Shows the line, plays the voice and waits until it's done.
+In this guide, you add two lines of dialogue to the start of Day 3. Valmey says "Hello from my first mod!". Then a new speaker says "I am new in town.". You add two lines to a flow script. A flow script is a text file that tells the game what to do in the story.
+
+  The result: Valmey says your line.
+
+ What do you need
+
+- Masters of Albion
+- Steam, open and signed in
+- A text editor, for example Visual Studio Code
+
+## What is a flow script
+
+A flow script is a file with the extension `.MOA`. Each day of the story has a flow script, for example `Day03_Defence__v2.4.1.MOA`. The game does the commands in the file from the top to the bottom. The command `Message` shows a line of dialogue. For more information, see How do flow scripts work (https://albion-modded.com/docs/flow-script/).
+
+## 1. Make a mod
+
+If you already have a mod, use that mod. Go to step 2.
+
+- Start the game.
+- On the title screen, click Modding Settings.
+- Read the warning. Then click Proceed.
+- Click the Mod Creation tab.
+- In Enter Name, type `HelloMod`.
+- Select Create and switch to new profile.
+- Click Create Mod.
+
+  The Mod Creation tab.
+
+## 2. Open the script of Day 3
+
+- In Select a local mod, select `HelloMod`.
+- Click Open content folder.
+- Open the folder `Flows`, then `Chapter1V2`.
+- Make a copy of `Day03_Defence__v2.4.1.MOA` outside the game folders.
+- Open `Day03_Defence__v2.4.1.MOA` in your text editor.
+
+## 3. Add the lines
+
+- Find the first line `WaitForTime(1.5)`. It is near the top of the file.
+- Put the cursor at the end of that line. Push Enter.
+- Type the two lines below. Start each line with four spaces, as the other lines do.
+- Save the file.
+
+```
+section Day03_Defence__v2.4.1
+{
+    SaveDay()
+    ToggleTourist(true)
+    ClearDayTasks()
+    WaitForNighttimeResultsDialog()
+    WaitForTime(1.5)
+    Message(Valmey, Valmey_Happy, "Hello from my first mod!", MyMod_hello)
+    Message(Stanley, Popup:BottomRight, Pirate_Captains_Husband_Neutral, "I am new in town.", MyMod_stanley)
+    MessageHold(Valmey, Valmey_Confident, "After the nights is over, it’s up to you to kick the day off.", Defence_kick_day)
+    ...
+```
+
+ | Part | What does it do
+ | `Message` | Shows a line of dialogue. The script continues when the line is complete.
+ | `Valmey` | The speaker. Valmey is in the table of built-in speakers below.
+ | `Valmey_Happy` | The portrait (the pose) of the speaker
+ | `"Hello from my first mod!"` | The text that the player reads. Keep the quote marks.
+ | `MyMod_hello` | The name of the voice file. We did not add a voice file.
+ | `Stanley` | A new speaker. A new speaker is not in the table, thus the line must also give the position and the portrait.
+ | `Popup:BottomRight` | The position of the speech box
+ | `Pirate_Captains_Husband_Neutral` | The portrait of the new speaker. You can use any portrait of the game.
+
+## 4. Check the script
+
+- In the game, click the Mod Creation tab.
+- In Select a local mod, select `HelloMod`.
+- Click Verify scripts.
+- Make sure that the result is "No issues!". Then click Close.
+
+  The script has no errors.
+
+If the result shows an issue, click Open full results. Read the line number and the error. Usually, a quote mark or a bracket is not there.
+
+## 5. Load Day 3
+
+Load the Day 3 save into your mod profile.
+
+- In the game, click the Advanced Management tab.
+- Make sure that Active profile is `[Local] HelloMod`.
+- Click Transfer Saves.
+- In Action, select Load a day save.
+- In From, select Default.
+- In Load Day, select Day 3.
+- Click Load Day Save. Then click Continue.
+- Click Close. Then click Back to game.
+
+  Load the Day 3 save from Default. Your profile has the name of your mod.
+
+If you load a save, the game moves the save of your mod profile to the folder `OldSaves`.
+
+## 6. See the dialogue in the game
+
+- On the title screen, click Continue.
+- Wait for the town. Do not click.
+- Read the line of Valmey at the bottom left.
+- Read the line of the new speaker at the bottom right.
+
+  The new speaker says the second line.
+
+Then the usual dialogue of Day 3 starts. Valmey says "After the nights is over…".
+
+We did not add voice files. The game showed each line for some seconds. Then the script continued.
+
+To undo the change, put back your copy of `Day03_Defence__v2.4.1.MOA`.
+
+## The message commands
+
+Three commands show dialogue. They all use the same arguments:
+
+`Message` | Shows the line and plays the voice. The script waits until the line is complete.
 `MessageHold` | Keeps the speech box on the screen for the next message.
-`MessageInterrupted` | Shows the line and carries on straight away.
+`MessageInterrupted` | Shows the line. The script continues immediately.
 
 ## Examples
 
@@ -327,18 +441,19 @@ MessageHold(Cricket, OswaldCricket_Thoughtful, "Step onto the pedestal.", Revela
 Message(Keeper, Popup:TopLeft, Alwen_Neutral, "When you are ready, click the Gold Scroll.", Awakening_click_gold)
 ```
 
-- The first argument is the speaker, the quoted text is what the player reads and the last text is the voice line's audio ID. A mod can add its own voice files in `VO/`.
-- The short forms (speaker, text, audio and optional numbers) look the speaker up in a fixed table in the game's code. The game lower-cases and trims the name, then needs an exact match. An unknown name gives `Default Message - Could not find advisor '<name>'`, shows nothing and the line counts as done.
-- The form with a pose (speaker, pose, text, audio) uses the table for the screen position and your pose for the portrait.
-- The long form (speaker, type, pose, text, audio) does not use the table, so use it for a new speaker: `Message(Stanley, Popup:BottomLeft, Pirate_Captains_Husband_Neutral, "Hello!", StanleyMod_hello)` (an example).
-- The type is `Name:Type` from `MAMessageType.json`: `Popup:BottomLeft`, `Popup:BottomRight`, `Popup:TopLeft`, `Popup:TopRight`, `Popup:TopRightTextOnly`, `Audio:JustAudio` (voice only), `Special:Banner`, `Special:ChoiceBalloon`, `Special:QuestDialog`.
-- The pose is a portrait sprite under `_Art/Characters/Advisors/` (e.g. `Valmey_Stern`, `OswaldCricket_Thoughtful`).
-- A `<Name>` token in the text, such as `<LMB>` or `<MOVE>`, becomes an input icon.
-- `Message` waits until the message is done, meaning the voice has ended or, with no voice, the box has been up for `_waitTime` seconds (or a time based on the word count, at least 3 seconds). `MessageHold` keeps the box up for the next message and `MessageInterrupted` is done straight away. See the command reference.
+- The first argument is the speaker. The text in quote marks is what the player reads. The last argument is the ID of the voice line. A mod can add its own voice files in `VO/`.
+- The short form (speaker, text, voice ID) finds the speaker in a fixed table in the code of the game. The game changes the name to lower case and removes spaces at the start and the end. Then the name must be the same as a key in the table.
+- If the game cannot find the speaker, it writes `Default Message - Could not find advisor '<name>'` in the log. It shows nothing, and the script continues.
+- The form with a pose (speaker, pose, text, voice ID) uses your pose for the portrait. It uses the table for the position.
+- The long form (speaker, type, pose, text, voice ID) does not use the table. Use it for a new speaker, as in step 3.
+- The type is `Name:Type` from `MAMessageType.json`: `Popup:BottomLeft`, `Popup:BottomRight`, `Popup:TopLeft`, `Popup:TopRight`, `Popup:TopRightTextOnly`, `Audio:JustAudio` (voice only), `Special:Banner`, `Special:ChoiceBalloon` and `Special:QuestDialog`.
+- The pose is a portrait in `_Art/Characters/Advisors/`, for example `Valmey_Stern` or `OswaldCricket_Thoughtful`.
+- A token such as `<LMB>` or `<MOVE>` in the text becomes an input icon.
+- `Message` waits until the line is complete. With a voice, the line is complete when the voice stops. With no voice, the box stays for `_waitTime` seconds, or for a time from the number of words. The minimum time is 3 seconds. See the command reference.
 
 ## The built-in speakers
 
-The commands' short forms use this table. The key isn't case-sensitive but spaces count.
+The short forms of the commands use this table. Upper case and lower case letters in the key are the same, but spaces are important.
 
  | Key | Portrait | Position
  | `keeper` | `Alwen_Neutral` | `Popup:TopLeft`
@@ -373,7 +488,7 @@ The commands' short forms use this table. The key isn't case-sensitive but space
  | `caveblockermetal` | `Cave_Explorer_Neutral` | `Popup:BottomLeft`
  | `hippy` | `StonnedHippy` | `Popup:BottomLeft`
 
-How do we know The rules on this page come from the game's scripts and code (December 2026 build). Where a rule hasn't been tested, the page says so.
+How do we know We tested the example in steps 1 to 6 in the game. The rules in "The message commands" come from the scripts and the code of the game (December 2026 build). We did not test each rule.
 
 
 ---
@@ -901,29 +1016,212 @@ Docs (https://albion-modded.com/docs/) / How-to guides
 
 # How to change a creature
 
-Change a creature's health, speed and damage in a Masters of Albion mod.
+Change the name and the size of a creature step by step, and see the change at night in the game.
 
-Not tested yet These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.
+Tested We did all the steps in the game, build 0.3785 (December 2026).
 
-Creatures, heroes and animals are rows in `MACreatureInfo.json` and their attacks are in `MAAttackCombo.json` and `MAAttackSkill.json`.
+In this guide, you change the zombie of the first nights. Its name in the game is Shambler. You give it the name Giant Shambler, and you make it 2.5 times as large. You do not write code. You change some words and numbers in one file.
 
-- Open `MACreatureInfo.json`.
-- Find the creature, e.g. `"m_name": "Zombie"`.
-- Change `m_health` (vanilla `"50.0000"`).
-- Change `m_lowWalkSpeed` and `m_highWalkSpeed` (vanilla `"6.00000"` and `"7.00000"`). Each zombie gets a random speed between the two.
-- Make a note of `m_attackCombo` (vanilla `ZombieCombo`).
+  The result: the zombies are 2.5 times as large.
+
+ What do you need
+
+- Masters of Albion
+- Steam, open and signed in
+- A text editor that checks JSON, for example Visual Studio Code
+
+## What is a creature
+
+Creatures, heroes and animals are rows in the table `MACreatureInfo.json`. Each creature has one row. The row has the name, the size, the health, the speed and the attacks of the creature.
+
+The zombie of Night 2, Night 3 and Night 4 is the row `Zombie`. The stronger zombies of the later nights have their own rows, for example `ZombieLevel2`.
+
+## 1. Make a mod
+
+If you already have a mod, use that mod. Go to step 2.
+
+- Start the game.
+- On the title screen, click Modding Settings.
+- Read the warning. Then click Proceed.
+- Click the Mod Creation tab.
+- In Enter Name, type `BigZombies`.
+- Select Create and switch to new profile.
+- Click Create Mod.
+
+  The Mod Creation tab.
+
+## 2. Open the creature table
+
+- In Select a local mod, select `BigZombies`.
+- Click Open content folder.
+- Open the folder `REACTXLS`, then `NGBalance`, then `NGKnack`.
+- Make a copy of `MACreatureInfo.json` outside the game folders.
+- Open `MACreatureInfo.json` in your text editor.
+
+## 3. Find the row of the zombie
+
+- Search the file for `"m_name": "Zombie",` with the comma. The comma makes sure that you find only this row.
+- Find the `{` above that line. The row starts there.
+
+The row is like this:
+
+```
+	{
+		"id": "650840d57ec1e80027161240",
+		"m_name": "Zombie",
+		"m_displayName": "Shambler",
+		"m_creatureType": "Zombie",
+		"m_prefabName": "MAZombie",
+		...
+		"m_lowWalkSpeed": "6.00000",
+		"m_highWalkSpeed": "7.00000",
+		...
+		"m_health": "50.0000",
+		"m_attackRate": "0.75",
+		...
+		"m_scale": "1.00",
+		...
+```
+
+ | Field | What does it do
+ | `m_name` | The name that the game and the other tables use for the creature. Do not change it.
+ | `m_displayName` | The name of the creature that the player sees.
+ | `m_prefabName` | The 3D model of the creature. Do not change it.
+ | `m_scale` | The size of the creature. `1.00` is the usual size.
+
+## 4. Change the name
+
+- Find the line `"m_displayName": "Shambler",` in the row.
+- Change `Shambler` to `Giant Shambler`. Do not remove the quote marks or the comma.
+
+```
+		"m_displayName": "Giant Shambler",
+```
+
+## 5. Change the size
+
+- Find the line `"m_scale": "1.00",` in the row.
+- Change `1.00` to `2.50`. Keep the quote marks. The game reads this number as text.
 - Save the file.
-- Open `MAAttackCombo.json` and find the row with `"m_id": "ZombieCombo"`. Its `m_attackIds` lists the attacks, separated by `<br />`.
-- Open `MAAttackSkill.json`, find each attack by `m_id` and change `m_damage` (damage to characters), `m_buildingDamage` and `m_wallDamage`.
-- Save the files.
 
-Things to know:
+```
+		"m_scale": "2.50",
+```
 
-- `m_attackRate` needs to be more than 0.
-- A new creature row needs to reuse an existing `m_prefabName`, as the game finds the creature's model by that name.
-- `m_creatureTargets`, `m_workerTargets`, `m_componentTargets` and `m_mATargetGroup` list what the creature attacks, separated by `|`.
+## 6. Check the file
 
-Test result: Not tested in the game yet. The rules come from the game's code; the effects of the numbers haven't been tested.
+- Look at the file in your text editor.
+- If the editor shows a red line, read the error message. Usually, a quote mark or a comma is not there.
+- Repair the error. Then save the file again.
+
+## 7. Make the test faster
+
+On Day 3, the clock stops at 2:30 pm until you complete the tasks of the day. The tasks take a long time. For a test, you can remove the tasks from your mod. This step is optional.
+
+- In the content folder of your mod, open the folder `Flows`, then `Chapter1V2`.
+- Make a copy of `Day03_Defence__v2.4.1.MOA` outside the game folders.
+- Open `Day03_Defence__v2.4.1.MOA` in your text editor.
+- Put `//` at the start of the six lines below. The game does not run a line that starts with `//`.
+- Save the file.
+
+```
+    //AddDayTask(FindCotters, Valmey, "Find the cotters, click gold scroll")
+    //AddDayTask(CottersPie, Thomas Cotter, "Chicken Pie deal")
+    //AddDayTask(CottersWall, Thomas Cotter, "Build a wall")
+    //AddDayTask(DefenceChoice, Keeper, "Choice of defence")
+    ...
+    //Call(CottersWall)
+    //Call(DefenceChoice)
+```
+
+Now Day 3 has no tasks, and the game shows the Start Night button at the top left.
+
+  The Start Night button shows when the day has no tasks.
+
+When your test is complete, put back your copy of the file. If you do not, Day 3 of your mod has no story.
+
+## 8. Load Day 3
+
+Load the Day 3 save into your mod profile.
+
+- In the game, click the Advanced Management tab.
+- Make sure that Active profile is `[Local] BigZombies`.
+- Click Transfer Saves.
+- In Action, select Load a day save.
+- In From, select Default.
+- In Load Day, select Day 3.
+- Click Load Day Save. Then click Continue.
+- Click Close. Then click Back to game.
+
+  Load the Day 3 save from Default. Your profile has the name of your mod.
+
+If you load a save, the game moves the save of your mod profile to the folder `OldSaves`.
+
+## 9. See the change in the game
+
+- On the title screen, click Continue.
+- Make sure that the panel at the top right shows "No parser errors recorded."
+- Click Start Night at the top left. If you did not do step 7, play Day 3 until the night.
+- The Night 3 screen opens. In Night Threats, click the skull icon.
+- Read the name of the creature. Then click Close.
+- Click Battle Now.
+- Move the hand to the Mill. Turn the mouse wheel forward to move the camera nearer.
+- Wait for the zombies. They walk on the path to your Crypt.
+
+Before your change, the list shows "Shambler", and the zombies are smaller than a worker.
+
+  Before: Shambler.
+
+  Before: the zombies have the usual size.
+
+After your change, the list shows "Giant Shambler", and the zombies are 2.5 times as large.
+
+  After: Giant Shambler.
+
+To undo the changes, put back your copy of `MACreatureInfo.json`.
+
+## Other values that you can change
+
+Use the same method for other creatures and other fields. Only change fields that the row already has.
+
+ | Field | What does it change | Tested
+ | `m_displayName` | The name in the Night Threats list | Yes
+ | `m_scale` | The size of the creature | Yes
+ | `m_killScore` | The score for a kill. The Night Threats list shows this number (15 for the zombie). | No
+ | `m_health` | The health of the creature | No
+ | `m_lowWalkSpeed`, `m_highWalkSpeed` | The walk speed. Each creature gets a random speed between the two values. | No
+ | `m_lowAttackSpeed`, `m_highAttackSpeed` | The speed when the creature attacks | No
+ | `m_attackRate` | How often the creature attacks. The value must be more than 0. | No
+ | `m_visionRadius` | The distance at which the creature sees a target | No
+ | `m_attackCombo` | The attacks of the creature. See the next table. | No
+
+To change the damage of an attack:
+
+- Make a note of the value of `m_attackCombo` in the row, for example `ZombieCombo`.
+- Open `MAAttackCombo.json`. Find the row with `"m_id": "ZombieCombo"`.
+- Read `m_attackIds`. It lists the attacks. The text `<br />` separates the names.
+- Open `MAAttackSkill.json`. Find each attack by its `m_id`.
+- Change `m_damage` (damage to characters), `m_buildingDamage` or `m_wallDamage`.
+
+We did not test the damage values in the game.
+
+## If it does not work
+
+ | What do you see | Cause | What to do
+ | The list shows "Shambler" | The game did not use your change | Make sure that you saved the file. Make sure that the active profile is your mod.
+ | The panel at the top right shows errors | The file has an error | Read the error. Then do step 6 again.
+ | There is no Start Night button | Day 3 still has tasks | Do step 7. Then load Day 3 again. Or complete the tasks of the day.
+ | The clock stops at 2:30 pm | Day 3 has tasks that you did not complete | Complete the tasks, or do step 7.
+
+`Player.log` is in `%USERPROFILE%\AppData\LocalLow\22cans\MOA\` on Windows.
+
+## Good to know
+
+- Your change applies to all the creatures of that row, on all nights.
+- The spawn table uses `m_name`. If you change `m_name`, the creature does not spawn. See How to change what spawns at night (https://albion-modded.com/docs/how-to/change-night-spawns/).
+- A new creature row must use a `m_prefabName` that is in the game. The game finds the 3D model by that name.
+- `m_creatureTargets`, `m_workerTargets`, `m_componentTargets` and `m_mATargetGroup` list what the creature attacks. The character `|` separates the names.
+- All the fields of the table are in the MACreatureInfo reference (https://albion-modded.com/docs/data/macreatureinfo/).
 
 
 ---
@@ -934,75 +1232,225 @@ Docs (https://albion-modded.com/docs/) / How-to guides
 
 # How to change what spawns at night
 
-Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod.
+Change the name and the length of a night and the number of zombies step by step, and see the change in the game.
 
-Not tested yet These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.
+Tested We did all the steps in the game, build 0.3785 (December 2026).
+
+In this guide, you change Night 3. You give it a new name, The Long Night. You make it 200 seconds long, not 100. Then you make 10 zombies come at a time, not 4. You do not write code. You change some words and numbers in two files.
+
+  The result: the Night 3 screen shows the new name and the new length.
+
+ What do you need
+
+- Masters of Albion
+- Steam, open and signed in
+- A text editor that checks JSON, for example Visual Studio Code
+
+## What is a night
 
 Two tables control the nights:
 
-- `MACalenderInfo.json`: one row per day, setting how long the day and night are, the night challenge type and its target number, and the night cards you can pick after the night.
-- `MASpawnByDayInfo.json`: the spawn list, where each row spawns one kind of creature on one day.
+- `MACalenderInfo.json` has one row for each day. The row has the length of the day and the night, the name of the night, the challenge of the night and the reward cards.
+- `MASpawnByDayInfo.json` is the spawn list. Each row spawns one type of creature on one day.
 
-## Change a day's spawns
+The name `MACalenderInfo` has an error in it: "Calender". Write the name as the game does.
 
-- Open `MASpawnByDayInfo.json`.
-- Find the day's rows. `m_dayNumString` looks like `Day:NN`, e.g. `"Day:03"`.
-- To spawn more creatures, raise `m_count` (how many spawn each time) and `m_cap` (the most alive at once).
-- To spawn them more often, lower `m_repeatDelaySeconds` (rows with `"m_type": "Respawn"`).
-- To spawn a stronger creature, change `m_creature` to another `MACreatureInfo` name, e.g. from `Zombie` to `ZombieLevel2`.
-- To spawn them later, raise `m_spawnTimeSeconds`.
+## 1. Make a mod
+
+If you already have a mod, use that mod. Go to step 2.
+
+- Start the game.
+- On the title screen, click Modding Settings.
+- Read the warning. Then click Proceed.
+- Click the Mod Creation tab.
+- In Enter Name, type `LongNight`.
+- Select Create and switch to new profile.
+- Click Create Mod.
+
+  The Mod Creation tab.
+
+## 2. Open the calendar table
+
+- In Select a local mod, select `LongNight`.
+- Click Open content folder.
+- Open the folder `REACTXLS`, then `NGBalance`, then `NGKnack`.
+- Make a copy of `MACalenderInfo.json` and `MASpawnByDayInfo.json` outside the game folders.
+- Open `MACalenderInfo.json` in your text editor.
+
+## 3. Change the name and the length of the night
+
+- Search the file for `"m_dayNumber": 3,`. This is the row of Day 3.
+- In the row, find `"m_nightTitle": "Dark Uprising",`.
+- Change `Dark Uprising` to `The Long Night`.
+- In the row, find `"m_nightLength": "100.00",`. The value is in seconds.
+- Change `100.00` to `200.00`. Keep the quote marks.
 - Save the file.
 
-Example (vanilla day 3 row, with more zombies):
+The row is now like this:
 
 ```
 	{
-		"id": "692715d8b76f9bd6eb5b9d16",
+		"id": "6788efa0cb6b4103158bae94",
+		"m_dayNumber": 3,
+		"m_dawnHeading": "Defence",
+		"m_dayLength": "800.00",
+		"m_nightLength": "200.00",
+		"m_nightType": "Endless",
+		...
+		"m_nightShortText": "Survive the Night",
+		"m_nightTitle": "The Long Night",
+		...
+```
+
+## 4. Change the number of zombies
+
+- Open `MASpawnByDayInfo.json` in your text editor.
+- Search the file for `"Day:03"`. Day 3 has one row.
+- In the row, change `"m_count": 4,` to `"m_count": 10,`. This is the number of zombies that spawn at a time.
+- Change `"m_cap": 4,` to `"m_cap": 10,`. This is the maximum number of zombies at the same time.
+- Save the file.
+
+The row is now like this:
+
+```
+	{
+		"id": "692715d9b76f9bd6eb5b9dde",
 		"m_dayNumString": "Day:03",
 		"m_waveNum": 0,
 		"m_spawnTimeSeconds": 0,
-		"m_count": 8,
+		"m_count": 10,
 		"m_creature": "Zombie",
 		"m_type": "Respawn",
-		"m_cap": 8,
+		"m_cap": 10,
 		"m_spawnLocation": "Building[OakridgeCrypt]",
 		"m_destination": "Building[TardisCrypt]",
-		"m_repeatDelaySeconds": 60
-	}
+		"m_numStationary": "",
+		"m_repeatDelaySeconds": 60,
+		...
 ```
 
-(Keep the `id` of the row you change; use the real id from your file.)
+The numbers `m_count` and `m_cap` have no quote marks. Do not add quote marks.
+
+## 5. Check the file
+
+- Look at the two files in your text editor.
+- If the editor shows a red line, read the error message. Usually, a quote mark or a comma is not there.
+- Repair the error. Then save the file again.
+
+## 6. Make the test faster
+
+On Day 3, the clock stops at 2:30 pm until you complete the tasks of the day. The tasks take a long time. For a test, you can remove the tasks from your mod. This step is optional.
+
+- In the content folder of your mod, open the folder `Flows`, then `Chapter1V2`.
+- Make a copy of `Day03_Defence__v2.4.1.MOA` outside the game folders.
+- Open `Day03_Defence__v2.4.1.MOA` in your text editor.
+- Put `//` at the start of the six lines below. The game does not run a line that starts with `//`.
+- Save the file.
+
+```
+    //AddDayTask(FindCotters, Valmey, "Find the cotters, click gold scroll")
+    //AddDayTask(CottersPie, Thomas Cotter, "Chicken Pie deal")
+    //AddDayTask(CottersWall, Thomas Cotter, "Build a wall")
+    //AddDayTask(DefenceChoice, Keeper, "Choice of defence")
+    ...
+    //Call(CottersWall)
+    //Call(DefenceChoice)
+```
+
+Now Day 3 has no tasks, and the game shows the Start Night button at the top left.
+
+  The Start Night button shows when the day has no tasks.
+
+When your test is complete, put back your copy of the file. If you do not, Day 3 of your mod has no story.
+
+## 7. Load Day 3
+
+Load the Day 3 save into your mod profile.
+
+- In the game, click the Advanced Management tab.
+- Make sure that Active profile is `[Local] LongNight`.
+- Click Transfer Saves.
+- In Action, select Load a day save.
+- In From, select Default.
+- In Load Day, select Day 3.
+- Click Load Day Save. Then click Continue.
+- Click Close. Then click Back to game.
+
+  Load the Day 3 save from Default. Your profile has the name of your mod.
+
+If you load a save, the game moves the save of your mod profile to the folder `OldSaves`.
+
+## 8. See the change in the game
+
+- On the title screen, click Continue.
+- Make sure that the panel at the top right shows "No parser errors recorded."
+- Click Start Night at the top left. If you did not do step 6, play Day 3 until the night.
+- Read the Night 3 screen. Then click Battle Now.
+- Move the hand to the Mill. Turn the mouse wheel forward to move the camera nearer.
+- Wait for the zombies. They walk on the path to your Crypt.
+
+Before your change, the screen shows "Night 3: Dark Uprising" and "Survive for 1m 40s". About four zombies come along the path.
+
+  Before: Dark Uprising, 1 minute 40 seconds.
+
+  Before: four zombies at a time.
+
+After your change, the screen shows "Night 3: The Long Night" and "Survive for 3m 20s". More zombies come along the path, in a long line.
+
+  After: ten zombies at a time.
+
+The number on the skull icon in Night Threats does not change. That number is the score for each kill, not the number of zombies.
+
+To undo the changes, put back your copies of the two files.
+
+## Other values that you can change
+
+ | Table | Field | What does it change | Tested
+ | `MACalenderInfo` | `m_nightTitle` | The name of the night | Yes
+ | `MACalenderInfo` | `m_nightLength` | The length of the night, in seconds | Yes
+ | `MACalenderInfo` | `m_dayLength` | The length of the day. We changed it in a Day 3 save and saw no change. The game possibly reads it only at the start of a new day. | No result
+ | `MACalenderInfo` | `m_nightDescription` | The text on the left of the Night 3 screen | No
+ | `MACalenderInfo` | `m_nightType`, `m_nightTypeData` | The challenge of the night. See the list below. | No
+ | `MASpawnByDayInfo` | `m_count`, `m_cap` | The number of creatures | Yes
+ | `MASpawnByDayInfo` | `m_creature` | The type of creature. Use an `m_name` from `MACreatureInfo`, for example `ZombieLevel2`. | No
+ | `MASpawnByDayInfo` | `m_repeatDelaySeconds` | The time in seconds before the next group, for rows with `"m_type": "Respawn"` | No
+ | `MASpawnByDayInfo` | `m_spawnTimeSeconds` | The time in seconds before the first group | No
+
+The challenge types in the files are `Endless` (survive), `Count` (kill the number of creatures in `m_nightTypeData`), `HeroKills`, `Waves` and `Escort`. For example, `"m_nightType": "Count"` and `"m_nightTypeData": "20"` means "Kill 20 creatures".
 
 ## Add a spawn
 
-- Copy a row from the same day.
-- Give it a new `id`.
+We did not test these steps in the game.
+
+- Copy a row of the same day, from `{` to `}`.
+- Put a comma after the row above it, so that the rows are in a list.
+- Give the new row a new `id`. Each `id` must be different.
 - Set `m_creature`, `m_count`, `m_type`, `m_spawnLocation` and `m_destination`.
 - Save the file.
 
-The values you can use:
-
  | Field | Values
- | `m_type` | `OneShot` (once), `Respawn` (again after `m_repeatDelaySeconds`), `DailyOneShot` (once a day), `Nest` (from a nest building)
+ | `m_type` | `OneShot` (one time), `Respawn` (again after `m_repeatDelaySeconds`), `DailyOneShot` (one time each day), `Nest` (from a nest building)
  | `m_spawnLocation`, `m_destination` | `NamedPoint[name]` (a named place on the map), `Building[name]`, `Decoration[name]`, `Pos[x,z]` or `Pos[x,y,z]`
  | `m_waveNum` | The wave (0, 1, 2) on nights of type `Waves`
- | `m_spawnKey` | Only spawn once this key is unlocked (caves, gates)
- | `m_unlockOnDeath` | Unlock this key when the group dies
+ | `m_spawnKey` | The group spawns only after the game unlocks this key (caves, gates)
+ | `m_unlockOnDeath` | The game unlocks this key when all the group is dead
 
-## Change the night itself
+## If it does not work
 
-- Open `MACalenderInfo.json`.
-- Find the row with `"m_dayNumber": 3`.
-- Change `m_nightLength` (seconds) or `m_dayLength` (seconds).
-- Change `m_nightType` and `m_nightTypeData`, e.g. `"m_nightType": "Count"` and `"m_nightTypeData": "20"` means "kill 20 creatures". The types used in the files are `Endless` (survive), `Count` (kill N), `HeroKills`, `Waves`, `Escort`.
-- Save the file.
+ | What do you see | Cause | What to do
+ | The screen shows "Dark Uprising" | The game did not use your change | Make sure that you saved the file. Make sure that the active profile is your mod.
+ | The panel at the top right shows errors | A file has an error | Read the error. Then do step 5 again.
+ | There is no Start Night button | Day 3 still has tasks | Do step 6. Then load Day 3 again. Or complete the tasks of the day.
+ | `Invalid dayNumString` in `Player.log` | `m_dayNumString` is not in the format `Day:NN` | Write the day with two digits, for example `Day:03`.
+ | No creatures spawn | `m_creature` is not a name in `MACreatureInfo` | Use an `m_name` from `MACreatureInfo.json`.
 
-Things to know:
+`Player.log` is in `%USERPROFILE%\AppData\LocalLow\22cans\MOA\` on Windows.
 
-- A wrong `m_dayNumString` logs `Invalid dayNumString` and the row doesn't spawn.
-- `m_creature` needs to be an `MACreatureInfo` name.
+## Good to know
 
-Test result: Not tested in the game yet, as a night takes several minutes of play and input. The format rules come from the game's code.
+- To change the creatures themselves, see How to change a creature (https://albion-modded.com/docs/how-to/change-a-creature/).
+- Day 1 has many rows for bandits in caves and camps. Those rows are not for the night.
+- All the fields are in the MACalenderInfo reference (https://albion-modded.com/docs/data/macalenderinfo/) and the MASpawnByDayInfo reference (https://albion-modded.com/docs/data/maspawnbydayinfo/).
 
 
 ---
@@ -1194,38 +1642,187 @@ Docs (https://albion-modded.com/docs/) / How-to guides
 
 # How to change a hand power or research cost
 
-Change a hand power's levels or a research item's cost in a Masters of Albion mod.
+Change the cost of the Fireball card and the power of the Fireball step by step, and see the change in the Arcadium.
 
-Not tested yet These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.
+Tested We did all the steps in the game, build 0.3785 (December 2026).
 
-## A hand power
+In this guide, you change the Cast Fireball card in the Arcadium. You make it cost £1000 and 1 Mystic favour, not £5000 and 10. Then you make the Fireball stronger and larger. You do not write code. You change some numbers in two files.
 
-Hand powers are rows in `MAHandPowerInfo.json`, one row per power and level (`Fireball` levels 1 to 5).
+  The result: the card shows the new cost, damage and radius.
 
-- Open `MAHandPowerInfo.json`.
-- Find the row with `"m_name": "Fireball"` and `"m_level": 1`.
-- Change `m_manaCost` (vanilla 25), `m_baseDamage`, `m_aoeRadius` or `m_baseCooldownTime`.
+ What do you need
+
+- Masters of Albion
+- Steam, open and signed in
+- A text editor that checks JSON, for example Visual Studio Code
+
+## What is a hand power
+
+A hand power is a power of the God Hand, for example Fireball or Lightning. You buy a hand power with a card in the Arcadium. Two tables control a hand power:
+
+- `MANightCardInfo.json` has the cards of the Arcadium and the night rewards. A card row has the cost of the card.
+- `MAHandPowerInfo.json` has one row for each power and each level, for example `Fireball1` to `Fireball5`. A power row has the damage, the radius, the mana cost and the cooldown.
+
+The card connects to the power row with the field `m_reference`.
+
+## 1. Make a mod
+
+If you already have a mod, use that mod. Go to step 2.
+
+- Start the game.
+- On the title screen, click Modding Settings.
+- Read the warning. Then click Proceed.
+- Click the Mod Creation tab.
+- In Enter Name, type `StrongFireball`.
+- Select Create and switch to new profile.
+- Click Create Mod.
+
+  The Mod Creation tab.
+
+## 2. Open the tables
+
+- In Select a local mod, select `StrongFireball`.
+- Click Open content folder.
+- Open the folder `REACTXLS`, then `NGBalance`, then `NGKnack`.
+- Make a copy of `MANightCardInfo.json` and `MAHandPowerInfo.json` outside the game folders.
+
+## 3. Change the cost of the card
+
+- Open `MANightCardInfo.json` in your text editor.
+- Search the file for `"m_name": "Base_HandPowerFireball",`.
+- In the row, change `"m_price": "5000.00",` to `"m_price": "1000.00",`.
+- Change `"m_favourCostString": "Mystic=10",` to `"m_favourCostString": "Mystic=1",`.
 - Save the file.
 
-You can't add a new power name; only Dig, Fireball, Flamethrower, Lightning, WaterBlob and WaterSpout have rows and the power names are fixed in the game's code.
+The row is now like this:
 
-## A research cost
+```
+	{
+		"id": "6a330e1f8ca8ec179da3c296",
+		"m_name": "Base_HandPowerFireball",
+		"m_cardType": "BaseCard",
+		"m_title": "Cast Fireball",
+		"m_category": "God Powers",
+		...
+		"m_price": "1000.00",
+		"m_favourCostString": "Mystic=1",
+		...
+		"m_unlockWhenPurchased": "Unlock(m_handPowerFireball=true)",
+		"m_unlockStatus": "Available",
+		"m_reference": "Fireball1",
+		...
+```
 
-Research lives in `MAResearchInfo.json` and the key is `m_key`, e.g. `Mystic::HandPowerFireballL1`.
+ | Field | What does it do
+ | `m_name` | The name that the game uses for the card. Do not change it.
+ | `m_price` | The cost in money
+ | `m_favourCostString` | The cost in favours, as `Faction=number`. The factions are `Royal`, `Lords`, `Commoners` and `Mystic`.
+ | `m_unlockWhenPurchased` | What the card gives you when you buy it
+ | `m_reference` | The row in `MAHandPowerInfo` that the card shows
 
-- Open `MAResearchInfo.json`.
-- Find the row with `"m_key": "Mystic::HandPowerFireballL1"`.
-- Change `m_dollarCost` (money, vanilla 8000) and `m_factionCost` (favours of `m_factionType`, vanilla 10).
+## 4. Change the power
+
+- Open `MAHandPowerInfo.json` in your text editor.
+- Search the file for `"m_indexer": "Fireball1",`. This is level 1 of the Fireball.
+- In the row, change `"m_baseDamage": "85.00",` to `"m_baseDamage": "200.00",`.
+- Change `"m_aoeRadius": "4.00",` to `"m_aoeRadius": "8.00",`.
 - Save the file.
 
-Things to know:
+The row is now like this:
 
-- `m_factionType` needs to be `Royal`, `Lords`, `Commoners` or `Mystic`.
-- `m_additionalFactionCost` adds other favour costs, one `Faction=N` per line, e.g. `Dark=1`.
-- `m_unlock` is what the research gives you, as `member=value` from the game's unlock list, e.g. `m_handPowerFireball=true`. Copy the format from other rows.
-- `m_giftCard` gives a gift (a row in `NGBusinessGift.json`), e.g. a block pack.
+```
+	{
+		"id": "663264b12d8ca300284476f0",
+		"m_indexer": "Fireball1",
+		"m_name": "Fireball",
+		"m_level": 1,
+		"m_baseDamage": "200.00",
+		"m_minDamage": 10,
+		...
+		"m_numOfHits": 2,
+		...
+		"m_aoeRadius": "8.00",
+		...
+		"m_manaCost": 25,
+		...
+		"m_baseCooldownTime": "2.00",
+		...
+```
 
-Test result: Not tested in the game yet. The test mod changed Fireball 1's `m_manaCost` to 1 and the table loaded without errors, but the test save doesn't have Fireball. The research purchase rules come from the game's code (`MAResearchInfo.BuyItem`).
+## 5. Check the file
+
+- Look at the two files in your text editor.
+- If the editor shows a red line, read the error message. Usually, a quote mark or a comma is not there.
+- Repair the error. Then save the file again.
+
+## 6. Load Day 3
+
+Load the Day 3 save into your mod profile.
+
+- In the game, click the Advanced Management tab.
+- Make sure that Active profile is `[Local] StrongFireball`.
+- Click Transfer Saves.
+- In Action, select Load a day save.
+- In From, select Default.
+- In Load Day, select Day 3.
+- Click Load Day Save. Then click Continue.
+- Click Close. Then click Back to game.
+
+  Load the Day 3 save from Default. Your profile has the name of your mod.
+
+If you load a save, the game moves the save of your mod profile to the folder `OldSaves`.
+
+## 7. See the change in the game
+
+- On the title screen, click Continue.
+- Make sure that the panel at the top right shows "No parser errors recorded."
+- Click the Arcadium button. It is the first button on the bar at the bottom of the screen.
+- Click God Powers.
+- Turn the mouse wheel to go down to the Cast Fireball card.
+- Click the card. The card opens with its details.
+
+  The God Powers list in the Arcadium.
+
+Before your change, the card shows Damage 85.0, Radius 4.0, and a cost of £5000 and 10 Mystic favours.
+
+  Before: £5000 and 10 Mystic favours.
+
+After your change, the card shows Damage 200.0, Radius 8.0, and a cost of £1000 and 1 Mystic favour.
+
+  After: the details of the card and the buy button show the new cost.
+
+To buy the card, you need the money and the favours. Our test save had no Mystic favours, thus we did not buy the card. We also did not cast the Fireball.
+
+To undo the changes, put back your copies of the two files.
+
+## Other values that you can change
+
+ | Table | Field | What does it change | Tested
+ | `MANightCardInfo` | `m_price`, `m_favourCostString` | The cost of a card | Yes
+ | `MAHandPowerInfo` | `m_baseDamage`, `m_aoeRadius` | The damage and the radius. The card shows the new values. | On the card only
+ | `MAHandPowerInfo` | `m_numOfHits` | The number of hits. The card shows it. | No
+ | `MAHandPowerInfo` | `m_manaCost` | The mana for one use of the power | No
+ | `MAHandPowerInfo` | `m_baseCooldownTime` | The time in seconds before you can use the power again | No
+
+The other God Powers cards use the same method, for example `Base_HandPowerDig` (£500 and 10 Mystic favours).
+
+## What is in MAResearchInfo
+
+`MAResearchInfo.json` also has research rows with a cost, for example `Mystic::HandPowerFireballL1` with `"m_dollarCost": 8000`. The Arcadium card showed £5000 from `MANightCardInfo`, not £8000. Thus the Arcadium card does not use `MAResearchInfo` for its cost. We do not know yet where the game uses `MAResearchInfo`.
+
+## If it does not work
+
+ | What do you see | Cause | What to do
+ | The card shows £5000 | The game did not use your change | Make sure that you saved the file. Make sure that the active profile is your mod.
+ | The card shows £5000, but you changed `MAResearchInfo` | The Arcadium card uses `MANightCardInfo` | Do step 3.
+ | The panel at the top right shows errors | A file has an error | Read the error. Then do step 5 again.
+ | The buy button is grey | You do not have the money or the favours | Make the cost lower, or get more money or favours.
+
+## Good to know
+
+- Each level of a power has its own row in `MAHandPowerInfo`, for example `Fireball2`. The cards of the higher levels have their own rows in `MANightCardInfo`.
+- Only Dig, Fireball, Flamethrower, Lightning, WaterBlob and WaterSpout have rows. The code of the game has a fixed list of powers. A new power name does not work.
+- All the fields are in the MANightCardInfo reference (https://albion-modded.com/docs/data/manightcardinfo/) and the MAHandPowerInfo reference (https://albion-modded.com/docs/data/mahandpowerinfo/).
 
 
 ---
@@ -1236,25 +1833,197 @@ Docs (https://albion-modded.com/docs/) / How-to guides
 
 # How to add an order
 
-Add a new order (a request for goods) in a Masters of Albion mod.
+Add a new order for the Bracket Family step by step, and see it on the order board.
 
-Not tested yet These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.
+Tested We did all the steps in the game, build 0.3785 (December 2026).
 
-Orders are rows in `MAOrderInfo.json` and customers are rows in `MAOrderGiver.json`.
+In this guide, you add a new order, Bracket Butties. The Bracket Family asks for 3 cheese sandwiches and pays £75. You do not write code. You copy one row in a file and change some words and numbers.
 
-- Open `MAOrderInfo.json`.
-- Copy an order from the same customer and product line, e.g. `"m_indexer": "NewOrderSystem:1500"`.
-- Give the copy a new `id`, `m_name` and `m_index`, then set `m_indexer` to `<m_blockName>:<m_index>`, e.g. `NewOrderSystem:1599`.
-- Change `m_title`, `m_cardDescription` and `m_tagHint`.
-- Change what the customer wants: `m_product` (an `NGProductInfo` line: `Food`, `Clothing`, `Armour`, `Weapons` ...), `m_mustHaveTags`, `m_positiveTags`, `m_negativeTags` and `m_pDMTags` (block tags separated by `|`, with `Tag*2` for two).
-- Change how many they want: `m_lowQuantity` and `m_highQuantity`.
-- Change the pay: `m_cashValue` (money) and `m_rewards` (an `MARewardOrderInfo` name, e.g. `PeopleFavour2`).
-- Leave `m_mAOrderGiver` as it is; it needs to be an `MAOrderGiver` `m_name`.
+  The result: the new order is the first card of the Bracket Family.
+
+ What do you need
+
+- Masters of Albion
+- Steam, open and signed in
+- A save in which the Factory shows "Need Order". Usually, this is on Day 3 after the tutorial.
+- A text editor that checks JSON, for example Visual Studio Code
+
+## What is an order
+
+An order is a request from a customer. The customer asks for products and pays money and favours. Orders show on the order board of the Factory.
+
+Each order is a row in the table `MAOrderInfo.json`. Each customer is a row in `MAOrderGiver.json`. The field `m_mAOrderGiver` of an order gives its customer.
+
+In this guide, you copy the order Swill You Stop That (`Brackets1_2`) of the customer `the_brackets`. Then you change the copy.
+
+## 1. Make a mod
+
+If you already have a mod, use that mod. Go to step 2.
+
+- Start the game.
+- On the title screen, click Modding Settings.
+- Read the warning. Then click Proceed.
+- Click the Mod Creation tab.
+- In Enter Name, type `MoreOrders`.
+- Select Create and switch to new profile.
+- Click Create Mod.
+
+  The Mod Creation tab.
+
+## 2. Open the order table
+
+- In Select a local mod, select `MoreOrders`.
+- Click Open content folder.
+- Open the folder `REACTXLS`, then `NGBalance`, then `NGKnack`.
+- Make a copy of `MAOrderInfo.json` outside the game folders.
+- Open `MAOrderInfo.json` in your text editor.
+
+## 3. Copy an order
+
+- Search the file for `"m_name": "Brackets1_2"`.
+- Find the `{` above that line. The row starts there.
+- Select the row from the `{` to the `},` at its end. Include the comma.
+- Copy the selected text.
+- Put the cursor immediately before the `{` of the row.
+- Paste the text.
+
+Now the file has the same row two times. In the next steps, you change the first of the two rows. Do not change the second row.
+
+## 4. Give the order its own names
+
+Each order must have its own `id`, `m_name` and `m_index`. If two rows have the same values, the game cannot find the correct row.
+
+- In the first row, change the last three characters of `id` from `018` to `999`.
+- Change `m_name` to `BracketsButties`.
+- Change `m_title` and `m_subtitle` to `Bracket Butties`.
+- Change `m_index` to `1554`. No other order uses this number.
+- Change `m_indexer` to `NewOrderSystem:1554`. It is the value of `m_blockName`, a colon and the value of `m_index`.
+
+## 5. Change what the customer wants
+
+- Change `m_pDMTags` to `Bread|Cheese`. The character `|` separates the tags.
+- Change `m_cardDescription` to `Two slices of bread and some cheese. That is all we ask.`
+- Change `m_tagHint` to `Bread and cheese. Nothing more, nothing less.`
+- Change `m_defaultDrawerSet` to `Food:Bread`.
+
+## 6. Change the quantity and the pay
+
+- Change `m_lowQuantity` and `m_highQuantity` to `3`.
+- Change `m_cashValue` to `75`.
 - Save the file.
 
-We haven't traced how the game offers a new order to the player. A flow can start orders, and order packs (`MAOrderPack.json`) list orders by `m_indexer`. You should test your order in the game.
+The new row and the start of the old row are now like this:
 
-Test result: Not tested yet. The row rules come from the game's code (`MAOrderInfo.PostImport`).
+```
+	{
+		"id": "6aaa549993f6581a17dad999",
+		"m_indexer": "NewOrderSystem:1554",
+		"m_name": "BracketsButties",
+		"m_title": "Bracket Butties",
+		"m_subtitle": "Bracket Butties",
+		"m_index": "1554",
+		"m_mAOrderGiver": "the_brackets",
+		"m_collectType": "",
+		"m_type": "OneShot",
+		"m_product": "Food",
+		"m_blockName": "NewOrderSystem",
+		"m_pDMTags": "Bread|Cheese",
+		"m_positiveTags": "",
+		"m_negativeTags": "",
+		"m_mustHaveTags": "",
+		"m_tagHint": "Bread and cheese. Nothing more, nothing less.",
+		"m_defaultDrawerSet": "Food:Bread",
+		"m_cardDescription": "Two slices of bread and some cheese. That is all we ask.",
+		"m_minParts": 0,
+		"m_lowQuantity": 3,
+		"m_highQuantity": 3,
+		"m_lowDesignScore": "",
+		"m_highDesignScore": "",
+		"m_cashValue": 75,
+		"m_rewards": "PeopleFavour1",
+		"m_design": "",
+		"m_positiveAlignment": "0.001",
+		"m_negativeAlignment": "-0.001",
+		"m_ownerBuildingOverride": ""
+	},
+	{
+		"id": "6aaa549993f6581a17dad018",
+		"m_indexer": "NewOrderSystem:1555",
+		"m_name": "Brackets1_2",
+		...
+```
+
+## 7. Check the file
+
+- Look at the file in your text editor.
+- If the editor shows a red line, read the error message. Usually, a quote mark or a comma is not there.
+- Repair the error. Then save the file again.
+
+## 8. Copy your save into the mod profile
+
+A new mod profile starts at Day 1. On Day 1, the order board is not open. Copy your own save into the mod profile.
+
+- In the game, click the Advanced Management tab.
+- Make sure that Active profile is `[Local] MoreOrders`.
+- Click Transfer Saves.
+- In Action, select Copy or restore saves.
+- In From, select Default.
+- In Copy, select Everything.
+- Click Copy Save.
+- The game asks "Replace existing save?". Click Continue.
+- Click Close. Then click Back to game.
+
+  Copy the save of the Default profile into your mod profile.
+
+This copy does not change the save of the Default profile. The game replaces the save of your mod profile.
+
+## 9. See the new order in the game
+
+- On the title screen, click Continue.
+- Make sure that the panel at the top right shows "No parser errors recorded."
+- Click the "Need Order" sign on the Factory. The order board opens.
+- Find the row of The Bracket Family.
+
+Before your change, the first order of The Bracket Family is Swill You Stop That. Value of Remaining Orders is £100.
+
+  Before: Swill You Stop That is the first order.
+
+After your change, the first order is Bracket Butties: "Make 3 For £75". Value of Remaining Orders is £175. The value now includes your order.
+
+  After: the full order board.
+
+We did not make the products for the new order in our test.
+
+To undo the change, put back your copy of `MAOrderInfo.json`.
+
+## Other fields of an order
+
+ | Field | What does it do | Tested
+ | `m_title` | The name on the card | Yes
+ | `m_cardDescription`, `m_tagHint` | The text on the card | Yes
+ | `m_lowQuantity`, `m_highQuantity` | The number of products. The game picks a number between the two values. | Yes
+ | `m_cashValue` | The money that the customer pays | Yes
+ | `m_rewards` | The favours that the customer gives, as a row name in `MARewardOrderInfo`, for example `PeopleFavour1` | Yes
+ | `m_mAOrderGiver` | The customer. It must be an `m_name` in `MAOrderGiver.json`. | Yes
+ | `m_product` | The product line, for example `Food`, `Clothing`, `Armour` or `Weapons` | No
+ | `m_pDMTags`, `m_mustHaveTags`, `m_positiveTags`, `m_negativeTags` | The tags of the parts that the customer wants or does not want. Write `Tag*2` for two parts with a tag. | No
+
+To change the price of an order that is in the game, see How to change an item's price or values (https://albion-modded.com/docs/how-to/change-an-item-value/).
+
+## If it does not work
+
+ | What do you see | Cause | What to do
+ | The board does not show your order | The game did not use your change | Make sure that you saved the file. Make sure that the active profile is your mod.
+ | The panel at the top right shows errors | The file has an error | Read the error. Then do step 7 again.
+ | The editor shows an error after the paste | A comma is not there between two rows | Make sure that each `}` between two rows has a comma after it.
+ | The board shows the order two times, or the wrong order | Two rows have the same `id`, `m_name` or `m_index` | Do step 4 again.
+ | The Factory does not show "Need Order" | The save is too early in the game | Play until the order board opens. Then do step 8 again.
+
+## Good to know
+
+- We put the new order above Swill You Stop That and gave it a lower `m_index`. The board showed it as the first order of the customer.
+- A customer row has `m_lockedBy`. A flow script unlocks the customer, for example `UnlockOrderGiver(the_brackets)` on Day 3.
+- All the fields are in the MAOrderInfo reference (https://albion-modded.com/docs/data/maorderinfo/) and the MAOrderGiver reference (https://albion-modded.com/docs/data/maordergiver/).
 
 
 ---
@@ -2619,7 +3388,7 @@ notCopiedIntoTemplate | ['NGDeviceID', 'NGIdiom', 'NGPowerLevel', 'NGLanguages',
  | `MAPopupHelperInfo` (https://albion-modded.com/docs/data/mapopuphelperinfo/) | 57 | The user interface's tooltip texts.
  | `MAQuestCharacterInfo` (https://albion-modded.com/docs/data/maquestcharacterinfo/) | 20 | Quest characters: they link a worker row, an advisor row and a district, plus flavour texts.
  | `MAQuestSpawnInfo` (https://albion-modded.com/docs/data/maquestspawninfo/) | 3 | Side quests that spawn by district.
- | `MAResearchInfo` (https://albion-modded.com/docs/data/maresearchinfo/) | 178 | The Arcadium's research tree: cost, faction, what each node unlocks and the links between nodes.
+ | `MAResearchInfo` (https://albion-modded.com/docs/data/maresearchinfo/) | 178 | A research tree: cost, faction, what each node unlocks and the links between nodes. The Arcadium cards take their cost from MANightCardInfo, not from this table (tested in build 0.3785).
  | `MARewardOrderInfo` (https://albion-modded.com/docs/data/marewardorderinfo/) | 36 | Rewards for completed orders: a currency and an amount, or a gift.
  | `MASpawnByDayInfo` (https://albion-modded.com/docs/data/maspawnbydayinfo/) | 186 | What spawns on each day and night: the creature, how many, where, when and how often. It's the main table for night difficulty.
  | `MATargetGroupsInfo` (https://albion-modded.com/docs/data/matargetgroupsinfo/) | 10 | Named groups of creatures (Bandits, Heroes, Undead, ...) used by MACreatureInfo.m_mATargetGroup.

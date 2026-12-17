@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>How to add an order – Modded Albion docs</title>
-  <meta name="description" content="Add a new order (a request for goods) in a Masters of Albion mod.">
+  <meta name="description" content="Add a new order for the Bracket Family in a Masters of Albion mod, step by step, and see it on the order board.">
 </head>
 <body>
   <!-- part:header -->
@@ -110,14 +110,212 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
         <h1>How to add an order</h1>
-        <p class="lead">Add a new order (a request for goods) in a Masters of Albion mod.</p>
+        <p class="lead">Add a new order for the Bracket Family step by step, and see it on the order board.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not tested yet</strong>These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.</div>
-        <p>Orders are rows in <code>MAOrderInfo.json</code> and customers are rows in <code>MAOrderGiver.json</code>.</p>
-        <ol><li>Open <code>MAOrderInfo.json</code>.</li><li>Copy an order from the same customer and product line, e.g. <code>"m_indexer": "NewOrderSystem:1500"</code>.</li><li>Give the copy a new <code>id</code>, <code>m_name</code> and <code>m_index</code>, then set <code>m_indexer</code> to <code>&lt;m_blockName&gt;:&lt;m_index&gt;</code>, e.g. <code>NewOrderSystem:1599</code>.</li><li>Change <code>m_title</code>, <code>m_cardDescription</code> and <code>m_tagHint</code>.</li><li>Change what the customer wants: <code>m_product</code> (an <code>NGProductInfo</code> line: <code>Food</code>, <code>Clothing</code>, <code>Armour</code>, <code>Weapons</code> ...), <code>m_mustHaveTags</code>, <code>m_positiveTags</code>, <code>m_negativeTags</code> and <code>m_pDMTags</code> (block tags separated by <code>|</code>, with <code>Tag*2</code> for two).</li><li>Change how many they want: <code>m_lowQuantity</code> and <code>m_highQuantity</code>.</li><li>Change the pay: <code>m_cashValue</code> (money) and <code>m_rewards</code> (an <code>MARewardOrderInfo</code> name, e.g. <code>PeopleFavour2</code>).</li><li>Leave <code>m_mAOrderGiver</code> as it is; it needs to be an <code>MAOrderGiver</code> <code>m_name</code>.</li><li>Save the file.</li></ol>
-        <p>We haven't traced how the game offers a new order to the player. A flow can start orders, and order packs (<code>MAOrderPack.json</code>) list orders by <code>m_indexer</code>. You should test your order in the game.</p>
-        <p><strong>Test result:</strong> Not tested yet. The row rules come from the game's code (<code>MAOrderInfo.PostImport</code>).</p>
+        <div class="callout"><strong>Tested</strong>We did all the steps in the game, build 0.3785 (December 2026).</div>
+        <p>In this guide, you add a new order, Bracket Butties. The Bracket Family asks for 3 cheese sandwiches and pays £75. You do not write code. You copy one row in a file and change some words and numbers.</p>
+        <figure>
+          <img src="/img/order-new-after.webp" alt="The order board. The Bracket Family has the new order Bracket Butties: Make 3 For 75 pounds and 1 favour. Value of Remaining Orders is 175 pounds" width="880" height="230" loading="lazy">
+          <figcaption>The result: the new order is the first card of the Bracket Family.</figcaption>
+        </figure>
+        <div class="callout tip">
+          <strong>What do you need</strong>
+          <ul>
+            <li>Masters of Albion</li>
+            <li>Steam, open and signed in</li>
+            <li>A save in which the Factory shows "Need Order". Usually, this is on Day 3 after the tutorial.</li>
+            <li>A text editor that checks JSON, for example <a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+          </ul>
+        </div>
+
+        <h2 id="what-is-an-order">What is an order<a class="heading-anchor" href="#what-is-an-order" aria-label="Link to this section">#</a></h2>
+        <p>An order is a request from a customer. The customer asks for products and pays money and favours. Orders show on the order board of the Factory.</p>
+        <p>Each order is a row in the table <code>MAOrderInfo.json</code>. Each customer is a row in <code>MAOrderGiver.json</code>. The field <code>m_mAOrderGiver</code> of an order gives its customer.</p>
+        <p>In this guide, you copy the order Swill You Stop That (<code>Brackets1_2</code>) of the customer <code>the_brackets</code>. Then you change the copy.</p>
+
+        <h2 id="1-make-a-mod">1. Make a mod<a class="heading-anchor" href="#1-make-a-mod" aria-label="Link to this section">#</a></h2>
+        <p>If you already have a mod, use that mod. Go to step 2.</p>
+        <ol class="steps">
+          <li>Start the game.</li>
+          <li>On the title screen, click <strong>Modding Settings</strong>.</li>
+          <li>Read the warning. Then click <strong>Proceed</strong>.</li>
+          <li>Click the <strong>Mod Creation</strong> tab.</li>
+          <li>In <strong>Enter Name</strong>, type <code>MoreOrders</code>.</li>
+          <li>Select <strong>Create and switch to new profile</strong>.</li>
+          <li>Click <strong>Create Mod</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/mod-creation-tab.webp" alt="The Mod Creation tab of the Modding Menu, with the name field, the Create and switch to new profile option and the Create Mod button" width="1280" height="720" loading="lazy">
+          <figcaption>The Mod Creation tab.</figcaption>
+        </figure>
+
+        <h2 id="2-open-the-order-table">2. Open the order table<a class="heading-anchor" href="#2-open-the-order-table" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>In <strong>Select a local mod</strong>, select <code>MoreOrders</code>.</li>
+          <li>Click <strong>Open content folder</strong>.</li>
+          <li>Open the folder <code>REACTXLS</code>, then <code>NGBalance</code>, then <code>NGKnack</code>.</li>
+          <li>Make a copy of <code>MAOrderInfo.json</code> outside the game folders.</li>
+          <li>Open <code>MAOrderInfo.json</code> in your text editor.</li>
+        </ol>
+
+        <h2 id="3-copy-an-order">3. Copy an order<a class="heading-anchor" href="#3-copy-an-order" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Search the file for <code>"m_name": "Brackets1_2"</code>.</li>
+          <li>Find the <code>{</code> above that line. The row starts there.</li>
+          <li>Select the row from the <code>{</code> to the <code>},</code> at its end. Include the comma.</li>
+          <li>Copy the selected text.</li>
+          <li>Put the cursor immediately before the <code>{</code> of the row.</li>
+          <li>Paste the text.</li>
+        </ol>
+        <p>Now the file has the same row two times. In the next steps, you change the first of the two rows. Do not change the second row.</p>
+
+        <h2 id="4-give-the-order-its-own-names">4. Give the order its own names<a class="heading-anchor" href="#4-give-the-order-its-own-names" aria-label="Link to this section">#</a></h2>
+        <p>Each order must have its own <code>id</code>, <code>m_name</code> and <code>m_index</code>. If two rows have the same values, the game cannot find the correct row.</p>
+        <ol class="steps">
+          <li>In the first row, change the last three characters of <code>id</code> from <code>018</code> to <code>999</code>.</li>
+          <li>Change <code>m_name</code> to <code>BracketsButties</code>.</li>
+          <li>Change <code>m_title</code> and <code>m_subtitle</code> to <code>Bracket Butties</code>.</li>
+          <li>Change <code>m_index</code> to <code>1554</code>. No other order uses this number.</li>
+          <li>Change <code>m_indexer</code> to <code>NewOrderSystem:1554</code>. It is the value of <code>m_blockName</code>, a colon and the value of <code>m_index</code>.</li>
+        </ol>
+
+        <h2 id="5-change-what-the-customer-wants">5. Change what the customer wants<a class="heading-anchor" href="#5-change-what-the-customer-wants" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Change <code>m_pDMTags</code> to <code>Bread|Cheese</code>. The character <code>|</code> separates the tags.</li>
+          <li>Change <code>m_cardDescription</code> to <code>Two slices of bread and some cheese. That is all we ask.</code></li>
+          <li>Change <code>m_tagHint</code> to <code>Bread and cheese. Nothing more, nothing less.</code></li>
+          <li>Change <code>m_defaultDrawerSet</code> to <code>Food:Bread</code>.</li>
+        </ol>
+
+        <h2 id="6-change-the-quantity-and-the-pay">6. Change the quantity and the pay<a class="heading-anchor" href="#6-change-the-quantity-and-the-pay" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Change <code>m_lowQuantity</code> and <code>m_highQuantity</code> to <code>3</code>.</li>
+          <li>Change <code>m_cashValue</code> to <code>75</code>.</li>
+          <li>Save the file.</li>
+        </ol>
+        <p>The new row and the start of the old row are now like this:</p>
+        <am-code label="MAOrderInfo.json"><pre><code>	{
+		"id": "6aaa549993f6581a17dad999",
+		"m_indexer": "NewOrderSystem:1554",
+		"m_name": "BracketsButties",
+		"m_title": "Bracket Butties",
+		"m_subtitle": "Bracket Butties",
+		"m_index": "1554",
+		"m_mAOrderGiver": "the_brackets",
+		"m_collectType": "",
+		"m_type": "OneShot",
+		"m_product": "Food",
+		"m_blockName": "NewOrderSystem",
+		"m_pDMTags": "Bread|Cheese",
+		"m_positiveTags": "",
+		"m_negativeTags": "",
+		"m_mustHaveTags": "",
+		"m_tagHint": "Bread and cheese. Nothing more, nothing less.",
+		"m_defaultDrawerSet": "Food:Bread",
+		"m_cardDescription": "Two slices of bread and some cheese. That is all we ask.",
+		"m_minParts": 0,
+		"m_lowQuantity": 3,
+		"m_highQuantity": 3,
+		"m_lowDesignScore": "",
+		"m_highDesignScore": "",
+		"m_cashValue": 75,
+		"m_rewards": "PeopleFavour1",
+		"m_design": "",
+		"m_positiveAlignment": "0.001",
+		"m_negativeAlignment": "-0.001",
+		"m_ownerBuildingOverride": ""
+	},
+	{
+		"id": "6aaa549993f6581a17dad018",
+		"m_indexer": "NewOrderSystem:1555",
+		"m_name": "Brackets1_2",
+		...</code></pre></am-code>
+
+        <h2 id="7-check-the-file">7. Check the file<a class="heading-anchor" href="#7-check-the-file" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Look at the file in your text editor.</li>
+          <li>If the editor shows a red line, read the error message. Usually, a quote mark or a comma is not there.</li>
+          <li>Repair the error. Then save the file again.</li>
+        </ol>
+
+<h2 id="8-copy-your-save-into-the-mod-profile">8. Copy your save into the mod profile<a class="heading-anchor" href="#8-copy-your-save-into-the-mod-profile" aria-label="Link to this section">#</a></h2>
+        <p>A new mod profile starts at Day 1. On Day 1, the order board is not open. Copy your own save into the mod profile.</p>
+        <ol class="steps">
+          <li>In the game, click the <strong>Advanced Management</strong> tab.</li>
+          <li>Make sure that <strong>Active profile</strong> is <code>[Local] MoreOrders</code>.</li>
+          <li>Click <strong>Transfer Saves</strong>.</li>
+          <li>In <strong>Action</strong>, select <strong>Copy or restore saves</strong>.</li>
+          <li>In <strong>From</strong>, select <strong>Default</strong>.</li>
+          <li>In <strong>Copy</strong>, select <strong>Everything</strong>.</li>
+          <li>Click <strong>Copy Save</strong>.</li>
+          <li>The game asks "Replace existing save?". Click <strong>Continue</strong>.</li>
+          <li>Click <strong>Close</strong>. Then click <strong>Back to game</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/price-copy-save.webp" alt="The Save Management panel with Profile [Local] MoreOrders, Action Copy or restore saves, From Default and Copy Everything" width="1280" height="720" loading="lazy">
+          <figcaption>Copy the save of the Default profile into your mod profile.</figcaption>
+        </figure>
+        <p>This copy does not change the save of the Default profile. The game replaces the save of your mod profile.</p>
+
+                <h2 id="9-see-the-new-order-in-the-game">9. See the new order in the game<a class="heading-anchor" href="#9-see-the-new-order-in-the-game" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>On the title screen, click <strong>Continue</strong>.</li>
+          <li>Make sure that the panel at the top right shows "No parser errors recorded."</li>
+          <li>Click the "Need Order" sign on the Factory. The order board opens.</li>
+          <li>Find the row of The Bracket Family.</li>
+        </ol>
+        <p>Before your change, the first order of The Bracket Family is Swill You Stop That. Value of Remaining Orders is £100.</p>
+        <figure>
+          <img src="/img/price-order-before.webp" alt="The order board before the change. The Bracket Family, Value of Remaining Orders 100 pounds. The order Swill You Stop That: Make 8 For 40 pounds" width="730" height="230" loading="lazy">
+          <figcaption>Before: Swill You Stop That is the first order.</figcaption>
+        </figure>
+        <p>After your change, the first order is Bracket Butties: "Make 3 For £75". Value of Remaining Orders is £175. The value now includes your order.</p>
+        <figure>
+          <img src="/img/order-new-board.webp" alt="The full order board after the change, with Bracket Butties as the first order of The Bracket Family" width="1280" height="720" loading="lazy">
+          <figcaption>After: the full order board.</figcaption>
+        </figure>
+        <p>We did not make the products for the new order in our test.</p>
+        <p>To undo the change, put back your copy of <code>MAOrderInfo.json</code>.</p>
+
+        <h2 id="other-fields-of-an-order">Other fields of an order<a class="heading-anchor" href="#other-fields-of-an-order" aria-label="Link to this section">#</a></h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Field</th><th>What does it do</th><th>Tested</th></tr></thead>
+          <tbody>
+            <tr><td><code>m_title</code></td><td>The name on the card</td><td>Yes</td></tr>
+            <tr><td><code>m_cardDescription</code>, <code>m_tagHint</code></td><td>The text on the card</td><td>Yes</td></tr>
+            <tr><td><code>m_lowQuantity</code>, <code>m_highQuantity</code></td><td>The number of products. The game picks a number between the two values.</td><td>Yes</td></tr>
+            <tr><td><code>m_cashValue</code></td><td>The money that the customer pays</td><td>Yes</td></tr>
+            <tr><td><code>m_rewards</code></td><td>The favours that the customer gives, as a row name in <code>MARewardOrderInfo</code>, for example <code>PeopleFavour1</code></td><td>Yes</td></tr>
+            <tr><td><code>m_mAOrderGiver</code></td><td>The customer. It must be an <code>m_name</code> in <code>MAOrderGiver.json</code>.</td><td>Yes</td></tr>
+            <tr><td><code>m_product</code></td><td>The product line, for example <code>Food</code>, <code>Clothing</code>, <code>Armour</code> or <code>Weapons</code></td><td>No</td></tr>
+            <tr><td><code>m_pDMTags</code>, <code>m_mustHaveTags</code>, <code>m_positiveTags</code>, <code>m_negativeTags</code></td><td>The tags of the parts that the customer wants or does not want. Write <code>Tag*2</code> for two parts with a tag.</td><td>No</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>To change the price of an order that is in the game, see <a href="/docs/how-to/change-an-item-value/">How to change an item's price or values</a>.</p>
+
+        <h2 id="if-it-does-not-work">If it does not work<a class="heading-anchor" href="#if-it-does-not-work" aria-label="Link to this section">#</a></h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>What do you see</th><th>Cause</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>The board does not show your order</td><td>The game did not use your change</td><td>Make sure that you saved the file. Make sure that the active profile is your mod.</td></tr>
+            <tr><td>The panel at the top right shows errors</td><td>The file has an error</td><td>Read the error. Then do step 7 again.</td></tr>
+            <tr><td>The editor shows an error after the paste</td><td>A comma is not there between two rows</td><td>Make sure that each <code>}</code> between two rows has a comma after it.</td></tr>
+            <tr><td>The board shows the order two times, or the wrong order</td><td>Two rows have the same <code>id</code>, <code>m_name</code> or <code>m_index</code></td><td>Do step 4 again.</td></tr>
+            <tr><td>The Factory does not show "Need Order"</td><td>The save is too early in the game</td><td>Play until the order board opens. Then do step 8 again.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="good-to-know">Good to know<a class="heading-anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+        <ul>
+          <li>We put the new order above Swill You Stop That and gave it a lower <code>m_index</code>. The board showed it as the first order of the customer.</li>
+          <li>A customer row has <code>m_lockedBy</code>. A flow script unlocks the customer, for example <code>UnlockOrderGiver(the_brackets)</code> on Day 3.</li>
+          <li>All the fields are in the <a href="/docs/data/maorderinfo/">MAOrderInfo reference</a> and the <a href="/docs/data/maordergiver/">MAOrderGiver reference</a>.</li>
+        </ul>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>How to change a hand power or research cost – Modded Albion docs</title>
-  <meta name="description" content="Change a hand power's levels or a research item's cost in a Masters of Albion mod.">
+  <meta name="description" content="Change the cost of a hand power card in the Arcadium and the power of the Fireball in a Masters of Albion mod, step by step.">
 </head>
 <body>
   <!-- part:header -->
@@ -110,20 +110,206 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
         <h1>How to change a hand power or research cost</h1>
-        <p class="lead">Change a hand power's levels or a research item's cost in a Masters of Albion mod.</p>
+        <p class="lead">Change the cost of the Fireball card and the power of the Fireball step by step, and see the change in the Arcadium.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not tested yet</strong>These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.</div>
-        <h2 id="a-hand-power">A hand power<a class="heading-anchor" href="#a-hand-power" aria-label="Link to this section">#</a></h2>
-        <p>Hand powers are rows in <code>MAHandPowerInfo.json</code>, one row per power and level (<code>Fireball</code> levels 1 to 5).</p>
-        <ol><li>Open <code>MAHandPowerInfo.json</code>.</li><li>Find the row with <code>"m_name": "Fireball"</code> and <code>"m_level": 1</code>.</li><li>Change <code>m_manaCost</code> (vanilla 25), <code>m_baseDamage</code>, <code>m_aoeRadius</code> or <code>m_baseCooldownTime</code>.</li><li>Save the file.</li></ol>
-        <p>You can't add a new power name; only Dig, Fireball, Flamethrower, Lightning, WaterBlob and WaterSpout have rows and the power names are fixed in the game's code.</p>
-        <h2 id="a-research-cost">A research cost<a class="heading-anchor" href="#a-research-cost" aria-label="Link to this section">#</a></h2>
-        <p>Research lives in <code>MAResearchInfo.json</code> and the key is <code>m_key</code>, e.g. <code>Mystic::HandPowerFireballL1</code>.</p>
-        <ol><li>Open <code>MAResearchInfo.json</code>.</li><li>Find the row with <code>"m_key": "Mystic::HandPowerFireballL1"</code>.</li><li>Change <code>m_dollarCost</code> (money, vanilla 8000) and <code>m_factionCost</code> (favours of <code>m_factionType</code>, vanilla 10).</li><li>Save the file.</li></ol>
-        <p>Things to know:</p>
-        <ul><li><code>m_factionType</code> needs to be <code>Royal</code>, <code>Lords</code>, <code>Commoners</code> or <code>Mystic</code>.</li><li><code>m_additionalFactionCost</code> adds other favour costs, one <code>Faction=N</code> per line, e.g. <code>Dark=1</code>.</li><li><code>m_unlock</code> is what the research gives you, as <code>member=value</code> from the game's unlock list, e.g. <code>m_handPowerFireball=true</code>. Copy the format from other rows.</li><li><code>m_giftCard</code> gives a gift (a row in <code>NGBusinessGift.json</code>), e.g. a block pack.</li></ul>
-        <p><strong>Test result:</strong> Not tested in the game yet. The test mod changed Fireball 1's <code>m_manaCost</code> to 1 and the table loaded without errors, but the test save doesn't have Fireball. The research purchase rules come from the game's code (<code>MAResearchInfo.BuyItem</code>).</p>
+        <div class="callout"><strong>Tested</strong>We did all the steps in the game, build 0.3785 (December 2026).</div>
+        <p>In this guide, you change the Cast Fireball card in the Arcadium. You make it cost £1000 and 1 Mystic favour, not £5000 and 10. Then you make the Fireball stronger and larger. You do not write code. You change some numbers in two files.</p>
+        <figure>
+          <img src="/img/power-fireball-after.webp" alt="The Cast Fireball card after the change. Damage 200.0, Hits 2, Radius 8.0. The cost is 1000 pounds and 1 Mystic favour" width="400" height="280" loading="lazy">
+          <figcaption>The result: the card shows the new cost, damage and radius.</figcaption>
+        </figure>
+        <div class="callout tip">
+          <strong>What do you need</strong>
+          <ul>
+            <li>Masters of Albion</li>
+            <li>Steam, open and signed in</li>
+            <li>A text editor that checks JSON, for example <a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+          </ul>
+        </div>
+
+        <h2 id="what-is-a-hand-power">What is a hand power<a class="heading-anchor" href="#what-is-a-hand-power" aria-label="Link to this section">#</a></h2>
+        <p>A hand power is a power of the God Hand, for example Fireball or Lightning. You buy a hand power with a card in the Arcadium. Two tables control a hand power:</p>
+        <ul>
+          <li><code>MANightCardInfo.json</code> has the cards of the Arcadium and the night rewards. A card row has the cost of the card.</li>
+          <li><code>MAHandPowerInfo.json</code> has one row for each power and each level, for example <code>Fireball1</code> to <code>Fireball5</code>. A power row has the damage, the radius, the mana cost and the cooldown.</li>
+        </ul>
+        <p>The card connects to the power row with the field <code>m_reference</code>.</p>
+
+        <h2 id="1-make-a-mod">1. Make a mod<a class="heading-anchor" href="#1-make-a-mod" aria-label="Link to this section">#</a></h2>
+        <p>If you already have a mod, use that mod. Go to step 2.</p>
+        <ol class="steps">
+          <li>Start the game.</li>
+          <li>On the title screen, click <strong>Modding Settings</strong>.</li>
+          <li>Read the warning. Then click <strong>Proceed</strong>.</li>
+          <li>Click the <strong>Mod Creation</strong> tab.</li>
+          <li>In <strong>Enter Name</strong>, type <code>StrongFireball</code>.</li>
+          <li>Select <strong>Create and switch to new profile</strong>.</li>
+          <li>Click <strong>Create Mod</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/mod-creation-tab.webp" alt="The Mod Creation tab of the Modding Menu, with the name field, the Create and switch to new profile option and the Create Mod button" width="1280" height="720" loading="lazy">
+          <figcaption>The Mod Creation tab.</figcaption>
+        </figure>
+
+        <h2 id="2-open-the-tables">2. Open the tables<a class="heading-anchor" href="#2-open-the-tables" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>In <strong>Select a local mod</strong>, select <code>StrongFireball</code>.</li>
+          <li>Click <strong>Open content folder</strong>.</li>
+          <li>Open the folder <code>REACTXLS</code>, then <code>NGBalance</code>, then <code>NGKnack</code>.</li>
+          <li>Make a copy of <code>MANightCardInfo.json</code> and <code>MAHandPowerInfo.json</code> outside the game folders.</li>
+        </ol>
+
+        <h2 id="3-change-the-cost-of-the-card">3. Change the cost of the card<a class="heading-anchor" href="#3-change-the-cost-of-the-card" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Open <code>MANightCardInfo.json</code> in your text editor.</li>
+          <li>Search the file for <code>"m_name": "Base_HandPowerFireball",</code>.</li>
+          <li>In the row, change <code>"m_price": "5000.00",</code> to <code>"m_price": "1000.00",</code>.</li>
+          <li>Change <code>"m_favourCostString": "Mystic=10",</code> to <code>"m_favourCostString": "Mystic=1",</code>.</li>
+          <li>Save the file.</li>
+        </ol>
+        <p>The row is now like this:</p>
+        <am-code label="MANightCardInfo.json"><pre><code>	{
+		"id": "6a330e1f8ca8ec179da3c296",
+		"m_name": "Base_HandPowerFireball",
+		"m_cardType": "BaseCard",
+		"m_title": "Cast Fireball",
+		"m_category": "God Powers",
+		...
+		"m_price": "1000.00",
+		"m_favourCostString": "Mystic=1",
+		...
+		"m_unlockWhenPurchased": "Unlock(m_handPowerFireball=true)",
+		"m_unlockStatus": "Available",
+		"m_reference": "Fireball1",
+		...</code></pre></am-code>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Field</th><th>What does it do</th></tr></thead>
+          <tbody>
+            <tr><td><code>m_name</code></td><td>The name that the game uses for the card. Do not change it.</td></tr>
+            <tr><td><code>m_price</code></td><td>The cost in money</td></tr>
+            <tr><td><code>m_favourCostString</code></td><td>The cost in favours, as <code>Faction=number</code>. The factions are <code>Royal</code>, <code>Lords</code>, <code>Commoners</code> and <code>Mystic</code>.</td></tr>
+            <tr><td><code>m_unlockWhenPurchased</code></td><td>What the card gives you when you buy it</td></tr>
+            <tr><td><code>m_reference</code></td><td>The row in <code>MAHandPowerInfo</code> that the card shows</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="4-change-the-power">4. Change the power<a class="heading-anchor" href="#4-change-the-power" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Open <code>MAHandPowerInfo.json</code> in your text editor.</li>
+          <li>Search the file for <code>"m_indexer": "Fireball1",</code>. This is level 1 of the Fireball.</li>
+          <li>In the row, change <code>"m_baseDamage": "85.00",</code> to <code>"m_baseDamage": "200.00",</code>.</li>
+          <li>Change <code>"m_aoeRadius": "4.00",</code> to <code>"m_aoeRadius": "8.00",</code>.</li>
+          <li>Save the file.</li>
+        </ol>
+        <p>The row is now like this:</p>
+        <am-code label="MAHandPowerInfo.json"><pre><code>	{
+		"id": "663264b12d8ca300284476f0",
+		"m_indexer": "Fireball1",
+		"m_name": "Fireball",
+		"m_level": 1,
+		"m_baseDamage": "200.00",
+		"m_minDamage": 10,
+		...
+		"m_numOfHits": 2,
+		...
+		"m_aoeRadius": "8.00",
+		...
+		"m_manaCost": 25,
+		...
+		"m_baseCooldownTime": "2.00",
+		...</code></pre></am-code>
+
+        <h2 id="5-check-the-file">5. Check the file<a class="heading-anchor" href="#5-check-the-file" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Look at the two files in your text editor.</li>
+          <li>If the editor shows a red line, read the error message. Usually, a quote mark or a comma is not there.</li>
+          <li>Repair the error. Then save the file again.</li>
+        </ol>
+
+        <h2 id="6-load-day-3">6. Load Day 3<a class="heading-anchor" href="#6-load-day-3" aria-label="Link to this section">#</a></h2>
+        <p>Load the Day 3 save into your mod profile.</p>
+        <ol class="steps">
+          <li>In the game, click the <strong>Advanced Management</strong> tab.</li>
+          <li>Make sure that <strong>Active profile</strong> is <code>[Local] StrongFireball</code>.</li>
+          <li>Click <strong>Transfer Saves</strong>.</li>
+          <li>In <strong>Action</strong>, select <strong>Load a day save</strong>.</li>
+          <li>In <strong>From</strong>, select <strong>Default</strong>.</li>
+          <li>In <strong>Load Day</strong>, select <strong>Day 3</strong>.</li>
+          <li>Click <strong>Load Day Save</strong>. Then click <strong>Continue</strong>.</li>
+          <li>Click <strong>Close</strong>. Then click <strong>Back to game</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/add-item-save-management.webp" alt="The Save Management panel with Action Load a day save, From Default and Load Day Day 3" width="1280" height="720" loading="lazy">
+          <figcaption>Load the Day 3 save from Default. Your profile has the name of your mod.</figcaption>
+        </figure>
+        <p>If you load a save, the game moves the save of your mod profile to the folder <code>OldSaves</code>.</p>
+
+        <h2 id="7-see-the-change-in-the-game">7. See the change in the game<a class="heading-anchor" href="#7-see-the-change-in-the-game" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>On the title screen, click <strong>Continue</strong>.</li>
+          <li>Make sure that the panel at the top right shows "No parser errors recorded."</li>
+          <li>Click the Arcadium button. It is the first button on the bar at the bottom of the screen.</li>
+          <li>Click <strong>God Powers</strong>.</li>
+          <li>Turn the mouse wheel to go down to the <strong>Cast Fireball</strong> card.</li>
+          <li>Click the card. The card opens with its details.</li>
+        </ol>
+        <figure>
+          <img src="/img/power-arcadium.webp" alt="The Arcadium with the God Powers list. The Dig It, Baby! card is locked and costs 500 pounds and 10 Mystic favours" width="1280" height="720" loading="lazy">
+          <figcaption>The God Powers list in the Arcadium.</figcaption>
+        </figure>
+        <p>Before your change, the card shows Damage 85.0, Radius 4.0, and a cost of £5000 and 10 Mystic favours.</p>
+        <figure>
+          <img src="/img/power-fireball-before.webp" alt="The Cast Fireball card before the change. Damage 85.0, Hits 2, Radius 4.0. The cost is 5000 pounds and 10 Mystic favours" width="400" height="280" loading="lazy">
+          <figcaption>Before: £5000 and 10 Mystic favours.</figcaption>
+        </figure>
+        <p>After your change, the card shows Damage 200.0, Radius 8.0, and a cost of £1000 and 1 Mystic favour.</p>
+        <figure>
+          <img src="/img/power-fireball-details.webp" alt="The details of the Cast Fireball card after the change, with the buy button 1,000 and 1 Mystic favour" width="1280" height="720" loading="lazy">
+          <figcaption>After: the details of the card and the buy button show the new cost.</figcaption>
+        </figure>
+        <p>To buy the card, you need the money and the favours. Our test save had no Mystic favours, thus we did not buy the card. We also did not cast the Fireball.</p>
+        <p>To undo the changes, put back your copies of the two files.</p>
+
+        <h2 id="other-values-that-you-can-change">Other values that you can change<a class="heading-anchor" href="#other-values-that-you-can-change" aria-label="Link to this section">#</a></h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Table</th><th>Field</th><th>What does it change</th><th>Tested</th></tr></thead>
+          <tbody>
+            <tr><td><code>MANightCardInfo</code></td><td><code>m_price</code>, <code>m_favourCostString</code></td><td>The cost of a card</td><td>Yes</td></tr>
+            <tr><td><code>MAHandPowerInfo</code></td><td><code>m_baseDamage</code>, <code>m_aoeRadius</code></td><td>The damage and the radius. The card shows the new values.</td><td>On the card only</td></tr>
+            <tr><td><code>MAHandPowerInfo</code></td><td><code>m_numOfHits</code></td><td>The number of hits. The card shows it.</td><td>No</td></tr>
+            <tr><td><code>MAHandPowerInfo</code></td><td><code>m_manaCost</code></td><td>The mana for one use of the power</td><td>No</td></tr>
+            <tr><td><code>MAHandPowerInfo</code></td><td><code>m_baseCooldownTime</code></td><td>The time in seconds before you can use the power again</td><td>No</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The other God Powers cards use the same method, for example <code>Base_HandPowerDig</code> (£500 and 10 Mystic favours).</p>
+
+        <h2 id="what-is-in-maresearchinfo">What is in MAResearchInfo<a class="heading-anchor" href="#what-is-in-maresearchinfo" aria-label="Link to this section">#</a></h2>
+        <p><code>MAResearchInfo.json</code> also has research rows with a cost, for example <code>Mystic::HandPowerFireballL1</code> with <code>"m_dollarCost": 8000</code>. The Arcadium card showed £5000 from <code>MANightCardInfo</code>, not £8000. Thus the Arcadium card does not use <code>MAResearchInfo</code> for its cost. We do not know yet where the game uses <code>MAResearchInfo</code>.</p>
+
+        <h2 id="if-it-does-not-work">If it does not work<a class="heading-anchor" href="#if-it-does-not-work" aria-label="Link to this section">#</a></h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>What do you see</th><th>Cause</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>The card shows £5000</td><td>The game did not use your change</td><td>Make sure that you saved the file. Make sure that the active profile is your mod.</td></tr>
+            <tr><td>The card shows £5000, but you changed <code>MAResearchInfo</code></td><td>The Arcadium card uses <code>MANightCardInfo</code></td><td>Do step 3.</td></tr>
+            <tr><td>The panel at the top right shows errors</td><td>A file has an error</td><td>Read the error. Then do step 5 again.</td></tr>
+            <tr><td>The buy button is grey</td><td>You do not have the money or the favours</td><td>Make the cost lower, or get more money or favours.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="good-to-know">Good to know<a class="heading-anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+        <ul>
+          <li>Each level of a power has its own row in <code>MAHandPowerInfo</code>, for example <code>Fireball2</code>. The cards of the higher levels have their own rows in <code>MANightCardInfo</code>.</li>
+          <li>Only Dig, Fireball, Flamethrower, Lightning, WaterBlob and WaterSpout have rows. The code of the game has a fixed list of powers. A new power name does not work.</li>
+          <li>All the fields are in the <a href="/docs/data/manightcardinfo/">MANightCardInfo reference</a> and the <a href="/docs/data/mahandpowerinfo/">MAHandPowerInfo reference</a>.</li>
+        </ul>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

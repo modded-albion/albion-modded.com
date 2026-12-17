@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>How to change a creature – Modded Albion docs</title>
-  <meta name="description" content="Change a creature's health, speed and damage in a Masters of Albion mod.">
+  <meta name="description" content="Change the name and the size of a creature in a Masters of Albion mod, step by step, and see the change at night.">
 </head>
 <body>
   <!-- part:header -->
@@ -110,15 +110,226 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
         <h1>How to change a creature</h1>
-        <p class="lead">Change a creature's health, speed and damage in a Masters of Albion mod.</p>
+        <p class="lead">Change the name and the size of a creature step by step, and see the change at night in the game.</p>
       </header>
       <div class="prose">
-        <div class="callout warning"><strong>Not tested yet</strong>These steps come from the game's code and data and we haven't tested them in the game yet. Some field meanings are guessed from their names only. You should back up the table before changing it, and let us know what you find.</div>
-        <p>Creatures, heroes and animals are rows in <code>MACreatureInfo.json</code> and their attacks are in <code>MAAttackCombo.json</code> and <code>MAAttackSkill.json</code>.</p>
-        <ol><li>Open <code>MACreatureInfo.json</code>.</li><li>Find the creature, e.g. <code>"m_name": "Zombie"</code>.</li><li>Change <code>m_health</code> (vanilla <code>"50.0000"</code>).</li><li>Change <code>m_lowWalkSpeed</code> and <code>m_highWalkSpeed</code> (vanilla <code>"6.00000"</code> and <code>"7.00000"</code>). Each zombie gets a random speed between the two.</li><li>Make a note of <code>m_attackCombo</code> (vanilla <code>ZombieCombo</code>).</li><li>Save the file.</li><li>Open <code>MAAttackCombo.json</code> and find the row with <code>"m_id": "ZombieCombo"</code>. Its <code>m_attackIds</code> lists the attacks, separated by <code>&lt;br /&gt;</code>.</li><li>Open <code>MAAttackSkill.json</code>, find each attack by <code>m_id</code> and change <code>m_damage</code> (damage to characters), <code>m_buildingDamage</code> and <code>m_wallDamage</code>.</li><li>Save the files.</li></ol>
-        <p>Things to know:</p>
-        <ul><li><code>m_attackRate</code> needs to be more than 0.</li><li>A new creature row needs to reuse an existing <code>m_prefabName</code>, as the game finds the creature's model by that name.</li><li><code>m_creatureTargets</code>, <code>m_workerTargets</code>, <code>m_componentTargets</code> and <code>m_mATargetGroup</code> list what the creature attacks, separated by <code>|</code>.</li></ul>
-        <p><strong>Test result:</strong> Not tested in the game yet. The rules come from the game's code; the effects of the numbers haven't been tested.</p>
+        <div class="callout"><strong>Tested</strong>We did all the steps in the game, build 0.3785 (December 2026).</div>
+        <p>In this guide, you change the zombie of the first nights. Its name in the game is Shambler. You give it the name Giant Shambler, and you make it 2.5 times as large. You do not write code. You change some words and numbers in one file.</p>
+        <figure>
+          <img src="/img/creature-zombies-after.webp" alt="Zombies at night on the path near the Mill. They are as tall as the house next to them" width="600" height="340" loading="lazy">
+          <figcaption>The result: the zombies are 2.5 times as large.</figcaption>
+        </figure>
+        <div class="callout tip">
+          <strong>What do you need</strong>
+          <ul>
+            <li>Masters of Albion</li>
+            <li>Steam, open and signed in</li>
+            <li>A text editor that checks JSON, for example <a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+          </ul>
+        </div>
+
+        <h2 id="what-is-a-creature">What is a creature<a class="heading-anchor" href="#what-is-a-creature" aria-label="Link to this section">#</a></h2>
+        <p>Creatures, heroes and animals are rows in the table <code>MACreatureInfo.json</code>. Each creature has one row. The row has the name, the size, the health, the speed and the attacks of the creature.</p>
+        <p>The zombie of Night 2, Night 3 and Night 4 is the row <code>Zombie</code>. The stronger zombies of the later nights have their own rows, for example <code>ZombieLevel2</code>.</p>
+
+        <h2 id="1-make-a-mod">1. Make a mod<a class="heading-anchor" href="#1-make-a-mod" aria-label="Link to this section">#</a></h2>
+        <p>If you already have a mod, use that mod. Go to step 2.</p>
+        <ol class="steps">
+          <li>Start the game.</li>
+          <li>On the title screen, click <strong>Modding Settings</strong>.</li>
+          <li>Read the warning. Then click <strong>Proceed</strong>.</li>
+          <li>Click the <strong>Mod Creation</strong> tab.</li>
+          <li>In <strong>Enter Name</strong>, type <code>BigZombies</code>.</li>
+          <li>Select <strong>Create and switch to new profile</strong>.</li>
+          <li>Click <strong>Create Mod</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/mod-creation-tab.webp" alt="The Mod Creation tab of the Modding Menu, with the name field, the Create and switch to new profile option and the Create Mod button" width="1280" height="720" loading="lazy">
+          <figcaption>The Mod Creation tab.</figcaption>
+        </figure>
+
+        <h2 id="2-open-the-creature-table">2. Open the creature table<a class="heading-anchor" href="#2-open-the-creature-table" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>In <strong>Select a local mod</strong>, select <code>BigZombies</code>.</li>
+          <li>Click <strong>Open content folder</strong>.</li>
+          <li>Open the folder <code>REACTXLS</code>, then <code>NGBalance</code>, then <code>NGKnack</code>.</li>
+          <li>Make a copy of <code>MACreatureInfo.json</code> outside the game folders.</li>
+          <li>Open <code>MACreatureInfo.json</code> in your text editor.</li>
+        </ol>
+
+        <h2 id="3-find-the-row-of-the-zombie">3. Find the row of the zombie<a class="heading-anchor" href="#3-find-the-row-of-the-zombie" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Search the file for <code>"m_name": "Zombie",</code> with the comma. The comma makes sure that you find only this row.</li>
+          <li>Find the <code>{</code> above that line. The row starts there.</li>
+        </ol>
+        <p>The row is like this:</p>
+        <am-code label="MACreatureInfo.json"><pre><code>	{
+		"id": "650840d57ec1e80027161240",
+		"m_name": "Zombie",
+		"m_displayName": "Shambler",
+		"m_creatureType": "Zombie",
+		"m_prefabName": "MAZombie",
+		...
+		"m_lowWalkSpeed": "6.00000",
+		"m_highWalkSpeed": "7.00000",
+		...
+		"m_health": "50.0000",
+		"m_attackRate": "0.75",
+		...
+		"m_scale": "1.00",
+		...</code></pre></am-code>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Field</th><th>What does it do</th></tr></thead>
+          <tbody>
+            <tr><td><code>m_name</code></td><td>The name that the game and the other tables use for the creature. Do not change it.</td></tr>
+            <tr><td><code>m_displayName</code></td><td>The name of the creature that the player sees.</td></tr>
+            <tr><td><code>m_prefabName</code></td><td>The 3D model of the creature. Do not change it.</td></tr>
+            <tr><td><code>m_scale</code></td><td>The size of the creature. <code>1.00</code> is the usual size.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="4-change-the-name">4. Change the name<a class="heading-anchor" href="#4-change-the-name" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Find the line <code>"m_displayName": "Shambler",</code> in the row.</li>
+          <li>Change <code>Shambler</code> to <code>Giant Shambler</code>. Do not remove the quote marks or the comma.</li>
+        </ol>
+        <am-code label="MACreatureInfo.json"><pre><code>		"m_displayName": "Giant Shambler",</code></pre></am-code>
+
+        <h2 id="5-change-the-size">5. Change the size<a class="heading-anchor" href="#5-change-the-size" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Find the line <code>"m_scale": "1.00",</code> in the row.</li>
+          <li>Change <code>1.00</code> to <code>2.50</code>. Keep the quote marks. The game reads this number as text.</li>
+          <li>Save the file.</li>
+        </ol>
+        <am-code label="MACreatureInfo.json"><pre><code>		"m_scale": "2.50",</code></pre></am-code>
+
+        <h2 id="6-check-the-file">6. Check the file<a class="heading-anchor" href="#6-check-the-file" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Look at the file in your text editor.</li>
+          <li>If the editor shows a red line, read the error message. Usually, a quote mark or a comma is not there.</li>
+          <li>Repair the error. Then save the file again.</li>
+        </ol>
+
+        <h2 id="7-make-the-test-faster">7. Make the test faster<a class="heading-anchor" href="#7-make-the-test-faster" aria-label="Link to this section">#</a></h2>
+        <p>On Day 3, the clock stops at 2:30 pm until you complete the tasks of the day. The tasks take a long time. For a test, you can remove the tasks from your mod. This step is optional.</p>
+        <ol class="steps">
+          <li>In the content folder of your mod, open the folder <code>Flows</code>, then <code>Chapter1V2</code>.</li>
+          <li>Make a copy of <code>Day03_Defence__v2.4.1.MOA</code> outside the game folders.</li>
+          <li>Open <code>Day03_Defence__v2.4.1.MOA</code> in your text editor.</li>
+          <li>Put <code>//</code> at the start of the six lines below. The game does not run a line that starts with <code>//</code>.</li>
+          <li>Save the file.</li>
+        </ol>
+        <am-code label="Day03_Defence__v2.4.1.MOA"><pre><code>    //AddDayTask(FindCotters, Valmey, "Find the cotters, click gold scroll")
+    //AddDayTask(CottersPie, Thomas Cotter, "Chicken Pie deal")
+    //AddDayTask(CottersWall, Thomas Cotter, "Build a wall")
+    //AddDayTask(DefenceChoice, Keeper, "Choice of defence")
+    ...
+    //Call(CottersWall)
+    //Call(DefenceChoice)</code></pre></am-code>
+        <p>Now Day 3 has no tasks, and the game shows the <strong>Start Night</strong> button at the top left.</p>
+        <figure>
+          <img src="/img/night-start-button.webp" alt="The Start Night and Start Day 3 buttons at the top left of the screen" width="500" height="56" loading="lazy">
+          <figcaption>The Start Night button shows when the day has no tasks.</figcaption>
+        </figure>
+        <p>When your test is complete, put back your copy of the file. If you do not, Day 3 of your mod has no story.</p>
+
+        <h2 id="8-load-day-3">8. Load Day 3<a class="heading-anchor" href="#8-load-day-3" aria-label="Link to this section">#</a></h2>
+        <p>Load the Day 3 save into your mod profile.</p>
+        <ol class="steps">
+          <li>In the game, click the <strong>Advanced Management</strong> tab.</li>
+          <li>Make sure that <strong>Active profile</strong> is <code>[Local] BigZombies</code>.</li>
+          <li>Click <strong>Transfer Saves</strong>.</li>
+          <li>In <strong>Action</strong>, select <strong>Load a day save</strong>.</li>
+          <li>In <strong>From</strong>, select <strong>Default</strong>.</li>
+          <li>In <strong>Load Day</strong>, select <strong>Day 3</strong>.</li>
+          <li>Click <strong>Load Day Save</strong>. Then click <strong>Continue</strong>.</li>
+          <li>Click <strong>Close</strong>. Then click <strong>Back to game</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/add-item-save-management.webp" alt="The Save Management panel with Action Load a day save, From Default and Load Day Day 3" width="1280" height="720" loading="lazy">
+          <figcaption>Load the Day 3 save from Default. Your profile has the name of your mod.</figcaption>
+        </figure>
+        <p>If you load a save, the game moves the save of your mod profile to the folder <code>OldSaves</code>.</p>
+
+        <h2 id="9-see-the-change-in-the-game">9. See the change in the game<a class="heading-anchor" href="#9-see-the-change-in-the-game" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>On the title screen, click <strong>Continue</strong>.</li>
+          <li>Make sure that the panel at the top right shows "No parser errors recorded."</li>
+          <li>Click <strong>Start Night</strong> at the top left. If you did not do step 7, play Day 3 until the night.</li>
+          <li>The Night 3 screen opens. In <strong>Night Threats</strong>, click the skull icon.</li>
+          <li>Read the name of the creature. Then click <strong>Close</strong>.</li>
+          <li>Click <strong>Battle Now</strong>.</li>
+          <li>Move the hand to the Mill. Turn the mouse wheel forward to move the camera nearer.</li>
+          <li>Wait for the zombies. They walk on the path to your Crypt.</li>
+        </ol>
+        <p>Before your change, the list shows "Shambler", and the zombies are smaller than a worker.</p>
+        <figure>
+          <img src="/img/creature-threat-before.webp" alt="The OakridgeCrypt list in Night Threats. Creature Shambler, Score 15" width="500" height="150" loading="lazy">
+          <figcaption>Before: Shambler.</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/creature-zombies-before.webp" alt="Zombies at night on the path near the Mill. They are smaller than the workers" width="600" height="340" loading="lazy">
+          <figcaption>Before: the zombies have the usual size.</figcaption>
+        </figure>
+        <p>After your change, the list shows "Giant Shambler", and the zombies are 2.5 times as large.</p>
+        <figure>
+          <img src="/img/creature-threat-after.webp" alt="The OakridgeCrypt list in Night Threats. Creature Giant Shambler, Score 15" width="500" height="150" loading="lazy">
+          <figcaption>After: Giant Shambler.</figcaption>
+        </figure>
+        <p>To undo the changes, put back your copy of <code>MACreatureInfo.json</code>.</p>
+
+        <h2 id="other-values-that-you-can-change">Other values that you can change<a class="heading-anchor" href="#other-values-that-you-can-change" aria-label="Link to this section">#</a></h2>
+        <p>Use the same method for other creatures and other fields. Only change fields that the row already has.</p>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Field</th><th>What does it change</th><th>Tested</th></tr></thead>
+          <tbody>
+            <tr><td><code>m_displayName</code></td><td>The name in the Night Threats list</td><td>Yes</td></tr>
+            <tr><td><code>m_scale</code></td><td>The size of the creature</td><td>Yes</td></tr>
+            <tr><td><code>m_killScore</code></td><td>The score for a kill. The Night Threats list shows this number (15 for the zombie).</td><td>No</td></tr>
+            <tr><td><code>m_health</code></td><td>The health of the creature</td><td>No</td></tr>
+            <tr><td><code>m_lowWalkSpeed</code>, <code>m_highWalkSpeed</code></td><td>The walk speed. Each creature gets a random speed between the two values.</td><td>No</td></tr>
+            <tr><td><code>m_lowAttackSpeed</code>, <code>m_highAttackSpeed</code></td><td>The speed when the creature attacks</td><td>No</td></tr>
+            <tr><td><code>m_attackRate</code></td><td>How often the creature attacks. The value must be more than 0.</td><td>No</td></tr>
+            <tr><td><code>m_visionRadius</code></td><td>The distance at which the creature sees a target</td><td>No</td></tr>
+            <tr><td><code>m_attackCombo</code></td><td>The attacks of the creature. See the next table.</td><td>No</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>To change the damage of an attack:</p>
+        <ol class="steps">
+          <li>Make a note of the value of <code>m_attackCombo</code> in the row, for example <code>ZombieCombo</code>.</li>
+          <li>Open <code>MAAttackCombo.json</code>. Find the row with <code>"m_id": "ZombieCombo"</code>.</li>
+          <li>Read <code>m_attackIds</code>. It lists the attacks. The text <code>&lt;br /&gt;</code> separates the names.</li>
+          <li>Open <code>MAAttackSkill.json</code>. Find each attack by its <code>m_id</code>.</li>
+          <li>Change <code>m_damage</code> (damage to characters), <code>m_buildingDamage</code> or <code>m_wallDamage</code>.</li>
+        </ol>
+        <p>We did not test the damage values in the game.</p>
+
+        <h2 id="if-it-does-not-work">If it does not work<a class="heading-anchor" href="#if-it-does-not-work" aria-label="Link to this section">#</a></h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>What do you see</th><th>Cause</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>The list shows "Shambler"</td><td>The game did not use your change</td><td>Make sure that you saved the file. Make sure that the active profile is your mod.</td></tr>
+            <tr><td>The panel at the top right shows errors</td><td>The file has an error</td><td>Read the error. Then do step 6 again.</td></tr>
+            <tr><td>There is no <strong>Start Night</strong> button</td><td>Day 3 still has tasks</td><td>Do step 7. Then load Day 3 again. Or complete the tasks of the day.</td></tr>
+            <tr><td>The clock stops at 2:30 pm</td><td>Day 3 has tasks that you did not complete</td><td>Complete the tasks, or do step 7.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><code>Player.log</code> is in <code>%USERPROFILE%\AppData\LocalLow\22cans\MOA\</code> on Windows.</p>
+
+        <h2 id="good-to-know">Good to know<a class="heading-anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+        <ul>
+          <li>Your change applies to all the creatures of that row, on all nights.</li>
+          <li>The spawn table uses <code>m_name</code>. If you change <code>m_name</code>, the creature does not spawn. See <a href="/docs/how-to/change-night-spawns/">How to change what spawns at night</a>.</li>
+          <li>A new creature row must use a <code>m_prefabName</code> that is in the game. The game finds the 3D model by that name.</li>
+          <li><code>m_creatureTargets</code>, <code>m_workerTargets</code>, <code>m_componentTargets</code> and <code>m_mATargetGroup</code> list what the creature attacks. The character <code>|</code> separates the names.</li>
+          <li>All the fields of the table are in the <a href="/docs/data/macreatureinfo/">MACreatureInfo reference</a>.</li>
+        </ul>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

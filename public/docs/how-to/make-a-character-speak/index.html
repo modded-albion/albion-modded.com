@@ -12,7 +12,7 @@
   <script type="module" src="/index.js" defer></script>
   <!-- /part:head -->
   <title>How to make a character speak – Modded Albion docs</title>
-  <meta name="description" content="Write dialogue in a Masters of Albion flow script with Message, MessageHold and MessageInterrupted: speakers, portraits, screen positions, voice-over IDs and the table of built-in speakers.">
+  <meta name="description" content="Add dialogue to a Masters of Albion flow script step by step, with a built-in speaker and a new speaker, and the table of built-in speakers.">
 </head>
 <body>
   <!-- part:header -->
@@ -110,22 +110,156 @@
       <header>
         <p class="breadcrumbs"><a href="/docs/">Docs</a> / How-to guides</p>
         <h1>How to make a character speak</h1>
-        <p class="lead">Show a line of dialogue with a portrait, in the right place on the screen, with or without a voice.</p>
+        <p class="lead">Add two lines of dialogue to Day 3 step by step: one for Valmey and one for a new speaker.</p>
       </header>
       <div class="prose">
-        <p>There are three commands for showing dialogue and they all take the same arguments:</p>
+        <div class="callout"><strong>Tested</strong>We did all the steps in the game, build 0.3785 (December 2026).</div>
+        <p>In this guide, you add two lines of dialogue to the start of Day 3. Valmey says "Hello from my first mod!". Then a new speaker says "I am new in town.". You add two lines to a flow script. A flow script is a text file that tells the game what to do in the story.</p>
+        <figure>
+          <img src="/img/speak-valmey.webp" alt="Valmey at the bottom left of the screen with the text Hello from my first mod!" width="640" height="200" loading="lazy">
+          <figcaption>The result: Valmey says your line.</figcaption>
+        </figure>
+        <div class="callout tip">
+          <strong>What do you need</strong>
+          <ul>
+            <li>Masters of Albion</li>
+            <li>Steam, open and signed in</li>
+            <li>A text editor, for example <a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+          </ul>
+        </div>
+
+        <h2 id="what-is-a-flow-script">What is a flow script<a class="heading-anchor" href="#what-is-a-flow-script" aria-label="Link to this section">#</a></h2>
+        <p>A flow script is a file with the extension <code>.MOA</code>. Each day of the story has a flow script, for example <code>Day03_Defence__v2.4.1.MOA</code>. The game does the commands in the file from the top to the bottom. The command <code>Message</code> shows a line of dialogue. For more information, see <a href="/docs/flow-script/">How do flow scripts work</a>.</p>
+
+        <h2 id="1-make-a-mod">1. Make a mod<a class="heading-anchor" href="#1-make-a-mod" aria-label="Link to this section">#</a></h2>
+        <p>If you already have a mod, use that mod. Go to step 2.</p>
+        <ol class="steps">
+          <li>Start the game.</li>
+          <li>On the title screen, click <strong>Modding Settings</strong>.</li>
+          <li>Read the warning. Then click <strong>Proceed</strong>.</li>
+          <li>Click the <strong>Mod Creation</strong> tab.</li>
+          <li>In <strong>Enter Name</strong>, type <code>HelloMod</code>.</li>
+          <li>Select <strong>Create and switch to new profile</strong>.</li>
+          <li>Click <strong>Create Mod</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/mod-creation-tab.webp" alt="The Mod Creation tab of the Modding Menu, with the name field, the Create and switch to new profile option and the Create Mod button" width="1280" height="720" loading="lazy">
+          <figcaption>The Mod Creation tab.</figcaption>
+        </figure>
+
+        <h2 id="2-open-the-script-of-day-3">2. Open the script of Day 3<a class="heading-anchor" href="#2-open-the-script-of-day-3" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>In <strong>Select a local mod</strong>, select <code>HelloMod</code>.</li>
+          <li>Click <strong>Open content folder</strong>.</li>
+          <li>Open the folder <code>Flows</code>, then <code>Chapter1V2</code>.</li>
+          <li>Make a copy of <code>Day03_Defence__v2.4.1.MOA</code> outside the game folders.</li>
+          <li>Open <code>Day03_Defence__v2.4.1.MOA</code> in your text editor.</li>
+        </ol>
+
+        <h2 id="3-add-the-lines">3. Add the lines<a class="heading-anchor" href="#3-add-the-lines" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>Find the first line <code>WaitForTime(1.5)</code>. It is near the top of the file.</li>
+          <li>Put the cursor at the end of that line. Push <kbd>Enter</kbd>.</li>
+          <li>Type the two lines below. Start each line with four spaces, as the other lines do.</li>
+          <li>Save the file.</li>
+        </ol>
+        <am-code label="Day03_Defence__v2.4.1.MOA"><pre><code>section Day03_Defence__v2.4.1
+{
+    SaveDay()
+    ToggleTourist(true)
+    ClearDayTasks()
+    WaitForNighttimeResultsDialog()
+    WaitForTime(1.5)
+    Message(Valmey, Valmey_Happy, "Hello from my first mod!", MyMod_hello)
+    Message(Stanley, Popup:BottomRight, Pirate_Captains_Husband_Neutral, "I am new in town.", MyMod_stanley)
+    MessageHold(Valmey, Valmey_Confident, "After the nights is over, it’s up to you to kick the day off.", Defence_kick_day)
+    ...</code></pre></am-code>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Part</th><th>What does it do</th></tr></thead>
+          <tbody>
+            <tr><td><code>Message</code></td><td>Shows a line of dialogue. The script continues when the line is complete.</td></tr>
+            <tr><td><code>Valmey</code></td><td>The speaker. Valmey is in the table of built-in speakers below.</td></tr>
+            <tr><td><code>Valmey_Happy</code></td><td>The portrait (the pose) of the speaker</td></tr>
+            <tr><td><code>"Hello from my first mod!"</code></td><td>The text that the player reads. Keep the quote marks.</td></tr>
+            <tr><td><code>MyMod_hello</code></td><td>The name of the voice file. We did not add a voice file.</td></tr>
+            <tr><td><code>Stanley</code></td><td>A new speaker. A new speaker is not in the table, thus the line must also give the position and the portrait.</td></tr>
+            <tr><td><code>Popup:BottomRight</code></td><td>The position of the speech box</td></tr>
+            <tr><td><code>Pirate_Captains_Husband_Neutral</code></td><td>The portrait of the new speaker. You can use any portrait of the game.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="4-check-the-script">4. Check the script<a class="heading-anchor" href="#4-check-the-script" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>In the game, click the <strong>Mod Creation</strong> tab.</li>
+          <li>In <strong>Select a local mod</strong>, select <code>HelloMod</code>.</li>
+          <li>Click <strong>Verify scripts</strong>.</li>
+          <li>Make sure that the result is "No issues!". Then click <strong>Close</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/speak-verify.webp" alt="The Verifying scripts panel with the result No issues!" width="480" height="200" loading="lazy">
+          <figcaption>The script has no errors.</figcaption>
+        </figure>
+        <p>If the result shows an issue, click <strong>Open full results</strong>. Read the line number and the error. Usually, a quote mark or a bracket is not there.</p>
+
+        <h2 id="5-load-day-3">5. Load Day 3<a class="heading-anchor" href="#5-load-day-3" aria-label="Link to this section">#</a></h2>
+        <p>Load the Day 3 save into your mod profile.</p>
+        <ol class="steps">
+          <li>In the game, click the <strong>Advanced Management</strong> tab.</li>
+          <li>Make sure that <strong>Active profile</strong> is <code>[Local] HelloMod</code>.</li>
+          <li>Click <strong>Transfer Saves</strong>.</li>
+          <li>In <strong>Action</strong>, select <strong>Load a day save</strong>.</li>
+          <li>In <strong>From</strong>, select <strong>Default</strong>.</li>
+          <li>In <strong>Load Day</strong>, select <strong>Day 3</strong>.</li>
+          <li>Click <strong>Load Day Save</strong>. Then click <strong>Continue</strong>.</li>
+          <li>Click <strong>Close</strong>. Then click <strong>Back to game</strong>.</li>
+        </ol>
+        <figure>
+          <img src="/img/add-item-save-management.webp" alt="The Save Management panel with Action Load a day save, From Default and Load Day Day 3" width="1280" height="720" loading="lazy">
+          <figcaption>Load the Day 3 save from Default. Your profile has the name of your mod.</figcaption>
+        </figure>
+        <p>If you load a save, the game moves the save of your mod profile to the folder <code>OldSaves</code>.</p>
+
+        <h2 id="6-see-the-dialogue-in-the-game">6. See the dialogue in the game<a class="heading-anchor" href="#6-see-the-dialogue-in-the-game" aria-label="Link to this section">#</a></h2>
+        <ol class="steps">
+          <li>On the title screen, click <strong>Continue</strong>.</li>
+          <li>Wait for the town. Do not click.</li>
+          <li>Read the line of Valmey at the bottom left.</li>
+          <li>Read the line of the new speaker at the bottom right.</li>
+        </ol>
+        <figure>
+          <img src="/img/speak-new-speaker.webp" alt="A new speaker with the portrait of the husband of the pirate captain at the bottom right, with the text I am new in town." width="640" height="200" loading="lazy">
+          <figcaption>The new speaker says the second line.</figcaption>
+        </figure>
+        <p>Then the usual dialogue of Day 3 starts. Valmey says "After the nights is over…".</p>
+        <p>We did not add voice files. The game showed each line for some seconds. Then the script continued.</p>
+        <p>To undo the change, put back your copy of <code>Day03_Defence__v2.4.1.MOA</code>.</p>
+
+        <h2 id="the-message-commands">The message commands<a class="heading-anchor" href="#the-message-commands" aria-label="Link to this section">#</a></h2>
+        <p>Three commands show dialogue. They all use the same arguments:</p>
         <dl>
-          <dt><code>Message</code></dt><dd>Shows the line, plays the voice and waits until it's done.</dd>
+          <dt><code>Message</code></dt><dd>Shows the line and plays the voice. The script waits until the line is complete.</dd>
           <dt><code>MessageHold</code></dt><dd>Keeps the speech box on the screen for the next message.</dd>
-          <dt><code>MessageInterrupted</code></dt><dd>Shows the line and carries on straight away.</dd>
+          <dt><code>MessageInterrupted</code></dt><dd>Shows the line. The script continues immediately.</dd>
         </dl>
         <h2 id="examples">Examples<a class="heading-anchor" href="#examples" aria-label="Link to this section">#</a></h2>
         <am-code label="flow script"><pre><code>Message(Keeper, "We must find the echo of the old ways.", Revelation_finding_echo)
 MessageHold(Cricket, OswaldCricket_Thoughtful, "Step onto the pedestal.", Revelation_step_pedestal)
 Message(Keeper, Popup:TopLeft, Alwen_Neutral, "When you are ready, click the Gold Scroll.", Awakening_click_gold)</code></pre></am-code>
-        <ul><li>The first argument is the speaker, the quoted text is what the player reads and the last text is the voice line's audio ID. A mod can add its own voice files in <code>VO/</code>.</li><li>The short forms (speaker, text, audio and optional numbers) look the speaker up in a fixed table in the game's code. The game lower-cases and trims the name, then needs an exact match. An unknown name gives <code>Default Message - Could not find advisor '&lt;name&gt;'</code>, shows nothing and the line counts as done.</li><li>The form with a pose (speaker, pose, text, audio) uses the table for the screen position and your pose for the portrait.</li><li>The long form (speaker, type, pose, text, audio) does <strong>not</strong> use the table, so use it for a new speaker: <code>Message(Stanley, Popup:BottomLeft, Pirate_Captains_Husband_Neutral, "Hello!", StanleyMod_hello)</code> (an example).</li><li>The type is <code>Name:Type</code> from <code>MAMessageType.json</code>: <code>Popup:BottomLeft</code>, <code>Popup:BottomRight</code>, <code>Popup:TopLeft</code>, <code>Popup:TopRight</code>, <code>Popup:TopRightTextOnly</code>, <code>Audio:JustAudio</code> (voice only), <code>Special:Banner</code>, <code>Special:ChoiceBalloon</code>, <code>Special:QuestDialog</code>.</li><li>The pose is a portrait sprite under <code>_Art/Characters/Advisors/</code> (e.g. <code>Valmey_Stern</code>, <code>OswaldCricket_Thoughtful</code>).</li><li>A <code>&lt;Name&gt;</code> token in the text, such as <code>&lt;LMB&gt;</code> or <code>&lt;MOVE&gt;</code>, becomes an input icon.</li><li><code>Message</code> waits until the message is done, meaning the voice has ended or, with no voice, the box has been up for <code>_waitTime</code> seconds (or a time based on the word count, at least 3 seconds). <code>MessageHold</code> keeps the box up for the next message and <code>MessageInterrupted</code> is done straight away. See the command reference.</li></ul>
+        <ul>
+          <li>The first argument is the speaker. The text in quote marks is what the player reads. The last argument is the ID of the voice line. A mod can add its own voice files in <code>VO/</code>.</li>
+          <li>The short form (speaker, text, voice ID) finds the speaker in a fixed table in the code of the game. The game changes the name to lower case and removes spaces at the start and the end. Then the name must be the same as a key in the table.</li>
+          <li>If the game cannot find the speaker, it writes <code>Default Message - Could not find advisor '&lt;name&gt;'</code> in the log. It shows nothing, and the script continues.</li>
+          <li>The form with a pose (speaker, pose, text, voice ID) uses your pose for the portrait. It uses the table for the position.</li>
+          <li>The long form (speaker, type, pose, text, voice ID) does <strong>not</strong> use the table. Use it for a new speaker, as in step 3.</li>
+          <li>The type is <code>Name:Type</code> from <code>MAMessageType.json</code>: <code>Popup:BottomLeft</code>, <code>Popup:BottomRight</code>, <code>Popup:TopLeft</code>, <code>Popup:TopRight</code>, <code>Popup:TopRightTextOnly</code>, <code>Audio:JustAudio</code> (voice only), <code>Special:Banner</code>, <code>Special:ChoiceBalloon</code> and <code>Special:QuestDialog</code>.</li>
+          <li>The pose is a portrait in <code>_Art/Characters/Advisors/</code>, for example <code>Valmey_Stern</code> or <code>OswaldCricket_Thoughtful</code>.</li>
+          <li>A token such as <code>&lt;LMB&gt;</code> or <code>&lt;MOVE&gt;</code> in the text becomes an input icon.</li>
+          <li><code>Message</code> waits until the line is complete. With a voice, the line is complete when the voice stops. With no voice, the box stays for <code>_waitTime</code> seconds, or for a time from the number of words. The minimum time is 3 seconds. See the command reference.</li>
+        </ul>
         <h2 id="the-built-in-speakers">The built-in speakers<a class="heading-anchor" href="#the-built-in-speakers" aria-label="Link to this section">#</a></h2>
-        <p>The commands' short forms use this table. The key isn't case-sensitive but spaces count.</p>
+        <p>The short forms of the commands use this table. Upper case and lower case letters in the key are the same, but spaces are important.</p>
         <div class="table-scroll">
         <table>
           <thead><tr><th>Key</th><th>Portrait</th><th>Position</th></tr></thead>
@@ -165,7 +299,7 @@ Message(Keeper, Popup:TopLeft, Alwen_Neutral, "When you are ready, click the Gol
         </table>
         </div>
 
-        <div class="callout"><strong>How do we know</strong>The rules on this page come from the game's scripts and code (December 2026 build). Where a rule hasn't been tested, the page says so.</div>
+        <div class="callout"><strong>How do we know</strong>We tested the example in steps 1 to 6 in the game. The rules in "The message commands" come from the scripts and the code of the game (December 2026 build). We did not test each rule.</div>
       </div>
       <!-- part:page-nav -->
       <nav class="page-nav" aria-label="Previous and next page">

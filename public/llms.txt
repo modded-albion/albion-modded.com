@@ -18,16 +18,16 @@ The full text of all the docs is in https://albion-modded.com/llms-full.txt (one
 ## Official modding: How-to guides
 
 - [How-to guides](https://albion-modded.com/docs/how-to/): Step-by-step guides for Masters of Albion mods: add an item, add a character, change prices, settings, creatures, night spawns, buildings and more.
-- [How to make a character speak](https://albion-modded.com/docs/how-to/make-a-character-speak/): Write dialogue in a Masters of Albion flow script with Message, MessageHold and MessageInterrupted: speakers, portraits, screen positions, voice-over IDs and the table of built-in speakers.
+- [How to make a character speak](https://albion-modded.com/docs/how-to/make-a-character-speak/): Add dialogue to a Masters of Albion flow script step by step, with a built-in speaker and a new speaker, and the table of built-in speakers.
 - [How to add a new item](https://albion-modded.com/docs/how-to/add-an-item/): Add a new item to Masters of Albion step by step. Then give the item to the player on Day 1.
 - [How to change an item's price or values](https://albion-modded.com/docs/how-to/change-an-item-value/): Change an item's price, value or any other field in a Masters of Albion mod.
 - [How to change the starting money and other settings](https://albion-modded.com/docs/how-to/change-starting-money/): Change the starting money, the pay interval and Masters of Albion's other global settings in NGSettings.
 - [How to add a character and spawn it](https://albion-modded.com/docs/how-to/add-a-character/): Add a new character to Masters of Albion in MAWorkerInfo and make it appear with a flow script.
-- [How to change a creature](https://albion-modded.com/docs/how-to/change-a-creature/): Change a creature's health, speed and damage in a Masters of Albion mod.
-- [How to change what spawns at night](https://albion-modded.com/docs/how-to/change-night-spawns/): Change which creatures spawn at night and how hard the nights are in a Masters of Albion mod.
+- [How to change a creature](https://albion-modded.com/docs/how-to/change-a-creature/): Change the name and the size of a creature in a Masters of Albion mod, step by step, and see the change at night.
+- [How to change what spawns at night](https://albion-modded.com/docs/how-to/change-night-spawns/): Change the name and the length of a night and the number of zombies in a Masters of Albion mod, step by step.
 - [How to change a building](https://albion-modded.com/docs/how-to/change-a-building/): Change a building's production, stock and workers in a Masters of Albion mod.
-- [How to change a hand power or research cost](https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/): Change a hand power's levels or a research item's cost in a Masters of Albion mod.
-- [How to add an order](https://albion-modded.com/docs/how-to/add-an-order/): Add a new order (a request for goods) in a Masters of Albion mod.
+- [How to change a hand power or research cost](https://albion-modded.com/docs/how-to/change-a-hand-power-or-research/): Change the cost of a hand power card in the Arcadium and the power of the Fireball in a Masters of Albion mod, step by step.
+- [How to add an order](https://albion-modded.com/docs/how-to/add-an-order/): Add a new order for the Bracket Family in a Masters of Albion mod, step by step, and see it on the order board.
 - [How to add a decoration](https://albion-modded.com/docs/how-to/add-a-decoration/): Why can't an official Masters of Albion mod add a new decoration, and what can you do instead?
 - [How to change one value in a table](https://albion-modded.com/docs/how-to/change-one-value/): Change one value in a big Masters of Albion data table with a small .override patch and leave the rest of the table alone.
 

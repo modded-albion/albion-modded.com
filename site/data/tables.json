@@ -8115,7 +8115,7 @@
    ],
    "rows": 178,
    "key": "m_key (\"Faction::Name\")",
-   "summary": "The Arcadium's research tree: cost, faction, what each node unlocks and the links between nodes.",
+   "summary": "A research tree: cost, faction, what each node unlocks and the links between nodes. The Arcadium cards take their cost from MANightCardInfo, not from this table (tested in build 0.3785).",
    "howTheGameReadsIt": "LoadInfo -> ImportKnackInto -> PostImport; LoadInfo splits m_linkToString on \"|\".",
    "rules": [
     "m_factionType must be Royal, Lords, Commoners or Mystic, else you get \"MAResearchInfo.LoadInfo incorrect faction type\".",
